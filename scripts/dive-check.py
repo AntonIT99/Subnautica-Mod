@@ -29,6 +29,8 @@ DEEP_Y = -55
 SHALLOW_Y = 40
 # Sea level is 63 in a normal world, so the deep sample sits this far down.
 DEEP_DEPTH = 63 - DEEP_Y
+# Shallow enough that daylight still reaches the camera once the sky above the pool is opened.
+SHALLOW_LIT_Y = 59
 
 checks: list[tuple[bool, str, str]] = []
 
@@ -114,6 +116,42 @@ def dive_to(y: int, settle: int = 30) -> tuple[dict, dict, dict]:
     return subnautica(state())
 
 
+def vignette_series() -> None:
+    """Photograph the low-air darkening in water bright enough to see it in.
+
+    Three things have to line up at once, which is why earlier attempts missed it: no tank, because
+    the effect reads total air and a charged tank correctly suppresses it; daylight reaching the
+    water, because edge darkening is invisible on an already black screen; and a sample taken while
+    the player is still alive, which is a window of about ten seconds.
+    """
+    command("time set noon")
+    command("weather clear")
+    command("gamerule doDaylightCycle false")
+    # Open the sky above the pool. Without this the column is roofed by terrain and lit by nothing.
+    command("fill -4 68 -4 3 120 3 air")
+    command("item replace entity @s armor.chest with air")
+    command("tp @s 0 75 0")
+    wait(140)  # Out of the water, lungs refill.
+    command(f"tp @s 0 {SHALLOW_LIT_Y} 0")
+    wait(20)
+
+    taken = []
+    for target in (0.26, 0.12):
+        for _ in range(80):
+            oxygen = subnautica(state())[0]
+            capacity = max(oxygen.get("capacity", 900), 1)
+            fraction = (oxygen.get("breath", 0) + oxygen.get("tankCharge", 0)) / capacity
+            if fraction <= target:
+                taken.append(shot(f"05-vignette-{int(target * 100):02d}.png"))
+                note(f"vignette sample at {int(target * 100)} % of a lungful",
+                     f"{oxygen.get('secondsLeft', 0):.1f} s left")
+                break
+            if fraction <= 0.02:
+                break
+            wait(10)
+    check(len(taken) == 2, "two vignette samples captured while still alive", len(taken))
+
+
 def main() -> int:
     health = call("GET", "health", timeout=10)
     check(health.get("clientReady") is True, "client is ready", f"tick {health.get('tick')}")
@@ -185,6 +223,8 @@ def main() -> int:
 
     if handover:
         check(True, "low-air screenshot captured", handover)
+
+    vignette_series()
 
     print()
     failed = [c for c in checks if not c[0]]

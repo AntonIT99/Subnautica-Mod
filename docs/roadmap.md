@@ -267,6 +267,14 @@ reproducible check yet. See `test-bridge-baseline.md`.
 The HUD draws breath and tank as two bars with the seconds beside them, and Minecraft's bubble row
 is gone while our rules are in force.
 
+The vignette has now been seen, in lit water with the sky above the pool opened, at two points on
+its own curve: barely begun at 26 % of a lungful and plainly closing in at 12 %, where the breath
+bar also turns to its warning colour. Three earlier attempts missed it for reasons worth recording
+— twice the air ran out between samples, once a full tank correctly suppressed it, because the
+effect reads total air and a diver with a charged tank is not in trouble. `scripts/dive-check.py`
+now takes both samples itself. What is still unchecked is the other half of that box: how it
+behaves with a shader pack loaded.
+
 **What is still to check.** The four open boxes above all need a running client, which cannot be
 done from a build: `runClient` for a dive (breath drains, the tank takes over, the vignette closes
 in, death says "ran out of air"), a save and reload plus a dimension change for persistence,
