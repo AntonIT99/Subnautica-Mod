@@ -3,19 +3,26 @@ package com.subnautica.gametest;
 import com.subnautica.Subnautica;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModItems;
+import com.subnautica.world.feature.OutcropPatchFeature;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -50,6 +57,72 @@ public final class ResourceTests
         gather(helper, ModBlocks.SHALE_OUTCROP.get(), "shale", Set.of(ModItems.DIAMOND.get(), ModItems.LITHIUM.get(), ModItems.GOLD.get()));
 
         helper.succeed();
+    }
+
+    /**
+     * The opt-in, which is the half of P0's invariant 6 that worldgen can break quietly. A world
+     * nobody asked anything of must come back from generation exactly as Minecraft left it.
+     */
+    @GameTest(template = "empty")
+    public static void dimensionsThatNeverOptedInKeepTheirFloor(GameTestHelper helper)
+    {
+        flood(helper);
+
+        boolean placed = new OutcropPatchFeature().place(new FeaturePlaceContext<>(Optional.empty(), helper.getLevel(), helper.getLevel().getChunkSource().getGenerator(), RandomSource.create(7),
+            helper.absolutePos(new BlockPos(1, 1, 1)), new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.LIMESTONE_OUTCROP.get()))));
+
+        helper.assertFalse(placed, "an outcrop generated in a dimension that never opted in");
+        helper.assertValueEqual(countOutcrops(helper), 0, "outcrops in an unmodified dimension");
+        helper.succeed();
+    }
+
+    /**
+     * Where the rocks land, tested through the half that does the landing. An outcrop belongs in
+     * water, standing on something solid; buried in the seabed or sitting on dry land it is both
+     * invisible and wrong.
+     */
+    @GameTest(template = "empty")
+    public static void outcropsLandOnTheSeafloor(GameTestHelper helper)
+    {
+        flood(helper);
+
+        int placed = OutcropPatchFeature.scatter(helper.getLevel(), RandomSource.create(42), helper.absolutePos(new BlockPos(1, 1, 1)), BlockStateProvider.simple(ModBlocks.LIMESTONE_OUTCROP.get()), 1,
+            16);
+
+        helper.assertTrue(placed > 0, "sixteen attempts over a flooded floor placed nothing");
+        helper.assertTrue(countOutcrops(helper) > 0, "nothing was placed where it could be seen");
+        helper.succeed();
+    }
+
+    /** Fills the layer above the template's floor with water, which is a seafloor in miniature. */
+    private static void flood(GameTestHelper helper)
+    {
+        for (int x = 0; x < 3; x++)
+        {
+            for (int z = 0; z < 3; z++)
+            {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.WATER);
+            }
+        }
+    }
+
+    private static int countOutcrops(GameTestHelper helper)
+    {
+        int found = 0;
+        for (int x = 0; x < 3; x++)
+        {
+            for (int y = 0; y < 3; y++)
+            {
+                for (int z = 0; z < 3; z++)
+                {
+                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.LIMESTONE_OUTCROP.get()))
+                    {
+                        found++;
+                    }
+                }
+            }
+        }
+        return found;
     }
 
     private static void gather(GameTestHelper helper, Block outcrop, String rock, Set<Item> expected)

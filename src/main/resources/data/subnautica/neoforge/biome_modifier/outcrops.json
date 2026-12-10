@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_ocean",
+  "features": [
+    "subnautica:limestone_outcrop_patch",
+    "subnautica:sandstone_outcrop_patch",
+    "subnautica:shale_outcrop_patch"
+  ],
+  "step": "vegetal_decoration"
+}

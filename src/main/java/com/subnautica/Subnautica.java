@@ -5,6 +5,7 @@ import com.subnautica.registry.ModAttachments;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModDataComponents;
+import com.subnautica.registry.ModFeatures;
 import com.subnautica.registry.ModItems;
 import com.subnautica.survival.SurvivalTicker;
 import com.subnautica.world.SeaLevelTracker;
@@ -32,6 +33,7 @@ public class Subnautica
     {
         ModDataComponents.REGISTER.register(modEventBus);
         ModBlocks.REGISTER.register(modEventBus);
+        ModFeatures.REGISTER.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);
         ModCreativeTabs.REGISTER.register(modEventBus);
         ModAttachments.REGISTER.register(modEventBus);

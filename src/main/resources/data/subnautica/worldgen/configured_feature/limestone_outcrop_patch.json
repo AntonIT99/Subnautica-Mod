@@ -1,0 +1,11 @@
+{
+  "type": "subnautica:outcrop_patch",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "subnautica:limestone_outcrop"
+      }
+    }
+  }
+}
