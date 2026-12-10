@@ -6,6 +6,7 @@ import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModDataComponents;
 import com.subnautica.registry.ModItems;
 import com.subnautica.survival.SurvivalTicker;
+import com.subnautica.world.SeaLevelTracker;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -36,6 +37,8 @@ public class Subnautica
         modEventBus.addListener(this::commonSetup);
         // The survival loop listens on the game bus, not the mod bus, and acts only on the server.
         SurvivalTicker.register(NeoForge.EVENT_BUS);
+        // Publishes each dimension's sea level, which a client cannot work out for itself.
+        SeaLevelTracker.register(NeoForge.EVENT_BUS);
     }
 
     /** Namespaced identifier helper, so no call site repeats the mod id. */

@@ -241,6 +241,12 @@ Distant Horizons is opt-in because it builds a persistent LOD database for whate
 against, which is slow and outlives the run. It is installed into the client mods folder like
 Sodium and Iris. JEI loads on both sides and comes in through `localRuntime`.
 
+Two of these are also compiled against, API only, so our compatibility code can make typed calls
+instead of reflection: Distant Horizons through its API jar, and Iris through its stable v0 API.
+Neither ever ships in our jar, and both are reached only from a class entered behind
+`OptionalMods.isLoaded` — `com.subnautica.compat.IrisCompat` is the Iris one, and the `-PwithoutIris`
+run exists partly to prove that check holds.
+
 Flags combine. Version pins live in `gradle.properties`; Sodium, Iris and GeckoLib are pinned by
 Modrinth version id because their version numbers contain characters Maven coordinates reject.
 
@@ -312,6 +318,13 @@ Subnautica 2, each with dependencies, the donor material to draw on, and a done-
 records the standing decisions (GeckoLib, dimension, world height) and says why the order is what
 it is. P0 is done; P1, P2 and P3 are open.
 
+P2 added the rendering foundation: water colour, view distance and remaining light from one model,
+plus a camera that is never quite still underwater. It goes through NeoForge's viewport events with
+no mixin anywhere, so Sodium, Iris with a pack, Distant Horizons and plain vanilla rendering all
+keep working. Light attenuation is part of the fog model on purpose — Iris owns lighting once a
+pack is loaded, and the lightmap is not ours to take. Our look stays inside our dimensions unless
+you turn on `apply_outside_mod_dimensions`.
+
 P1 added the survival loop: personal breath, a worn tank that takes over when the lungs run out,
 air that costs more with depth, drowning with its own death message, ambient pressure, and the
 oxygen HUD with the low-air vignette. All of it is behind the per-dimension feature switches, so an
@@ -337,9 +350,11 @@ src/main/java/com/subnautica/
     config/                       the server and client specs, and the feature switches
     world/                        depth and pressure, read by every phase that needs them
     survival/                     oxygen, tanks, drowning and pressure
+    render/                       the water fog and light model, shared by both sides
     item/                         item classes
     client/                       client-only entry point and rendering
     client/hud/                   the oxygen readout and the low-air vignette
+    client/render/                underwater fog, light and camera, through viewport events
     compat/                       presence checks for optional mods
     gametest/                     the dedicated-server smoke checks
     mixin/                        mixins, listed in subnautica.mixins.json

@@ -190,6 +190,11 @@ dependencies {
     compileOnly "org.jetbrains:annotations:$version_jetbrains_annotations"
     compileOnly lombokDependency
 
+    // Optional client integration: Iris's stable v0 API, so com.subnautica.compat.IrisCompat can
+    // ask whether a shader pack is in use with a typed call instead of reflection. Compile-time
+    // only; the jar that ships never contains it, and the class is entered behind a presence check.
+    compileOnly "maven.modrinth:iris:$version_iris"
+
     // Optional client integration: the API jar only describes Distant Horizons and never ships.
     compileOnly "maven.modrinth:distanthorizonsapi:$version_distant_horizons_api"
 

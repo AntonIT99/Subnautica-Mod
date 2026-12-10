@@ -1,6 +1,8 @@
 package com.subnautica.world;
 
-import net.minecraft.server.level.ServerLevel;
+import com.subnautica.registry.ModAttachments;
+
+import net.minecraft.world.level.Level;
 
 /**
  * Depth and pressure, defined once. P1 (oxygen and drowning), P2 (fog and light), P7 (biome depth
@@ -20,6 +22,13 @@ public final class Depths
      * line up without a conversion factor.
      */
     public static final int BLOCKS_PER_ATMOSPHERE = 10;
+
+    /**
+     * Vanilla's sea level, hardcoded in {@code Level} and the same in every dimension it is asked
+     * about. It is here as the default a level carries until the server publishes the real one, and
+     * as the answer for the Overworld, where it happens to be correct.
+     */
+    public static final int VANILLA_SEA_LEVEL = 63;
 
     /** Ambient pressure at and above sea level, in atmospheres. */
     public static final double SURFACE_PRESSURE = 1.0;
@@ -63,22 +72,22 @@ public final class Depths
     }
 
     /**
-     * The dimension's own sea level, from its chunk generator.
+     * The dimension's own sea level, on either side.
      *
      * <p>
-     * This takes a {@link ServerLevel} because only the server can answer it: the generator that
-     * knows a dimension's sea level exists on the server alone, and {@code Level#getSeaLevel()} is
-     * hardcoded to the vanilla Overworld value in every dimension, which is exactly the wrong
-     * answer for an ocean with its surface at Y 640. A client that needs a depth has to be told
-     * one; it must not compute it.
+     * The value comes from the chunk generator, which exists only on the server, so
+     * {@link SeaLevelTracker} publishes it into a synced attachment and both sides read it from
+     * there. That indirection is the whole point: {@code Level#getSeaLevel()} is hardcoded to the
+     * vanilla Overworld number in every dimension, and fog computed from it would treat Y 300 in
+     * an ocean whose surface is at Y 640 as if the camera were high above the water.
      */
-    public static int seaLevel(ServerLevel level)
+    public static int seaLevel(Level level)
     {
-        return level.getChunkSource().getGenerator().getSeaLevel();
+        return level.getData(ModAttachments.SEA_LEVEL.get());
     }
 
     /** Blocks below the dimension's sea level, zero above it. */
-    public static double below(ServerLevel level, double y)
+    public static double below(Level level, double y)
     {
         return below(seaLevel(level), y);
     }

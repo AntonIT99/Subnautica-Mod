@@ -4,6 +4,8 @@ import com.subnautica.Subnautica;
 import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.hud.OxygenVignetteLayer;
+import com.subnautica.client.render.UnderwaterRendering;
+import com.subnautica.compat.IrisCompat;
 import com.subnautica.compat.OptionalMods;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
@@ -38,14 +40,37 @@ public class SubnauticaClient
         modEventBus.addListener(RegisterGuiLayersEvent.class, SubnauticaClient::registerGuiLayers);
 
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, SubnauticaClient::hideVanillaAirMeter);
+        UnderwaterRendering.register(NeoForge.EVENT_BUS);
         // A fresh player has no history worth animating from.
-        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> OxygenDisplay.forget());
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> onJoin());
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.Clone.class, event -> OxygenDisplay.forget());
     }
 
     private void clientSetup(final FMLClientSetupEvent event)
     {
         Subnautica.LOGGER.info("Subnautica client setup complete; detected rendering stack: {}", OptionalMods.describeRenderingStack());
+        // The presence check comes first: IrisCompat resolves Iris classes, so it must never be
+        // entered when Iris is absent. Whether a pack is actually in use is not asked here — at
+        // setup time Iris has not built a pipeline yet and would answer "no" however the game is
+        // configured, which is worse than not asking. That line is logged on joining a world.
+        if (OptionalMods.isLoaded(OptionalMods.IRIS))
+        {
+            Subnautica.LOGGER.info("Iris present, API revision {}", IrisCompat.apiRevision());
+        }
+    }
+
+    /**
+     * Joining a world is the first moment Iris can answer whether it is rendering with a pack, and
+     * the moment that answer belongs in the log: a report about how water looked is unreadable
+     * without it.
+     */
+    private static void onJoin()
+    {
+        OxygenDisplay.forget();
+        if (OptionalMods.isLoaded(OptionalMods.IRIS))
+        {
+            Subnautica.LOGGER.info("Iris shader pack in use: {}", IrisCompat.isShaderPackInUse());
+        }
     }
 
     private static void registerGuiLayers(final RegisterGuiLayersEvent event)

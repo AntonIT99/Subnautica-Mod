@@ -54,7 +54,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | --- | --- | --- | --- | --- |
 | P0 | Decisions and skeleton hardening | done | — | S |
 | P1 | Survival core: oxygen, depth, drowning | in progress | P0 | M |
-| P2 | Rendering foundation: water, fog, light | not started | P0 | L |
+| P2 | Rendering foundation: water, fog, light | in progress | P0 | L |
 | P3 | Resource layer: outcrops and ores | not started | P0 | M |
 | P4 | Fabricator and crafting progression | not started | P3 | M |
 | P5 | Equipment tiers and tools | not started | P1, P4 | M |
@@ -270,7 +270,7 @@ scale: `Depths` is the one, and a client that needs a depth has to be sent one, 
 
 ## P2 — Rendering foundation: water, fog, light
 
-**Status:** not started · **Blocked by:** P0 · **Size:** L
+**Status:** in progress · **Blocked by:** P0 · **Size:** L
 
 **Goal.** Water that looks like Subnautica and still works under Sodium, Iris with a shader pack,
 and Distant Horizons — in every combination, including none of them.
@@ -310,7 +310,52 @@ control. A mixin into any shared path can break two of three.
 - [ ] `spark` shows no regression beyond an agreed budget against the same scene without the mod.
 - [ ] Every mixin added here documents its tested combinations.
 
-**Hand-off.** The fog and light model that P7 biomes configure rather than reimplement.
+**What it ended up as**
+
+- `com.subnautica.render.WaterProfile` — the model, and the hand-off. Colour, view distance and
+  remaining light at a depth, from one set of absorption-shaped curves, so the three cannot drift
+  apart and leave bright water you cannot see through. P7 configures a profile per biome; no biome
+  writes rendering code.
+- **Light attenuation goes through the fog model, not the light texture.** Iris owns lighting
+  outright once a shader pack is loaded and Sodium feeds its own uniforms, so a mixin into the
+  lightmap would break two of the three stacks — the risk this phase names. Darkening the fog
+  colour and closing the view distance gives the same impression of light dying with depth in every
+  combination, through events that are meant to be used.
+- **No mixin at all.** `ViewportEvent.ComputeFogColor`, `ViewportEvent.RenderFog` and
+  `ViewportEvent.ComputeCameraAngles` carry the whole phase. `RenderFog` only takes effect when the
+  event is cancelled, and only terrain fog is touched: taking over sky fog as well makes the
+  surface transition flicker as the camera crosses the waterline.
+- **The client now knows how deep it is.** `Depths.seaLevel` reads a synced level attachment that
+  `SeaLevelTracker` fills from the chunk generator, because `Level#getSeaLevel()` answers with the
+  vanilla Overworld number in every dimension. NeoForge syncs level attachments when a player is
+  handed a level, so only dimension changes and respawns needed closing by hand. This is what P1's
+  hand-off asked for, and P7 inherits it.
+- **Four switches that each mean something**: `water` (our colour), `lighting` (whether it darkens
+  with depth), `fog` (how far the eye reaches), `camera` (the slow roll). `lighting` is separate so
+  that someone who finds the deep too dark can keep the colour and lose the darkening.
+- **The Overworld is left alone by default.** `apply_outside_mod_dimensions`, off, keeps our water
+  inside our dimensions. It is a client setting, because it changes nothing but what is seen, and
+  two players in one world may disagree about it.
+- `com.subnautica.compat.IrisCompat` compiles against Iris's stable v0 API and is entered only
+  behind a presence check. It answers whether a pack is in use, which every rendering report should
+  say, and it is where a pack-specific policy goes **if** the visual pass finds one is needed. It
+  deliberately holds none yet.
+
+**What is still to check.** Everything visual, which is all five boxes above. The code runs only
+with a camera underwater in a world, so a build cannot reach it: `runClient` for a dive, then
+`-PwithoutIris`, then `-PwithDistantHorizons`, then at least three structurally different packs —
+one Complementary, one SEUS, one Sildur's — and `spark` for the frame-time budget. What has been
+checked is that the mod loads and reaches the title screen in all three mod combinations, and that
+with Iris absent the compat class is never touched, so the presence check holds.
+
+The numbers in `WaterProfile.DEFAULT` are a first pass by eye, not measured: a bright green-blue
+surface going to near-black at 320 blocks, visibility closing from 44 blocks to 9. Expect to tune
+them, and expect the camera sway amplitude to be the first thing someone wants changed.
+
+**Hand-off.** `WaterProfile` is the fog and light model P7 biomes configure rather than
+reimplement, and the synced sea level is how any client-side depth is answered. P8 creature
+rendering inherits the same rule: prefer an event, and if a mixin is unavoidable, say in its javadoc
+which of the three stacks were tested and how.
 
 ---
 

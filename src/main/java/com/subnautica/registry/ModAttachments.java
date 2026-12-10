@@ -2,9 +2,12 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.survival.OxygenState;
+import com.subnautica.world.Depths;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import net.minecraft.network.codec.ByteBufCodecs;
 
 import java.util.function.Supplier;
 
@@ -24,6 +27,22 @@ public final class ModAttachments
      */
     public static final Supplier<AttachmentType<OxygenState>> OXYGEN = REGISTER.register("oxygen",
         () -> AttachmentType.builder(() -> OxygenState.FULL).serialize(OxygenState.CODEC).sync((holder, to) -> holder == to, OxygenState.STREAM_CODEC).build());
+
+    /**
+     * The dimension's sea level, so a client can work out how deep it is.
+     *
+     * <p>
+     * It has to be synced because only the server can know it: the chunk generator holds the
+     * value and {@code Level#getSeaLevel()} answers with the vanilla Overworld number in every
+     * dimension. Without this, fog and light at Y 300 in an ocean whose surface is at Y 640 would
+     * be computed as if the camera were far above the water.
+     *
+     * <p>
+     * Not serialized: it is read from the generator every time a level loads, so saving it would
+     * only create a second version of the truth. The default is vanilla's value, which is what a
+     * client sees for the moment between joining and the sync arriving.
+     */
+    public static final Supplier<AttachmentType<Integer>> SEA_LEVEL = REGISTER.register("sea_level", () -> AttachmentType.builder(() -> Depths.VANILLA_SEA_LEVEL).sync(ByteBufCodecs.VAR_INT).build());
 
     private ModAttachments()
     {}

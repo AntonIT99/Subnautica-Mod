@@ -164,15 +164,50 @@ generation; turn one on and only that category is added.
     camera = true
     hud = true
     oxygen_vignette = true
+    apply_outside_mod_dimensions = false
 ```
 
-`hud` and `oxygen_vignette` are live from P1: the first draws the oxygen bar and the tank bar, the
-second darkens the edges of the screen as the last air goes. Both are drawn in the GUI pass with no
-shader program of their own, so they behave the same with Iris and a shader pack, with Sodium
-alone, and with neither.
+Each switch covers one thing a player might object to on its own:
 
-`water`, `fog`, `lighting` and `camera` start taking effect in P2. `camera` also covers the
-cinematic camera moves P12 uses, so a player who dislikes them keeps the rest of the mod.
+| Key | On | Off |
+| --- | --- | --- |
+| `water` | Our water colour | Minecraft's water colour |
+| `lighting` | That colour darkens with depth | The surface colour at every depth |
+| `fog` | Our view distance, closing in with depth | Vanilla's water fog |
+| `camera` | The slow roll while submerged | A still camera |
+| `hud` | The oxygen and tank bars | No bars |
+| `oxygen_vignette` | The screen closes in on the last air | No darkening |
+
+`lighting` is separate from `water` for a reason: the deep is meant to be dark, and someone who
+finds it too dark to play in can keep the colour and lose the darkening rather than turn the water
+off altogether.
+
+`apply_outside_mod_dimensions` is off, so your Overworld ocean keeps looking like Minecraft. Our
+water is a different colour and far murkier — wanted in our ocean, a surprise in yours. Turn it on
+if you want the look everywhere. It is a client setting because it changes nothing but what you
+see, and two players in the same world may disagree about it without consequence.
+
+`hud` and `oxygen_vignette` are live from P1, `water`, `fog`, `lighting` and `camera` from P2.
+The HUD and the vignette are drawn in the GUI pass and the water effects go through NeoForge's
+viewport events, so none of them has a shader program of its own and all of them behave the same
+with Iris and a shader pack, with Sodium alone, and with neither. A shader pack can still override
+the water it draws itself; that is the pack's right, and the switches are how you get our look back
+or get rid of it.
+
+`camera` will also cover the cinematic camera moves P12 uses, so a player who dislikes them keeps
+the rest of the mod.
+
+### What the water looks like
+
+The colour, the view distance and the light left at depth come from one model,
+`com.subnautica.render.WaterProfile`, and from nowhere else. P7 biomes will configure a profile
+each instead of writing rendering code. The curves are shaped like absorption in real water: most
+of the light and most of the visibility go in the first stretch below the surface, and the rest
+approaches a floor rather than reaching nothing.
+
+Light attenuation is deliberately part of that model rather than a change to the light texture.
+Iris owns lighting outright once a shader pack is loaded, so touching the lightmap would break two
+of the three rendering stacks this project exists to support.
 
 ## Adding a setting
 
