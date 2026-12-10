@@ -265,6 +265,9 @@ idea {
 apply from: 'scripts/spark.gradle'
 apply from: 'scripts/minecraft-mcp.gradle'
 apply from: 'scripts/shaderpacks.gradle'
+// Our own test bridge, from the sibling Minecraft-Test-Bridge project: it adds runClientBridge and
+// puts the API on the compile classpath only. Nothing of it can reach this mod's jar.
+apply from: 'scripts/test-bridge.gradle'
 
 // Client-only development mods: Sodium and Iris, so a shader pack can be loaded in any client
 // run without a flag. Shader compatibility is a requirement of this mod, not an occasional test.
@@ -329,6 +332,8 @@ List<File> allRunModDirectories = clientModDirectories + [
         new File(serverRunDirectory, 'mods'),
         new File(gameTestServerRunDirectory, 'mods'),
         new File(dataRunDirectory, 'mods'),
+        // The bridged run has its own game directory, set in scripts/test-bridge.gradle.
+        new File(file('run/bridge'), 'mods'),
 ]
 
 // One body for both installs: copy a resolved set of jars into mods folders under the task's own
@@ -378,7 +383,9 @@ def installRequiredMods = registerModInstallTask('installRequiredMods',
         requiredModPrefix, requiredModFiles, allRunModDirectories)
 
 List<String> clientRunTaskNames = ['runClient', 'runClient2', 'runClientDebug', 'runClientProfile', 'runClientMcp']
-List<String> allRunTaskNames = clientRunTaskNames + ['runServer', 'runGameTestServer', 'runData']
+// Every run needs the required mods, the bridged one included: it is a client like any other, and
+// a run that skips this refuses to load with a missing mandatory dependency.
+List<String> allRunTaskNames = clientRunTaskNames + ['runServer', 'runGameTestServer', 'runData', 'runClientBridge']
 
 tasks.matching { it.name in clientRunTaskNames }.configureEach { dependsOn installClientDevelopmentMods }
 tasks.matching { it.name in allRunTaskNames }.configureEach { dependsOn installRequiredMods }

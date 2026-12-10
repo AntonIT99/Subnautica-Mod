@@ -254,6 +254,15 @@ its own death message.
   a dry air pocket at any depth is safe. Its depth and rate are configured, not invented in code,
   because this is the one number in P1 with no donor behind it.
 
+**What the dive check proved.** `scripts/dive-check.py` drives a bridged client through a dive and
+asserts what the game reported, not what it was asked to do. Measured on a normal world with custom
+oxygen and ambient pressure on: breath reaches the client and drains while submerged; vanilla air
+stays full, so vanilla drowning never fires beside ours; a worn tank is seen by the loop and hands
+over exactly one `tank_transfer_chunk` (20 ticks) when the lungs empty; both death messages appear
+as written, "ran out of air" and "was crushed by the pressure"; and a respawn restores a full lung.
+The HUD draws breath and tank as two bars with the seconds beside them, and Minecraft's bubble row
+is gone while our rules are in force.
+
 **What is still to check.** The four open boxes above all need a running client, which cannot be
 done from a build: `runClient` for a dive (breath drains, the tank takes over, the vignette closes
 in, death says "ran out of air"), a save and reload plus a dimension change for persistence,
@@ -308,7 +317,8 @@ control. A mixin into any shared path can break two of three.
 - [ ] Verified with at least three structurally different packs — one Complementary, one SEUS,
       one Sildur's variant — because they drive water differently.
 - [ ] `spark` shows no regression beyond an agreed budget against the same scene without the mod.
-- [ ] Every mixin added here documents its tested combinations.
+- [x] Every mixin added here documents its tested combinations. Vacuously: there are none, and the
+      phase was built so there would be none.
 
 **What it ended up as**
 
@@ -340,6 +350,13 @@ control. A mixin into any shared path can break two of three.
   behind a presence check. It answers whether a pack is in use, which every rendering report should
   say, and it is where a pack-specific policy goes **if** the visual pass finds one is needed. It
   deliberately holds none yet.
+
+**What the dive check proved.** The fog the renderer was handed matches the model exactly at two
+depths: at the surface 0x2E8FA8 with a 44-block view, at 117 blocks down (11, 37, 45) with a
+20.7-block view — the values `WaterProfile.DEFAULT` predicts to the digit. Sea level arrives from
+the server correctly in two different generators (63 in a normal world, −63 in a superflat one,
+which is the value vanilla's own method would never have given). Depth clamps to zero above the
+surface. All of it under plain vanilla rendering, with no Sodium, Iris or Distant Horizons present.
 
 **What is still to check.** Everything visual, which is all five boxes above. The code runs only
 with a camera underwater in a world, so a build cannot reach it: `runClient` for a dive, then

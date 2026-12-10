@@ -8,13 +8,10 @@ import com.subnautica.world.Depths;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 
 import java.util.Optional;
 
@@ -74,7 +71,7 @@ public final class SurvivalTicker
         player.setAirSupply(player.getMaxAirSupply());
 
         OxygenState state = player.getData(ModAttachments.OXYGEN.get());
-        int capacity = tuning.capacity(respirationLevel(player));
+        int capacity = tuning.capacity(Respiration.level(player));
         Optional<AirSource> source = AirSources.active(player);
 
         OxygenRules.Outcome outcome = OxygenRules.tick(new OxygenRules.Situation(canBreathe(player), depth, state.breath(capacity), capacity, source.map(AirSource::charge).orElse(0), 0), tuning);
@@ -159,12 +156,4 @@ public final class SurvivalTicker
             || player.hasEffect(MobEffects.CONDUIT_POWER);
     }
 
-    /**
-     * Respiration raises capacity instead of granting vanilla's random skipped ticks, because a
-     * bar that drains at a steady rate can be read at a glance and a randomly stalling one cannot.
-     */
-    private static int respirationLevel(Player player)
-    {
-        return EnchantmentHelper.getEnchantmentLevel(player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.RESPIRATION), player);
-    }
 }

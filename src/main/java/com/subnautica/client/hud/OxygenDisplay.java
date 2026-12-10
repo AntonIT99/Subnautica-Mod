@@ -6,13 +6,11 @@ import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.survival.AirSource;
 import com.subnautica.survival.AirSources;
+import com.subnautica.survival.Respiration;
 import com.subnautica.survival.SurvivalTuning;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 
 import java.util.Optional;
 
@@ -42,7 +40,7 @@ public final class OxygenDisplay
         boolean customOxygen = FeatureSettings.isEnabled(Feature.CUSTOM_OXYGEN, player.level());
         Optional<AirSource> source = AirSources.active(player);
 
-        int capacity = tuning.capacity(respirationLevel(player));
+        int capacity = tuning.capacity(Respiration.level(player));
         float breath = customOxygen ? player.getData(ModAttachments.OXYGEN.get()).breath(capacity) : capacity;
 
         int sourceCharge = source.map(AirSource::charge).orElse(0);
@@ -79,11 +77,6 @@ public final class OxygenDisplay
         double factor = 1.0 - Math.exp(-SMOOTHING * deltaTracker.getRealtimeDeltaTicks());
         displayedBreath += (float) ((target - displayedBreath) * factor);
         return displayedBreath;
-    }
-
-    private static int respirationLevel(LocalPlayer player)
-    {
-        return EnchantmentHelper.getEnchantmentLevel(player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.RESPIRATION), player);
     }
 
     /**

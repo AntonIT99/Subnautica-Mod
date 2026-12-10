@@ -13,6 +13,7 @@ import com.subnautica.config.SubnauticaConfig;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -41,6 +42,13 @@ public class SubnauticaClient
 
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, SubnauticaClient::hideVanillaAirMeter);
         UnderwaterRendering.register(NeoForge.EVENT_BUS);
+        // Our own development bridge, when a run asked for it. The literal mod id is deliberate:
+        // naming a constant from the bridge would load a bridge class before the check that exists
+        // to prevent exactly that.
+        if (ModList.get().isLoaded("testbridge"))
+        {
+            SubnauticaBridgeHooks.register();
+        }
         // A fresh player has no history worth animating from.
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> onJoin());
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.Clone.class, event -> OxygenDisplay.forget());

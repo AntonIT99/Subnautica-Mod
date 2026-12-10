@@ -51,8 +51,26 @@ public final class UnderwaterRendering
     private static final float SWAY_DEGREES = 0.55F;
     private static final float SWAY_PERIOD_TICKS = 110.0F;
 
+    /**
+     * What the fog events last handed to the renderer. Kept so a test run can assert the numbers
+     * the frame was actually drawn with, instead of recomputing them and proving only that the
+     * model agrees with itself. A screenshot says the water looks wrong; this says by how much.
+     */
+    public record AppliedFog(boolean applied, double depth, float red, float green, float blue, float near, float far)
+    {
+        public static final AppliedFog NONE = new AppliedFog(false, 0.0, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+    }
+
+    private static volatile AppliedFog applied = AppliedFog.NONE;
+
     private UnderwaterRendering()
     {}
+
+    /** The last fog the renderer was given, or {@link AppliedFog#NONE} above water. */
+    public static AppliedFog applied()
+    {
+        return applied;
+    }
 
     public static void register(IEventBus gameEventBus)
     {
@@ -68,14 +86,21 @@ public final class UnderwaterRendering
             return;
         }
 
-        underwaterDepth(event.getCamera()).ifPresent(depth ->
+        OptionalDouble depth = underwaterDepth(event.getCamera());
+        if (depth.isEmpty())
         {
-            double lit = SubnauticaConfig.LIGHTING.getAsBoolean() ? depth : 0.0;
-            WaterProfile profile = WaterProfile.DEFAULT;
-            event.setRed(profile.redAt(lit));
-            event.setGreen(profile.greenAt(lit));
-            event.setBlue(profile.blueAt(lit));
-        });
+            applied = AppliedFog.NONE;
+            return;
+        }
+
+        double lit = SubnauticaConfig.LIGHTING.getAsBoolean() ? depth.getAsDouble() : 0.0;
+        WaterProfile profile = WaterProfile.DEFAULT;
+        event.setRed(profile.redAt(lit));
+        event.setGreen(profile.greenAt(lit));
+        event.setBlue(profile.blueAt(lit));
+
+        AppliedFog previous = applied;
+        applied = new AppliedFog(true, depth.getAsDouble(), event.getRed(), event.getGreen(), event.getBlue(), previous.near(), previous.far());
     }
 
     private static void onFogDistance(final ViewportEvent.RenderFog event)
@@ -95,6 +120,9 @@ public final class UnderwaterRendering
             // The event only takes effect when it is cancelled: cancelling here means "use these
             // distances", not "draw no fog".
             event.setCanceled(true);
+
+            AppliedFog previous = applied;
+            applied = new AppliedFog(true, depth, previous.red(), previous.green(), previous.blue(), event.getNearPlaneDistance(), event.getFarPlaneDistance());
         });
     }
 
