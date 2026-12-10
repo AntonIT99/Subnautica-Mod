@@ -501,6 +501,7 @@ this is ever published. Record where the code came from.
 
 | Decision | Outcome |
 | --- | --- |
+| Where does the JEI plugin sit? | In `com.subnautica.compat.jei`, mentioning JEI types freely and **without** a presence check in front of it. JEI finds the class by scanning for its own annotation, so it is loaded by JEI, only when JEI is there. A check would be asking whether the code already running is running. Nothing else in the mod refers to the class. |
 | Use `FabricatedMod` as the template? | **No.** It is GPLv3, the only copyleft donor, and code derived from it would be a problem if this is ever published. Minecraft's own furnace and crafting table are the better models for a block, a block entity and a menu, and cost nothing. The risk is avoided rather than documented. |
 | How are amounts expressed? | A `MaterialCost` of ingredient plus count. A crafting grid says "ten" by filling ten cells; a fabricator reads "ten titanium" off a list, so the count has to live in the recipe. |
 
@@ -516,7 +517,12 @@ this is ever published. Record where the code came from.
       reads it back out of a running server's recipe manager, and nothing in code names a recipe.
 - [ ] With progression gates disabled, enabled equipment and vehicles can be obtained without
       campaign unlocks.
-- [ ] JEI shows the recipes when JEI is present, and the mod loads when it is not.
+- [x] JEI shows the recipes when JEI is present, and the mod loads when it is not. Both halves were
+      run: without JEI the game test server loads and all seven tests pass, and with `-PwithJei` the
+      client logs `Handed 2 fabricator recipes to JEI`, which is the whole tree, with no JEI error.
+      What has not been seen is the list on screen — opening JEI needs a keypress, and the test
+      bridge has no input injection, so the plugin is proven to hand its recipes over rather than
+      proven to draw them.
 
 ---
 
