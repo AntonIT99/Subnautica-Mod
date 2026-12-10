@@ -2,16 +2,47 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.item.OxygenTankItem;
-
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+
 /**
- * Item registry. Materials arrive with P3; what is here is equipment the survival loop needs.
+ * Item registry: the materials a diver gathers, the equipment that keeps them alive, and the items
+ * that place the outcrops back down.
+ *
+ * <p>
+ * The materials are this mod's own rather than vanilla's, diamond and gold included. Two
+ * parallel economies - ours for titanium and copper, Minecraft's for diamond - would meet in P4's
+ * fabricator and force every recipe to decide which diamond it meant. One set, one namespace.
  */
 public final class ModItems
 {
     public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(Subnautica.MOD_ID);
+
+    /**
+     * What an outcrop yields. Which rock gives which material is a property of the rock and lives
+     * in its loot table, so a dimension can be richer or poorer in one material without a new item
+     * or a code change.
+     *
+     * <p>
+     * Titanium comes back here deliberately: P0 removed it as a placeholder with a generated
+     * texture and nothing behind it, and said the real material belongs to P3. This is it, with a
+     * rock that drops it.
+     */
+    public static final DeferredItem<Item> TITANIUM = REGISTER.registerSimpleItem("titanium");
+    public static final DeferredItem<Item> COPPER_ORE = REGISTER.registerSimpleItem("copper_ore");
+    public static final DeferredItem<Item> SILVER_ORE = REGISTER.registerSimpleItem("silver_ore");
+    public static final DeferredItem<Item> GOLD = REGISTER.registerSimpleItem("gold");
+    public static final DeferredItem<Item> LEAD = REGISTER.registerSimpleItem("lead");
+    public static final DeferredItem<Item> DIAMOND = REGISTER.registerSimpleItem("diamond");
+    public static final DeferredItem<Item> LITHIUM = REGISTER.registerSimpleItem("lithium");
+
+    /** The outcrops as items, so they can be placed back and seen in the creative tab. */
+    public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);
+    public static final DeferredItem<BlockItem> SANDSTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SANDSTONE_OUTCROP);
+    public static final DeferredItem<BlockItem> SHALE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SHALE_OUTCROP);
 
     /**
      * 600 ticks, so 30 seconds of reserve air: the capacity the BetterDiving donor gave its

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:diamond",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:lithium",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:gold",
+          "weight": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:titanium",
+          "weight": 55
+        },
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:copper_ore",
+          "weight": 45
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,20 @@
 {
+  "block.subnautica.limestone_outcrop": "Limestone Outcrop",
+  "block.subnautica.sandstone_outcrop": "Sandstone Outcrop",
+  "block.subnautica.shale_outcrop": "Shale Outcrop",
   "death.attack.subnautica.pressure": "%1$s was crushed by the pressure",
   "death.attack.subnautica.pressure.player": "%1$s was crushed by the pressure while fighting %2$s",
   "death.attack.subnautica.suffocation": "%1$s ran out of air",
   "death.attack.subnautica.suffocation.player": "%1$s ran out of air while fighting %2$s",
   "hud.subnautica.oxygen_seconds": "%1$ss",
+  "item.subnautica.copper_ore": "Copper Ore",
+  "item.subnautica.diamond": "Diamond",
+  "item.subnautica.gold": "Gold",
+  "item.subnautica.lead": "Lead",
+  "item.subnautica.lithium": "Lithium",
   "item.subnautica.oxygen_tank": "Oxygen Tank",
   "item.subnautica.oxygen_tank.charge": "%1$s / %2$s seconds of air",
+  "item.subnautica.silver_ore": "Silver Ore",
+  "item.subnautica.titanium": "Titanium",
   "itemGroup.subnautica.main": "Subnautica"
 }

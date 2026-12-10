@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:lead",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:silver_ore",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:gold",
+          "weight": 20
+        }
+      ]
+    }
+  ]
+}

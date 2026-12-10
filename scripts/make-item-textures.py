@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Write this mod's own item textures from the pixel maps below.
+"""Write this mod's own item and block textures from the maps and recipes below.
 
     python scripts/make-item-textures.py
 
-Each texture is a 16x16 RGBA PNG written to src/main/resources/assets/subnautica/textures/item.
+Each texture is a 16x16 RGBA PNG written under src/main/resources/assets/subnautica/textures.
 The map is the source: a PNG cannot be reviewed in a diff, and a texture whose only definition is
 a binary file is a texture nobody can correct. Donor packs are not used here; these are ours, and
 they are meant to be replaced when the art pass for the HUD and item set happens.
@@ -51,13 +51,93 @@ OXYGEN_TANK = [
 
 TEXTURES = {"oxygen_tank": OXYGEN_TANK}
 
+# One silhouette for every gathered material, recoloured per material. A set of resources should
+# read as a set: same lump, different mineral, so a diver tells them apart by colour at a glance in
+# a dark inventory rather than by shape.
+CHUNK = [
+    "................",
+    "................",
+    ".....oooo.......",
+    "....oHHBso......",
+    "...oHHBBBso.....",
+    "..oHBBBBBBso....",
+    "..oHBBBBBBsso...",
+    "..oBBBBBBBsso...",
+    "...oBBBBBBsso...",
+    "...oBBBBBBso....",
+    "....osBBBso.....",
+    ".....ossso......",
+    "......ooo.......",
+    "................",
+    "................",
+    "................",
+]
+
+# highlight, body, shade, outline
+MATERIALS = {
+    "titanium": ((0xE8, 0xEE, 0xF2), (0xB4, 0xC0, 0xC8), (0x7D, 0x8A, 0x93), (0x3A, 0x43, 0x49)),
+    "copper_ore": ((0xF0, 0xA8, 0x72), (0xC8, 0x6E, 0x3C), (0x8E, 0x48, 0x24), (0x45, 0x23, 0x12)),
+    "silver_ore": ((0xF4, 0xF6, 0xF8), (0xC6, 0xCE, 0xD6), (0x8C, 0x95, 0x9E), (0x43, 0x49, 0x50)),
+    "gold": ((0xFF, 0xE3, 0x8A), (0xE8, 0xBB, 0x2E), (0xA8, 0x83, 0x14), (0x4F, 0x3D, 0x0A)),
+    "lead": ((0xA8, 0xA8, 0xB8), (0x78, 0x78, 0x8C), (0x53, 0x53, 0x64), (0x2B, 0x2B, 0x35)),
+    "diamond": ((0xDC, 0xFC, 0xF8), (0x8E, 0xE8, 0xE0), (0x4F, 0xA8, 0xA4), (0x25, 0x5A, 0x5C)),
+    "lithium": ((0xF2, 0xE8, 0xF8), (0xCB, 0xB4, 0xDE), (0x92, 0x7C, 0xA6), (0x47, 0x3A, 0x55)),
+}
+
+# base, light, dark, accent - the accent is the mineral showing through the rock.
+ROCKS = {
+    "limestone_outcrop": ((0xCB, 0xC3, 0xA6), (0xE0, 0xD9, 0xBE), (0xA3, 0x9B, 0x80), (0xB6, 0xC2, 0xC8)),
+    "sandstone_outcrop": ((0xC8, 0x9E, 0x6A), (0xDF, 0xB9, 0x8A), (0x9B, 0x76, 0x4A), (0xD8, 0xC0, 0x7A)),
+    "shale_outcrop": ((0x4C, 0x4F, 0x58), (0x63, 0x67, 0x72), (0x33, 0x35, 0x3C), (0x8E, 0xE8, 0xE0)),
+}
+
+
+def recoloured_chunk(colours: tuple) -> list[list[tuple]]:
+    highlight, body, shade, outline = colours
+    palette = {".": TRANSPARENT, "o": outline + (0xFF,), "H": highlight + (0xFF,),
+               "B": body + (0xFF,), "s": shade + (0xFF,)}
+    return [[palette[key] for key in row] for row in CHUNK]
+
+
+def rock(colours: tuple, seed: int) -> list[list[tuple]]:
+    """A speckled stone face with mineral showing through.
+
+    Deterministic from the seed, so re-running the script does not produce a different rock and a
+    diff that says a texture changed means someone changed it.
+    """
+    import random
+
+    base, light, dark, accent = colours
+    rng = random.Random(seed)
+    pixels = []
+    for y in range(16):
+        row = []
+        for x in range(16):
+            roll = rng.random()
+            if roll < 0.14:
+                colour = light
+            elif roll < 0.30:
+                colour = dark
+            else:
+                colour = base
+            row.append(colour + (0xFF,))
+        pixels.append(row)
+    # Mineral speckles last, in small clusters rather than single pixels, so they read as veins
+    # rather than as noise.
+    for _ in range(7):
+        x, y = rng.randrange(1, 15), rng.randrange(1, 15)
+        for dx, dy in ((0, 0), (1, 0), (0, 1)):
+            if rng.random() < 0.75:
+                pixels[(y + dy) % 16][(x + dx) % 16] = accent + (0xFF,)
+    return pixels
+
 
 def chunk(tag: bytes, payload: bytes) -> bytes:
     return (struct.pack(">I", len(payload)) + tag + payload
             + struct.pack(">I", zlib.crc32(tag + payload) & 0xFFFFFFFF))
 
 
-def png(rows: list[str]) -> bytes:
+def png(rows: list[str] | list[list[tuple]]) -> bytes:
     size = len(rows)
     for index, row in enumerate(rows):
         if len(row) != size:
@@ -67,7 +147,7 @@ def png(rows: list[str]) -> bytes:
     for row in rows:
         raw.append(0)  # filter type 0: no prediction, so the bytes stay readable
         for key in row:
-            raw.extend(PALETTE[key])
+            raw.extend(PALETTE[key] if isinstance(key, str) else key)
 
     header = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)  # 8-bit RGBA
     return (b"\x89PNG\r\n\x1a\n"
@@ -77,12 +157,22 @@ def png(rows: list[str]) -> bytes:
 
 
 def main() -> None:
-    target = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/assets/subnautica/textures/item"
-    target.mkdir(parents=True, exist_ok=True)
+    textures = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/assets/subnautica/textures"
+    items, blocks = textures / "item", textures / "block"
+    items.mkdir(parents=True, exist_ok=True)
+    blocks.mkdir(parents=True, exist_ok=True)
+
+    written = 0
     for name, rows in TEXTURES.items():
-        path = target / f"{name}.png"
-        path.write_bytes(png(rows))
-        print(f"wrote {path} ({path.stat().st_size} bytes)")
+        (items / f"{name}.png").write_bytes(png(rows))
+        written += 1
+    for name, colours in MATERIALS.items():
+        (items / f"{name}.png").write_bytes(png(recoloured_chunk(colours)))
+        written += 1
+    for seed, (name, colours) in enumerate(ROCKS.items()):
+        (blocks / f"{name}.png").write_bytes(png(rock(colours, seed)))
+        written += 1
+    print(f"wrote {written} textures under {textures}")
 
 
 if __name__ == "__main__":

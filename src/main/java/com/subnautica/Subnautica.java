@@ -2,6 +2,7 @@ package com.subnautica;
 
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.registry.ModAttachments;
+import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModDataComponents;
 import com.subnautica.registry.ModItems;
@@ -30,6 +31,7 @@ public class Subnautica
     public Subnautica(IEventBus modEventBus, ModContainer modContainer)
     {
         ModDataComponents.REGISTER.register(modEventBus);
+        ModBlocks.REGISTER.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);
         ModCreativeTabs.REGISTER.register(modEventBus);
         ModAttachments.REGISTER.register(modEventBus);
