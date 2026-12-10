@@ -7,7 +7,8 @@ the plan.
 - **Scope:** Subnautica, Below Zero and Subnautica 2 content on NeoForge 1.21.1.
 - **Companion documents:** `../AGENTS.md` for the rules, `../README.md` for the commands,
   `configuration.md` for which setting belongs to whom and what it defaults to,
-  `resource-inventory.md` for what the donor material is worth, and
+  `resource-inventory.md` for what the donor material is worth,
+  `test-bridge-baseline.md` for the values a bridged client last reported for P1 and P2, and
   `../../Resources/Inhalt-der-Resources.md` for what each donor file contains by name.
 - **Status values:** `not started` / `in progress` / `done`. Update the table *and* the phase
   heading in the same change.
