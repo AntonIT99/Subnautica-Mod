@@ -1,7 +1,6 @@
 package com.subnautica.world;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 
 /**
  * Depth and pressure, defined once. P1 (oxygen and drowning), P2 (fog and light), P7 (biome depth
@@ -64,25 +63,22 @@ public final class Depths
     }
 
     /**
-     * The dimension's own sea level, from its noise settings where they exist.
+     * The dimension's own sea level, from its chunk generator.
      *
      * <p>
-     * Only the server can answer this: {@link Level#getSeaLevel()} returns the vanilla
-     * Overworld value whatever dimension it is asked about, and the chunk generator that knows
-     * better lives on the server. P1 therefore has to send the value to the client with the rest
-     * of the oxygen state rather than let the HUD compute a depth of its own.
+     * This takes a {@link ServerLevel} because only the server can answer it: the generator that
+     * knows a dimension's sea level exists on the server alone, and {@code Level#getSeaLevel()} is
+     * hardcoded to the vanilla Overworld value in every dimension, which is exactly the wrong
+     * answer for an ocean with its surface at Y 640. A client that needs a depth has to be told
+     * one; it must not compute it.
      */
-    public static int seaLevel(Level level)
+    public static int seaLevel(ServerLevel level)
     {
-        if (level instanceof ServerLevel serverLevel)
-        {
-            return serverLevel.getChunkSource().getGenerator().getSeaLevel();
-        }
-        return level.getSeaLevel();
+        return level.getChunkSource().getGenerator().getSeaLevel();
     }
 
-    /** Blocks below the dimension's sea level, zero above it. Server-side; see {@link #seaLevel}. */
-    public static double below(Level level, double y)
+    /** Blocks below the dimension's sea level, zero above it. */
+    public static double below(ServerLevel level, double y)
     {
         return below(seaLevel(level), y);
     }

@@ -254,7 +254,23 @@ Modrinth version id because their version numbers contain characters Maven coord
 ./gradlew spotlessCheck sonarlintMain sonarlintTest
 ```
 
-Neither formatting nor SonarLint findings fail `build`; both are run on demand.
+Formatting is never checked by `build`: run `spotlessApply` yourself.
+
+**SonarLint is part of `build`**, through `check`, and `ignoreFailures` does not cover everything:
+a finding the rule set rates **ERROR** fails the build, while warnings and notes only print. The
+one we hit was a method and a field whose names differed only in capitalization, which is worth
+knowing before it looks like a mysterious build break. To see the findings on their own:
+
+```powershell
+./gradlew sonarlintMain sonarlintTest
+```
+
+Deprecated APIs are named with their line when you ask for them, which is how a vanilla method
+NeoForge has replaced gets noticed at once rather than at the next update:
+
+```powershell
+./gradlew compileJava --rerun-tasks -Pdeprecation
+```
 
 ## Development tools
 
@@ -269,6 +285,23 @@ Install their dependencies with `scripts/setup-spark.ps1` and `scripts/setup-min
   live client. The Flan's-specific "mapped UI" tools are deliberately absent; only the generic
   upstream tools are registered.
 
+### Generated assets
+
+Two files in `src/main/resources` cannot be read in a diff, so each has a script as its source
+instead of being a binary nobody can correct:
+
+```powershell
+python scripts/make-gametest-structure.py
+```
+
+```powershell
+python scripts/make-item-textures.py
+```
+
+The first writes the GameTest template the server smoke check runs in — Minecraft loads structures
+only as gzipped NBT. The second writes the item textures from pixel maps you can edit in the
+script. Both outputs are committed; re-run a script only when its source changes.
+
 Flan's `tools/mineflayer` was **not** carried over: its bot bridge speaks Flan's own packet
 protocol and cannot work until this mod has a network protocol of its own.
 
@@ -278,6 +311,11 @@ protocol and cannot work until this mod has a network protocol of its own.
 Subnautica 2, each with dependencies, the donor material to draw on, and a done-when list. It also
 records the standing decisions (GeckoLib, dimension, world height) and says why the order is what
 it is. P0 is done; P1, P2 and P3 are open.
+
+P1 added the survival loop: personal breath, a worn tank that takes over when the lungs run out,
+air that costs more with depth, drowning with its own death message, ambient pressure, and the
+oxygen HUD with the low-air vignette. All of it is behind the per-dimension feature switches, so an
+unmodified world still breathes like Minecraft.
 
 `docs/configuration.md` says which setting belongs to the server and which to the player, what
 everything defaults to, and how to configure the three setups this mod supports: the full
@@ -293,14 +331,17 @@ config/spotless/                  Eclipse formatter used by Spotless
 docs/roadmap.md                   implementation order, phases P0-P14
 docs/configuration.md             who owns which setting, and what it defaults to
 docs/resource-inventory.md        what is in ../Resources and what it can provide
-scripts/                          optional tooling: spark, minecraft-mcp, the GameTest template
+scripts/                          tooling: spark, minecraft-mcp, generated assets
 src/main/java/com/subnautica/
-    registry/                     deferred registers
+    registry/                     deferred registers: items, components, attachments, tabs
     config/                       the server and client specs, and the feature switches
     world/                        depth and pressure, read by every phase that needs them
+    survival/                     oxygen, tanks, drowning and pressure
+    item/                         item classes
     client/                       client-only entry point and rendering
+    client/hud/                   the oxygen readout and the low-air vignette
     compat/                       presence checks for optional mods
-    gametest/                     the dedicated-server smoke check
+    gametest/                     the dedicated-server smoke checks
     mixin/                        mixins, listed in subnautica.mixins.json
 src/main/resources/META-INF/      neoforge.mods.toml, accesstransformer.cfg
 src/main/resources/data/          datapack content, including the GameTest template

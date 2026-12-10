@@ -1,12 +1,16 @@
 package com.subnautica;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModAttachments;
 import com.subnautica.registry.ModCreativeTabs;
+import com.subnautica.registry.ModDataComponents;
 import com.subnautica.registry.ModItems;
+import com.subnautica.survival.SurvivalTicker;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,10 +28,14 @@ public class Subnautica
 
     public Subnautica(IEventBus modEventBus, ModContainer modContainer)
     {
+        ModDataComponents.REGISTER.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);
         ModCreativeTabs.REGISTER.register(modEventBus);
+        ModAttachments.REGISTER.register(modEventBus);
         SubnauticaConfig.registerServer(modContainer, modEventBus);
         modEventBus.addListener(this::commonSetup);
+        // The survival loop listens on the game bus, not the mod bus, and acts only on the server.
+        SurvivalTicker.register(NeoForge.EVENT_BUS);
     }
 
     /** Namespaced identifier helper, so no call site repeats the mod id. */

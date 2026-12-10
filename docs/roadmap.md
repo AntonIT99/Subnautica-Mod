@@ -53,7 +53,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | ID | Phase | Status | Blocked by | Size |
 | --- | --- | --- | --- | --- |
 | P0 | Decisions and skeleton hardening | done | — | S |
-| P1 | Survival core: oxygen, depth, drowning | not started | P0 | M |
+| P1 | Survival core: oxygen, depth, drowning | in progress | P0 | M |
 | P2 | Rendering foundation: water, fog, light | not started | P0 | L |
 | P3 | Resource layer: outcrops and ores | not started | P0 | M |
 | P4 | Fabricator and crafting progression | not started | P3 | M |
@@ -170,7 +170,7 @@ P1, P2 and P3 are unblocked and can run in parallel; P2 before any rendered cont
 
 ## P1 — Survival core: oxygen, depth, drowning
 
-**Status:** not started · **Blocked by:** P0 · **Size:** M
+**Status:** in progress · **Blocked by:** P0 · **Size:** M
 
 **Goal.** Support diving gear that extends time underwater, plus configurable oxygen and depth
 rules for worlds that want the full survival loop.
@@ -221,9 +221,50 @@ its own death message.
       can still extend breath.
 - [ ] The HUD matches the server value after a desync test (two clients, `runClient` + `runClient2`).
 - [ ] The vignette plays and is disabled cleanly when a shader pack is active.
-- [ ] A dedicated server runs the mod with no client classes touched.
+- [x] A dedicated server runs the mod with no client classes touched.
 
-**Hand-off.** The air-source interface for tank selection in P5 and breathable cabins in P9.
+**What it ended up as**
+
+- `com.subnautica.survival.OxygenRules` — the loop as a pure function: a situation in, an outcome
+  out. No world, no player, no config, which is why twelve behaviours are unit tested rather than
+  dived through. `SurvivalTicker` only reads the world, applies the outcome and deals damage.
+- **One drain path.** Air always leaves the lungs; a tank refills them a second at a time, in
+  gulps, so surfacing does not hand back what was already taken. Drowning begins at exactly one
+  place: lungs empty and no source left. While custom oxygen is on, vanilla air is held full so
+  vanilla drowning can never fire alongside ours.
+- `OxygenState` is an immutable record in a **synced data attachment**. A data attachment syncs
+  when it is *set*, so writing the value and telling the client about it are the same action and
+  there is no way to change one without the other. It is synced to its own player only: nobody else
+  can read another player's breath, and it changes every tick while diving.
+- **Tank charge is an item component**, so it follows the tank through chests, trades and deaths,
+  and two tanks in one inventory keep their own air. `AirSource` is the whole interface between the
+  loop and whatever feeds it, which is the hand-off P5 and P9 need.
+- **Respiration raises capacity** rather than skipping random ticks, because a bar that drains
+  steadily can be read at a glance and a randomly stalling one cannot.
+- The HUD and the vignette are drawn with primitives in the GUI pass: no texture to keep in step
+  with the mechanics, and no shader program, so Iris, Sodium and neither behave alike. The vignette
+  reads *total* air, lungs plus tank, so breathing from a tank does not look like dying. Minecraft's
+  bubble row is cancelled through `RenderGuiLayerEvent.Pre` while our rules are in force — no mixin.
+- **Numbers come from the donor**, as this file asked: 900 ticks of breath, 300 more per
+  Respiration level, a 20-block safe depth, one extra unit of air per second every 4 blocks below
+  it, a 600-tick tank. `Dark´s Subnautica Modpack` is **not** in `../Resources`, so its tuned
+  `better_diving.cfg` could not be used; the BetterDiving defaults stand in. All of it still needs
+  tuning after test dives.
+- Ambient pressure is its own rule with its own damage type, applied only to a submerged player, so
+  a dry air pocket at any depth is safe. Its depth and rate are configured, not invented in code,
+  because this is the one number in P1 with no donor behind it.
+
+**What is still to check.** The four open boxes above all need a running client, which cannot be
+done from a build: `runClient` for a dive (breath drains, the tank takes over, the vignette closes
+in, death says "ran out of air"), a save and reload plus a dimension change for persistence,
+`runClient` with `runClient2` for the desync test, and a shader pack loaded for the vignette. The
+HUD's position above the bubble row is also a guess until someone looks at it.
+
+**Hand-off.** `AirSource` for tank selection in P5 and breathable cabins in P9 — add slots to
+`AirSources.SLOTS` and sources to the interface, not conditions to the loop. `SurvivalTuning` for
+anything that needs a number out of the survival config. P2 must not reintroduce a second depth
+scale: `Depths` is the one, and a client that needs a depth has to be sent one, because
+`Level#getSeaLevel()` lies in every dimension.
 
 ---
 

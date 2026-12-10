@@ -3,6 +3,11 @@ package com.subnautica.gametest;
 import com.subnautica.Subnautica;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
+import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.item.OxygenTankItem;
+import com.subnautica.registry.ModItems;
+import com.subnautica.survival.OxygenState;
+import com.subnautica.survival.SurvivalDamageTypes;
 import com.subnautica.world.Depths;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -12,6 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * The dedicated-server smoke check, run by {@code ./gradlew runGameTestServer}.
@@ -62,6 +68,38 @@ public final class ServerSmokeTests
         int seaLevel = Depths.seaLevel(level);
         helper.assertValueEqual(Depths.below(level, seaLevel), 0.0, "depth at sea level");
         helper.assertValueEqual(Depths.below(level, seaLevel - Depths.BLOCKS_PER_ATMOSPHERE), (double) Depths.BLOCKS_PER_ATMOSPHERE, "depth one atmosphere below sea level");
+
+        helper.succeed();
+    }
+
+    /**
+     * The P1 survival pieces as the server sees them: datapack damage types that actually parse,
+     * a tank whose charge survives a round trip through its item component, and an oxygen
+     * attachment whose "full lung" default turns into the configured capacity.
+     *
+     * <p>
+     * None of this needs a diving player, which is the point: the rules themselves are unit
+     * tested, so what is left to check here is the wiring that only exists in a loaded world.
+     */
+    @GameTest(template = "empty")
+    public static void survivalContentLoads(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+
+        // Resolving these proves data/subnautica/damage_type parsed and reached the registry. A
+        // typo there would otherwise surface as a crash the first time a diver ran out of air.
+        helper.assertTrue(SurvivalDamageTypes.source(level, SurvivalDamageTypes.SUFFOCATION).type() != null, "the suffocation damage type is missing");
+        helper.assertTrue(SurvivalDamageTypes.source(level, SurvivalDamageTypes.PRESSURE).type() != null, "the pressure damage type is missing");
+
+        helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Subnautica.id("oxygen_tank")), "the oxygen tank is not registered");
+
+        ItemStack tank = ModItems.OXYGEN_TANK.toStack();
+        helper.assertValueEqual(OxygenTankItem.charge(tank), 0, "a fresh tank's charge");
+        OxygenTankItem.setCharge(tank, 240);
+        helper.assertValueEqual(OxygenTankItem.charge(tank), 240, "a filled tank's charge");
+
+        int capacity = SubnauticaConfig.survivalTuning().capacity(0);
+        helper.assertValueEqual(OxygenState.FULL.breath(capacity), (float) capacity, "a player who has never dived starts with a full lung");
 
         helper.succeed();
     }

@@ -17,6 +17,15 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Deprecation details on demand: -Pdeprecation names the member and the line, which is how an
+// access transformer or a replaced vanilla API gets noticed early rather than at the next update.
+if (project.hasProperty('deprecation'))
+{
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs << '-Xlint:deprecation'
+    }
+}
+
 // Keep analysis reports available without failing the build on findings.
 tasks.withType(SonarLint).configureEach {
     ignoreFailures = true

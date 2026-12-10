@@ -46,8 +46,8 @@ These are the categories in `com.subnautica.config.Feature`. Each is a key in
 | `structures` | Lifepod, wrecks, Aurora and the rest | P11 |
 | `resource_deposits` | Outcrops and ore deposits | P3 |
 | `story` | Radio messages, triggers, cinematics, the ending | P12 |
-| `custom_oxygen` | Custom oxygen and drowning instead of vanilla air | P1 |
-| `ambient_pressure` | Pressure penalties while submerged | P1 |
+| `custom_oxygen` | Custom oxygen and drowning instead of vanilla air | P1, live |
+| `ambient_pressure` | Pressure penalties while submerged | P1, live |
 | `progression_gates` | Gates on blueprints and fragments | P4, P6 |
 
 Per-species spawn weights and group sizes are a separate, finer layer that belongs to P8. They sit
@@ -73,6 +73,46 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     ambient_pressure = false
     progression_gates = false
 ```
+
+### The survival numbers
+
+```toml
+[survival]
+    breath_ticks = 900              # 45 seconds at the surface
+    respiration_bonus_ticks = 300   # per level of Respiration
+    breath_refill_per_tick = 25.0
+    safe_depth = 20                 # blocks that cost no extra air
+    depth_penalty_interval = 4      # blocks per extra unit of air per second
+    tank_refill_per_tick = 2        # deliberately slow
+    tank_transfer_chunk = 20        # air moved into the lungs at once
+    drowning_damage_per_second = 2.0
+    pressure_safe_depth = 200
+    pressure_damage_per_second = 1.0
+```
+
+Air is counted in **ticks of surface breathing**, 20 to the second, and a tank holds the same unit,
+so one number means the same thing in the lungs, in the tank and on the HUD.
+
+Depth costs air in bands rather than smoothly: at `safe_depth` a dive costs one unit per tick, and
+every `depth_penalty_interval` blocks below it adds one more unit per second. At 100 blocks with
+the defaults that is double the surface rate. Diving gear raises the safe depth from P5 on.
+
+The defaults come from the BetterDiving donor, which the roadmap asks us to start from rather than
+invent. They are a starting point: breath duration, refill rate, depth bands and damage are still
+to be tuned after test dives in shallow and deep water.
+
+`custom_oxygen` and `ambient_pressure` are independent, and that is deliberate:
+
+| `custom_oxygen` | `ambient_pressure` | What a player gets |
+| --- | --- | --- |
+| off | off | Vanilla air and vanilla drowning. A worn tank still extends vanilla air. |
+| on | off | Our breath, tank reserve, depth cost, HUD and vignette. Depth never hurts directly. |
+| off | on | Vanilla breathing, but the deep crushes you. |
+| on | on | The full loop. |
+
+A tank works under every combination, because it works by being worn rather than by a rule being
+on. That is the P0 preference for item-driven mechanics, and it is why the table above has no row
+where diving gear stops mattering.
 
 `[other_dimensions]` is what the roadmap calls the Overworld opt-ins. It is named for every
 dimension that is not ours, because the Nether and another mod's dimensions deserve the same
@@ -123,10 +163,16 @@ generation; turn one on and only that category is added.
     lighting = true
     camera = true
     hud = true
+    oxygen_vignette = true
 ```
 
-P2 is where these start taking effect. `camera` also covers the cinematic camera moves P12 uses, so
-a player who dislikes them keeps the rest of the mod.
+`hud` and `oxygen_vignette` are live from P1: the first draws the oxygen bar and the tank bar, the
+second darkens the edges of the screen as the last air goes. Both are drawn in the GUI pass with no
+shader program of their own, so they behave the same with Iris and a shader pack, with Sodium
+alone, and with neither.
+
+`water`, `fog`, `lighting` and `camera` start taking effect in P2. `camera` also covers the
+cinematic camera moves P12 uses, so a player who dislikes them keeps the rest of the mod.
 
 ## Adding a setting
 

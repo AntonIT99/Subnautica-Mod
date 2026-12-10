@@ -1,5 +1,6 @@
 package com.subnautica.config;
 
+import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -47,6 +48,17 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
+    private static final ModConfigSpec.IntValue BREATH_TICKS;
+    private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
+    private static final ModConfigSpec.DoubleValue BREATH_REFILL_PER_TICK;
+    private static final ModConfigSpec.IntValue SAFE_DEPTH;
+    private static final ModConfigSpec.IntValue DEPTH_PENALTY_INTERVAL;
+    private static final ModConfigSpec.IntValue TANK_REFILL_PER_TICK;
+    private static final ModConfigSpec.IntValue TANK_TRANSFER_CHUNK;
+    private static final ModConfigSpec.DoubleValue DROWNING_DAMAGE_PER_SECOND;
+    private static final ModConfigSpec.IntValue PRESSURE_SAFE_DEPTH;
+    private static final ModConfigSpec.DoubleValue PRESSURE_DAMAGE_PER_SECOND;
+
     /** Mod water rendering. */
     public static final ModConfigSpec.BooleanValue WATER;
     /** Mod underwater fog. */
@@ -57,6 +69,8 @@ public final class SubnauticaConfig
     public static final ModConfigSpec.BooleanValue CAMERA;
     /** Mod HUD elements, such as the oxygen and depth readouts. */
     public static final ModConfigSpec.BooleanValue HUD;
+    /** The screen darkening that closes in as the air runs out. */
+    public static final ModConfigSpec.BooleanValue OXYGEN_VIGNETTE;
 
     /**
      * The two lists above are read on spawn attempts and on every tick of a survival rule, so they
@@ -66,6 +80,13 @@ public final class SubnauticaConfig
      */
     private static volatile Set<String> disabledDimensions = Set.of();
     private static volatile Set<String> disabledFeatures = Set.of();
+
+    /**
+     * The survival numbers as one immutable snapshot, rebuilt on config load. The loop reads them
+     * every tick for every player, and the rules take them as an argument so they can be tested
+     * without a config at all.
+     */
+    private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
 
     static
     {
@@ -88,6 +109,24 @@ public final class SubnauticaConfig
         }
         server.pop();
 
+        server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
+            "Air is measured in ticks of surface breathing, 20 ticks to the second, which is the", "same unit a tank holds, so one number means the same thing everywhere.",
+            "The defaults come from the BetterDiving donor and are a starting point for tuning", "after test dives, not balanced values.").push("survival");
+        BREATH_TICKS = server.comment("Personal breath capacity in ticks. 900 is 45 seconds at the surface.").defineInRange("breath_ticks", 900, 1, 1_000_000);
+        RESPIRATION_BONUS_TICKS = server.comment("Extra capacity per level of Respiration. Raising capacity rather than skipping", "random ticks keeps the bar readable.")
+            .defineInRange("respiration_bonus_ticks", 300, 0, 1_000_000);
+        BREATH_REFILL_PER_TICK = server.comment("Breath regained per tick in breathable air.").defineInRange("breath_refill_per_tick", 25.0D, 0.0D, 10_000.0D);
+        SAFE_DEPTH = server.comment("Blocks below sea level that cost no extra air. Diving gear raises this from P5 on.").defineInRange("safe_depth", 20, 0, 4096);
+        DEPTH_PENALTY_INTERVAL = server.comment("Every this many blocks below the safe depth costs one more unit of air per second.").defineInRange("depth_penalty_interval", 4, 1, 4096);
+        TANK_REFILL_PER_TICK = server.comment("Tank charge regained per tick in breathable air. Deliberately slow.").defineInRange("tank_refill_per_tick", 2, 0, 10_000);
+        TANK_TRANSFER_CHUNK = server
+            .comment("Air moved from the tank into the lungs at once, in ticks. 20 is one second's worth:", "a tank is breathed from in gulps, so surfacing does not hand back what was taken.")
+            .defineInRange("tank_transfer_chunk", 20, 1, 10_000);
+        DROWNING_DAMAGE_PER_SECOND = server.comment("Damage per second once lungs and tank are both empty.").defineInRange("drowning_damage_per_second", 2.0D, 0.0D, 1024.0D);
+        PRESSURE_SAFE_DEPTH = server.comment("Blocks below sea level a submerged player survives without pressure damage.").defineInRange("pressure_safe_depth", 200, 0, 4096);
+        PRESSURE_DAMAGE_PER_SECOND = server.comment("Damage per second below that depth, while submerged.").defineInRange("pressure_damage_per_second", 1.0D, 0.0D, 1024.0D);
+        server.pop();
+
         SERVER_SPEC = server.build();
 
         ModConfigSpec.Builder client = new ModConfigSpec.Builder();
@@ -97,6 +136,7 @@ public final class SubnauticaConfig
         LIGHTING = client.comment("Dim light with depth.").define("lighting", true);
         CAMERA = client.comment("Use the mod's camera behaviour, cinematic scenes included.").define("camera", true);
         HUD = client.comment("Draw the mod's HUD elements, such as oxygen and depth.").define("hud", true);
+        OXYGEN_VIGNETTE = client.comment("Darken the edges of the screen as the air runs out.").define("oxygen_vignette", true);
         client.pop();
 
         CLIENT_SPEC = client.build();
@@ -119,6 +159,12 @@ public final class SubnauticaConfig
     public static void registerClient(ModContainer container)
     {
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
+    }
+
+    /** The survival numbers in force, or the defaults while no world config is loaded. */
+    public static SurvivalTuning survivalTuning()
+    {
+        return survivalTuning;
     }
 
     static boolean isDimensionDisabled(ResourceLocation dimension)
@@ -145,6 +191,9 @@ public final class SubnauticaConfig
         {
             disabledDimensions = Set.copyOf(DISABLED_DIMENSIONS.get());
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
+            survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
+                DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
+                PRESSURE_DAMAGE_PER_SECOND.get().floatValue());
         }
     }
 
@@ -154,6 +203,7 @@ public final class SubnauticaConfig
         {
             disabledDimensions = Set.of();
             disabledFeatures = Set.of();
+            survivalTuning = SurvivalTuning.DEFAULTS;
         }
     }
 

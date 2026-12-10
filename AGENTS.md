@@ -60,6 +60,11 @@ inside and whether it ports.
 ./gradlew build
 ```
 
+`build` runs SonarLint as part of `check`: a finding rated **ERROR** fails it, warnings only print.
+It does not check formatting, so run `./gradlew spotlessApply` before you finish. Deprecation
+details, which matter because NeoForge replaces vanilla methods, come from
+`./gradlew compileJava --rerun-tasks -Pdeprecation`.
+
 Every client run already has Sodium and Iris, and `./gradlew installShaderPacks` puts a pinned set
 of 22 packs in `run/shaderpacks`, so a rendering change can be checked under real shaders straight
 away — no flag needed. If the change touches rendering, water, fog or the HUD, check

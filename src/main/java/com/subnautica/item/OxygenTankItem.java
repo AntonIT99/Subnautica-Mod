@@ -1,0 +1,82 @@
+package com.subnautica.item;
+
+import com.subnautica.registry.ModDataComponents;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
+
+/**
+ * A tank of breathing air. Its charge lives on the individual item, so it follows the tank through
+ * chests, trades and deaths rather than belonging to whoever last wore it.
+ *
+ * <p>
+ * It supplies air while worn in the chest slot. That is the one rule in P1: a single worn tank,
+ * visible in the inventory screen, no new slot machinery. P5 owns where diving gear finally sits
+ * and how a player designates a spare, and it extends the slot list in
+ * {@link com.subnautica.survival.AirSources} rather than this class.
+ */
+public class OxygenTankItem extends Item
+{
+    private final int capacity;
+
+    public OxygenTankItem(Properties properties, int capacity)
+    {
+        super(properties.stacksTo(1));
+        this.capacity = capacity;
+    }
+
+    /** Air this tank holds when full, in ticks of surface breathing. */
+    public int capacity()
+    {
+        return capacity;
+    }
+
+    public static int charge(ItemStack stack)
+    {
+        return stack.getOrDefault(ModDataComponents.OXYGEN_CHARGE.get(), 0);
+    }
+
+    public static void setCharge(ItemStack stack, int charge)
+    {
+        stack.set(ModDataComponents.OXYGEN_CHARGE.get(), Math.max(0, charge));
+    }
+
+    /**
+     * Lets the tank be worn in the chest slot. Overriding this is how a non-armour item becomes
+     * equippable; reading the slot back goes through {@code LivingEntity#getEquipmentSlotForItem}.
+     */
+    @Override
+    public EquipmentSlot getEquipmentSlot(ItemStack stack)
+    {
+        return EquipmentSlot.CHEST;
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack)
+    {
+        return charge(stack) < capacity;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack)
+    {
+        return Math.round(13.0F * charge(stack) / capacity);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack)
+    {
+        return 0x3FC1FF;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag)
+    {
+        tooltip.add(Component.translatable("item.subnautica.oxygen_tank.charge", charge(stack) / 20, capacity / 20).withStyle(net.minecraft.ChatFormatting.AQUA));
+    }
+}
