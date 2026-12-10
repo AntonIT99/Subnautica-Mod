@@ -49,6 +49,7 @@ public final class ModItems
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);
     public static final DeferredItem<BlockItem> SANDSTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SANDSTONE_OUTCROP);
+    public static final DeferredItem<BlockItem> FABRICATOR = REGISTER.registerSimpleBlockItem(ModBlocks.FABRICATOR);
     public static final DeferredItem<BlockItem> SHALE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SHALE_OUTCROP);
 
     /**

@@ -51,6 +51,27 @@ OXYGEN_TANK = [
 
 TEXTURES = {"oxygen_tank": OXYGEN_TANK}
 
+# The fabricator's face: a steel panel with a lit screen in it.
+FABRICATOR = [
+    "oooooooooooooooo",
+    "oHHHHHHHHHHHHHHo",
+    "oHBBBBBBBBBBBBso",
+    "oHBooooooooooBso",
+    "oHBoCCCCCCCCoBso",
+    "oHBoCCCCCCCCoBso",
+    "oHBoCCCCCCCCoBso",
+    "oHBoCCCCCCCCoBso",
+    "oHBoooooooooBBso",
+    "oHBBBBBBBBBBBBso",
+    "oHBoooooooooBBso",
+    "oHBoHHHHHHHHoBso",
+    "oHBoooooooooBBso",
+    "oHBBBBBBBBBBBBso",
+    "osssssssssssssso",
+    "oooooooooooooooo",
+]
+BLOCK_MAPS = {"fabricator": FABRICATOR}
+
 # One silhouette for every gathered material, recoloured per material. A set of resources should
 # read as a set: same lump, different mineral, so a diver tells them apart by colour at a glance in
 # a dark inventory rather than by shape.
@@ -178,10 +199,11 @@ def chunk(tag: bytes, payload: bytes) -> bytes:
 
 
 def png(rows: list[str] | list[list[tuple]]) -> bytes:
-    size = len(rows)
+    height = len(rows)
+    width = len(rows[0])
     for index, row in enumerate(rows):
-        if len(row) != size:
-            raise ValueError(f"row {index} is {len(row)} wide, expected {size}")
+        if len(row) != width:
+            raise ValueError(f"row {index} is {len(row)} wide, expected {width}")
 
     raw = bytearray()
     for row in rows:
@@ -189,11 +211,51 @@ def png(rows: list[str] | list[list[tuple]]) -> bytes:
         for key in row:
             raw.extend(PALETTE[key] if isinstance(key, str) else key)
 
-    header = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)  # 8-bit RGBA
+    header = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)  # 8-bit RGBA
     return (b"\x89PNG\r\n\x1a\n"
             + chunk(b"IHDR", header)
             + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
             + chunk(b"IEND", b""))
+
+
+# A container background, drawn rather than mapped: 176 by 166 of pixel art would be unreadable in
+# a diff, and the only thing that actually matters is that the wells sit under the menu's slots.
+GUI_WIDTH, GUI_HEIGHT = 176, 166
+PANEL = (0xC6, 0xC6, 0xC6, 0xFF)
+PANEL_LIGHT = (0xFF, 0xFF, 0xFF, 0xFF)
+PANEL_DARK = (0x55, 0x55, 0x55, 0xFF)
+WELL = (0x8B, 0x8B, 0x8B, 0xFF)
+WELL_DARK = (0x37, 0x37, 0x37, 0xFF)
+
+# Slot positions, mirrored from FabricatorMenu. If the two drift, the wells stop lining up.
+INPUT_SLOTS = [(26 + index * 22, 35) for index in range(3)]
+OUTPUT_SLOT = (134, 35)
+PLAYER_SLOTS = ([(8 + column * 18, 84 + row * 18) for row in range(3) for column in range(9)]
+                + [(8 + column * 18, 142) for column in range(9)])
+
+
+def gui() -> list[list[tuple]]:
+    pixels = [[PANEL for _ in range(GUI_WIDTH)] for _ in range(GUI_HEIGHT)]
+
+    def rectangle(x, y, w, h, colour):
+        for row in range(max(0, y), min(GUI_HEIGHT, y + h)):
+            for column in range(max(0, x), min(GUI_WIDTH, x + w)):
+                pixels[row][column] = colour
+
+    # Outer bevel: light top and left, dark bottom and right, as every vanilla panel has.
+    rectangle(0, 0, GUI_WIDTH, 1, PANEL_LIGHT)
+    rectangle(0, 0, 1, GUI_HEIGHT, PANEL_LIGHT)
+    rectangle(0, GUI_HEIGHT - 1, GUI_WIDTH, 1, PANEL_DARK)
+    rectangle(GUI_WIDTH - 1, 0, 1, GUI_HEIGHT, PANEL_DARK)
+
+    for x, y in INPUT_SLOTS + [OUTPUT_SLOT] + PLAYER_SLOTS:
+        rectangle(x - 1, y - 1, 18, 18, WELL_DARK)
+        rectangle(x, y, 16, 16, WELL)
+
+    # The track the progress bar fills, between the inputs and the output.
+    rectangle(94, 34, 34, 10, WELL_DARK)
+    rectangle(95, 35, 32, 8, WELL)
+    return pixels
 
 
 def main() -> None:
@@ -216,6 +278,13 @@ def main() -> None:
                    "B": body + (0xFF,), "s": shade + (0xFF,)}
         (items / f"{name}.png").write_bytes(png([[palette[key] for key in row] for row in shape]))
         written += 1
+    for name, rows in BLOCK_MAPS.items():
+        (blocks / f"{name}.png").write_bytes(png(rows))
+        written += 1
+    screens = textures / "gui"
+    screens.mkdir(parents=True, exist_ok=True)
+    (screens / "fabricator.png").write_bytes(png(gui()))
+    written += 1
     for seed, (name, colours) in enumerate(ROCKS.items()):
         (blocks / f"{name}.png").write_bytes(png(rock(colours, seed)))
         written += 1

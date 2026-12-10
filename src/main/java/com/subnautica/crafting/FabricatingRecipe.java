@@ -49,8 +49,8 @@ public record FabricatingRecipe(List<MaterialCost> costs, ItemStack result, int 
         return true;
     }
 
-    /** Finds one unspent slot that satisfies a cost, and marks it spent. */
-    private static boolean take(FabricatorInput input, boolean[] spent, MaterialCost cost)
+    /** Finds one unspent slot that satisfies a cost, and marks it spent, or -1 if none does. */
+    private static int findSlot(FabricatorInput input, boolean[] spent, MaterialCost cost)
     {
         for (int slot = 0; slot < input.size(); slot++)
         {
@@ -58,10 +58,37 @@ public record FabricatingRecipe(List<MaterialCost> costs, ItemStack result, int 
             if (!spent[slot] && cost.ingredient().test(stack) && stack.getCount() >= cost.count())
             {
                 spent[slot] = true;
-                return true;
+                return slot;
             }
         }
-        return false;
+        return -1;
+    }
+
+    private static boolean take(FabricatorInput input, boolean[] spent, MaterialCost cost)
+    {
+        return findSlot(input, spent, cost) >= 0;
+    }
+
+    /**
+     * Spends the materials this recipe costs, out of the same slots that satisfied it.
+     *
+     * <p>
+     * Here rather than in the machine on purpose. Matching and spending have to agree about
+     * which slot pays for which line, and two copies of that decision in two classes is how a
+     * machine ends up eating the wrong stack — or the right one twice.
+     */
+    public void consume(List<ItemStack> slots)
+    {
+        FabricatorInput input = new FabricatorInput(slots);
+        boolean[] spent = new boolean[slots.size()];
+        for (MaterialCost cost : costs)
+        {
+            int slot = findSlot(input, spent, cost);
+            if (slot >= 0)
+            {
+                slots.get(slot).shrink(cost.count());
+            }
+        }
     }
 
     @Override

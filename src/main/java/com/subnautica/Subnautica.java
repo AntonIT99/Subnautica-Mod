@@ -2,11 +2,13 @@ package com.subnautica;
 
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.registry.ModAttachments;
+import com.subnautica.registry.ModBlockEntities;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModDataComponents;
 import com.subnautica.registry.ModFeatures;
 import com.subnautica.registry.ModItems;
+import com.subnautica.registry.ModMenus;
 import com.subnautica.registry.ModRecipes;
 import com.subnautica.survival.SurvivalTicker;
 import com.subnautica.world.SeaLevelTracker;
@@ -35,6 +37,8 @@ public class Subnautica
         ModDataComponents.REGISTER.register(modEventBus);
         ModBlocks.REGISTER.register(modEventBus);
         ModFeatures.REGISTER.register(modEventBus);
+        ModBlockEntities.REGISTER.register(modEventBus);
+        ModMenus.REGISTER.register(modEventBus);
         ModRecipes.TYPES.register(modEventBus);
         ModRecipes.SERIALIZERS.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);

@@ -1,10 +1,13 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.block.FabricatorBlock;
 import com.subnautica.block.OutcropBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -25,6 +28,13 @@ public final class ModBlocks
 
     /** Diamond, lithium and gold: the deep tier, worth the dive that reaches it. */
     public static final DeferredBlock<OutcropBlock> SHALE_OUTCROP = REGISTER.register("shale_outcrop", () -> new OutcropBlock(MapColor.DEEPSLATE));
+
+    /**
+     * The fabricator. Harder than a rock and quiet about it: a machine a diver carries to a base
+     * and sets down, not something to break by hand on the way past.
+     */
+    public static final DeferredBlock<FabricatorBlock> FABRICATOR = REGISTER.register("fabricator",
+        () -> new FabricatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
     private ModBlocks()
     {}

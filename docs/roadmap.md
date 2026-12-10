@@ -482,6 +482,21 @@ in the inventory.
 **Note.** GPLv3 is the only copyleft licence among the donors. Irrelevant privately; a blocker if
 this is ever published. Record where the code came from.
 
+**What it ended up as**
+
+- `FabricatingRecipe` with `MaterialCost`, read from `data/subnautica/recipe`, plus the machine:
+  `FabricatorBlock`, `FabricatorBlockEntity`, `FabricatorMenu` and `FabricatorScreen`.
+- Three input slots and one output. The inputs are a list rather than a grid because the recipes
+  are shapeless, and the output is a slot rather than a hand-over so a finished item waits for the
+  player instead of vanishing when nobody is standing there.
+- **Spending the materials lives in the recipe, not the machine.** Matching and spending have to
+  agree about which slot pays for which line, and two copies of that decision in two classes is how
+  a machine ends up eating the wrong stack, or the right one twice.
+- Progress rides on `ContainerData`, the narrow channel vanilla uses for exactly this, so the
+  screen stays in step without a packet of our own.
+- The screen's background is drawn by `scripts/make-item-textures.py` from the same slot
+  coordinates the menu uses, so the wells cannot drift away from the slots.
+
 **Decisions**
 
 | Decision | Outcome |
@@ -491,8 +506,12 @@ this is ever published. Record where the code came from.
 
 **Done when**
 
-- [ ] Fabricator places, opens, crafts, syncs to the client and saves its inventory. **Not started**:
-      the recipe half is built and tested, the machine is not.
+- [ ] Fabricator places, opens, crafts, syncs to the client and saves its inventory. **Places and
+      crafts are tested**: a game test puts one in a world, feeds it ten titanium and waits for the
+      ingot, which also proves that spending the materials agrees with having matched them. The
+      inventory is written and read in `saveAdditional`, the progress travels over `ContainerData`,
+      and the screen exists — but none of those three has been seen working, because opening a
+      block's menu needs a right-click and the test bridge has no input injection.
 - [x] The recipe tree is data-driven, not hardcoded. `data/subnautica/recipe` holds it, a game test
       reads it back out of a running server's recipe manager, and nothing in code names a recipe.
 - [ ] With progression gates disabled, enabled equipment and vehicles can be obtained without

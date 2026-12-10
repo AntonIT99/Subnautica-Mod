@@ -1,13 +1,16 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.block.FabricatorBlockEntity;
 import com.subnautica.crafting.FabricatingRecipe;
 import com.subnautica.crafting.FabricatorInput;
+import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModItems;
 import com.subnautica.registry.ModRecipes;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -49,6 +52,29 @@ public final class CraftingTests
         helper.assertTrue(find(level, ModItems.LEAD.get(), 10).isEmpty(), "ten lead produced something it has no recipe for");
 
         helper.succeed();
+    }
+
+    /**
+     * The machine itself, end to end: a fabricator placed in a world, fed ten titanium, left to
+     * run. Everything the recipe test cannot reach lives here — the ticker, the block entity's
+     * slots, and whether spending the materials agrees with having matched them.
+     */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void theFabricatorTurnsMaterialsIntoResults(GameTestHelper helper)
+    {
+        BlockPos position = new BlockPos(1, 1, 1);
+        helper.setBlock(position, ModBlocks.FABRICATOR.get());
+
+        FabricatorBlockEntity machine = (FabricatorBlockEntity) helper.getBlockEntity(position);
+        helper.assertTrue(machine != null, "the fabricator placed without a block entity");
+        machine.setItem(0, new ItemStack(ModItems.TITANIUM.get(), 10));
+
+        helper.succeedWhen(() ->
+        {
+            ItemStack output = machine.getItem(FabricatorBlockEntity.OUTPUT_SLOT);
+            helper.assertTrue(output.is(ModItems.TITANIUM_INGOT.get()), "the fabricator has not produced an ingot yet");
+            helper.assertTrue(machine.getItem(0).isEmpty(), "the ingot appeared but the titanium that paid for it is still there");
+        });
     }
 
     private static void assertMakes(GameTestHelper helper, net.minecraft.world.item.Item material, int count, net.minecraft.world.item.Item expected)
