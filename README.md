@@ -1,0 +1,320 @@
+# Subnautica for Minecraft
+
+An unofficial, **private** reimplementation of Subnautica, Below Zero and Subnautica 2 content
+for **Minecraft 1.21.1 on NeoForge**, built to stay compatible with **Distant Horizons**,
+**Sodium/Iris** and shader packs.
+
+Not affiliated with Unknown Worlds Entertainment. Not for distribution.
+
+## Requirements
+
+- JDK 21 (the Gradle toolchain resolves one automatically)
+- Node 20+, only for the optional development tools in `tools/`
+
+## Building
+
+Every command in this file runs **from this folder**, the one holding `gradlew` — not from the
+project root one level up, where there is no wrapper:
+
+```powershell
+cd C:\Users\alpha\Documents\Minecraft-Development\Minecraft-Subnautica-Project\Subnautica-Mod
+```
+
+```powershell
+./gradlew build
+```
+
+Produces `build/libs/subnautica-1.21.1-<version>.jar`.
+
+## Development runs
+
+| Task | What it does |
+| --- | --- |
+| `runClient` | Primary client, username `Player1` |
+| `runClient2` | Second client in `run/second-client`, username `Player2` — for testing vehicles and bases with two players |
+| `runClientDebug` | Client at DEBUG log level |
+| `runClientProfile` | DEBUG plus a 3-minute JFR recording written to `startup.jfr` |
+| `runClientMcp` | Client with the pinned Minecraft MCP mod, so an agent can drive and screenshot it |
+| `runServer` | Dedicated server, no GUI, in `run/server` |
+| `runGameTestServer` | GameTest server for the `subnautica` namespace, in `run/gametest`. Runs the dedicated-server smoke check |
+| `runData` | Data generation into `build/datagen`, run directory `run-data` |
+
+### Shaders are always available
+
+**Sodium and Iris load in every client run, with no flag.** Shader compatibility is a requirement
+of this mod rather than an occasional test, so `runClient` is a shader-capable client out of the
+box: launch it, then pick a pack under *Options → Video Settings → Shader Packs*.
+
+A pinned set of shader packs comes with the checkout:
+
+```powershell
+./gradlew installShaderPacks
+```
+
+That installs 22 packs into `run/shaderpacks/` and `run/second-client/shaderpacks/`, then prints
+the ones it cannot fetch. Every Modrinth download is verified against the published SHA-512, and
+the task is idempotent. Pins live in `tools/shaderpacks/targets.json`; the task is explicit rather
+than a dependency of `runClient`, because it pulls about 110 MB.
+
+With the two packs Euphoria Patches generates and the one Reforged generates, the Shader Packs
+screen ends up with 25 entries. Sildur's Vibrant is there in all six variants so a frame-time regression can be bisected
+down the performance ladder rather than only at Extreme.
+
+| Pack | Pinned | Source |
+| --- | --- | --- |
+| Photon | v1.4 | Modrinth |
+| Complementary Unbound | r5.10.1 | Modrinth |
+| Complementary Reimagined | r5.10.1 | Modrinth |
+| Euphoria Patches | 1.11.6-r5.10.1 | Modrinth, **a NeoForge mod, not a pack** |
+| Solas | 3.9 | Modrinth |
+| BSL | 10.1.9 | Modrinth |
+| Bliss | 2.1.2 | Modrinth |
+| Prismarine | 5.0 | Modrinth |
+| Sildur's Vibrant | 2.02, all six variants: Lite, Medium, High, High-MB, Extreme, Extreme-VL | Modrinth |
+| LuminaPT | 3.0.0 | Modrinth |
+| Serie | 6.30.2026b | Modrinth |
+| Noble | 1.9.9 | Modrinth |
+| Kappa Shader | 5.3 | Modrinth, free stand-in for KappaPT |
+| Nostalgia Shader | 5.1 | Modrinth, free stand-in for NostalgiaVX |
+| SEUS PTGI HRR Test 2.1 | 17.12.2020 | Sonic Ether, free |
+| SEUS PTGI HRR 2.1 Reforged | v9.1 | GitHub, **a NeoForge mod**, MIT |
+| Eclipse | `Unstable@e89e6c6eda` | GitHub, no releases |
+| IterationRP | `0.7.7@c070e15d27` | GitHub, no releases |
+
+Euphoria Patches is a mod rather than a shaderpack: it installs with Sodium and Iris into
+`run/mods`, and at startup it writes two extra packs next to the originals,
+`ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.6` and the Reimagined equivalent.
+
+Eclipse and IterationRP publish no releases, so they are pinned to a commit and installed as
+directories, re-rooted so `shaders/` sits at the top rather than inside the archive's
+`<repo>-<commit>/` wrapper.
+
+#### Not installable, and why
+
+| Pack | Reason |
+| --- | --- |
+| KappaPT | Patreon Tier 3 (10 €). The author's free Kappa Shader is installed in its place. |
+| NostalgiaVX | Patreon-exclusive. The author names Nostalgia Shader as the free alternative, and that is installed instead. |
+| SEUS PTGI GFME | Installed except for one step you run yourself — see below. **Correction: it is not paid.** |
+
+`installShaderPacks` prints these three every time it runs, so the gap stays visible.
+
+#### The SEUS PTGI family
+
+**Correction.** An earlier version of this file called SEUS PTGI HRR Test 2.1 paid content, and
+that was wrong. Sonic Ether's own site states “SEUS PTGI is now available for free!” and lists
+**SEUS PTGI HRR Test 2.1 (17.12.2020)** among the downloads. The GFME installer's message
+“Please download zipped PTGI HRR 2.1 file form patreon“ names where the free file is hosted, not a
+paywall. `installShaderPacks` now fetches it, hash-verified, like every other pack.
+
+The pack ships under a licence that permits **personal use and modification and forbids
+redistribution**, so it only ever lands in `run/`, which is not tracked, and never in an artifact.
+
+Three things come out of that one original:
+
+| | How it gets installed |
+| --- | --- |
+| **SEUS PTGI HRR Test 2.1** | Downloaded by `installShaderPacks`. A complete pack on its own. |
+| **SEUS PTGI HRR 2.1 Reforged v9.1** | Fully automatic. It is a **NeoForge mod**, MIT licensed, `modId seus_ptgi_hrr_2_1_reforged`, minecraft `[1.16.4,26.3]`, and it installs into `run/mods` with Sodium and Iris. At startup it writes `SEUS PTGI HRR 2.1 Reforged v9.1.zip` next to the original, exactly as Euphoria Patches does for Complementary. |
+| **SEUS PTGI GFME v1.22** | One manual step, once. After that `installShaderPacks` takes it over. Adds 18 `dh_*` shaders for Distant Horizons that the original has none of. |
+
+Reforged needs no action at all — it is a mod, so `runClient` produces its pack by itself.
+
+##### The one GFME step
+
+GFME ships only a standalone installer jar, in all 19 of its releases. `prepareSeusGfmeInstaller`
+downloads it, verifies its SHA-256 and copies the original next to it under the exact name the
+installer demands:
+
+```powershell
+./gradlew prepareSeusGfmeInstaller
+```
+
+Then run the installer and copy its output in:
+
+```powershell
+cd build/shaderpacks/seus-gfme; java -jar "SEUS_PTGI_HRR_Test_2.1_GFME_v1.22.jar"
+```
+
+```powershell
+Copy-Item "build/shaderpacks/seus-gfme/SEUS PTGI HRR Test 2.1 GFME 1.22 RC1.zip" run/shaderpacks/
+```
+
+**This build never executes a downloaded jar, so that step stays with you.** What it does instead:
+the staged original's MD5 is `a2f6feaf818e09dafd9a2afedcae5ba0`, which is the value the installer
+checks, so it cannot fail on a wrong input. Static analysis of `none/geforcelegend/Main.class`, the
+jar's only class, shows it reads `SEUS PTGI HRR Test 2.1.zip` from its own folder, checks that MD5
+and writes `SEUS PTGI HRR Test 2.1 GFME 1.22 RC1.zip`; the constant pool holds no socket, HTTP or
+process-execution references, only `URL` and `CodeSource`, the usual way a jar locates itself. The
+installer is a plain console program with no window — run it from a terminal, or you will see
+nothing. It prints `Export success.`
+
+**You only do this once.** The output stays in `build/shaderpacks/seus-gfme`, and from then on
+`installShaderPacks` installs it from there like any other pack, verifying its SHA-512. Wiping
+`run/` does not cost another manual round; wiping `build/` does.
+
+Packs you place in `run/shaderpacks` by hand are never touched by `installShaderPacks`, which only
+removes what it installed itself, recorded in `.installed-by-gradle`.
+
+#### Distant Horizons support comes from the packs
+
+Worth knowing before we write any LOD code: **17 of the installed packs already ship Distant
+Horizons shaders** — `dh_terrain`, `dh_water` and `dh_shadow` variants. Counting the `dh_*` files:
+Noble 22, LuminaPT 21, GFME 18, Photon and Reforged 16, Solas 15, BSL, Bliss, both Complementary
+packs and Prismarine 14, every Sildur's variant 12, Serie 8. The plain SEUS PTGI HRR Test 2.1 has
+none, which is one of the things GFME adds.
+
+So the shader half of DH compatibility is handled upstream. Ours is the mod half: the water, fog
+and camera code must not fight the LOD renderer.
+
+#### Expected log noise
+
+Complementary with Euphoria Patches logs four caught `RuntimeException`s on 1.21.1 —
+`BIOME_PALE_GARDEN`, `BIOME_SULFUR_CAVES`, `BIOME_ICE_CAVES` and `endFlashIntensity` — because
+those custom uniforms reference identifiers that only exist on later Minecraft versions. Iris
+disables just those uniforms and builds the pipeline anyway. Verified: no `[ERROR]` lines, no
+crash report, title screen reached.
+
+With no pack selected Iris logs `Shaders are disabled because no valid shaderpack is selected`,
+which is the expected state before you pick one.
+
+To bisect a rendering bug against vanilla rendering, take both mods out:
+
+```powershell
+./gradlew runClient -PwithoutIris
+```
+
+#### How they are installed
+
+`installClientDevelopmentMods` copies the resolved jars into `run/mods` and
+`run/second-client/mods`, prefixed `zz-dev-`, and every `runClient*` task depends on it. Changing a
+pin or a flag replaces or removes them; mods you drop in by hand are left alone.
+
+They go in the mods folder rather than on the run classpath because FML's dev-time classpath
+locator does not reliably treat a third-party jar as a mod candidate. Sodium is picked up from the
+classpath — its manifest declares `FMLModType` and a module name — but **Iris is silently skipped,
+with nothing logged even at DEBUG**. The mods folder is always scanned, so it works for both.
+
+This is also why `runServer` and `runGameTestServer` have their own game directories: they must
+never see the client mods folder.
+
+#### Pinning Sodium and Iris together
+
+These two pins are coupled and cannot be bumped independently:
+
+- Sodium 0.8.15 declares Iris **below 1.8.13** as an `incompatible` dependency.
+- Iris declares **Embeddium** `incompatible` and asks for Sodium 0.8, so Sodium is the right
+  companion on this platform, not Embeddium.
+- `1.8.14-beta.1` is the newest NeoForge 1.21.1 Iris build; Modrinth marks it a release despite
+  the name, and it is the only one at or above 1.8.13.
+
+Read both mods' `META-INF/neoforge.mods.toml` before changing either pin.
+
+### GeckoLib is required, and installed everywhere
+
+**GeckoLib is a hard dependency on both sides**, declared `required` in `neoforge.mods.toml`.
+Creature animation in P8 and vehicle animation in P9 are built on it, and most donor mods ship
+GeckoLib models and animations, so the alternative would be an animation runtime of our own.
+
+`installRequiredMods` copies it into the mods folder of **every** run directory — both clients,
+`run/server`, `run/gametest` and `run-data` — prefixed `zz-req-`, and every `run*` task depends on
+it. It is not put on the run classpath for the same reason Iris is not: FML's dev-time classpath
+locator only treats a jar as a mod candidate when its manifest says so, and GeckoLib's manifest
+does not. The mods folder is always scanned.
+
+So a dedicated server, the GameTest server and datagen all boot with the animation library in
+place, which is what makes `runGameTestServer` a meaningful server smoke check.
+
+### Other optional mods
+
+These stay behind a flag:
+
+```powershell
+./gradlew runClient -PwithDistantHorizons
+```
+
+```powershell
+./gradlew runClient -PwithJei
+```
+
+Distant Horizons is opt-in because it builds a persistent LOD database for whatever world it runs
+against, which is slow and outlives the run. It is installed into the client mods folder like
+Sodium and Iris. JEI loads on both sides and comes in through `localRuntime`.
+
+Flags combine. Version pins live in `gradle.properties`; Sodium, Iris and GeckoLib are pinned by
+Modrinth version id because their version numbers contain characters Maven coordinates reject.
+
+## Analysis and formatting
+
+```powershell
+./gradlew spotlessApply
+```
+
+```powershell
+./gradlew spotlessCheck sonarlintMain sonarlintTest
+```
+
+Neither formatting nor SonarLint findings fail `build`; both are run on demand.
+
+## Development tools
+
+`tools/` holds optional Node bridges, adapted from the sibling Flan's Mod Ultimate 2.0 project.
+Install their dependencies with `scripts/setup-spark.ps1` and `scripts/setup-minecraft-mcp.ps1`.
+`.mcp.json` registers both for agent use.
+
+- **spark** — resolves the pinned spark profiler (SHA-512 verified) into every dev run and exposes
+  its profile analysis. The way to measure Distant Horizons and shader performance.
+- **minecraft-mcp** — downloads the pinned `minecraft-mod-mcp` development mod (SHA-256 verified)
+  and attaches it to `runClientMcp` only, so an agent can take screenshots and send input to a
+  live client. The Flan's-specific "mapped UI" tools are deliberately absent; only the generic
+  upstream tools are registered.
+
+Flan's `tools/mineflayer` was **not** carried over: its bot bridge speaks Flan's own packet
+protocol and cannot work until this mod has a network protocol of its own.
+
+## What gets built next
+
+`docs/roadmap.md` holds the implementation order: phases P0–P14 from the survival core to
+Subnautica 2, each with dependencies, the donor material to draw on, and a done-when list. It also
+records the standing decisions (GeckoLib, dimension, world height) and says why the order is what
+it is. P0 is done; P1, P2 and P3 are open.
+
+`docs/configuration.md` says which setting belongs to the server and which to the player, what
+everything defaults to, and how to configure the three setups this mod supports: the full
+campaign, creatures without the campaign, and creatures in an otherwise vanilla Overworld. The
+short version: a mod dimension does everything it can, and every other dimension does nothing
+until it is opted in, one category at a time.
+
+## Layout
+
+```
+build.gradle, gradle.properties   platform and version pins
+config/spotless/                  Eclipse formatter used by Spotless
+docs/roadmap.md                   implementation order, phases P0-P14
+docs/configuration.md             who owns which setting, and what it defaults to
+docs/resource-inventory.md        what is in ../Resources and what it can provide
+scripts/                          optional tooling: spark, minecraft-mcp, the GameTest template
+src/main/java/com/subnautica/
+    registry/                     deferred registers
+    config/                       the server and client specs, and the feature switches
+    world/                        depth and pressure, read by every phase that needs them
+    client/                       client-only entry point and rendering
+    compat/                       presence checks for optional mods
+    gametest/                     the dedicated-server smoke check
+    mixin/                        mixins, listed in subnautica.mixins.json
+src/main/resources/META-INF/      neoforge.mods.toml, accesstransformer.cfg
+src/main/resources/data/          datapack content, including the GameTest template
+tools/                            Node bridges for the development tools
+```
+
+## Compatibility rules
+
+These three are the project's reason for existing on this platform, so they are not optional:
+
+1. **Never reference an optional mod's classes from a common code path.** Check
+   `OptionalMods.isLoaded` first, then enter a dedicated class. A missing mod must not be able to
+   raise `NoClassDefFoundError`.
+2. **Any mixin touching water, fog, the camera or the HUD must be tested against Sodium, Iris and
+   Distant Horizons before it lands.** Those mods replace large parts of the same rendering paths.
+   Prefer a NeoForge event or a published API over a mixin wherever one exists.
+3. **Keep the jar loadable on a dedicated server.** Client-only code stays behind `Dist.CLIENT`.

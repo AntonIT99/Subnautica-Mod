@@ -1,0 +1,94 @@
+# Agent instructions
+
+## What this project is
+
+A private NeoForge **1.21.1** mod recreating Subnautica, Below Zero and Subnautica 2 content in
+Minecraft, built by reusing assets and code from the donor mods, resource packs and maps in
+`../Resources`. It must stay compatible with **Distant Horizons**, **Sodium/Iris** and shader packs.
+
+## What to work on
+
+**`docs/roadmap.md` is the plan.** It sequences the whole mod into phases P0–P14, each with a
+status, explicit dependencies and a done-when list. Take the lowest-numbered phase that is
+`not started` and whose blockers are `done`; when you finish one, update its status and its
+hand-off note in that file.
+
+The order there is deliberate and explains itself — in particular why the rendering foundation (P2)
+comes before every biome and creature phase. Do not reorder it to reach something visible sooner.
+
+## Where the facts are
+
+- `README.md` — the commands, the run configurations, the shader setup.
+- `docs/roadmap.md` — what to build next, in what order, with which donors.
+- `docs/configuration.md` — which setting belongs to the server and which to the player, what it
+  defaults to, and the three setups the mod has to support. Read it before adding a setting.
+- `docs/resource-inventory.md` — what the donor material is worth, with quantities and licences.
+- `../Resources/Inhalt-der-Resources.md` — what each donor file contains **by name**: every mob,
+  biome, item, status effect, keybind, model and sound.
+
+Read the inventory before reaching for any donor asset: it records, per archive, what is actually
+inside and whether it ports.
+
+## Non-negotiables
+
+1. **Optional mods are accessed only behind a presence check.** Use
+   `com.subnautica.compat.OptionalMods`, then enter a dedicated class that holds the references.
+   Never let a missing mod cause `NoClassDefFoundError` on a common path.
+2. **Rendering mixins are a last resort.** Anything touching water, fog, the camera or the HUD
+   must be tried against Sodium, Iris and Distant Horizons before it lands. Prefer a NeoForge
+   event or a published API. If a mixin is unavoidable, say in its javadoc which of the three were
+   tested and how.
+3. **Client-only code stays behind `Dist.CLIENT`.** The jar must keep loading on a dedicated server.
+4. **Every access-transformer line gets a comment explaining why.** Remove entries that fall out
+   of use; each one is a compatibility risk.
+5. **Pinned versions stay pinned.** Platform and dependency versions live in `gradle.properties`
+   only. Do not hardcode a version in `build.gradle` or in a script.
+6. **Keep the Overworld unchanged by default.** Confine custom terrain generation to configurable
+   mod dimensions. Require separate Overworld opt-ins for natural mob spawns, plants, structures and
+   other generated content. Players choose when to enter a mod dimension, where its gameplay
+   features are on by default. Prefer mechanics tied to using or equipping items. Give every
+   automatic gameplay rule a server-side off switch per dimension. `docs/configuration.md` holds
+   the ownership and the defaults; `com.subnautica.config.FeatureSettings` is the only place that
+   decides whether an automatic rule applies, so ask it instead of reading the config, and add a
+   category to `Feature` rather than a loose boolean.
+7. **Use Subnautica 2 as the preferred quality-of-life reference.** Adapt conveniences to
+   Minecraft's controls and multiplayer, and keep the project's feature settings selectable.
+
+## Before you finish a change
+
+```powershell
+./gradlew build
+```
+
+Every client run already has Sodium and Iris, and `./gradlew installShaderPacks` puts a pinned set
+of 22 packs in `run/shaderpacks`, so a rendering change can be checked under real shaders straight
+away — no flag needed. If the change touches rendering, water, fog or the HUD, check
+it three ways: under a shader pack, with `-PwithoutIris` for vanilla rendering, and with
+`-PwithDistantHorizons` for the LOD path.
+
+## Conventions
+
+- Java 21. Allman braces, as the Spotless Eclipse config enforces. Run `./gradlew spotlessApply`.
+- Mod id and asset namespace: `subnautica`. Package root: `com.subnautica`.
+- Use `Subnautica.id(path)` instead of building a `ResourceLocation` by hand.
+- Registries are `DeferredRegister` holders in `com.subnautica.registry`, registered from the mod
+  constructor.
+- Comments explain **why**, not what. A comment that restates the code is noise.
+
+## Reusing donor material
+
+- Check `docs/resource-inventory.md` first; it says which jars load natively on 1.21.1 (only four)
+  and which are asset-only donors.
+- Remap namespaces when copying assets. The inventory lists every namespace in use.
+- Most donor code is MCreator-generated and verbose. Treat it as a behaviour reference, not as
+  code to lift. The hand-written donors worth reading are `lostriver`, `mcnautica`, and the two
+  source trees under `../Resources/Mods Source Code`.
+- Record where anything substantial came from, so attribution stays possible if this ever leaves
+  private use. Licences are listed in the inventory.
+
+## Development tools
+
+`tools/spark` and `tools/minecraft-mcp` are optional Node bridges registered in `.mcp.json`.
+Install with `scripts/setup-spark.ps1` / `scripts/setup-minecraft-mcp.ps1`. Use spark to measure
+performance against Distant Horizons and shaders, and `runClientMcp` plus the minecraft bridge to
+drive and screenshot a live client when a change has to be checked visually.

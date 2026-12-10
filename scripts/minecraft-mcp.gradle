@@ -1,0 +1,70 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+// Optional developer tool: it lets an agent drive and screenshot a development client.
+// Neither the downloaded jar nor the Node dependencies ship in any artifact.
+// Simplified from the Flan's Mod Ultimate script: this project has no mapped-UI companion
+// source set, so only the pinned upstream mod is added, to its own `clientMcp` run.
+def mcpTarget = new JsonSlurper().parse(file('tools/minecraft-mcp/target.json'))
+String mcpName = "minecraft-mcp-${mcpTarget.version}-${mcpTarget.loader}-v${mcpTarget.modVersion}.jar"
+String mcpUrl = "https://github.com/langyo/minecraft-mod-mcp/releases/download/v${mcpTarget.modVersion}/${mcpName}"
+String mcpHash = mcpTarget.sha256
+def mcpRepository = layout.buildDirectory.dir('minecraft-mcp/repository')
+String mcpVersion = mcpTarget.modVersion
+def mcpJar = mcpRepository.map { it.file("dev/subnautica/mcpmod/${mcpVersion}/mcpmod-${mcpVersion}.jar") }
+
+tasks.register('prepareMinecraftMcp') {
+    group = 'development'
+    description = 'Download the pinned Minecraft MCP development mod and verify its SHA-256.'
+    inputs.property('url', mcpUrl)
+    inputs.property('sha256', mcpHash)
+    outputs.file(mcpJar)
+    doLast {
+        File output = mcpJar.get().asFile
+        output.parentFile.mkdirs()
+        File partial = new File(output.parentFile, output.name + '.part')
+        try
+        {
+            def connection = URI.create(mcpUrl).toURL().openConnection()
+            connection.connectTimeout = 30000
+            connection.readTimeout = 60000
+            connection.getInputStream().withCloseable { input -> partial.withOutputStream { it << input } }
+            String actual = MessageDigest.getInstance('SHA-256').digest(partial.bytes).encodeHex().toString()
+            if (actual != mcpHash)
+                throw new GradleException("Minecraft MCP SHA-256 mismatch: ${actual}")
+            java.nio.file.Files.move(partial.toPath(), output.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        finally
+        {
+            partial.delete()
+        }
+    }
+}
+
+// The plain `client` run stays untouched; this sibling shares its game directory and adds MCP.
+String mcpGameTestNamespace = mod_id
+neoForge.runs.create('clientMcp') {
+    client()
+    programArguments.addAll('--username', 'Player1')
+    systemProperty 'neoforge.enabledGameTestNamespaces', mcpGameTestNamespace
+}
+
+String width = providers.gradleProperty('mcpWidth').getOrElse('1280')
+String height = providers.gradleProperty('mcpHeight').getOrElse('800')
+File testProfile = file('run/mcp-test')
+boolean useTestProfile = project.hasProperty('mcpTestProfile')
+neoForge.runs.named('clientMcp') { run ->
+    // FML must discover the downloaded jar as a mod; a Maven root keeps it off the mod classpath.
+    run.programArguments.addAll('--fml.mavenRoots', mcpRepository.get().asFile.absolutePath,
+            '--fml.mods', "dev.subnautica:mcpmod:${mcpVersion}".toString())
+    run.systemProperty 'mcp.port', mcpTarget.port.toString()
+    run.systemProperty 'mcp.background_input', 'true'
+    run.systemProperty 'mcp.mod.version', mcpTarget.modVersion.toString()
+    run.systemProperty 'mcp.mod.loader', mcpTarget.loader.toString()
+    if (useTestProfile)
+    {
+        run.gameDirectory = testProfile
+        run.programArguments.addAll('--width', width, '--height', height)
+    }
+}
+tasks.matching { it.name == 'runClientMcp' }.configureEach { dependsOn 'prepareMinecraftMcp' }

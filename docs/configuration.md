@@ -1,0 +1,139 @@
+# Configuration
+
+Who owns which setting, what it defaults to, and how to get the three setups the project has to
+support. Settled in P0; later phases add keys here rather than config systems of their own.
+
+## Two files, one rule each
+
+| File | Type | Owns | Synced |
+| --- | --- | --- | --- |
+| `config/subnautica-server.toml` | `SERVER` | What the world does: dimensions, generation, spawns, story, survival rules | Yes, to joining clients |
+| `config/subnautica-client.toml` | `CLIENT` | What the game draws: water, fog, lighting, camera, HUD | No |
+
+A world overrides the server file from its own `serverconfig/` folder, so one instance can hold
+several differently configured saves. Single-player uses the same file as a dedicated server: there
+is no second code path, and no client can disagree with the server about a gameplay rule.
+
+Presentation is never a server setting. A player may turn our water, fog, lighting, camera moves
+and HUD off at any time; that is also how a rendering bug gets bisected against vanilla.
+
+## The default: your world stays your world
+
+Two defaults, from `AGENTS.md` invariant 6:
+
+- **A mod dimension does everything it can.** Entering one is already the player's decision, so
+  inside it natural spawns, generation, story, custom oxygen, ambient pressure and progression
+  gates are all on. Each of them has its own off switch.
+- **Every other dimension does nothing.** The Overworld, the Nether, the End and any other mod's
+  dimensions keep their vanilla terrain, height, biomes and survival rules until a category is
+  opted in, one at a time.
+
+`com.subnautica.config.FeatureSettings` is the only place that resolves those two halves into a yes
+or no. Nothing else reads the config to decide whether a rule applies.
+
+Equipment is outside all of it: a tank extends breath because it is worn, under every setting.
+Where a choice exists between an ambient rule and an item-driven mechanic, the item wins.
+
+## Features
+
+These are the categories in `com.subnautica.config.Feature`. Each is a key in
+`[other_dimensions]`, and each can be switched off per mod dimension.
+
+| Key | What it covers | Arrives in |
+| --- | --- | --- |
+| `natural_spawns` | Natural spawning of this mod's creatures | P8 |
+| `plants` | Generation of this mod's plants | P7 |
+| `structures` | Lifepod, wrecks, Aurora and the rest | P11 |
+| `resource_deposits` | Outcrops and ore deposits | P3 |
+| `story` | Radio messages, triggers, cinematics, the ending | P12 |
+| `custom_oxygen` | Custom oxygen and drowning instead of vanilla air | P1 |
+| `ambient_pressure` | Pressure penalties while submerged | P1 |
+| `progression_gates` | Gates on blueprints and fragments | P4, P6 |
+
+Per-species spawn weights and group sizes are a separate, finer layer that belongs to P8. They sit
+under `natural_spawns`: with it off for a dimension, no species setting can spawn anything there.
+
+## Server settings
+
+```toml
+[dimensions]
+    # Mod dimensions switched off entirely: no generation, no spawns, no story, no travel to them.
+    disabled = []
+    # Single rules switched off in one dimension, written "<dimension id>/<feature>".
+    disabled_features = []
+
+[other_dimensions]
+    # Opt-ins for every dimension that is not ours, the Overworld first among them. All off.
+    natural_spawns = false
+    plants = false
+    structures = false
+    resource_deposits = false
+    story = false
+    custom_oxygen = false
+    ambient_pressure = false
+    progression_gates = false
+```
+
+`[other_dimensions]` is what the roadmap calls the Overworld opt-ins. It is named for every
+dimension that is not ours, because the Nether and another mod's dimensions deserve the same
+promise as the Overworld, and one set of switches is easier to reason about than two.
+
+The dimension ids below are the planned ones: `subnautica:crater` arrives with P7 and
+`subnautica:below_zero` with P13. Until then `[dimensions]` has nothing to point at.
+
+## The three setups
+
+**1. The full campaign.** The defaults. Enter `subnautica:crater`, and the dimension runs the whole
+loop; the Overworld you left is untouched.
+
+**2. Creatures only, in a mod dimension.** An ocean to dive in with no story and no progression
+gates, and vanilla air:
+
+```toml
+[dimensions]
+    disabled_features = [
+        "subnautica:crater/story",
+        "subnautica:crater/progression_gates",
+        "subnautica:crater/custom_oxygen",
+        "subnautica:crater/ambient_pressure",
+    ]
+```
+
+**3. Creatures only, in the Overworld.** Our fauna in the world you already have, with vanilla
+generation, vanilla air and no story. Mod dimensions can stay available or be switched off
+entirely — spawning in the Overworld does not depend on them:
+
+```toml
+[dimensions]
+    disabled = ["subnautica:crater", "subnautica:below_zero"]
+
+[other_dimensions]
+    natural_spawns = true
+```
+
+Leave `plants`, `structures` and `resource_deposits` off and the Overworld keeps its own
+generation; turn one on and only that category is added.
+
+## Client settings
+
+```toml
+[presentation]
+    water = true
+    fog = true
+    lighting = true
+    camera = true
+    hud = true
+```
+
+P2 is where these start taking effect. `camera` also covers the cinematic camera moves P12 uses, so
+a player who dislikes them keeps the rest of the mod.
+
+## Adding a setting
+
+1. If it decides what happens in the world, it goes in the server spec. If it decides what the
+   player sees, the client spec. Nothing goes in both.
+2. If it switches off something automatic, it is a `Feature`, not a loose boolean, so it inherits
+   the per-dimension off switch and the opt-in default.
+3. Comment it for whoever reads the generated `.toml`, not for whoever reads the Java.
+4. Values read every tick or every spawn attempt are cached on config load, as the two lists in
+   `SubnauticaConfig` are.

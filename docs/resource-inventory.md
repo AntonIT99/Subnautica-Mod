@@ -1,0 +1,232 @@
+# Resource Inventory
+
+What is in `../Resources`, and what each item can actually contribute to this mod.
+Scanned 2026-12-08: 24 mod jars, 6 resource packs and maps, 2 source repositories, ~1.6 GB.
+(The three CurseForge/Modrinth modpacks scanned on the same date held no unique content and were
+deleted on 2026-12-08.)
+
+Every jar below was opened and its metadata, asset tree and class packages counted. Numbers are
+exact file counts, not estimates.
+
+## 1. Headline
+
+Across all 24 donor jars there are roughly:
+
+| Asset | Count |
+| --- | --- |
+| Item textures | 1 772 |
+| Block textures | 2 338 |
+| Entity textures | 1 063 |
+| GUI / screen textures | 529 |
+| Item models (JSON) | 2 683 |
+| Block models (JSON) | 1 717 |
+| OBJ / custom models | 492 |
+| GeckoLib geometries | 195 |
+| GeckoLib animations | 160 |
+| Sound files (ogg) | 848 |
+| Biome definitions | 122 |
+| Recipes | 858 |
+| Loot tables | 846 |
+| English translation keys | 5 668 |
+| Compiled classes | 16 048 |
+
+Plus, outside the mod jars: 377 more ogg files and a complete 4546B resource pack, 51 music
+tracks, a full-game Subnautica retexture with 3 988 translation keys, and a playable world save.
+
+**Only four jars load on NeoForge 1.21.1 as they are.** Everything else is a donor: the assets
+port (textures, models, sounds and lang files are version-independent), the code does not.
+
+## 2. Loads natively on NeoForge 1.21.1
+
+These four are the only ones that can be dropped into a dev run today and studied live.
+
+### `beyond_the_ocean-1.2.1-neoforge-1.21.1.jar` — 71 MB, the single richest 1.21.1 donor
+MCreator-generated (`net.mcreator.beyondtheocean`, 3 326 classes), NeoForge 21.1.190+.
+- **1 128 lang keys: 479 items, 238 entities, 208 blocks, 130 GUI strings, 11 biomes.**
+- 309 entity textures, 517 item models, 372 block models, 58 OBJ models, 90 particle textures.
+- 275 recipes, 211 loot tables, 15 biomes, **18 structures with 29 template pools**, 177
+  configured + 177 placed features.
+- 170 screen textures — a complete GUI set.
+- Optional hooks for `photon` (shaders/lighting), `curios_api`, `jei`. Bundles `ldlib2`.
+- **Use for:** the broadest base layer of creatures, flora, items and structures. Because it is
+  on our exact platform, its registry and worldgen JSON can be copied with only namespace edits.
+- **Caveat:** MCreator output is procedural and verbose. Treat the Java as a behaviour reference,
+  not as code to lift.
+
+### `lostriver-1.0.0-beta5.jar` — 7.5 MB, the best-engineered 1.21.1 donor
+Hand-written Kotlin (`su.sonoma.lostriver`, 95 classes), MIT licensed.
+- Needs `kotlinforforge` 5.6+, `geckolib` 4.7.3+, `cpapireforged` 1.0.11+.
+- **18 GeckoLib geometries and 14 animations** — animated creatures that already run on 1.21.1.
+- 8 biomes with a custom `noise_settings`, 25 configured + 25 placed features, 2 structures.
+- 67 item models, 58 item textures, 27 recipes, 25 loot tables, 101 lang keys.
+- MIT means attribution-only reuse. **This is the reference implementation to read first** for
+  how Lost River biomes, GeckoLib creatures and custom noise settings fit together on 1.21.1.
+
+### `subnautica_internal_modules-0.3.0-neoforge-1.21.1.jar` — 0.5 MB
+MCreator, 161 classes. 33 recipes, 19 item models, 10 loot tables, 5 screen textures,
+2 structures. Small and focused: **vehicle/suit upgrade modules and their crafting UI.**
+Good starting point for the module-slot system, which Subnautica needs everywhere.
+
+### `oxygen-critical-2.0+mc1.21.1.jar` — 0.2 MB, **Fabric**
+7 classes, one mixin config, bundles `midnightlib`. Implements only the drowning fade-to-black.
+- Does **not** load on NeoForge, but it is 7 classes: read the mixin and reimplement.
+- **Use for:** the exact shape of the low-oxygen screen effect. Tiny, high value per byte.
+
+## 3. NeoForge, but a newer Minecraft — assets port, code needs a version jump
+
+### `se-1.3.2-neoforge-1.21.8.jar` — "Subnautica Ember", 1.1 GB, the largest asset trove
+MCreator (`net.mcreator.se`, 2 074 classes), MC 1.21.8 / NeoForge 21.8.31+, All Rights Reserved.
+- **1 031 lang keys: 568 items, 146 entities, 52 biomes, 190 subtitles, 36 advancements.**
+- **218 ogg sounds** and **52 biome definitions** — by far the widest coverage of both.
+- 545 item models, 408 block models, 324 block textures, 270 entity textures, 106 OBJ models.
+- 294 loot tables, 193 recipes, 21 mob-effect textures.
+- **3 111 PNG frames under `textures/video/`** in two sequences, `aurora` and `neptune`: the
+  Subnautica intro and a Neptune-rocket cutscene played frame by frame. This is ~1 GB of the jar.
+- Claims to cover "Subnautica and Below Zero" and the biome count supports it.
+- **Use for:** the master asset library — sounds, biomes, items, creature textures. Only three
+  Minecraft versions away, so its data JSON needs light schema fixes, not a rewrite.
+- **Decide early:** whether the cutscene frames are worth 1 GB, or whether to re-encode them.
+
+### `subanuticaafterzero.jar` — 96 MB, MC 26.1.2
+MCreator, 788 classes. **343 ogg sounds** — the second-largest audio set.
+- 216 item models, 175 block textures, 171 block models, 73 OBJ models, 57 screen textures,
+  52 particle textures, 131 loot tables, 10 biomes, 70 advancement strings, 632 lang keys.
+- Ships with a matching world save (see §6) that was played with Distant Horizons.
+- **Use for:** audio, particles and base-building blocks. Five versions ahead, so expect the
+  registry and component schemas to have moved; assets are unaffected.
+
+### `mcnautica-1.0.0-neoforge-26.3.jar` — 3.5 MB, MC 26.3, MIT
+Hybrid: hand-written (`net.mcnautica.{creature,vehicle,worldgen,tech,lavazone,brine}`, 250
+classes) plus a little MCreator. **MIT licensed, and it already credits Lost River and
+Crashfish Mod** — so it is a legitimate, attribution-friendly base.
+- **21 GeckoLib geometries**, 63 entity textures, 180 item models, 399 lang keys.
+- **20 biomes, 16 density functions, 14 noise settings, a custom `noise_settings`** — the most
+  complete procedural-ocean worldgen in the inventory.
+- Package names map one-to-one onto the features we need: creature, vehicle, tech, lavazone, brine.
+- **Use for:** the architecture blueprint. Read this before designing our own package layout.
+
+### `the_reaper_leviathan-1.0.0-neoforge-1.21.4.jar` — 0.8 MB, MC 1.21.4, CC BY-NC-SA 3.0
+20 classes, one entity, 6 sounds, one entity texture. A single well-made Reaper Leviathan.
+**Use for:** the model and its roar; the code is a 20-class MCreator entity, trivial to redo.
+
+## 4. Forge 1.20.1 and older — asset donors and behaviour references only
+
+| Jar | MC | What it uniquely offers |
+| --- | --- | --- |
+| `subnautica_flow-1.3.0-forge-1.20.1.jar` (19 MB) | 1.20.1 | **106 GeckoLib geometries + 105 animations, 168 entity textures** — the largest animated-creature set anywhere in the inventory. 623 lang keys, 97 entity names, 74 sounds, 12 biomes, 11 paintings. By Pyro, the same author as `se`. **The creature library.** |
+| `zoli2D's Subnautica 0.5.1 - 1.16.5.jar` (20 MB) | 1.16.5 | 39 geometries + 35 animations, **163 OBJ models**, 409 item models, 350 block textures, 603 lang keys (252 blocks). Strong on **base-building blocks** and a builder-tool GUI. |
+| `Below Zero.jar` (138 MB) | 1.15.2 | 481 lang keys, **72 sounds**, 237 item models, 133 block textures, 24 paintings, Al-An textures. The only dedicated **Below Zero** donor. Asset naming is chaotic (files like `aaaaaaaa.png`), so expect manual sorting. |
+| `Minenautica v1.2.0.jar` (5.4 MB) | 1.7.10 | **359 block + 136 item textures** in the original 2016 Minenautica style. No lang file. Historic but the textures are clean 16×16. |
+| `1.13.2 minenautica 2.0.0 pre1.jar` (2.8 MB) | 1.13.2 | 360 block textures, 137 item textures, 13 sounds, 74 lang keys. The 1.13 rewrite of the above. |
+| `minenautica_1.19,5.jar` (2.7 MB) | 1.19.2 | 112 item models, 78 block textures, 65 recipes, 139 lang keys, 4 biomes. The most modern Minenautica. |
+| `SubCraftica_2.5_1.12.2.jar` (5.6 MB) | 1.12.2 | **A Flan's Mod content pack, not a mod.** `packdefinition.json` plus OBJ models under `objmodels/{parts,vehicles,bullets,decors}`: Seamoth, Prawn suit (arm, drill, jets, engine), moonpool, vehicle bay, torpedoes, power cells, and 38 sounds. The OBJ models are the most complete Seamoth/Prawn part set in the inventory, and the sibling Flan's Mod Ultimate 2.0 checkout can load legacy content packs — so these can be inspected in-game without porting anything. |
+| `seamoths-1.5.5-forge-1.20.1.jar` (1.8 MB) | 1.20.1 | 62 recipes for 20 entity textures — a **vehicle-upgrade crafting tree** worked out in detail. Seamoth variants. |
+| `subnauticraft-1.0.2-forge-1.20.1.jar` (3.2 MB) | 1.20.1 | 29 entity textures, 14 sounds, Alterra branding sprite, 12 GUI strings. |
+| `BetterDiving-1.16.5-1.3.5.jar` (1.3 MB) | 1.16.5 | 49 recipes, 32 item textures, 27 tags. **Source available — see §5.** |
+| `CrashfishMod.jar` (56 KB) | 1.19.2 | One GeckoLib crashfish. MIT. Already absorbed by `mcnautica`. |
+| `nauticality-0.1.2.jar` (0.2 MB) | Fabric | MIT, submarines and glow fish. Minor. |
+| `subnauticauiandmore-1.0-1.20.4.jar` (0.9 MB) | Fabric 1.20.4 | **93 GUI textures overriding `assets/minecraft`** — a vanilla-UI reskin in the Subnautica style. Pure assets, no real code. |
+| `the_world_tree-Beta 1-forge-1.20.1.jar` (0.6 MB) | 1.20.1 | 14 classes, 2 effects, one vision texture. Labelled "Subnautica 2". **Essentially empty — the only Subnautica 2 content in the inventory.** |
+| `Descent into Silence-1.0.0.jar` (29 MB) | Fabric 1.20.1 | Not Subnautica: an FNaF-themed mod. But it has a **scanner/PDA system** — 32 `scan.*`, 27 `screen.*`, 17 `hud.*`, 43 `menu.*` keys, 134 item and 128 block textures, plus a fabricator. **The closest thing to a PDA/scanner UI reference.** |
+
+## 5. Source code (the only two donors with real source)
+
+### `Mods Source Code/BetterDiving` — Forge 1.16.5, 95 Java files, upstream `Meldexun/BetterDiving`
+The best-architected donor by a wide margin. Hand-written, with a deliberate public API:
+```
+api/capability, api/event, capability/{energy,inventory,oxygen},
+client/{audio,event,gui,model,renderer,util}, config, entity, init, integration, inventory/container
+```
+- **Use for:** the oxygen capability model, energy/battery handling, the oxygen HUD, the Seamoth
+  GUI, and underwater sky rendering (there is a commit titled "Improve sky rendering changes when
+  underwater" — directly relevant to our shader compatibility goal).
+- 1.16.5 capabilities map onto NeoForge 1.21.1 data attachments; this is a port, not a rewrite.
+- All Rights Reserved. Fine for a private project; it could never be published.
+
+### `Mods Source Code/FabricatedMod` — Forge 1.20.1, 35 Java files, **GNU GPLv3**
+```
+blocks, block_entities, client/{model,renderer,screen}, events, init, items,
+menu, network/packets, tooltip, util
+```
+- The Fabricator: a block entity with a GeckoLib model, a custom screen, network packets and a
+  tooltip system. Parchment mappings `2023.09.03-1.20.1`, Forge 47.4.0.
+- **Closest thing to a drop-in port: 1.20.1 → 1.21.1 is one jump,** and the mod is small and clean.
+- **Use for:** the Fabricator, and as the template for every future multi-block crafting station.
+- GPLv3 is the only copyleft licence in the inventory. Irrelevant privately; a blocker if this
+  ever ships.
+
+## 6. Resource packs, music and maps
+
+| Archive | Size | Contents |
+| --- | --- | --- |
+| `All Files.zip` | 211 MB | **Correction: an OptiFine pack for Minecraft 1.12.2** — its `How To Install.txt` says so, the `.json` models are CEM and the `.properties` files CIT, so none of that technique runs on 1.21.1; the PNGs and OGGs are unaffected. The "Project Files" folder is a complete Spigot server, not pack data. Per-creature the pack ships a texture **and** separate near and distant sounds, and **the 24 real PDA voice lines live here**, under `sounds/ai/` (`aurora`, `hull_failure`, `distress`, `sunbeam`, `selfscan1`–3, …). **The 4546B Resource Pack** (4 393 files). 492 block textures, 249 creature textures, **225 PDA textures with 114 PDA models**, 305 HUD models, 185 flora textures, 151 item textures, 126 + 63 "hb" files, 21 vignette textures with 20 models, **377 ogg sounds**, 45 mcmeta animations. Ships OptiFine/shaderpack installers and `options.txt`. **The richest single source of PDA, HUD and vignette art — exactly the UI layer no mod in §2–4 provides well.** |
+| `subnautica.zip` | 6.8 MB | A 2018 full-game retexture: 539 block, 303 entity, 260 item, 226 font, 57 GUI textures, and **3 988 translation keys** — every vanilla string rewritten in Subnautica language (1 206 blocks, 442 items, 405 subtitles, 354 commands). **Use as the naming and tone reference for all our text.** |
+| `Subnautica Background Music v1.4.zip` | 260 MB | **51 ogg music tracks** + a `now_playing` namespace. The complete soundtrack layer. |
+| `Subnautica_AI_v2.0.zip` | 4.8 MB | **Correction: not PDA voice.** The 41 ogg files are `ambient/cave/cave1`–`cave19`, 18 `ambient/nether/*` mood sounds, `entity/player/hurt/drown2` and `ui/toast/in` — vanilla ambience replacements. The 34 GUI textures and 233 `mco.*` keys hang off the Realms menu. **Use the 19 cave sounds as underwater ambience; the real PDA voice is in `All Files.zip`.** |
+| `SubnauticaAfterZero.zip` | 562 MB | **A world save, not a pack.** "New World" for `subanuticaafterzero`, with custom dimensions (`intro_start`), a `HigherHeightsUltimateDefault_1.21-1.21.1` datapack, and **`DistantHorizons.sqlite` LOD databases in DIM-1 and DIM1**. Proof that the 1.21.1 DH pipeline works with a Subnautica world, and a ready-made test world. |
+| `Beautiful prot. 4.zip` | 0.3 MB | 97 block textures, 81 block models, 36 mcmeta. A small vanilla-namespace pack; marginal. |
+
+## 7. Coverage against the three games
+
+| Feature | Have it | From |
+| --- | --- | --- |
+| Creatures, animated | **Strong** | 195 geometries / 160 animations: `subnautica_flow` (106), `zoli2D` (39), `mcnautica` (21), `lostriver` (18) |
+| Biomes and ocean worldgen | **Strong** | 122 biomes: `se` (52), `mcnautica` (20, with density functions), `beyond_the_ocean` (15), `subnautica_flow` (12) |
+| Sounds and music | **Strong** | 848 in-jar + 377 pack + 51 music + 41 voice |
+| Items and materials | **Strong** | 1 772 item textures, 2 683 item models |
+| Base building | **Good** | `zoli2D` (163 OBJ, 252 block names), `subanuticaafterzero`, `beyond_the_ocean` |
+| Vehicles (Seamoth, Prawn, Cyclops) | **Good, scattered** | `SubCraftica` OBJ parts, `seamoths` upgrade tree, `mcnautica/vehicle`, `subnautica_internal_modules` |
+| Oxygen / diving mechanics | **Good, with source** | `BetterDiving` source, `oxygen-critical` mixin |
+| Fabricator / crafting stations | **Good, with source** | `FabricatedMod` source (GPLv3), `Descent into Silence` fabricator |
+| PDA, scanner, HUD | **Assets yes, logic no** | `All Files.zip` (225 PDA textures, 114 PDA models, 305 HUD models), `Descent into Silence` scan/screen keys, `subnauticauiandmore` |
+| Structures (Aurora, bases, wrecks) | **Thin** | `beyond_the_ocean` (18 structures / 29 pools) is the only real set |
+| Below Zero specifically | **Thin** | `Below Zero.jar` (1.15.2) and `se`'s claim; little else |
+| **Subnautica 2** | **Essentially nothing** | `the_world_tree` is 14 classes and 2 effects |
+| Story, cutscenes, voice | **Partial** | `se` video frames, the 24 PDA voice lines in `All Files.zip`, `subnautica.zip` text |
+| Leviathans | **Partial** | one good Reaper; the rest inside the creature packs |
+
+### Real gaps
+1. **Subnautica 2 content does not exist in this inventory.** It will have to be authored.
+2. **No PDA/scanner logic anywhere** — only art and lang keys. The system must be written.
+3. **Structures are the weakest asset class.** The Aurora, degasi bases and wrecks are missing.
+4. **Nothing targets Distant Horizons.** No donor has DH-aware code; only the AfterZero world
+   save proves DH runs with this kind of content. Our LOD integration is original work.
+5. **No shader-compatible water anywhere.** Every donor either ignores shaders or predates Iris
+   on NeoForge. This is the hardest original problem in the project.
+
+## 8. Practical notes
+
+- **Namespaces to remap:** `se`, `beyond_the_ocean`, `subanuticaafterzero`, `mcnautica`,
+  `subnautica_flow`, `minenautica`, `lostriver`, `subcraftica`, `better_diving`, `fabricated`,
+  `fnaf_terminal`. Three different mods use the bare id `subnautica` (`Below Zero.jar`,
+  `zoli2D`), but all are on 1.15.2/1.16.5 and can never co-load with 1.21.1 — which is why
+  `subnautica` is safe as our own mod id.
+- **MCreator output dominates:** `se`, `beyond_the_ocean`, `subanuticaafterzero`, `seamoths`,
+  `subnauticraft`, `subnautica_internal_modules` and `the_world_tree` are all generated. 16 048
+  classes total, but the hand-written ones worth reading are only `lostriver` (95),
+  `mcnautica` (250) and the two source trees (130).
+- **GeckoLib is effectively required** if we want the 195 geometries and 160 animations. It is
+  wired as `compileOnly` plus `-PwithGeckolib` for now; promoting it to a hard dependency is a
+  decision, not an accident.
+- **Licences, for the record** (irrelevant privately, decisive if this is ever published):
+  MIT — `lostriver`, `mcnautica`, `CrashfishMod`, `nauticality`, `oxygen-critical`,
+  `Descent into Silence`. GPLv3 — `FabricatedMod`. CC BY-NC-SA 3.0 — `the_reaper_leviathan`.
+  All Rights Reserved — `se`, `BetterDiving`, `zoli2D`, `minenautica_1.19`.
+  Unspecified — most of the rest.
+
+## 9. Precise contents
+
+For what each archive holds **by name** — every mob, biome, item, status effect, keybind, model and
+sound — see `../../Resources/Inhalt-der-Resources.md`. This document carries the judgement and the
+quantities; that one carries the names.
+
+## 10. Where to start
+
+1. **`lostriver` and `mcnautica`** — read both in full. They are the only hand-written,
+   MIT-licensed, modern-platform donors, and `mcnautica`'s package layout is a ready blueprint.
+2. **`beyond_the_ocean`** — harvest, do not read. It is on our exact platform, so its worldgen
+   and registry JSON transfers with namespace edits alone.
+3. **`se`** — mine for sounds and biomes; settle the 1 GB cutscene question before committing.
+4. **`BetterDiving` source** — port the oxygen capability to NeoForge data attachments.
+5. **`All Files.zip`** — extract the PDA/HUD/vignette art; it fills our biggest art gap.
+6. **`SubnauticaAfterZero.zip`** — keep as the Distant Horizons regression world.

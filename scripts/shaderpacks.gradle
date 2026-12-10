@@ -1,0 +1,328 @@
+import groovy.json.JsonSlurper
+
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+
+// Shader packs for development runs. Nothing here ships: the packs are third-party and only ever
+// land in the run directories, which are not tracked. Pins live in tools/shaderpacks/targets.json.
+//
+// Why three source kinds:
+//   modrinth       - a stable file URL, verified against the sha512 Modrinth publishes.
+//   github-archive - a repository with no releases. A codeload zip is not byte-stable, so the pin
+//                    is the commit, and the check is the archive's root folder name, which codeload
+//                    derives from that commit. Installed as a directory, re-rooted so shaders/ is
+//                    at the top, because the archive wraps everything in <repo>-<commit>/.
+//   manual         - cannot be downloaded (paywalled, or an installer rather than a pack). Only reported.
+def shaderTargetsFile = file('tools/shaderpacks/targets.json')
+// Read through a provider, not JsonSlurper on a File: a plain file read at configuration time is
+// invisible to the configuration cache, so editing the manifest would leave the cached pins in place.
+def shaderTargets = new JsonSlurper().parseText(
+        providers.fileContents(layout.projectDirectory.file('tools/shaderpacks/targets.json')).asText.get())
+
+// Plain values only: the configuration cache cannot serialise JsonSlurper's lazy maps.
+List<Map<String, String>> shaderPacks = shaderTargets.packs.collect { entry ->
+    [
+            label    : entry.label?.toString(),
+            source   : entry.source?.toString(),
+            url      : entry.url?.toString(),
+            file     : entry.file?.toString(),
+            sha512   : entry.sha512?.toString(),
+            repo     : entry.repo?.toString(),
+            commit   : entry.commit?.toString(),
+            directory: entry.directory?.toString(),
+            note     : entry.note?.toString(),
+    ] as Map<String, String>
+}
+
+File shaderCacheDirectory = layout.buildDirectory.dir('shaderpacks/cache').get().asFile
+// Where a patcher leaves its output, so a later install can take it from there.
+File shaderStagedRoot = layout.buildDirectory.dir('shaderpacks/seus-gfme').get().asFile
+List<File> shaderPackDirectories = [
+        new File(file('run'), 'shaderpacks'),
+        new File(file('run/second-client'), 'shaderpacks'),
+]
+// Records what this task installed, so a changed pin removes the old pack and hand-added packs stay.
+String shaderStateFileName = '.installed-by-gradle'
+
+tasks.register('installShaderPacks') {
+    group = 'development'
+    description = 'Download the pinned shader packs and install them into the client run directories.'
+    inputs.file(shaderTargetsFile)
+    outputs.upToDateWhen {
+        shaderPackDirectories.every { File directory ->
+            shaderPacks.every { Map<String, String> pack ->
+                switch (pack.source)
+                {
+                    case 'modrinth':
+                    case 'url':
+                        return new File(directory, pack.file).isFile()
+                    case 'github-archive':
+                        return new File(new File(directory, pack.directory), 'shaders').isDirectory()
+                    case 'patcher-manual':
+                        // Satisfied either way: installed, or still waiting for its one manual step.
+                        return !new File(shaderStagedRoot, pack.file).isFile() || new File(directory, pack.file).isFile()
+                    default:
+                        return true
+                }
+            }
+        }
+    }
+    doLast {
+        shaderCacheDirectory.mkdirs()
+
+        def sha512 = { File source ->
+            MessageDigest digest = MessageDigest.getInstance('SHA-512')
+            source.withInputStream { stream ->
+                byte[] buffer = new byte[1 << 16]
+                int read
+                while ((read = stream.read(buffer)) > 0)
+                {
+                    digest.update(buffer, 0, read)
+                }
+            }
+            return digest.digest().encodeHex().toString()
+        }
+
+        // Gradle's own delete helper reaches Task.project, which the configuration cache
+        // forbids at execution time, so recursive deletion is done by hand.
+        def deleteRecursively
+        deleteRecursively = { File target ->
+            if (target.isDirectory())
+            {
+                target.listFiles()?.each { child -> deleteRecursively(child) }
+            }
+            target.delete()
+        }
+
+        def download = { String url, File destination ->
+            File partial = new File(destination.parentFile, destination.name + '.part')
+            try
+            {
+                def connection = URI.create(url).toURL().openConnection()
+                connection.connectTimeout = 30000
+                connection.readTimeout = 300000
+                connection.setRequestProperty('User-Agent', 'subnautica-shaderpack-task')
+                connection.getInputStream().withCloseable { input ->
+                    partial.withOutputStream { output -> output << input }
+                }
+                java.nio.file.Files.move(partial.toPath(), destination.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            }
+            finally
+            {
+                partial.delete()
+            }
+        }
+
+        List<String> managed = []
+        List<String> reportManual = []
+
+        shaderPacks.each { Map<String, String> pack ->
+            if (pack.source == 'patcher-manual')
+            {
+                // Its one manual step produces a file we can then treat like any other pack.
+                File produced = new File(shaderStagedRoot, pack.file)
+                if (!produced.isFile())
+                {
+                    reportManual << "  ${pack.label}: ${pack.note} (${pack.url})".toString()
+                    return
+                }
+                String actual = sha512(produced)
+                if (pack.sha512 && actual != pack.sha512)
+                {
+                    throw new GradleException("${pack.label}: the produced pack has SHA-512 ${actual}, but the manifest pins ${pack.sha512}")
+                }
+                managed << pack.file
+                shaderPackDirectories.each { File directory ->
+                    directory.mkdirs()
+                    java.nio.file.Files.copy(produced.toPath(), new File(directory, pack.file).toPath(),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                }
+                return
+            }
+            if (pack.source == 'manual')
+            {
+                reportManual << "  ${pack.label}: ${pack.note} (${pack.url})".toString()
+                return
+            }
+            if (pack.source == 'modrinth' || pack.source == 'url')
+            {
+                File cached = new File(shaderCacheDirectory, pack.file)
+                if (!cached.isFile() || sha512(cached) != pack.sha512)
+                {
+                    download(pack.url, cached)
+                    String actual = sha512(cached)
+                    if (actual != pack.sha512)
+                    {
+                        throw new GradleException("${pack.label}: SHA-512 mismatch\n  expected ${pack.sha512}\n  actual   ${actual}")
+                    }
+                }
+                managed << pack.file
+                shaderPackDirectories.each { File directory ->
+                    directory.mkdirs()
+                    java.nio.file.Files.copy(cached.toPath(), new File(directory, pack.file).toPath(),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                }
+                return
+            }
+            if (pack.source == 'github-archive')
+            {
+                File cached = new File(shaderCacheDirectory, "${pack.directory}.zip")
+                if (!cached.isFile())
+                {
+                    download(pack.url, cached)
+                }
+                String expectedRoot = pack.repo.tokenize('/').last() + '-' + pack.commit
+                managed << pack.directory
+                new ZipFile(cached).withCloseable { ZipFile archive ->
+                    Set<String> roots = archive.entries().collect { it.name.tokenize('/').first() } as Set
+                    if (roots != [expectedRoot] as Set)
+                    {
+                        throw new GradleException("${pack.label}: archive root is ${roots}, expected [${expectedRoot}]")
+                    }
+                    String prefix = expectedRoot + '/shaders/'
+                    List<java.util.zip.ZipEntry> wanted = archive.entries().findAll {
+                        it.name.startsWith(prefix) && !it.isDirectory()
+                    }
+                    if (wanted.isEmpty())
+                    {
+                        throw new GradleException("${pack.label}: archive holds no ${prefix} entries")
+                    }
+                    shaderPackDirectories.each { File directory ->
+                        File target = new File(directory, pack.directory)
+                        deleteRecursively(target)
+                        wanted.each { java.util.zip.ZipEntry entry ->
+                            File output = new File(target, 'shaders/' + entry.name.substring(prefix.length()))
+                            output.parentFile.mkdirs()
+                            archive.getInputStream(entry).withCloseable { input ->
+                                output.withOutputStream { it << input }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Remove only what an earlier run of this task installed and the manifest no longer wants.
+        shaderPackDirectories.each { File directory ->
+            File state = new File(directory, shaderStateFileName)
+            if (state.isFile())
+            {
+                state.readLines().findAll { it && !(it in managed) }.each { String stale ->
+                    deleteRecursively(new File(directory, stale))
+                }
+            }
+            directory.mkdirs()
+            state.text = managed.join('\n') + '\n'
+        }
+
+        logger.lifecycle("Installed ${managed.size()} shader packs into ${shaderPackDirectories*.path.join(' and ')}")
+        if (!reportManual.isEmpty())
+        {
+            logger.lifecycle("These must be installed by hand:")
+            reportManual.each { logger.lifecycle(it) }
+        }
+    }
+}
+
+
+// Shaderpack patchers for SEUS PTGI HRR Test 2.1. Both need that original, which
+// installShaderPacks downloads free of charge from Sonic Ether's own Patreon post.
+//
+//  - Reforged is a real NeoForge mod (modId seus_ptgi_hrr_2_1_reforged, MIT, minecraft
+//    [1.16.4,26.3]). It is added to clientDevelopmentMods in build.gradle and generates its pack
+//    at startup, the same way Euphoria Patches does for Complementary.
+//  - GFME ships only a standalone installer jar. This build stages it beside the original and
+//    prints the command, but never runs it: executing a downloaded jar is the developer's call.
+def patcherTargets = shaderTargets.patchers
+Map<String, String> reforgedTarget = [
+        file  : patcherTargets.reforged.file?.toString(),
+        url   : patcherTargets.reforged.url?.toString(),
+        sha256: patcherTargets.reforged.sha256?.toString(),
+        label : patcherTargets.reforged.label?.toString(),
+]
+Map<String, String> gfmeTarget = [
+        file  : patcherTargets.gfme.file?.toString(),
+        url   : patcherTargets.gfme.url?.toString(),
+        sha256: patcherTargets.gfme.sha256?.toString(),
+        expects: patcherTargets.gfme.expects?.toString(),
+        writes : patcherTargets.gfme.writes?.toString(),
+]
+String seusOriginalFile = shaderPacks.find { it.label == 'SEUS PTGI HRR Test 2.1' }?.file
+
+def verifiedDownload = { String url, File destination, String expectedSha256, String label ->
+    if (destination.isFile())
+    {
+        String have = MessageDigest.getInstance('SHA-256').digest(destination.bytes).encodeHex().toString()
+        if (have == expectedSha256)
+        {
+            return
+        }
+    }
+    destination.parentFile.mkdirs()
+    File partial = new File(destination.parentFile, destination.name + '.part')
+    try
+    {
+        def connection = URI.create(url).toURL().openConnection()
+        connection.connectTimeout = 30000
+        connection.readTimeout = 300000
+        connection.setRequestProperty('User-Agent', 'subnautica-shaderpack-task')
+        connection.getInputStream().withCloseable { input -> partial.withOutputStream { out -> out << input } }
+        String actual = MessageDigest.getInstance('SHA-256').digest(partial.bytes).encodeHex().toString()
+        if (actual != expectedSha256)
+        {
+            throw new GradleException("${label}: SHA-256 mismatch\n  expected ${expectedSha256}\n  actual   ${actual}")
+        }
+        java.nio.file.Files.move(partial.toPath(), destination.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+    finally
+    {
+        partial.delete()
+    }
+}
+
+File reforgedPatcherJar = new File(shaderCacheDirectory.parentFile, reforgedTarget.file)
+ext.reforgedPatcherJar = reforgedPatcherJar
+
+tasks.register('prepareReforgedPatcher') {
+    group = 'development'
+    description = 'Download the pinned SEUS PTGI HRR 2.1 Reforged patcher mod and verify its SHA-256.'
+    inputs.property('url', reforgedTarget.url)
+    inputs.property('sha256', reforgedTarget.sha256)
+    outputs.file(reforgedPatcherJar)
+    doLast {
+        verifiedDownload(reforgedTarget.url, reforgedPatcherJar, reforgedTarget.sha256, reforgedTarget.label)
+    }
+}
+
+File gfmeDirectory = new File(shaderCacheDirectory.parentFile, 'seus-gfme')
+
+tasks.register('prepareSeusGfmeInstaller') {
+    group = 'development'
+    description = 'Stage the SEUS PTGI GFME installer next to the original pack, ready for you to run.'
+    dependsOn 'installShaderPacks'
+    inputs.property('url', gfmeTarget.url)
+    inputs.property('sha256', gfmeTarget.sha256)
+    doLast {
+        gfmeDirectory.mkdirs()
+        File installer = new File(gfmeDirectory, gfmeTarget.file)
+        verifiedDownload(gfmeTarget.url, installer, gfmeTarget.sha256, 'SEUS PTGI GFME')
+        File original = new File(shaderPackDirectories.first(), seusOriginalFile)
+        File staged = new File(gfmeDirectory, gfmeTarget.expects)
+        if (!original.isFile())
+        {
+            throw new GradleException("The original is missing at ${original}. Run installShaderPacks first.")
+        }
+        java.nio.file.Files.copy(original.toPath(), staged.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        logger.lifecycle("")
+        logger.lifecycle("SEUS PTGI GFME is staged. Two steps are left, and both are yours:")
+        logger.lifecycle("  1. cd ${gfmeDirectory}")
+        logger.lifecycle("     java -jar \"${gfmeTarget.file}\"")
+        logger.lifecycle("  2. Copy the resulting \"${gfmeTarget.writes}\" into run/shaderpacks")
+        logger.lifecycle("")
+        logger.lifecycle("This build does not run downloaded jars, so step 1 stays with you.")
+        logger.lifecycle("The original beside it is the free Sonic Ether download and matches the MD5 the installer checks.")
+    }
+}

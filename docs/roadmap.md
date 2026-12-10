@@ -1,0 +1,692 @@
+# Implementation roadmap
+
+The order in which this mod gets built, and why that order. Written for agents: every phase has a
+stable ID, explicit dependencies and a done-when list, so work can be picked up without re-deriving
+the plan.
+
+- **Scope:** Subnautica, Below Zero and Subnautica 2 content on NeoForge 1.21.1.
+- **Companion documents:** `../AGENTS.md` for the rules, `../README.md` for the commands,
+  `configuration.md` for which setting belongs to whom and what it defaults to,
+  `resource-inventory.md` for what the donor material is worth, and
+  `../../Resources/Inhalt-der-Resources.md` for what each donor file contains by name.
+- **Status values:** `not started` / `in progress` / `done`. Update the table *and* the phase
+  heading in the same change.
+
+## How to use this file
+
+1. Find the lowest-numbered phase that is `not started` and whose `Blocked by` phases are `done`.
+2. Read that phase's donors in `../../Resources/Inhalt-der-Resources.md` before writing code.
+3. Honour the invariants below. They are not negotiable and they are why the order is what it is.
+4. When a phase finishes, tick its done-when list, set its status, and append what the next phase
+   inherits under *Hand-off*.
+
+Do not reorder phases to chase something visible. The sequence is built so that the expensive,
+hard-to-retrofit decisions land while the codebase is small.
+
+## Invariants
+
+These hold in every phase. `../AGENTS.md` states them as rules; here is why they shape the order.
+
+1. **The rendering contract comes before rendered content.** Water, fog, camera and HUD are the
+   paths Sodium, Iris and Distant Horizons also own. Retrofitting shader compatibility into
+   finished content is far more expensive than deciding it once, early, against an almost empty
+   mod. This is why P2 sits before every biome and creature phase.
+2. **Optional mods stay behind `OptionalMods.isLoaded`.** A missing mod must never be able to raise
+   `NoClassDefFoundError` on a common path.
+3. **Client-only code stays behind `Dist.CLIENT`.** The jar keeps loading on a dedicated server, so
+   every phase that adds a renderer or screen also adds a server-side smoke check.
+4. **Donor code is a behaviour reference, not a source to lift.** Of 16 048 donor classes only
+   `lostriver` (95), `mcnautica` (250) and the two source trees (130) are hand-written and worth
+   reading. The rest is MCreator output.
+5. **Asset provenance is recorded as it is used.** Licences differ per donor; see §11 of
+   `../../Resources/Inhalt-der-Resources.md`. Private use is unconstrained, publication is not.
+6. **The Overworld stays unchanged by default.** Custom terrain and default natural spawns belong
+   to mod dimensions. Players choose when to enter one, and its gameplay features are on by default.
+   Prefer mechanics that activate through items, and provide a per-dimension off switch for every
+   gameplay rule that applies automatically. Phase dependencies describe implementation order.
+   Document runtime requirements and keep unrelated features independently selectable.
+7. **Use Subnautica 2 as the preferred quality-of-life reference.** Adapt conveniences to
+   Minecraft's controls and multiplayer across the mod.
+
+## Phase table
+
+| ID | Phase | Status | Blocked by | Size |
+| --- | --- | --- | --- | --- |
+| P0 | Decisions and skeleton hardening | done | — | S |
+| P1 | Survival core: oxygen, depth, drowning | not started | P0 | M |
+| P2 | Rendering foundation: water, fog, light | not started | P0 | L |
+| P3 | Resource layer: outcrops and ores | not started | P0 | M |
+| P4 | Fabricator and crafting progression | not started | P3 | M |
+| P5 | Equipment tiers and tools | not started | P1, P4 | M |
+| P6 | PDA, scanner and databank | not started | P5 | L |
+| P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
+| P8 | Creatures | not started | P7 | XL |
+| P9 | Vehicles | not started | P4, P5, P7 | L |
+| P10 | Base building and power | not started | P3, P4 | L |
+| P11 | Structures: lifepod, wrecks, Aurora | not started | P7, P10 | L |
+| P12 | Story, audio and the ending | not started | P6, P8, P9, P11 | L |
+| P13 | Below Zero | not started | P12 | XL |
+| P14 | Subnautica 2 | not started | P13 | XL |
+| PX | Cross-cutting: performance, server, polish | continuous | — | — |
+
+Sizes are relative effort: S under a day, M a few days, L a week or more, XL a project of its own.
+
+---
+
+## P0 — Decisions and skeleton hardening
+
+**Status:** done · **Blocked by:** — · **Size:** S
+
+**Goal.** Settle the choices that are cheap now and expensive later, and give the skeleton the
+pieces every later phase assumes.
+
+**Configuration requirements**
+
+- Let players and server operators disable each mod dimension through per-world server settings,
+  including in single-player. Keep changes to terrain generation, world height and biome layout
+  inside mod dimensions.
+- Entering a mod dimension is a player choice. In each enabled mod dimension, turn on its
+  available features by default, including natural spawns, story, custom oxygen, ambient pressure
+  and progression gates. Each automatic rule can be turned off independently per dimension.
+- By default, custom mobs spawn naturally only in enabled mod dimensions. Give natural spawning
+  its own Overworld opt-in and allow configuration by species, dimension and biome, including spawn
+  weight and group size. Overworld spawning must work with mod dimensions and story disabled.
+- Default Overworld plants, structures and resource deposits to off. Give each category its own
+  opt-in so an Overworld with custom mobs can keep vanilla generation.
+- Prefer mechanics that activate when using or equipping an item, such as a tank that extends
+  breath while worn. Default automatic story, survival and progression rules to off in the
+  Overworld.
+- Keep water, fog, HUD presentation and cinematic camera preferences in client settings.
+  Document creatures-only setups for both a mod dimension and an Overworld with mob spawning
+  enabled, plus the full campaign.
+
+| Decision | Outcome | Why now |
+| --- | --- | --- |
+| GeckoLib: hard dependency or optional? | **Require GeckoLib on clients and dedicated servers.** | Declare it before P2 so rendering and server checks run with the animation library in place. |
+| Overworld or own dimensions? | **Plan separate, configurable dimensions for Subnautica (P7) and Below Zero (P13). Add a Subnautica 2 dimension in P14 if there is enough content to support it.** | Each setting can have its own terrain and biomes. Separate Overworld opt-ins control content additions and natural spawns. |
+| World height | **Aim for the deepest practical ocean in its own dimension.** Prototype the Java 1.21.1 floor at Y −2032 using worldgen data. Define depth as the vertical distance below the current dimension's sea level, clamped to zero above it. | Reserve the deepest terrain for the outer ocean and trenches. Use generation, save size and Distant Horizons measurements to choose the final range before locking P7 biome depth bands. |
+| Cutscene format | **Play original cutscenes live in Minecraft in P12.** Store scene timing as data and stage scenes using in-game assets. Cutscenes follow the dimension's story setting and the player's camera preference. | The donor sequences contain 3 111 PNGs totaling about 1 GB. Live scenes reuse the mod's models, animations and sounds. |
+| Oxygen state storage | **Use server-authoritative NeoForge data attachments for custom player oxygen state.** | Vanilla air and drowning remain the baseline when the automatic oxygen rules are off. Equipped gear can still extend breath. Ambient pressure has its own setting. |
+
+**Depth references.** These values come from the donor jars' `dimension_type` and noise settings.
+The depth column measures the distance from sea level to the build floor.
+
+| Dimension | Minimum Y | Height | Sea level | Depth to floor |
+| --- | ---: | ---: | ---: | ---: |
+| `lostriver:b4546` (1.21.1) | 0 | 256 | 129 | 129 |
+| `beyond_the_ocean:dark_ocean` (1.21.1) | −64 | 384 | 130 | 194 |
+| `beyond_the_ocean:the_ocean_beyond` (1.21.1) | −64 | 384 | 80 | 144 |
+| `mcnautica:b_4546` (26.3) | −1024 | 2048 | 640 | 1664 |
+| Deep-floor test for our ocean (1.21.1) | −2032 | 3056 | 640 | 2672 |
+
+Use the `mcnautica` dimensions as a starting point for the shallower test. Both test settings
+share sea level Y 640 and a highest buildable layer of Y 1023. This isolates additional depth and
+leaves the same space for islands and above-water builds. The coordinates are benchmark inputs.
+
+**Work**
+
+- Remove the placeholder `titanium` item and its generated texture in P0. Add the real material
+  in P3.
+- Declare GeckoLib as required and include it in the default client, server and GameTest runs.
+- Add a dedicated-server smoke test that boots with the default settings.
+- Add the depth/pressure constants in one place; P1, P2, P7 and P9 all read them.
+
+**Done when**
+
+- [x] Every decision above is recorded in this file with its outcome.
+- [x] `./gradlew build` and `./gradlew runGameTestServer` pass, including the dedicated-server
+      smoke check with GeckoLib loaded.
+- [x] The placeholder titanium item and its generated texture are both removed.
+
+**What it ended up as**
+
+- `com.subnautica.world.Depths` — sea level, the two benchmark geometries, depth below sea level
+  and pressure. Depth is answerable only on the server: `Level#getSeaLevel()` returns the vanilla
+  Overworld value in every dimension, so the real value comes from the chunk generator. **P1 has
+  to send it to the client** instead of letting the HUD compute a depth of its own.
+- `com.subnautica.config.Feature` — the eight categories that can be switched off: natural spawns,
+  plants, structures, resource deposits, story, custom oxygen, ambient pressure, progression gates.
+- `com.subnautica.config.SubnauticaConfig` — one server spec and one client spec, with the P0
+  defaults. The roadmap's *Overworld opt-ins* are implemented as `[other_dimensions]`, which covers
+  the Nether, the End and other mods' dimensions as well: they deserve the same promise, and one
+  set of switches is easier to reason about than two.
+- `com.subnautica.config.FeatureSettings` — the only place that answers "is this allowed here".
+  Every automatic rule asks it rather than reading the config.
+- `com.subnautica.gametest.ServerSmokeTests` — one GameTest on the dedicated server: GeckoLib
+  loaded, registries populated, every feature off outside our dimensions, depth measured from the
+  dimension's own sea level. Its template is generated by `scripts/make-gametest-structure.py`,
+  because Minecraft loads structures only as gzipped NBT and that file cannot be reviewed by hand.
+- GeckoLib is `required` on both sides and installed into **every** run directory's mods folder by
+  `installRequiredMods`, not put on the run classpath: FML's dev-time classpath locator only treats
+  a jar as a mod candidate when its manifest says so, and GeckoLib's does not.
+
+**Hand-off.** `Depths` for P1, P2, P7 and P9. `Feature` plus `FeatureSettings` for every phase that
+adds something automatic; add a category there rather than a loose boolean. `SubnauticaConfig` for
+every new setting, server or client, with `docs/configuration.md` recording ownership, the defaults
+and the three documented setups. `ServerSmokeTests` for the server-side check each phase extends.
+P1, P2 and P3 are unblocked and can run in parallel; P2 before any rendered content.
+
+---
+
+## P1 — Survival core: oxygen, depth, drowning
+
+**Status:** not started · **Blocked by:** P0 · **Size:** M
+
+**Goal.** Support diving gear that extends time underwater, plus configurable oxygen and depth
+rules for worlds that want the full survival loop.
+
+**Why here.** It is the smallest phase with the largest effect on how the game feels, the only one
+with well-architected donor source, and it carries no rendering risk. Everything after it is
+content hanging off this loop.
+
+**Decisions**
+
+| Decision | Outcome |
+| --- | --- |
+| Survival switches | Use independent per-dimension settings for automatic custom oxygen and ambient pressure, following the P0 defaults. Gear keeps its own effects under either air system. |
+| Tank reserve | Store charge on the individual tank and use one equipped tank at a time. The tank supplies reserve air once personal breath runs out. Refill gradually in breathable air. Equipping, moving or trading a tank preserves its charge. |
+| Breathable environments and drowning | Refill personal breath in breathable air and honor existing breathing effects such as Water Breathing. When custom oxygen is enabled, use a single drowning path and begin drowning after both personal breath and the equipped reserve are exhausted. With custom oxygen off, the tank extends vanilla air. |
+| Depth and pressure | Measure depth from the current dimension's sea level. Apply ambient pressure only while submerged and when the dimension enables it. A dry air pocket is safe from ambient pressure. Depth-dependent oxygen drain belongs to the custom oxygen rules. Vehicle crush depth belongs to the vehicle in P9. |
+| Persistence and respawn | Save remaining personal breath across reconnects and dimension changes, with refill governed by the destination's breathing rules. Respawn with full personal breath. Each retained tank keeps its previous charge. |
+| HUD and later systems | Let the server own oxygen values and the client smooth the display between updates. Keep the vanilla air meter in vanilla mode and show tank charge separately while equipped. Expose one air-source interface for equipment in P5 and cabin air in P9. |
+
+**Proposed tank handoff.** When the active tank runs dry, let the server switch the air supply to
+one charged spare that the player has designated. Both tanks stay in their assigned slots and
+retain their own charge. P1 provides the air-source selection logic. P5 defines how players
+designate a spare and choose between automatic and manual selection.
+
+Tune breath duration, refill rate, depth thresholds and damage after test dives in shallow and
+deep water. Use the donor configuration as a starting point for the numbers.
+
+**Donors**
+
+- `Mods Source Code/BetterDiving` — 95 Java files, the reference. Port `capability/oxygen`,
+  `capability/energy`, `oxygenprovider`, `client/gui` (the oxygen HUD) and `network/packet`.
+  1.16.5 capabilities map onto data attachments.
+- `oxygen-critical-2.0+mc1.21.1.jar` — 7 classes, MIT, the fade-to-black at low oxygen. Read the
+  mixin, reimplement. The art for it already exists: 20 vignette frames in `All Files.zip`.
+- `Dark´s Subnautica Modpack-1.1.zip` — `overrides/config/better_diving.cfg`, 24 KB of tuned
+  oxygen and depth values. Start from these numbers instead of inventing them.
+
+**Work.** Oxygen attachment with server authority and client prediction; tank items as capacity
+providers; the HUD; the low-oxygen vignette; depth-dependent consumption; death by drowning with
+its own death message.
+
+**Done when**
+
+- [ ] Remaining personal breath survives save, reload and dimension changes. Respawning restores
+      personal breath and preserves the charge of any retained tank.
+- [ ] With automatic oxygen and ambient pressure disabled, players without diving gear use
+      vanilla air and drowning rules and receive no ambient pressure penalties. An equipped tank
+      can still extend breath.
+- [ ] The HUD matches the server value after a desync test (two clients, `runClient` + `runClient2`).
+- [ ] The vignette plays and is disabled cleanly when a shader pack is active.
+- [ ] A dedicated server runs the mod with no client classes touched.
+
+**Hand-off.** The air-source interface for tank selection in P5 and breathable cabins in P9.
+
+---
+
+## P2 — Rendering foundation: water, fog, light
+
+**Status:** not started · **Blocked by:** P0 · **Size:** L
+
+**Goal.** Water that looks like Subnautica and still works under Sodium, Iris with a shader pack,
+and Distant Horizons — in every combination, including none of them.
+
+**Why here, before any content.** This is the hardest original problem in the project and the one
+no donor solves: every donor either ignores shaders or predates Iris on NeoForge. It is also the
+most constraining — fog, light attenuation and camera behaviour decide how biomes in P7 are built
+and how creatures in P8 are lit. Doing it late means redoing P7 and P8.
+
+**What is already handled upstream.** 17 of the installed shader packs ship Distant Horizons
+shaders (`dh_terrain`, `dh_water`, `dh_shadow`): Noble 22 files, LuminaPT 21, SEUS GFME 18, Photon
+and SEUS Reforged 16, Solas 15, BSL, Bliss, both Complementary and Prismarine 14, every Sildur's
+variant 12, Serie 8. **The shader half of DH compatibility is not ours.** Ours is the mod half:
+not fighting the LOD renderer, and not assuming we own the water pass.
+
+**Donors**
+
+- `Mods Source Code/BetterDiving` — commit `f6c168b Improve sky rendering changes when underwater`.
+  The only donor code that touches this at all.
+- `All Files.zip` — `guis/` has the oxygen, health, hunger and thirst overlays; `vignette/` the
+  depth darkening; `flora/` emissive `_e` variants showing how the original pack did glow.
+
+**Work.** Depth-based fog colour and density; light attenuation; the underwater camera and sky;
+surface transition. Prefer NeoForge events and Iris/DH APIs over mixins; where a mixin is
+unavoidable, its javadoc names which of the three stacks were tested and how.
+
+**Risks.** Sodium replaces chunk rendering, Iris replaces the pipeline, DH draws terrain we do not
+control. A mixin into any shared path can break two of three.
+
+**Done when**
+
+- [ ] Players can disable the mod's water, fog, lighting and camera effects in client settings.
+- [ ] Looks correct and does not crash in all four combinations: vanilla, `-PwithoutIris`,
+      shader pack active, `-PwithDistantHorizons`.
+- [ ] Verified with at least three structurally different packs — one Complementary, one SEUS,
+      one Sildur's variant — because they drive water differently.
+- [ ] `spark` shows no regression beyond an agreed budget against the same scene without the mod.
+- [ ] Every mixin added here documents its tested combinations.
+
+**Hand-off.** The fog and light model that P7 biomes configure rather than reimplement.
+
+---
+
+## P3 — Resource layer: outcrops and ores
+
+**Status:** not started · **Blocked by:** P0 · **Size:** M
+
+**Goal.** Subnautica's gathering model: break an outcrop, get a chunk, not vanilla ore veins.
+
+**Why here.** Nothing can be crafted before materials exist, so this gates P4, P5, P9 and P10. It
+is also almost pure data, so it is cheap.
+
+**Donors**
+
+- `BetterDiving` — `Limestone Outcrop`, `Sandstone Outcrop`, `Shale Outcrop` plus `*_Chunk` items
+  and 49 recipes. The cleanest expression of the model, with source.
+- `mcnautica-1.0.0-neoforge-26.3.jar` — the most complete chain: Copper Ore, Diamond Ore, Kyanite,
+  Crystalline Sulfur, Cave Sulfur, plus `Large ... Deposit` blocks and the refined tier
+  (Plasteel Ingot, Enameled Glass, Fiber Mesh, Aerogel, Benzene, Polyaniline, Hydrochloric Acid).
+- `1.13.2 minenautica 2.0.0 pre1.jar` — Ore/Rock/Block three-way split per material, 360 clean
+  16×16 block textures.
+- `subanuticaafterzero.jar` — `Limestone`, `Sandstone` and `Shale` exist there as entities, which
+  is one way to do breakable outcrops; weigh against plain blocks.
+
+**Done when**
+
+- [ ] Every material needed by P4–P10 exists with a loot table and a texture.
+- [ ] Outcrops generate in a test dimension and drop chunks. Overworld deposits require an opt-in.
+- [ ] No vanilla ore generation is relied upon.
+
+---
+
+## P4 — Fabricator and crafting progression
+
+**Status:** not started · **Blocked by:** P3 · **Size:** M
+
+**Goal.** The Fabricator, and the recipe gating that turns materials into progression.
+
+**Why here.** It supplies the crafting gates for the full campaign and has the shortest port path
+in the inventory.
+
+**Donors**
+
+- `Mods Source Code/FabricatedMod` — Forge 1.20.1, 35 files, **GPLv3**, one version jump from us.
+  Block, block entity, GeckoLib model, screen, network packets, tooltip system, plus Recipe and
+  Batch upgrade modules. Use as the template for every later crafting station.
+- `subnautica_internal_modules-0.3.0-neoforge-1.21.1.jar` — on our platform, with a working
+  Fabricator, Medical Kit Fabricator and Radio and 33 recipes.
+- `Descent into Silence-1.0.0.jar` — a second fabricator implementation plus the tooltip style.
+
+**Note.** GPLv3 is the only copyleft licence among the donors. Irrelevant privately; a blocker if
+this is ever published. Record where the code came from.
+
+**Done when**
+
+- [ ] Fabricator places, opens, crafts, syncs to the client and saves its inventory.
+- [ ] The recipe tree is data-driven, not hardcoded.
+- [ ] With progression gates disabled, enabled equipment and vehicles can be obtained without
+      campaign unlocks.
+- [ ] JEI shows the recipes when JEI is present, and the mod loads when it is not.
+
+---
+
+## P5 — Equipment tiers and tools
+
+**Status:** not started · **Blocked by:** P1, P4 · **Size:** M
+
+**Goal.** The gear ladder: tanks, fins, suits, and the tools that make the ocean navigable.
+
+**Donors**
+
+- `BetterDiving` — the full ladder with source: Diving Mask → Reinforced, Fins → Reinforced →
+  Ultra Glide, Wetsuit Leggings in three tiers, Standard → Reinforced → High Capacity O₂ Tank,
+  Rebreather, Battery, Power Cell.
+- `mcnautica` — Standard, High Capacity, Lightweight and Ultra High Capacity tanks, Rebreather,
+  Reinforced Dive Suit, Radiation Suit, Lead Suit, Swim Charge Fins, Ultra Glide Fins, plus
+  Survival Knife, Laser Cutter, Repair Tool and Scanner.
+- `subanuticaafterzero` — Seaglide and Broken Seaglide, Flashlight.
+- `zoli2D's Subnautica` — Air Bladder, Grav Trap, builder tool GUI, 163 OBJ models.
+- `seamoths-1.5.5-forge-1.20.1.jar` — 62 recipes for 20 textures: the most worked-out upgrade and
+  dye tree in the inventory. Read as a recipe-design reference.
+
+**Done when**
+
+- [ ] Tanks extend the P1 oxygen attachment through its API, not by special-casing item ids.
+- [ ] If the proposed automatic handoff is adopted, verify that a depleted tank hands off to the
+      designated charged spare with automatic selection enabled. Test both air systems, manual
+      selection and preservation of each tank's charge.
+- [ ] Battery and power cell charge state persists and is shown.
+- [ ] Seaglide movement is server-authoritative.
+
+---
+
+## P6 — PDA, scanner and databank
+
+**Status:** not started · **Blocked by:** P5 · **Size:** L
+
+**Goal.** The PDA: scanning, the databank, blueprints unlocked by scanning fragments, and the
+voice that comments on it.
+
+**Why here.** This is Subnautica's identity more than any creature is, and it is the phase where
+the inventory helps least with logic and most with art. It needs the scanner item from P5 and it
+gates the fragment-driven progression that P9 vehicles and P11 structures rely on.
+
+**The gap.** Art exists in abundance; **logic exists nowhere on our platform.**
+
+**Donors**
+
+- `Descent into Silence-1.0.0.jar` — **the only donor with a working PDA.** MIT. Keybinds
+  `Open PDA`, `Next Camera`, `Previous Camera`; 143 UI strings that are real scan entries in PDA
+  voice ("A flat calcium-based coral. Contains useful enzymes for water purification and microchip
+  crafting."). Fabric 1.20.1, so read and reimplement.
+- `All Files.zip` — the art: 339 PDA files (`blank_pda`, `blueprints`, `databank`, `inventory`,
+  plus one `inventory_<item>` per entry), 305 HUD stripe files, 13 GUI overlays. **It is an
+  OptiFine 1.12.2 pack**, so its CEM `.json` and CIT `.properties` are unusable; the PNGs are not.
+- `All Files.zip` again — the 24 PDA voice lines under `sounds/ai/`: `aurora`, `aurora1`–`aurora4`,
+  `calorie`, `disable`, `disable_fail`, `distress`, `fluid`, `hq`, `hull_failure`, `landing`,
+  `launch`, `lifegrows`, `medkit`, `oxygen_10`, `radiomessage`, `reboot`, `selfscan1`–`selfscan3`,
+  `sunbeam`.
+- `Below Zero.jar` — PDA items per lifepod (2, 3, 4, 6, 7, 13, 17, 19): story finds as objects.
+- `zoli2D's Subnautica` — `Admin PDA`, `Alterra PDA`.
+- `subnauticauiandmore-1.0-1.20.4.jar` — 93 GUI textures in the Subnautica style.
+- `subnautica.zip` — 3 988 translation keys, the tone reference for every string written here.
+
+**Done when**
+
+- [ ] Scanning a target writes a databank entry and can unlock a blueprint.
+- [ ] Fragments are scannable and partial progress persists.
+- [ ] The PDA screen is data-driven: adding an entry needs no Java.
+- [ ] Voice lines fire on their events and can be muted.
+
+**Hand-off.** The blueprint-unlock API that P9 and P11 gate their content behind.
+
+---
+
+## P7 — Ocean worldgen and biomes
+
+**Status:** not started · **Blocked by:** P1, P2, P3 · **Size:** XL
+
+**Goal.** The first campaign's dedicated ocean dimension, with biomes by depth from Safe Shallows
+down to the Lava Zone.
+
+**Why here.** It needs the depth model (P1), the fog and light model (P2) and the materials (P3).
+Built before P2 it would be rebuilt after it.
+
+**Donors**, in the order to read them
+
+1. `mcnautica` — **the blueprint.** 20 biomes, 16 density functions, 14 noise entries, its own
+   `noise_settings`, 73 placed features. Hand-written, MIT, and the Lost River sub-biomes are
+   modelled separately (Bone Fields, Corridor, Ghost Forest, Junction, Tree Cove).
+2. `lostriver` — 8 biomes with their own `noise_settings`, 25 configured and 25 placed features,
+   on our exact platform and MIT.
+3. `se-1.3.2-neoforge-1.21.8.jar` — 52 biome names covering both games; the widest naming and
+   coverage reference even though the code is three versions off.
+4. `beyond_the_ocean` — on our platform: 177 configured and 177 placed features, 15 biomes,
+   29 template pools. Its creatures do not fit, its worldgen data does.
+
+**Done when**
+
+- [ ] Players choose when to enter the ocean dimension. It has its own generator and height and
+      can be disabled in config. The Overworld keeps its terrain and height under every setting,
+      and mod plants and resource deposits appear there only when their respective Overworld
+      options are enabled.
+- [ ] Compare the Y −2032 candidate against the Y −1024 baseline in fresh saves. Use the same
+      seed, generator settings apart from vertical bounds, and chunk footprint. Sample shallow terrain
+      and the outer-ocean drop. Record generation time and saved MiB per 1,000 full chunks after a
+      clean shutdown. Measure the dimension's world data and Distant Horizons cache separately,
+      using the same LOD settings and coverage in both runs. Choose the deepest range that fits
+      the project's measured storage and generation budgets before finalizing biome depth bands.
+- [ ] Biomes are reached by descending, not by walking.
+- [ ] Flora generates per biome with the P2 emissive handling.
+- [ ] Verified with `-PwithDistantHorizons` that LOD terrain matches close terrain after switching
+      between the Overworld and the ocean dimension.
+- [ ] `spark` profile of a descent from surface to lava zone stays inside budget.
+
+---
+
+## P8 — Creatures
+
+**Status:** not started · **Blocked by:** P7 · **Size:** XL
+
+**Goal.** The fauna, from Peeper to Sea Dragon Leviathan.
+
+**Why here.** Creatures need biomes to live in and the P2 lighting to be lit by. Build them in
+ascending order of danger, because the AI gets harder in the same direction: passive fish →
+scavengers → ambush predators → leviathans.
+
+**Donors**
+
+- `subnautica_flow-1.3.0-forge-1.20.1.jar` — **the animation library.** 105 GeckoLib geometries
+  with 105 animations, 168 entity textures, 95 named mobs including Phantom Moth Leviathan and
+  Al-An, 74 sounds. Also 16 real status effects to reuse in P12: Khaara, Enzyme 42, Mesmer Effect,
+  Symbiote Pathing, Precusor Holding Ray, EMP, Frozen, Leached, Panic, Attracted, Psyke.
+- `zoli2D's Subnautica` — 38 geometries, and the only donor modelling **life stages**: Baby Ampeel,
+  Boneshark, Crabsnake, Crabsquid, Crashfish, Cuddlefish, Gasopod, Jellyray, Lavalizard, Stalker.
+- `mcnautica` — 21 geometries and the cleanest Subnautica-1 roster (50 mobs), MIT.
+- `lostriver` — 14 geometries on our platform, MIT.
+- `se` — 143 mob names including every Sea Emperor stage, Gargantuan and Six Eyes Gargantuan
+  Leviathan with separate segment entities, Ice Worm, Shadow Leviathan, Chelicerate, Ventgarden.
+  **Multi-part creatures are separate entities there**; decide early whether to copy that.
+- `the_reaper_leviathan-1.0.0-neoforge-1.21.4.jar` — one well-made Reaper with six sounds,
+  CC BY-NC-SA 3.0.
+- `All Files.zip` — `creatures/`, 499 files: per animal a texture **and** separate near and distant
+  sounds. A ready-made distance-attenuation scheme.
+
+**Done when**
+
+- [ ] By default, custom mobs spawn naturally only in enabled mod dimensions, within their
+      configured biomes and depth bands.
+- [ ] With Overworld mob spawning enabled, configured species spawn there with mod dimensions,
+      story, other Overworld content, progression gates, custom oxygen and ambient pressure off.
+- [ ] Leviathan AI is server-side and does not stutter under DH.
+- [ ] Near/distant sound switching works.
+- [ ] Entity count at a reef stays inside the `spark` budget.
+
+---
+
+## P9 — Vehicles
+
+**Status:** not started · **Blocked by:** P4, P5, P7 · **Size:** L
+
+**Goal.** Seamoth, then Prawn Suit, then Cyclops — each a moving, powered, upgradeable, breakable
+vehicle with its own depth limit.
+
+**Donors**
+
+- `mcnautica` — vehicles as entities with Fragment items and full Depth Modules MK1–MK3 for
+  Seamoth, Prawn and Cyclops, plus Mobile Vehicle Bay. MIT, and the module logic transfers directly.
+- `SubCraftica_2.5_1.12.2.jar` — **the best part set:** 26 OBJ models including `seamoth`,
+  `seamothengine`, `seamothorient`, `seamothprop`, `seamothtorpedo`, `prawn`, `prawnarm`,
+  `prawnadrill`, `prawnengine`, `prawnjet`, `prawnjetrotor`, `prawnator`, `prawntracpad`,
+  `moonpool`, `subnautica_vehiclebay_decor`, `powercell`, `seat`. It is a Flan's Mod content pack,
+  and the sibling `Flans-Mod-Ultimate-2.0-1.21.1` checkout can load it, so the models can be
+  inspected in-game before any porting.
+- `seamoths` — 62 recipes, the upgrade and colour tree.
+- `BetterDiving` — Seamoth entity with its GUI, with source.
+- `se` — Prawn Suit arm upgrades: Grappling Arm, Propulsion Cannon, Thruster, plus Snowfox and
+  escape rocket parts.
+- `the Ocean Of Subnautica.zip` — the modlist points at Valkyrien Skies + Eureka! Ships for
+  physics-based vehicles. Evaluate, do not assume: it is a heavy dependency on a different platform.
+
+**Done when**
+
+- [ ] A second player sees the vehicle move and ride correctly (`runClient2`).
+- [ ] Depth modules raise the crush depth and the hull takes damage past it.
+- [ ] Power draws from the P5 battery system.
+- [ ] Entering and leaving transfers the P1 oxygen source.
+
+---
+
+## P10 — Base building and power
+
+**Status:** not started · **Blocked by:** P3, P4 · **Size:** L
+
+**Goal.** Habitats: hull pieces, corridors, windows, hatches, moonpool, power, and hull integrity.
+
+**Donors**
+
+- `zoli2D's Subnautica` — **the strongest set:** 424 items and blocks across 12 creative tabs
+  including Indoor Modules, Outdoor Modules and Building Blocks; 252 block names, Airlock,
+  Air Lock Trapdoor, Ladder, Aquarium, Anchor Pods.
+- `minenautica_1.19,5.jar` — Foundation, Floor, Base Light, Base Railing, Base Roof, Hatch,
+  Habitat Builder, Glass Trapdoor, Blue Titanium Wall.
+- `subanuticaafterzero` — Alterra Hatch, Bulkhead, Bulkhead Barrier, Locker, plus a Precursor
+  construction set (Floor, Floor Detailed, Light, Big Light, Button, Fan, Databank) and Ion Cube
+  as block, stand and grabber.
+- `se` — Base Hull, Base Hatch, Base Hull Stairs, Lifepod Hull variants 2–19.
+- `beyond_the_ocean` — Hull Module tiers 1–3, on our platform.
+
+**Done when**
+
+- [ ] Hull integrity is computed from placed pieces and shown.
+- [ ] Flooding is a state, not an instant kill.
+- [ ] Power generation and storage feed the P5 charging logic.
+
+---
+
+## P11 — Structures: lifepod, wrecks, Aurora
+
+**Status:** not started · **Blocked by:** P7, P10 · **Size:** L
+
+**Goal.** The places that hold the story: Lifepod 5, wrecks with fragments, Degasi bases, the
+Aurora.
+
+**Why here, and why it is hard.** This is the **weakest asset area in the entire inventory.**
+Only `beyond_the_ocean` ships a real structure set (18 structures, 29 template pools), and its
+fiction is different. The Aurora exists as interior blocks in `zoli2D` (Aurora Floor 1–5, Light
+1–4, Coil, Battery, Black Box, Captains Data) and as `Aurora Hull Burning` in `se`, but **not as a
+finished structure anywhere.** Degasi bases and wrecks are absent. Budget authoring time, not
+porting time.
+
+**Donors.** `beyond_the_ocean` for the template-pool mechanics; `zoli2D` and `se` for interior
+blocks; `Below Zero.jar` for the per-lifepod PDA items that give wrecks their payload;
+`Minenautica v1.2.0.jar` had a `Schematics` package, an idea worth a look for prefabs.
+
+**Done when**
+
+- [ ] Players who choose the campaign start arrive at a reachable lifepod in the campaign
+      dimension. The default Overworld spawn works normally.
+- [ ] Wrecks carry scannable fragments that feed the P6 blueprint system.
+- [ ] Structures place correctly in enabled dimensions without floating or burial. Overworld
+      structure generation requires its own opt-in.
+
+---
+
+## P12 — Story, audio and the ending
+
+**Status:** not started · **Blocked by:** P6, P8, P9, P11 · **Size:** L
+
+**Goal.** The arc: Sunbeam, the Aurora explosion, Kharaa, Enzyme 42, the Sea Emperor, the rocket.
+
+**Cutscenes.** The server triggers story events and advances objectives. A scene timeline cues
+entities, animations, sound and effects in the world. Players can use an optional cinematic camera,
+skip it during a scene, or disable it in client settings. Story events and objective updates work
+the same way for players who keep their own camera. Check cinematic camera behavior against the
+P2 rendering compatibility requirements.
+
+**Donors**
+
+- `subnautica_flow` — Khaara and Enzyme 42 as working status effects, with syringe items and death
+  messages, plus 14 paintings.
+- `All Files.zip` — the 24 PDA voice lines; `aurora`, `sunbeam`, `hull_failure`, `distress` are
+  exactly the story beats.
+- `Subnautica Background Music v1.4.zip` — 51 original tracks by Simon Chylinski and Ben Prunty,
+  including `a_familiar_room`, `ancestry`, `crescent_dunes`, `left_to_bloom`, and `end/credits`.
+  They sit on vanilla music slots and must be rehung on our own events for biome-bound music.
+- `Subnautica_AI_v2.0.zip` — 19 cave ambience files for underwater atmosphere. **Not voice lines**,
+  despite the name.
+- `se` — Sea Emperor in every stage, Neptune Rocket, Neptune Player Rocket, escape rocket parts,
+  Quarantine Check Terminal and Sunbeam Cutscene Player as a story-trigger reference.
+- `subanuticaafterzero` — its world save shows an `intro_start` dimension used purely for an
+  opening scene: a clean pattern for a cutscene without touching the main world.
+- `mcnautica`, `subanuticaafterzero` — Precursor blocks, Ion Cube, Databank Keys for the gated
+  Precursor facilities.
+
+**Done when**
+
+- [ ] The arc is completable from lifepod to launch.
+- [ ] In a dimension with story disabled, the mod starts no story timers, radio events, campaign
+      effects or cutscenes, even while story is enabled in another dimension.
+- [ ] A live scene plays from in-game assets. In multiplayer, skipping or disabling the cinematic
+      camera is local to each player, and all participants receive the same story progression.
+- [ ] Kharaa progresses on a timer and is cured by Enzyme 42.
+- [ ] Music is biome- and tension-driven, not slot-driven.
+
+---
+
+## P13 — Below Zero
+
+**Status:** not started · **Blocked by:** P12 · **Size:** XL
+
+**Goal.** A separate, configurable Below Zero dimension with arctic biomes, Seatruck, Snowfox,
+Al-An and land sections.
+
+**Donors.** `se` for Arctic Spires, Glacial Basin, Twisty Bridges, Purple Vents, Lilypad Islands,
+Thermal Spires, Outpost Zero, Delta Island and the Pengling family; `Below Zero.jar`, the only
+dedicated donor, with Al-AN, Seatruck, Snowfox, Chelicerate, Glow Whale, Brinewing and the
+ColdSuit — but with chaotic asset names that need sorting; `subanuticaafterzero` for 343 sounds and
+the Precursor set; `subnautica_flow` for the Below Zero creatures among its 105 geometries.
+
+**Note.** Land traversal and cold management are new systems, not ports. Treat them as P1-scale
+work inside this phase.
+
+---
+
+## P14 — Subnautica 2
+
+**Status:** not started · **Blocked by:** P13 · **Size:** XL
+
+**Goal.** Original content in the Subnautica 2 setting. Add a dedicated dimension if the available
+biomes, creatures and gameplay can support a distinct exploration loop.
+
+**The honest position.** **The inventory contains nothing.** `the_world_tree-Beta 1-forge-1.20.1.jar`
+is 14 classes, one status effect called `World Tree Syndrome` and a vision texture. That is the
+entire Subnautica 2 material in the Resources folder.
+
+Everything here has to be authored: biomes, creatures, items, story. Plan it as original design work
+reusing the systems P1–P12 built, not as a porting phase. Revisit when more is publicly known about
+the game.
+
+---
+
+## PX — Cross-cutting work
+
+**Status:** continuous · **Blocked by:** — · **Size:** —
+
+Not a phase. Done inside every phase, and never deferred to the end.
+
+- **Performance.** `./gradlew runClientProfile` writes a JFR recording; `prepareSpark` puts the
+  spark profiler in every run and `tools/spark` exposes its analysis. Measure against Distant
+  Horizons and a shader pack, not against vanilla alone, because that is the target configuration.
+- **Server correctness.** Every phase that adds a renderer, screen or keybind also proves the mod
+  still loads on `runServer`, whose game directory is deliberately separate from the client's.
+- **Multiplayer.** `runClient2` exists for this. Vehicles, bases and oxygen are the parts that
+  break with two players.
+- **Shader regression.** After rendering changes, check at least one Complementary, one SEUS and
+  one Sildur's variant, plus `-PwithoutIris` for vanilla rendering.
+- **Attribution.** Record the donor for anything substantial as it is used. Licences are listed in
+  §11 of `../../Resources/Inhalt-der-Resources.md`.
+- **Text tone.** `subnautica.zip` holds 3 988 translated vanilla strings. Use it as the vocabulary
+  reference so our wording stays consistent.
+
+---
+
+## Why not a different order
+
+Three orderings were considered and rejected.
+
+**Creatures first.** The most visible, and the inventory supports it best — 195 geometries ready to
+go. Rejected: creatures without the P1 breath loop are decoration, and creatures lit before P2 is
+settled get relit later. Visible progress bought with rework.
+
+**Worldgen first.** Also tempting, since `mcnautica` hands over a near-complete design. Rejected
+for the same reason, more sharply: biomes are tuned against fog and light, so P2 must precede P7 or
+P7 happens twice.
+
+**Rendering first, before the survival loop.** Defensible, and it was close. Rejected because P2 is
+the hardest phase and starting there risks a long stretch with nothing playable, while P1 is small,
+has donor source, and gives P2 something concrete to be correct about. P1 then P2 keeps the
+hard-to-retrofit decision early without opening with the riskiest work.

@@ -1,0 +1,40 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea/*
+# Keep shared project code style, when one is added
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+
+# gradle
+build
+.gradle
+
+# development runs
+run
+run-data
+logs
+
+# Python bytecode caches of helper scripts
+__pycache__/
+
+# AI agents
+.claude/*
+!.claude/settings.json
+
+# Optional development tool dependencies, installed by scripts/setup-*.ps1
+/tools/minecraft-mcp/node_modules/
+/tools/spark/node_modules/
+
+# Reference material: extracted donor mods and resource packs are large and not ours to commit.
+/reference/

@@ -1,0 +1,370 @@
+import name.remal.gradle_plugins.sonarlint.SonarLint
+
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.143'
+    id 'name.remal.sonarlint'
+    id 'com.diffplug.spotless'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "$mod_id-$minecraft_version"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Keep analysis reports available without failing the build on findings.
+tasks.withType(SonarLint).configureEach {
+    ignoreFailures = true
+}
+
+// Code style with Spotless. Formatting is checked on demand (spotlessCheck), not by build/check.
+spotless {
+    encoding 'UTF-8'
+    lineEndings 'UNIX'
+    enforceCheck false
+
+    java {
+        target 'src/*/java/**/*.java'
+        toggleOffOn()
+        importOrder(
+            'com|io|lombok|net.neoforged|org',
+            'net.minecraft',
+            'javax|java',
+            '',
+            '\\#'
+        )
+        removeUnusedImports()
+        eclipse().configFile('config/spotless/eclipse-java-formatter.xml')
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+
+    format 'json', {
+        target 'src/*/resources/**/*.json'
+        // Match quoted strings first so array-like text inside strings remains untouched.
+        // Keep numeric arrays inline; preserve wrapping for strings, objects and mixed arrays.
+        custom 'inline numeric arrays', { text ->
+            def number = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/
+            def tokens = /"(?:\\.|[^"\\])*"|\[\s*${number}(?:\s*,\s*${number})*\s*\]/
+            text.replaceAll(tokens) { token ->
+                token.startsWith('[') ? '[' + (token.findAll(number).join(', ')) + ']' : token
+            }
+        }
+    }
+
+    format 'misc', {
+        target '*.gradle', '*.properties', '.gitignore', '*.md'
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+// Typed values for the run blocks, where 'project' and properties do not resolve against RunModel.
+String mainModId = mod_id
+File dataRunDirectory = file('run-data')
+File secondClientRunDirectory = file('run/second-client')
+File serverRunDirectory = file('run/server')
+File gameTestServerRunDirectory = file('run/gametest')
+// runData output is only for inspection; it is not packaged.
+String dataOutputPath = layout.buildDirectory.dir('datagen').get().asFile.absolutePath
+String mainResourcesPath = file('src/main/resources/').absolutePath
+
+neoForge {
+    version = neo_version
+
+    parchment {
+        mappingsVersion = parchment_mappings_version
+        minecraftVersion = parchment_minecraft_version
+    }
+
+    // Widened access for the water, fog, camera and oxygen hooks this mod replaces.
+    accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
+
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+            // Force coloured log levels, also in IDE consoles.
+            systemProperty 'terminal.ansi', 'true'
+            systemProperty 'terminal.keepMinecraftFormatting', 'true'
+        }
+
+        client {
+            client()
+            programArguments.addAll('--username', 'Player1')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+        }
+
+        // A separate identity and game directory let this run alongside the primary client,
+        // which is how multiplayer-visible vehicles and bases get tested.
+        client2 {
+            client()
+            gameDirectory = secondClientRunDirectory
+            programArguments.addAll('--username', 'Player2')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+        }
+
+        clientDebug {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+
+        // Debug timings plus a Flight Recorder profile of the first three minutes,
+        // saved as startup.jfr in the run directory. Useful against Distant Horizons and shaders.
+        clientProfile {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+            logLevel = org.slf4j.event.Level.DEBUG
+            jvmArgument '-XX:StartFlightRecording=duration=180s,settings=profile,filename=startup.jfr'
+        }
+
+        // Both server runs get their own game directory. The client runs share run/, and
+        // installClientDevelopmentMods puts Sodium and Iris in run/mods, which a server must never load.
+        server {
+            server()
+            gameDirectory = serverRunDirectory
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+            programArgument '--nogui'
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = gameTestServerRunDirectory
+            systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+        }
+
+        data {
+            data()
+            gameDirectory = dataRunDirectory
+            programArguments.addAll('--mod', mainModId, '--all', '--output', dataOutputPath, '--existing', mainResourcesPath)
+        }
+    }
+
+    mods.maybeCreate(mainModId).sourceSet(sourceSets.main)
+}
+
+configurations {
+    testCompileOnly.extendsFrom compileOnly
+    // Mods for development runs that must not become published dependencies.
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+// Unit tests touch Minecraft types such as ResourceLocation, so they need the modding classpath.
+neoForge.addModdingDependenciesTo(sourceSets.test)
+
+repositories {
+    maven {
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup 'mezz.jei'
+        }
+    }
+    // Distant Horizons, Sodium, Iris and GeckoLib are published on Modrinth.
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+def lombokDependency = "org.projectlombok:lombok:$version_lombok"
+
+dependencies {
+    annotationProcessor lombokDependency
+
+    compileOnly "org.jetbrains:annotations:$version_jetbrains_annotations"
+    compileOnly lombokDependency
+
+    // Optional client integration: the API jar only describes Distant Horizons and never ships.
+    compileOnly "maven.modrinth:distanthorizonsapi:$version_distant_horizons_api"
+
+    // JEI discovers the client plugin only when installed; the API never ships in our jar.
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:$version_jei"
+
+    // GeckoLib is a required dependency of this mod (P0), not an optional integration: creature
+    // and vehicle animation are built on it. It is compiled against here and installed into every
+    // run directory's mods folder at the end of this file, which is also how it reaches the
+    // dedicated server and the GameTest server.
+    compileOnly "maven.modrinth:geckolib:$version_geckolib"
+
+    // Mods that load on both sides in development runs, each behind its own flag.
+    if (project.hasProperty('withJei'))
+        localRuntime "mezz.jei:jei-1.21.1-neoforge:$version_jei"
+    // Client-only development mods are wired per run at the end of this file, not here:
+    // localRuntime would also put them on the server and datagen runs, where they fail to load.
+
+    testImplementation platform("org.junit:junit-bom:$version_junit")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "org.mockito:mockito-core:$version_mockito"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// NeoForge reads the mod metadata from this file; the values come from gradle.properties.
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_display_name       : mod_display_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes([
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': mod_version,
+        ])
+    }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+// Optional developer tooling. Both scripts only add tasks and runs; neither changes the jar.
+apply from: 'scripts/spark.gradle'
+apply from: 'scripts/minecraft-mcp.gradle'
+apply from: 'scripts/shaderpacks.gradle'
+
+// Client-only development mods: Sodium and Iris, so a shader pack can be loaded in any client
+// run without a flag. Shader compatibility is a requirement of this mod, not an occasional test.
+//
+// They are installed into the client run directories' mods folder, NOT added to the run classpath.
+// FML's dev-time classpath locator does not reliably treat a third-party jar as a mod candidate:
+// Sodium is picked up (its manifest declares FMLModType and a module name) but Iris is silently
+// skipped, with nothing logged even at DEBUG. The mods folder is always scanned, so it works for
+// both. This block is last because clientMcp is created by scripts/minecraft-mcp.gradle above.
+//
+// -PwithoutIris installs neither, which is how a rendering bug is bisected against vanilla.
+configurations.create('clientDevelopmentMods') {
+    canBeConsumed = false
+    transitive = false
+}
+
+// Hard dependencies declared in neoforge.mods.toml. They are not on the run classpath either:
+// FML's dev-time classpath locator only treats a jar as a mod candidate when its manifest says so,
+// and GeckoLib's does not. The mods folder is always scanned.
+configurations.create('requiredMods') {
+    canBeConsumed = false
+    transitive = false
+}
+
+dependencies {
+    requiredMods "maven.modrinth:geckolib:$version_geckolib"
+
+    if (!project.hasProperty('withoutIris'))
+    {
+        clientDevelopmentMods "maven.modrinth:sodium:$version_sodium"
+        clientDevelopmentMods "maven.modrinth:iris:$version_iris"
+        // Euphoria Patches needs Iris and the Complementary packs, so it follows the same flag.
+        clientDevelopmentMods "maven.modrinth:euphoria-patches:$version_euphoria_patches"
+    }
+    // Distant Horizons stays behind a flag: it builds an LOD database for whatever world it runs
+    // against, which is slow and outlives the run.
+    if (project.hasProperty('withDistantHorizons'))
+    {
+        clientDevelopmentMods "maven.modrinth:distanthorizons:$version_distant_horizons"
+    }
+    // SEUS PTGI HRR 2.1 Reforged is a NeoForge mod that builds its pack from the original SEUS
+    // pack in run/shaderpacks, so it rides along with Iris. Not a Maven artifact: the jar comes
+    // from a GitHub release, downloaded and hash-checked by scripts/shaderpacks.gradle.
+    if (!project.hasProperty('withoutIris'))
+    {
+        clientDevelopmentMods files(reforgedPatcherJar).builtBy('prepareReforgedPatcher')
+    }
+}
+
+// Installed jars carry a prefix so a pin change replaces them and hand-placed mods survive.
+// Each install task owns one prefix and touches nothing else, so two of them can share a folder.
+String developmentModPrefix = 'zz-dev-'
+String requiredModPrefix = 'zz-req-'
+
+def clientDevelopmentModFiles = configurations.clientDevelopmentMods.incoming.artifactView {}.files
+def requiredModFiles = configurations.requiredMods.incoming.artifactView {}.files
+
+List<File> clientModDirectories = [new File(file('run'), 'mods'), new File(secondClientRunDirectory, 'mods')]
+// Required mods belong in every run, servers and datagen included, because the mod declares them
+// as hard dependencies: FML refuses to load without them.
+List<File> allRunModDirectories = clientModDirectories + [
+        new File(serverRunDirectory, 'mods'),
+        new File(gameTestServerRunDirectory, 'mods'),
+        new File(dataRunDirectory, 'mods'),
+]
+
+// One body for both installs: copy a resolved set of jars into mods folders under the task's own
+// prefix, and remove what an earlier run of the same task left there.
+def registerModInstallTask = { String name, String taskDescription, String prefix, FileCollection jars, List<File> directories ->
+    tasks.register(name) {
+        group = 'development'
+        it.description = taskDescription
+        inputs.files(jars)
+        inputs.property('prefix', prefix)
+        // The mods folders are deliberately not declared as outputs: they are also where a developer
+        // drops mods by hand, and Gradle would treat those as stale output and remove them.
+        outputs.upToDateWhen {
+            // Compare the installed set to the wanted set exactly, so dropping a mod (-PwithoutIris)
+            // still runs the task and removes what it installed last time.
+            Set<String> wanted = jars.collect { prefix + it.name } as Set
+            directories.every { File directory ->
+                Set<String> installed = (directory.listFiles()?.findAll {
+                    it.name.startsWith(prefix)
+                }?.collect { it.name } ?: []) as Set
+                installed == wanted && jars.every { File jar ->
+                    File file = new File(directory, prefix + jar.name)
+                    file.isFile() && file.length() == jar.length()
+                }
+            }
+        }
+        doLast {
+            directories.each { File directory ->
+                directory.mkdirs()
+                directory.listFiles()?.findAll { it.name.startsWith(prefix) }?.each { it.delete() }
+                jars.each { File jar ->
+                    java.nio.file.Files.copy(jar.toPath(),
+                            new File(directory, prefix + jar.name).toPath(),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                }
+            }
+        }
+    }
+}
+
+def installClientDevelopmentMods = registerModInstallTask('installClientDevelopmentMods',
+        'Install Sodium, Iris and the other client-only development mods into the client run directories.',
+        developmentModPrefix, clientDevelopmentModFiles, clientModDirectories)
+
+def installRequiredMods = registerModInstallTask('installRequiredMods',
+        'Install the mods this mod requires at runtime, currently GeckoLib, into every run directory.',
+        requiredModPrefix, requiredModFiles, allRunModDirectories)
+
+List<String> clientRunTaskNames = ['runClient', 'runClient2', 'runClientDebug', 'runClientProfile', 'runClientMcp']
+List<String> allRunTaskNames = clientRunTaskNames + ['runServer', 'runGameTestServer', 'runData']
+
+tasks.matching { it.name in clientRunTaskNames }.configureEach { dependsOn installClientDevelopmentMods }
+tasks.matching { it.name in allRunTaskNames }.configureEach { dependsOn installRequiredMods }

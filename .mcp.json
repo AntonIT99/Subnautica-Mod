@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "spark_1_21_1": {
+      "args": ["tools/spark/bridge.mjs"],
+      "type": "stdio",
+      "command": "node"
+    },
+    "minecraft_1_21_1": {
+      "args": ["tools/minecraft-mcp/bridge.mjs"],
+      "type": "stdio",
+      "command": "node"
+    }
+  }
+}
