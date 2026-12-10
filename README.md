@@ -308,6 +308,31 @@ The first writes the GameTest template the server smoke check runs in — Minecr
 only as gzipped NBT. The second writes the item textures from pixel maps you can edit in the
 script. Both outputs are committed; re-run a script only when its source changes.
 
+#### What the minecraft bridge can and cannot do, as pinned
+
+Driving the client from an agent works for menus and observation, and not for anything that
+changes the world. Measured on `mcpmod` 0.4.40 with 1.21.1, not guessed:
+
+- **Works:** `enter_control_mode`, GUI navigation (`get_screen_buttons`, `click_button_index`),
+  `get_player_info`, `get_world_info`, and screenshots. Enough to create a world, load one, and
+  watch it. Input reaches the game without its window being focused.
+- **Does not work:** `execute_command` fails with `no command method found` on `LocalPlayer`, in
+  0.4.40 as in 0.4.21 — its reflection predates 1.21.1, where a client sends a command through its
+  connection rather than a method on the player. Typing does not work either: `paste_text` and
+  `ctrl+v` leave the chat line empty, and movement keys change nothing, so `hotkey` appears to
+  reach key *mappings* (pressing `t` does open chat) but not character input or held keys.
+- **So an agent can drive menus and read state, but cannot set up a dive**: no commands, no typing,
+  no movement. Someone has to be at the keyboard for that.
+
+`mcp.remote_control` is set for this run, because the run exists to be driven; from 0.4.40 the mod
+otherwise refuses control until a human clicks *MCP Take Over* in game. No other run sets it.
+
+Single-player pauses itself when its window loses focus, which freezes the world an agent is
+driving. `run/options.txt` in the development profile has `pauseOnLostFocus:false` for that reason.
+
+The pin went from 0.4.21 to 0.4.40 to get here: 0.4.21 crashed natively in `glfw.dll` on the render
+thread on about half its startups, leaving a `hs_err_pid*.log` in `run/`. 0.4.40 has not crashed.
+
 Flan's `tools/mineflayer` was **not** carried over: its bot bridge speaks Flan's own packet
 protocol and cannot work until this mod has a network protocol of its own.
 

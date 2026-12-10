@@ -3,6 +3,6 @@
   "loader": "neoforge",
   "port": 9875,
   "secondPort": 9873,
-  "modVersion": "0.4.21",
-  "sha256": "9baaa2fadd1924fef2878093143479ff1d87adfd6198784b089dd6a8b0bba081"
+  "modVersion": "0.4.40",
+  "sha256": "919563f5091f24941b54a0bcb0a0cf8acd71b9eb27df8558cfa25de8e5283594"
 }

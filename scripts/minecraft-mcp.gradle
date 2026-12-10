@@ -5,7 +5,11 @@ import java.security.MessageDigest
 // Neither the downloaded jar nor the Node dependencies ship in any artifact.
 // Simplified from the Flan's Mod Ultimate script: this project has no mapped-UI companion
 // source set, so only the pinned upstream mod is added, to its own `clientMcp` run.
-def mcpTarget = new JsonSlurper().parse(file('tools/minecraft-mcp/target.json'))
+// Read through a provider rather than file(): that registers the pin as a build input, so changing
+// it invalidates the configuration cache. Reading it directly does not, and a stale cache then
+// launches the previous mod version while the new jar sits unused in the repository.
+def mcpTarget = new JsonSlurper().parseText(
+        providers.fileContents(layout.projectDirectory.file('tools/minecraft-mcp/target.json')).asText.get())
 String mcpName = "minecraft-mcp-${mcpTarget.version}-${mcpTarget.loader}-v${mcpTarget.modVersion}.jar"
 String mcpUrl = "https://github.com/langyo/minecraft-mod-mcp/releases/download/v${mcpTarget.modVersion}/${mcpName}"
 String mcpHash = mcpTarget.sha256
@@ -59,6 +63,10 @@ neoForge.runs.named('clientMcp') { run ->
             '--fml.mods', "dev.subnautica:mcpmod:${mcpVersion}".toString())
     run.systemProperty 'mcp.port', mcpTarget.port.toString()
     run.systemProperty 'mcp.background_input', 'true'
+    // This run exists to be driven by an agent, so it consents up front. From 0.4.40 the mod
+    // refuses remote control until someone either passes this or clicks "MCP Take Over" in game.
+    // It is set only here: no other run can be driven from outside.
+    run.systemProperty 'mcp.remote_control', 'true'
     run.systemProperty 'mcp.mod.version', mcpTarget.modVersion.toString()
     run.systemProperty 'mcp.mod.loader', mcpTarget.loader.toString()
     if (useTestProfile)
