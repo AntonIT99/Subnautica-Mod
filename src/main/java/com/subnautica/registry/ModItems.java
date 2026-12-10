@@ -39,6 +39,13 @@ public final class ModItems
     public static final DeferredItem<Item> DIAMOND = REGISTER.registerSimpleItem("diamond");
     public static final DeferredItem<Item> LITHIUM = REGISTER.registerSimpleItem("lithium");
 
+    /**
+     * What the fabricator makes from them. Two for now: the first thing a diver builds out of
+     * copper, and the first refined metal. P5 turns these into equipment.
+     */
+    public static final DeferredItem<Item> COPPER_WIRE = REGISTER.registerSimpleItem("copper_wire");
+    public static final DeferredItem<Item> TITANIUM_INGOT = REGISTER.registerSimpleItem("titanium_ingot");
+
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);
     public static final DeferredItem<BlockItem> SANDSTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SANDSTONE_OUTCROP);

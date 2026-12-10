@@ -73,6 +73,46 @@ CHUNK = [
     "................",
 ]
 
+# A bar with a bevelled top, for anything refined out of raw material.
+INGOT = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "....oooooooo....",
+    "...oHHHHHHHso...",
+    "..oHHBBBBBBsso..",
+    "..oHBBBBBBBsso..",
+    "..oBBBBBBBBsso..",
+    "..osBBBBBBBsso..",
+    "..ossssssssso...",
+    "...ooooooooo....",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+# A coil, which is what wire looks like before it is part of something.
+WIRE = [
+    "................",
+    "................",
+    "...oooooooo.....",
+    "..oHHHHHHHso....",
+    "..oBooooooBo....",
+    "..oBoHHHHoBo....",
+    "..oBoBooBoBo....",
+    "..oBoBooBoBo....",
+    "..oBoHHHHoBo....",
+    "..oBoooooo.o....",
+    "..osBBBBBBso....",
+    "...osssssso.....",
+    "....oooooo......",
+    "................",
+    "................",
+    "................",
+]
+
 # highlight, body, shade, outline
 MATERIALS = {
     "titanium": ((0xE8, 0xEE, 0xF2), (0xB4, 0xC0, 0xC8), (0x7D, 0x8A, 0x93), (0x3A, 0x43, 0x49)),
@@ -168,6 +208,13 @@ def main() -> None:
         written += 1
     for name, colours in MATERIALS.items():
         (items / f"{name}.png").write_bytes(png(recoloured_chunk(colours)))
+        written += 1
+    # Crafted items borrow the colours of what they are made of, so a diver reads the chain.
+    for name, shape, source in (("titanium_ingot", INGOT, "titanium"), ("copper_wire", WIRE, "copper_ore")):
+        highlight, body, shade, outline = MATERIALS[source]
+        palette = {".": TRANSPARENT, "o": outline + (0xFF,), "H": highlight + (0xFF,),
+                   "B": body + (0xFF,), "s": shade + (0xFF,)}
+        (items / f"{name}.png").write_bytes(png([[palette[key] for key in row] for row in shape]))
         written += 1
     for seed, (name, colours) in enumerate(ROCKS.items()):
         (blocks / f"{name}.png").write_bytes(png(rock(colours, seed)))

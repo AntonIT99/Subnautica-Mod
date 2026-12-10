@@ -8,6 +8,7 @@
   "death.attack.subnautica.suffocation.player": "%1$s ran out of air while fighting %2$s",
   "hud.subnautica.oxygen_seconds": "%1$ss",
   "item.subnautica.copper_ore": "Copper Ore",
+  "item.subnautica.copper_wire": "Copper Wire",
   "item.subnautica.diamond": "Diamond",
   "item.subnautica.gold": "Gold",
   "item.subnautica.lead": "Lead",
@@ -16,5 +17,6 @@
   "item.subnautica.oxygen_tank.charge": "%1$s / %2$s seconds of air",
   "item.subnautica.silver_ore": "Silver Ore",
   "item.subnautica.titanium": "Titanium",
+  "item.subnautica.titanium_ingot": "Titanium Ingot",
   "itemGroup.subnautica.main": "Subnautica"
 }

@@ -1,0 +1,14 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:copper_ore"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "subnautica:copper_wire"
+  }
+}

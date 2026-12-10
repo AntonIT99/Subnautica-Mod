@@ -1,0 +1,15 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
+      },
+      "count": 10
+    }
+  ],
+  "result": {
+    "id": "subnautica:titanium_ingot"
+  },
+  "time": 80
+}

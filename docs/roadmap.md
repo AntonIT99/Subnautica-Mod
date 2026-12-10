@@ -57,7 +57,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P1 | Survival core: oxygen, depth, drowning | in progress | P0 | M |
 | P2 | Rendering foundation: water, fog, light | in progress | P0 | L |
 | P3 | Resource layer: outcrops and ores | in progress | P0 | M |
-| P4 | Fabricator and crafting progression | not started | P3 | M |
+| P4 | Fabricator and crafting progression | in progress | P3 | M |
 | P5 | Equipment tiers and tools | not started | P1, P4 | M |
 | P6 | PDA, scanner and databank | not started | P5 | L |
 | P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
@@ -463,7 +463,7 @@ is also almost pure data, so it is cheap.
 
 ## P4 — Fabricator and crafting progression
 
-**Status:** not started · **Blocked by:** P3 · **Size:** M
+**Status:** in progress · **Blocked by:** P3 · **Size:** M
 
 **Goal.** The Fabricator, and the recipe gating that turns materials into progression.
 
@@ -482,10 +482,19 @@ in the inventory.
 **Note.** GPLv3 is the only copyleft licence among the donors. Irrelevant privately; a blocker if
 this is ever published. Record where the code came from.
 
+**Decisions**
+
+| Decision | Outcome |
+| --- | --- |
+| Use `FabricatedMod` as the template? | **No.** It is GPLv3, the only copyleft donor, and code derived from it would be a problem if this is ever published. Minecraft's own furnace and crafting table are the better models for a block, a block entity and a menu, and cost nothing. The risk is avoided rather than documented. |
+| How are amounts expressed? | A `MaterialCost` of ingredient plus count. A crafting grid says "ten" by filling ten cells; a fabricator reads "ten titanium" off a list, so the count has to live in the recipe. |
+
 **Done when**
 
-- [ ] Fabricator places, opens, crafts, syncs to the client and saves its inventory.
-- [ ] The recipe tree is data-driven, not hardcoded.
+- [ ] Fabricator places, opens, crafts, syncs to the client and saves its inventory. **Not started**:
+      the recipe half is built and tested, the machine is not.
+- [x] The recipe tree is data-driven, not hardcoded. `data/subnautica/recipe` holds it, a game test
+      reads it back out of a running server's recipe manager, and nothing in code names a recipe.
 - [ ] With progression gates disabled, enabled equipment and vehicles can be obtained without
       campaign unlocks.
 - [ ] JEI shows the recipes when JEI is present, and the mod loads when it is not.
