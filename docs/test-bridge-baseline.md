@@ -123,9 +123,32 @@ Survival mode, submerged, sinking slowly, starting from full lungs.
 | 20 s | 446.9 | 22.35 | 29.3 | 21.5 /s |
 
 The drain rate is not flat: it rises from 20.0 to 21.5 ticks per second as the player sinks from
-19 to 29 blocks. That is ambient pressure doing its job, and it is the cheapest check that
-`Feature.AMBIENT_PRESSURE` is still wired to consumption — a flat 20.0 /s at increasing depth means
-it is not.
+19 to 29 blocks. That is the **custom oxygen** depth penalty, not ambient pressure. `safe_depth` is
+20 and `depth_penalty_interval` is 4, so every 4 blocks below the safe depth costs one more unit of
+air per second, and this sample crosses two of those bands. A flat 20.0 /s at increasing depth
+would mean the penalty is gone, which is a regression in `Feature.CUSTOM_OXYGEN` — that feature
+owns depth-dependent drain, as P1 decided.
+
+`Feature.AMBIENT_PRESSURE` is a separate rule and never touches consumption: it only deals damage
+below `pressure_safe_depth`. Reading the drain curve as evidence about pressure would pass
+unchanged with the pressure rule switched off entirely, which is the opposite of a check.
+
+**This run does not cover ambient pressure at all**, and no reproducible check does yet. The fog
+series ran in creative, where `tickPressure` returns immediately on `invulnerable`, and the oxygen
+series stayed between 19 and 29 blocks, above any threshold worth testing. A crush death has been
+seen once, during the dive recorded in `a956627`, but only because `pressure_safe_depth` had been
+set to 40 by hand. The checked-in default is 200, and `scripts/dive-check.py` reaches 118 blocks,
+so a fresh checkout triggers no pressure damage and proves nothing either way. Covering it needs a
+run that is deeper than the threshold, in survival, with the threshold recorded.
+
+### What these numbers depend on
+
+The measurements above were taken with three server settings that are **not** in the repository:
+`custom_oxygen` and `ambient_pressure` on, and `pressure_safe_depth` lowered from its default of
+200 to 40. They live in `run/bridge/config/subnautica-server.toml`, and `run/` is ignored by git.
+Everything else — `breath_ticks` 900, `safe_depth` 20, `depth_penalty_interval` 4,
+`tank_transfer_chunk` 20 — is the checked-in default, which is why the drain curve and the tank
+handover reproduce from a clean checkout and the pressure numbers do not.
 
 **With a 600-charge tank worn**, same dive: `breath` fell 824 → 69.8 over 35 seconds while
 `tankCharge` stayed at **600 the whole time**. The tank is seen by the loop (`tankCapacity: 600`)

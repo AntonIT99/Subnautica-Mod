@@ -259,8 +259,11 @@ its own death message.
 asserts what the game reported, not what it was asked to do. Measured on a normal world with custom
 oxygen and ambient pressure on: breath reaches the client and drains while submerged; vanilla air
 stays full, so vanilla drowning never fires beside ours; a worn tank is seen by the loop and hands
-over exactly one `tank_transfer_chunk` (20 ticks) when the lungs empty; both death messages appear
-as written, "ran out of air" and "was crushed by the pressure"; and a respawn restores a full lung.
+over exactly one `tank_transfer_chunk` (20 ticks) when the lungs empty; the "ran out of air" death
+message appears as written; and a respawn restores a full lung. The "was crushed by the pressure"
+message was seen too, but only with `pressure_safe_depth` lowered to 40 by hand — at the checked-in
+default of 200 nothing in the scripted dive goes deep enough, so ambient pressure has no
+reproducible check yet. See `test-bridge-baseline.md`.
 The HUD draws breath and tank as two bars with the seconds beside them, and Minecraft's bubble row
 is gone while our rules are in force.
 
