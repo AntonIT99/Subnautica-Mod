@@ -40,6 +40,12 @@ final class SubnauticaBridgeHooks
     {
         TestBridge.registerStateSource("subnautica", state ->
         {
+            // The numbers every measurement hangs on, published whether or not a player exists. A
+            // check that does not know them cannot tell "the rule is broken" from "the rule was
+            // configured away": the one crush death this project has on record came from a
+            // pressure threshold set by hand in a config that git ignores.
+            writeTuning(state);
+
             LocalPlayer player = Minecraft.getInstance().player;
             state.put("inWorld", player != null);
             if (player == null)
@@ -48,6 +54,19 @@ final class SubnauticaBridgeHooks
             }
             writeOxygen(state, player);
             writeWater(state, player);
+        });
+    }
+
+    private static void writeTuning(StateBuilder state)
+    {
+        SurvivalTuning tuning = SubnauticaConfig.survivalTuning();
+        state.object("tuning", values ->
+        {
+            values.put("breathTicks", tuning.breathTicks());
+            values.put("safeDepth", tuning.safeDepth());
+            values.put("depthPenaltyInterval", tuning.depthPenaltyInterval());
+            values.put("tankTransferChunk", tuning.tankTransferChunk());
+            values.put("pressureSafeDepth", tuning.pressureSafeDepth());
         });
     }
 

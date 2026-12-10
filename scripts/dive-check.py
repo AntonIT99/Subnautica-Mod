@@ -27,6 +27,8 @@ POOL = "fill -4 -59 -4 3 67 3 water"
 SURFACE_Y = 66
 DEEP_Y = -55
 SHALLOW_Y = 40
+# Sea level is 63 in a normal world, so the deep sample sits this far down.
+DEEP_DEPTH = 63 - DEEP_Y
 
 checks: list[tuple[bool, str, str]] = []
 
@@ -54,6 +56,11 @@ def shot(name: str) -> str:
     return call("POST", f"screenshot?name={urllib.parse.quote(name)}")["file"]
 
 
+def note(what: str, measured: object = "") -> None:
+    """Something worth recording that is not a pass or a fail."""
+    print(f"  [note] {what}{f'  ({measured})' if measured != '' else ''}")
+
+
 def check(ok: bool, what: str, measured: object = "") -> None:
     checks.append((bool(ok), what, str(measured)))
     print(f"  [{'ok ' if ok else 'FAIL'}] {what}{f'  ({measured})' if measured != '' else ''}")
@@ -62,6 +69,33 @@ def check(ok: bool, what: str, measured: object = "") -> None:
 def subnautica(snapshot: dict) -> tuple[dict, dict, dict]:
     source = (snapshot.get("sources") or {}).get("subnautica") or {}
     return source.get("oxygen") or {}, source.get("water") or {}, snapshot.get("player") or {}
+
+
+def tuning(snapshot: dict) -> dict:
+    return ((snapshot.get("sources") or {}).get("subnautica") or {}).get("tuning") or {}
+
+
+def check_preconditions() -> None:
+    """Fail loudly when the world is tuned differently from what the checks below assume.
+
+    Without this the run still goes green while measuring something else: the drain curve below
+    is read against safe_depth and depth_penalty_interval, and the handover against
+    tank_transfer_chunk. A world with other values produces other numbers, and a check that
+    cannot tell that apart from a regression is not a check.
+    """
+    values = tuning(state())
+    check(values.get("safeDepth") == 20 and values.get("depthPenaltyInterval") == 4,
+          "depth penalty is at the checked-in defaults",
+          f"safe_depth {values.get('safeDepth')}, interval {values.get('depthPenaltyInterval')}")
+    check(values.get("tankTransferChunk") == 20, "tank hands over in the expected chunk",
+          values.get("tankTransferChunk"))
+
+    # Pressure is reported rather than asserted: at the checked-in default of 200 this dive never
+    # goes deep enough to trigger it, so the run says so instead of implying coverage it has not.
+    threshold = values.get("pressureSafeDepth")
+    note("pressure threshold", f"{threshold} - "
+         + ("reachable in this dive" if threshold is not None and threshold < DEEP_DEPTH
+            else f"deeper than this dive reaches ({DEEP_DEPTH} blocks), so pressure stays unchecked"))
 
 
 def wait_for_player(attempts: int = 40) -> bool:
@@ -95,6 +129,7 @@ def main() -> int:
     command("gamemode survival")
     command(POOL)
     wait(20)
+    check_preconditions()
 
     # Sea level is the one number a client cannot work out for itself, and every depth hangs off it.
     oxygen, water, _ = dive_to(SURFACE_Y)
