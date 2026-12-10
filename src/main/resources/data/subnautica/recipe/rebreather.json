@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:diving_mask"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:copper_wire"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "subnautica:rebreather"
+  },
+  "time": 100
+}

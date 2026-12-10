@@ -72,6 +72,31 @@ FABRICATOR = [
 ]
 BLOCK_MAPS = {"fabricator": FABRICATOR}
 
+# A lens with a strap. One shape for the whole mask line; the tier is the colour of the glass.
+MASK = [
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..oHHHHHHHHHHo..",
+    ".oHBooooooooBso.",
+    "oHBoCCCCCCCCoBso",
+    "oHBoCCCCCCCCoBso",
+    "oHBoCCCCCCCCoBso",
+    "oHBoCCCCCCCCoBso",
+    ".oBoooooooooBso.",
+    "..oBBBBBBBBBso..",
+    "...osssssssso...",
+    "....oo....oo....",
+    "................",
+    "................",
+    "................",
+]
+
+# The band around a tank says which tank it is.
+TANK_BANDS = {"oxygen_tank": (0x4F, 0xC3, 0xF7), "high_capacity_o2_tank": (0xE8, 0xBB, 0x2E)}
+# The glass of a mask says how deep it takes you.
+MASK_GLASS = {"diving_mask": (0x8E, 0xE8, 0xE0), "rebreather": (0xB4, 0xA8, 0xF0)}
+
 # One silhouette for every gathered material, recoloured per material. A set of resources should
 # read as a set: same lump, different mineral, so a diver tells them apart by colour at a glance in
 # a dark inventory rather than by shape.
@@ -277,6 +302,17 @@ def main() -> None:
         palette = {".": TRANSPARENT, "o": outline + (0xFF,), "H": highlight + (0xFF,),
                    "B": body + (0xFF,), "s": shade + (0xFF,)}
         (items / f"{name}.png").write_bytes(png([[palette[key] for key in row] for row in shape]))
+        written += 1
+    # Tanks and masks share a shape and differ by one colour, so they are painted, not re-drawn.
+    for name, band in TANK_BANDS.items():
+        painted = dict(PALETTE)
+        painted["C"] = band + (0xFF,)
+        (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in OXYGEN_TANK]))
+        written += 1
+    for name, glass in MASK_GLASS.items():
+        painted = dict(PALETTE)
+        painted["C"] = glass + (0xFF,)
+        (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in MASK]))
         written += 1
     for name, rows in BLOCK_MAPS.items():
         (blocks / f"{name}.png").write_bytes(png(rows))

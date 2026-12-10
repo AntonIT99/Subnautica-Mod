@@ -3,6 +3,7 @@ package com.subnautica.survival;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.item.DivingGear;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.world.Depths;
 import net.neoforged.bus.api.IEventBus;
@@ -74,7 +75,8 @@ public final class SurvivalTicker
         int capacity = tuning.capacity(Respiration.level(player));
         Optional<AirSource> source = AirSources.active(player);
 
-        OxygenRules.Outcome outcome = OxygenRules.tick(new OxygenRules.Situation(canBreathe(player), depth, state.breath(capacity), capacity, source.map(AirSource::charge).orElse(0), 0), tuning);
+        OxygenRules.Outcome outcome = OxygenRules
+            .tick(new OxygenRules.Situation(canBreathe(player), depth, state.breath(capacity), capacity, source.map(AirSource::charge).orElse(0), DivingGear.bonusFor(player)), tuning);
 
         if (source.isPresent())
         {

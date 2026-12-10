@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:copper_wire"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:oxygen_tank"
+  },
+  "time": 40
+}

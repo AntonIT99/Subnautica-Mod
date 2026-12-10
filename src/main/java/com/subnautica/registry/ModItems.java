@@ -1,6 +1,7 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.OxygenTankItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -45,6 +46,20 @@ public final class ModItems
      */
     public static final DeferredItem<Item> COPPER_WIRE = REGISTER.registerSimpleItem("copper_wire");
     public static final DeferredItem<Item> TITANIUM_INGOT = REGISTER.registerSimpleItem("titanium_ingot");
+
+    /**
+     * The second tank tier, and the proof that the survival loop knows nothing about item ids:
+     * this is the same class with a different number, and no code outside this line changed to
+     * make a diver able to breathe from it. 1800 ticks, 90 seconds, is the donor's value.
+     */
+    public static final DeferredItem<OxygenTankItem> HIGH_CAPACITY_O2_TANK = REGISTER.registerItem("high_capacity_o2_tank", properties -> new OxygenTankItem(properties, 1800));
+
+    /**
+     * Gear that moves the safe depth down. The base safe depth is 20 blocks, so a mask reaches 40
+     * and a rebreather 60, which is the ladder the BetterDiving donor settled on.
+     */
+    public static final DeferredItem<DivingMaskItem> DIVING_MASK = REGISTER.registerItem("diving_mask", properties -> new DivingMaskItem(properties, 20));
+    public static final DeferredItem<DivingMaskItem> REBREATHER = REGISTER.registerItem("rebreather", properties -> new DivingMaskItem(properties, 40));
 
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);

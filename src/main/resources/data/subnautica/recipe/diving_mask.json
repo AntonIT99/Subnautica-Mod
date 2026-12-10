@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:diamond"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:diving_mask"
+  },
+  "time": 60
+}

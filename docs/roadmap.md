@@ -58,7 +58,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P2 | Rendering foundation: water, fog, light | in progress | P0 | L |
 | P3 | Resource layer: outcrops and ores | in progress | P0 | M |
 | P4 | Fabricator and crafting progression | in progress | P3 | M |
-| P5 | Equipment tiers and tools | not started | P1, P4 | M |
+| P5 | Equipment tiers and tools | in progress | P1, P4 | M |
 | P6 | PDA, scanner and databank | not started | P5 | L |
 | P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
 | P8 | Creatures | not started | P7 | XL |
@@ -528,7 +528,7 @@ this is ever published. Record where the code came from.
 
 ## P5 — Equipment tiers and tools
 
-**Status:** not started · **Blocked by:** P1, P4 · **Size:** M
+**Status:** in progress · **Blocked by:** P1, P4 · **Size:** M
 
 **Goal.** The gear ladder: tanks, fins, suits, and the tools that make the ocean navigable.
 
@@ -545,14 +545,34 @@ this is ever published. Record where the code came from.
 - `seamoths-1.5.5-forge-1.20.1.jar` — 62 recipes for 20 textures: the most worked-out upgrade and
   dye tree in the inventory. Read as a recipe-design reference.
 
+**What it ended up as so far**
+
+- A second tank tier, `high_capacity_o2_tank`, which is the same class with a different number and
+  no change anywhere else. A game test puts both tanks on a wearer in turn and reads the capacity
+  the loop sees, which is what makes "not by special-casing item ids" a fact rather than a claim.
+- `DivingGear`, an interface for worn equipment that moves the safe depth down, and two tiers of it:
+  the mask reaches 40 blocks and the rebreather 60, against a base of 20. This closes a hook P1 left
+  open — the survival loop passed a hard-coded zero where gear belonged, and now asks what the diver
+  is wearing.
+- Four fabricator recipes, so the ladder is climbed rather than given: tank from titanium and wire,
+  high capacity from a tank and silver, mask from titanium and a diamond, rebreather from a mask
+  and wire.
+- The tests use an armour stand rather than a mock player, and the reason is in the file:
+  `makeMockServerPlayerInLevel` joins a player over a fake connection, and joining runs the initial
+  attachment sync, which refuses to send our oxygen attachment to a channel no client is on. Both
+  things under test are written against `LivingEntity` so they need no player at all.
+
 **Done when**
 
-- [ ] Tanks extend the P1 oxygen attachment through its API, not by special-casing item ids.
+- [x] Tanks extend the P1 oxygen attachment through its API, not by special-casing item ids. Proven
+      by adding a tier and changing nothing else.
 - [ ] If the proposed automatic handoff is adopted, verify that a depleted tank hands off to the
       designated charged spare with automatic selection enabled. Test both air systems, manual
       selection and preservation of each tank's charge.
-- [ ] Battery and power cell charge state persists and is shown.
-- [ ] Seaglide movement is server-authoritative.
+- [ ] Battery and power cell charge state persists and is shown. **Not started.** The pattern
+      exists already — the tank keeps its charge in an item component and draws it as a bar — so
+      this is the same shape again, waiting for a tool that spends power.
+- [ ] Seaglide movement is server-authoritative. **Not started.**
 
 ---
 

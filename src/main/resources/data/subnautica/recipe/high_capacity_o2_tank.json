@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:oxygen_tank"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:silver_ore"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "subnautica:high_capacity_o2_tank"
+  },
+  "time": 100
+}
