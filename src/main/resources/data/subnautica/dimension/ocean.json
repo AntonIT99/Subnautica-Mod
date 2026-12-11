@@ -1,0 +1,60 @@
+{
+  "type": "subnautica:ocean",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "subnautica:ocean",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "subnautica:safe_shallows",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [-1.0, -0.8828125],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "subnautica:kelp_forest",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [-0.8828125, -0.609375],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "subnautica:grand_reef",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [-0.609375, -0.0234375],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "subnautica:lava_zone",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [-0.0234375, 1.0],
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

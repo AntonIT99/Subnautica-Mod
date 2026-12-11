@@ -58,6 +58,10 @@ python scripts/dive-check.py
 python scripts/databank-check.py
 ```
 
+```powershell
+python scripts/ocean-check.py
+```
+
 **The bridge cannot send input.** No keypress, no click, no held right-click. That is why the mod
 registers *actions* — `open_databank`, `close_screen`, `learn_entry` — in
 `com.subnautica.client.SubnauticaBridgeHooks`, which is the only class that mentions the bridge and

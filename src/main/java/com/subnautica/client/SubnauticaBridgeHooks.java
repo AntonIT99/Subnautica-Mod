@@ -69,6 +69,7 @@ final class SubnauticaBridgeHooks
             writeWater(state, player);
             writeDatabank(state, player);
             writeVoice(state, player);
+            writeWhere(state, player);
         });
 
         registerActions();
@@ -170,6 +171,14 @@ final class SubnauticaBridgeHooks
         state.put("voiceTicks", VoiceWatcher.ticks());
         state.put("voiceWatchedTicks", VoiceWatcher.watchedTicks());
         state.put("voiceLastMoment", VoiceWatcher.lastMoment());
+    }
+
+    /** Where the player is, which for a mod with its own dimension is half of every question. */
+    private static void writeWhere(StateBuilder state, LocalPlayer player)
+    {
+        state.put("dimension", player.level().dimension().location().toString());
+        state.put("biome", player.level().getBiome(player.blockPosition()).unwrapKey().map(key -> key.location().toString()).orElse("unknown"));
+        state.put("y", player.getY());
     }
 
     private static String screenName()

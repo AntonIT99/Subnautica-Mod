@@ -60,7 +60,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P4 | Fabricator and crafting progression | in progress | P3 | M |
 | P5 | Equipment tiers and tools | done | P1, P4 | M |
 | P6 | PDA, scanner and databank | done | P5 | L |
-| P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
+| P7 | Ocean worldgen and biomes | in progress | P1, P2, P3 | XL |
 | P8 | Creatures | not started | P7 | XL |
 | P9 | Vehicles | not started | P4, P5, P7 | L |
 | P10 | Base building and power | not started | P3, P4 | L |
@@ -712,7 +712,7 @@ from "ran and saw the change". Both the fix and that pair of counters are kept.
 
 ## P7 — Ocean worldgen and biomes
 
-**Status:** not started · **Blocked by:** P1, P2, P3 · **Size:** XL
+**Status:** in progress · **Blocked by:** P1, P2, P3 · **Size:** XL
 
 **Goal.** The first campaign's dedicated ocean dimension, with biomes by depth from Safe Shallows
 down to the Lava Zone.
@@ -732,6 +732,38 @@ Built before P2 it would be rebuilt after it.
 4. `beyond_the_ocean` — on our platform: 177 configured and 177 placed features, 15 biomes,
    29 template pools. Its creatures do not fit, its worldgen data does.
 
+**What it ended up as so far**
+
+- `subnautica:ocean`, its own dimension with its own generator: floor at **y −1024**, ceiling at
+  256, **sea level 0**. Sea level zero is the useful part — depth becomes simply −y, and P1 already
+  reads the number from the chunk generator rather than from `Level#getSeaLevel`, which answers 63
+  everywhere. Verified in a running client: the ocean reports 0 and the Overworld still reports 63,
+  in the same session.
+- The floor is a shallow global gradient that a large-scale noise moves up and down by hundreds of
+  blocks, so depth is somewhere you travel to rather than a number on a screen.
+- Four biomes on a vertical ladder — safe shallows, kelp forest, grand reef, lava zone — selected
+  by the generator's `depth` function and nothing else. Every other climate parameter is zero, which
+  is what makes "reached by descending, not by walking" true by construction rather than by
+  tuning. Their water and fog colours walk the same line P2's `WaterProfile` draws.
+- The outcrops from P3 are placed per biome: limestone shallow, sandstone through the middle, shale
+  deep.
+- **A dimension cannot be checked in a game test.** `minecraft:dimension` is read from the datapack
+  when a world is created, and the game test server builds its world from a fixed set, so neither
+  its level nor its level stem registry ever contains ours — measured against a freshly deleted
+  test world, not assumed. `scripts/ocean-check.py` does it in a running client instead: 21 of 21,
+  travelling to four depths and reading back dimension, biome, sea level and depth at each.
+
+**Still to do in this phase**
+
+- **Terrain shaping is not tuned.** The ladder is right and the floor is not: at the spawn column
+  the seafloor sits far below the shallow band, so y −10 is open water rather than a reef. The
+  biome a player is in is correct; what they would see there is not yet what the band is named
+  after.
+- Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
+  box below; P11's structures are where that belongs.
+- Flora, the Y −2032 benchmark, the Distant Horizons comparison and the spark profile are all
+  untouched.
+
 **Done when**
 
 - [ ] Players choose when to enter the ocean dimension. It has its own generator and height and
@@ -744,7 +776,10 @@ Built before P2 it would be rebuilt after it.
       clean shutdown. Measure the dimension's world data and Distant Horizons cache separately,
       using the same LOD settings and coverage in both runs. Choose the deepest range that fits
       the project's measured storage and generation budgets before finalizing biome depth bands.
-- [ ] Biomes are reached by descending, not by walking.
+- [x] Biomes are reached by descending, not by walking. Depth is the only climate parameter the
+      generator varies, so the ladder is vertical by construction; a running client confirms the
+      four bands at y −10, −120, −350 and −800, and the check travels thousands of blocks sideways
+      without the biome changing.
 - [ ] Flora generates per biome with the P2 emissive handling.
 - [ ] Verified with `-PwithDistantHorizons` that LOD terrain matches close terrain after switching
       between the Overworld and the ocean dimension.
