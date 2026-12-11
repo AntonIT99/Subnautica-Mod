@@ -1,8 +1,10 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.item.BatteryItem;
 import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.OxygenTankItem;
+import com.subnautica.item.SeaglideItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -60,6 +62,16 @@ public final class ModItems
      */
     public static final DeferredItem<DivingMaskItem> DIVING_MASK = REGISTER.registerItem("diving_mask", properties -> new DivingMaskItem(properties, 20));
     public static final DeferredItem<DivingMaskItem> REBREATHER = REGISTER.registerItem("rebreather", properties -> new DivingMaskItem(properties, 40));
+
+    /**
+     * Charge in a box, and twice as much of it. The numbers are ticks of a tool running flat out,
+     * so a battery is five seconds of glide and a power cell fifteen.
+     */
+    public static final DeferredItem<BatteryItem> BATTERY = REGISTER.registerItem("battery", properties -> new BatteryItem(properties, 100));
+    public static final DeferredItem<BatteryItem> POWER_CELL = REGISTER.registerItem("power_cell", properties -> new BatteryItem(properties, 300));
+
+    /** The first thing in this mod that spends power: about twenty seconds of travel when full. */
+    public static final DeferredItem<SeaglideItem> SEAGLIDE = REGISTER.registerItem("seaglide", properties -> new SeaglideItem(properties, 400));
 
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);

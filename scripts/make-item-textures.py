@@ -92,6 +92,73 @@ MASK = [
     "................",
 ]
 
+# A cell standing on end, with a terminal on top.
+BATTERY = [
+    "................",
+    "................",
+    ".....oooo.......",
+    ".....oCCo.......",
+    "...oooooooo.....",
+    "...oHHBBBso.....",
+    "...oHHBBBso.....",
+    "...oHHBBBso.....",
+    "...oHHBBBso.....",
+    "...oHHBBBso.....",
+    "...oHHBBBso.....",
+    "...oHHBBBso.....",
+    "...osssssso.....",
+    "...oooooooo.....",
+    "................",
+    "................",
+]
+
+# The same idea, wider and with two terminals: more of it, in one block.
+POWER_CELL = [
+    "................",
+    "...oooo..oooo...",
+    "...oCCo..oCCo...",
+    ".oooooooooooooo.",
+    ".oHHBBBBBBBBBso.",
+    ".oHHBBBBBBBBBso.",
+    ".oHHBBBBBBBBBso.",
+    ".oHHBBBBBBBBBso.",
+    ".oHHBBBBBBBBBso.",
+    ".oHHBBBBBBBBBso.",
+    ".oHHBBBBBBBBBso.",
+    ".osssssssssssso.",
+    ".oooooooooooooo.",
+    "................",
+    "................",
+    "................",
+]
+
+# A body with an intake at the nose and a grip underneath.
+SEAGLIDE = [
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..oCHHBBBBBBso..",
+    "..oCHHBBBBBBso..",
+    "..oCHHBBBBBBso..",
+    "...oossBBssoo...",
+    "......oBBo......",
+    "......oBBo......",
+    "......oBBo......",
+    "......osso......",
+    "......oooo......",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+# Everything else that is one shape in one colour: the accent says which item it is.
+PAINTED = {
+    "battery": (BATTERY, (0xE8, 0xBB, 0x2E)),
+    "power_cell": (POWER_CELL, (0xF0, 0x7A, 0x2E)),
+    "seaglide": (SEAGLIDE, (0x4F, 0xC3, 0xF7)),
+}
+
 # The band around a tank says which tank it is.
 TANK_BANDS = {"oxygen_tank": (0x4F, 0xC3, 0xF7), "high_capacity_o2_tank": (0xE8, 0xBB, 0x2E)}
 # The glass of a mask says how deep it takes you.
@@ -313,6 +380,11 @@ def main() -> None:
         painted = dict(PALETTE)
         painted["C"] = glass + (0xFF,)
         (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in MASK]))
+        written += 1
+    for name, (rows, accent) in PAINTED.items():
+        painted = dict(PALETTE)
+        painted["C"] = accent + (0xFF,)
+        (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in rows]))
         written += 1
     for name, rows in BLOCK_MAPS.items():
         (blocks / f"{name}.png").write_bytes(png(rows))

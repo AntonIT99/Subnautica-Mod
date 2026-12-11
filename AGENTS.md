@@ -60,6 +60,10 @@ inside and whether it ports.
 ./gradlew build
 ```
 
+Do not pipe a Gradle run through `head`: SonarLint prints a long rule explanation for a finding,
+`head` closes the pipe after its lines, and Gradle then blocks forever on the write — a build that
+takes six seconds can look like a ten-minute hang. Redirect to a file and search the file.
+
 `build` runs SonarLint as part of `check`: a finding rated **ERROR** fails it, warnings only print.
 It does not check formatting, so run `./gradlew spotlessApply` before you finish. Deprecation
 details, which matter because NeoForge replaces vanilla methods, come from

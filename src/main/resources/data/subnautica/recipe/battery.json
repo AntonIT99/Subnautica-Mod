@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:copper_wire"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:lithium"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:battery"
+  },
+  "time": 60
+}

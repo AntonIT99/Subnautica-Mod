@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium_ingot"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:battery"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:diamond"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:seaglide"
+  },
+  "time": 140
+}

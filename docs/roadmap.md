@@ -554,9 +554,18 @@ this is ever published. Record where the code came from.
   the mask reaches 40 blocks and the rebreather 60, against a base of 20. This closes a hook P1 left
   open — the survival loop passed a hard-coded zero where gear belonged, and now asks what the diver
   is wearing.
-- Four fabricator recipes, so the ladder is climbed rather than given: tank from titanium and wire,
+- Charge as a shared base, `PoweredItem`: a battery (100 units), a power cell (300) and the first
+  thing that spends power, the seaglide (400). A unit is one tick of a tool running flat out, so the
+  tooltip number is also seconds times twenty. An absent charge component means **full**, not empty,
+  because the component records what has been spent — without that rule a freshly fabricated
+  seaglide would come out flat and look broken.
+- The seaglide decides its push on the server and tells the client, which is what the done-when
+  asks for. Player motion is normally the client's to decide, so it sets `hurtMarked`, the same
+  mechanism knockback uses to make the server state a player's velocity.
+- Seven fabricator recipes, so the ladder is climbed rather than given: tank from titanium and wire,
   high capacity from a tank and silver, mask from titanium and a diamond, rebreather from a mask
-  and wire.
+  and wire, battery from wire and lithium, power cell from two batteries, seaglide from a battery,
+  an ingot and a diamond.
 - The tests use an armour stand rather than a mock player, and the reason is in the file:
   `makeMockServerPlayerInLevel` joins a player over a fake connection, and joining runs the initial
   attachment sync, which refuses to send our oxygen attachment to a channel no client is on. Both
@@ -569,10 +578,17 @@ this is ever published. Record where the code came from.
 - [ ] If the proposed automatic handoff is adopted, verify that a depleted tank hands off to the
       designated charged spare with automatic selection enabled. Test both air systems, manual
       selection and preservation of each tank's charge.
-- [ ] Battery and power cell charge state persists and is shown. **Not started.** The pattern
-      exists already — the tank keeps its charge in an item component and draws it as a bar — so
-      this is the same shape again, waiting for a tool that spends power.
-- [ ] Seaglide movement is server-authoritative. **Not started.**
+- [x] Battery and power cell charge state persists and is shown. The charge lives in a component on
+      the individual stack, so two batteries in one inventory keep their own levels; a game test
+      writes a part-used battery out and reads it back, which is what a chest and a world save do to
+      it. Shown as a durability-style bar and a tooltip.
+- [x] Seaglide movement is server-authoritative. The push is decided and applied on the server and
+      sent to the client via `hurtMarked`; the client never predicts it. Five unit tests cover the
+      arithmetic — thrust along the view, a top speed rather than an acceleration, momentum kept
+      below the cap — and a game test spends the charge down to nothing and checks that an empty
+      glide stops pushing. **Not seen:** a real player being carried by it. Driving the glide needs
+      a held right-click and the test bridge has no input injection, so the server half is proven
+      and the ride is not.
 
 ---
 

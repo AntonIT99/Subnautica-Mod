@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:battery"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:titanium_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:power_cell"
+  },
+  "time": 120
+}

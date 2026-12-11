@@ -27,6 +27,13 @@ public final class ModDataComponents
     public static final Supplier<DataComponentType<Integer>> OXYGEN_CHARGE = REGISTER.register("oxygen_charge",
         () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    /**
+     * Charge left in a battery or a powered tool, in units. One unit is one tick of a tool running
+     * flat out, so the number on a tooltip is also a number of seconds divided by twenty.
+     */
+    public static final Supplier<DataComponentType<Integer>> CHARGE = REGISTER.register("charge",
+        () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
     private ModDataComponents()
     {}
 }
