@@ -660,6 +660,12 @@ gates the fragment-driven progression that P9 vehicles and P11 structures rely o
 - Five entries to exercise it: the three outcrops, a cod to prove entity scanning, and the
   fabricator as a three-scan fragment that unlocks the power cell. Their text is written for this
   mod rather than taken from a donor.
+- The databank screen on `P`, drawn rather than textured so it scales with any GUI size, and three
+  bridge actions so a check can open it, read it back and photograph it. Driving it this way turned
+  up two real faults that no test would have: an action that handed work to `Minecraft.submit` and
+  waited for it froze the client — actions already run on the client thread — and the fabricating
+  recipes were being filed into the vanilla recipe book, which logged a warning per recipe on every
+  world join until they were marked special.
 
 **Done when**
 
@@ -671,8 +677,15 @@ gates the fragment-driven progression that P9 vehicles and P11 structures rely o
       the last scan completes one; the attachment is serialized and copied on death. **Not
       verified:** a save-and-reload round trip of the attachment itself, as opposed to the record's
       own arithmetic.
-- [ ] The PDA screen is data-driven: adding an entry needs no Java. **Half done:** the entries are
-      data and that half is proven by test; there is no screen yet.
+- [x] The PDA screen is data-driven: adding an entry needs no Java. The screen names no entry and
+      no category: it walks the synced registry and the player's progress, derives titles and bodies
+      from entry ids by convention, and falls back to the raw category name for a category it has no
+      translation for, rather than printing a lang path at the player. Entries never scanned are not
+      listed at all — a databank showing every blank page would be a table of contents for the whole
+      game. **Seen running:** `scripts/databank-check.py` learns three entries and half of a
+      fragment, opens the screen and photographs it, then finishes the fragment and photographs it
+      again; 14 of 14 checks pass and the two screenshots show the categories, the dimmed incomplete
+      entry turning bright, and the count going from 3 of 5 to 4 of 5.
 - [ ] Voice lines fire on their events and can be muted. **Not started.** The audio is donor
       material, so this one also needs the attribution recorded in the inventory before anything
       ships.

@@ -5,6 +5,9 @@
   "block.subnautica.shale_outcrop": "Shale Outcrop",
   "container.subnautica.fabricator": "Fabricator",
   "databank.subnautica.blueprint.power_cell": "Power Cell",
+  "databank.subnautica.category.fauna": "Fauna",
+  "databank.subnautica.category.geology": "Geology",
+  "databank.subnautica.category.technology": "Technology",
   "databank.subnautica.cod.text": "A small shoaling fish, indifferent to divers. Its presence means the water is oxygenated and the depth survivable, which is more than can be said for most things down here.",
   "databank.subnautica.cod.title": "Cod",
   "databank.subnautica.fabricator.text": "A matter assembler. Takes raw material in three bays and prints what it has a pattern for. Three separate scans are needed before the assembly chamber can be reproduced: one unit tells you what it does, not how it does it.",
@@ -49,5 +52,12 @@
   "item.subnautica.silver_ore": "Silver Ore",
   "item.subnautica.titanium": "Titanium",
   "item.subnautica.titanium_ingot": "Titanium Ingot",
-  "itemGroup.subnautica.main": "Subnautica"
+  "itemGroup.subnautica.main": "Subnautica",
+  "key.categories.subnautica": "Subnautica",
+  "key.subnautica.databank": "Open Databank",
+  "screen.subnautica.databank": "Databank",
+  "screen.subnautica.databank.count": "%1$s of %2$s entries",
+  "screen.subnautica.databank.empty": "Nothing scanned yet. Point a scanner at a rock, a machine or a fish.",
+  "screen.subnautica.databank.fragment": "Fragment %1$s of %2$s",
+  "screen.subnautica.databank.incomplete": "Incomplete. Scan more of these to finish the entry."
 }

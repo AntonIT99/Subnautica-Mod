@@ -5,6 +5,7 @@ import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.hud.OxygenVignetteLayer;
 import com.subnautica.client.render.UnderwaterRendering;
+import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.client.screen.FabricatorScreen;
 import com.subnautica.compat.IrisCompat;
 import com.subnautica.compat.OptionalMods;
@@ -19,7 +20,9 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -44,7 +47,10 @@ public class SubnauticaClient
         modEventBus.addListener(RegisterGuiLayersEvent.class, SubnauticaClient::registerGuiLayers);
         modEventBus.addListener(RegisterMenuScreensEvent.class, event -> event.register(ModMenus.FABRICATOR.get(), FabricatorScreen::new));
 
+        modEventBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(ModKeyMappings.DATABANK));
+
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, SubnauticaClient::hideVanillaAirMeter);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, SubnauticaClient::openDatabankIfAsked);
         UnderwaterRendering.register(NeoForge.EVENT_BUS);
         // Our own development bridge, when a run asked for it. The literal mod id is deliberate:
         // naming a constant from the bridge would load a bridge class before the check that exists
@@ -82,6 +88,25 @@ public class SubnauticaClient
         if (OptionalMods.isLoaded(OptionalMods.IRIS))
         {
             Subnautica.LOGGER.info("Iris shader pack in use: {}", IrisCompat.isShaderPackInUse());
+        }
+    }
+
+    /**
+     * Opens the databank on its key. A loop over {@code consumeClick} rather than a single call,
+     * because the queue can hold more than one press from a laggy tick and leaving them in it makes
+     * the screen reopen the next time the player closes it.
+     */
+    private static void openDatabankIfAsked(final ClientTickEvent.Post event)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        boolean pressed = false;
+        while (ModKeyMappings.DATABANK.consumeClick())
+        {
+            pressed = true;
+        }
+        if (pressed && minecraft.player != null && minecraft.screen == null)
+        {
+            minecraft.setScreen(new DatabankScreen());
         }
     }
 

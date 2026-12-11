@@ -121,6 +121,17 @@ public record FabricatingRecipe(List<MaterialCost> costs, ItemStack result, int 
         return ingredients;
     }
 
+    /**
+     * Keeps these out of the vanilla recipe book, which has no category for them and logs a
+     * warning per recipe on every world join when it tries to file them anyway. The fabricator's
+     * recipes are discovered through JEI and the machine itself, not through the crafting book.
+     */
+    @Override
+    public boolean isSpecial()
+    {
+        return true;
+    }
+
     @Override
     public RecipeSerializer<?> getSerializer()
     {

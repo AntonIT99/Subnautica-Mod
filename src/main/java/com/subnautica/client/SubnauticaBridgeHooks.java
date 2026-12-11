@@ -1,9 +1,14 @@
 package com.subnautica.client;
 
 import com.subnautica.client.render.UnderwaterRendering;
+import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.pda.Knowledge;
+import com.subnautica.pda.ScanEntries;
+import com.subnautica.pda.ScanEntry;
+import com.subnautica.pda.ScanProgress;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.survival.AirSource;
 import com.subnautica.survival.AirSources;
@@ -13,6 +18,10 @@ import com.subnautica.world.Depths;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Optional;
 
@@ -33,6 +42,9 @@ import dev.testbridge.api.TestBridge;
  */
 final class SubnauticaBridgeHooks
 {
+    private static final String SCREEN = "screen";
+    private static final String ERROR = "error";
+
     private SubnauticaBridgeHooks()
     {}
 
@@ -54,7 +66,91 @@ final class SubnauticaBridgeHooks
             }
             writeOxygen(state, player);
             writeWater(state, player);
+            writeDatabank(state, player);
         });
+
+        registerActions();
+    }
+
+    /**
+     * Actions that let a check reach the parts of the client a keypress would otherwise be needed
+     * for. The bridge cannot inject input, so without these the databank screen could only be
+     * reasoned about; with them it can be opened, read back and photographed.
+     *
+     * <p>
+     * The bridge calls an action <strong>on the client thread</strong>, so client work is done
+     * here and now: handing it to {@code Minecraft.submit} and waiting would be this thread
+     * waiting for itself, which froze a client once already. Server state is a different thread,
+     * so that hop is real and is waited for, which keeps an {@code /action} that has returned a
+     * thing that has happened.
+     */
+    private static void registerActions()
+    {
+        TestBridge.registerAction("open_databank", (request, result) ->
+        {
+            Minecraft.getInstance().setScreen(new DatabankScreen());
+            result.put(SCREEN, screenName());
+        });
+
+        TestBridge.registerAction("close_screen", (request, result) ->
+        {
+            Minecraft.getInstance().setScreen(null);
+            result.put(SCREEN, screenName());
+        });
+
+        // Scanning needs a right-click, which the bridge cannot send. This grants the knowledge
+        // through the same Knowledge.scan the scanner calls, so what a check sets up is what
+        // playing would have produced rather than a second way of writing the attachment.
+        TestBridge.registerAction("learn_entry", (request, result) ->
+        {
+            ResourceLocation id = ResourceLocation.parse(request.require("entry"));
+            MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+            if (server == null)
+            {
+                result.put(ERROR, "no single player server");
+                return;
+            }
+            server.submit(() -> grant(server, id, request.integer("scans", Integer.MAX_VALUE), result)).join();
+        });
+    }
+
+    private static void grant(MinecraftServer server, ResourceLocation id, int scans, StateBuilder result)
+    {
+        ServerPlayer player = server.getPlayerList().getPlayers().stream().findFirst().orElse(null);
+        if (player == null)
+        {
+            result.put(ERROR, "no player");
+            return;
+        }
+        Holder.Reference<ScanEntry> entry = ScanEntries.entries(player.level()).holders().filter(holder -> holder.key().location().equals(id)).findFirst().orElse(null);
+        if (entry == null)
+        {
+            result.put(ERROR, "no such entry");
+            return;
+        }
+        int applied = 0;
+        for (int index = 0; index < Math.min(scans, entry.value().scans()); index++)
+        {
+            Knowledge.scan(player, entry);
+            applied++;
+        }
+        result.put("scans", applied);
+        result.put("known", Knowledge.knows(player, entry));
+    }
+
+    private static String screenName()
+    {
+        return Minecraft.getInstance().screen == null ? "none" : Minecraft.getInstance().screen.getClass().getSimpleName();
+    }
+
+    /** What the PDA knows, so a check can tell an empty databank from a screen that failed to read it. */
+    private static void writeDatabank(StateBuilder state, LocalPlayer player)
+    {
+        ScanProgress progress = Knowledge.of(player);
+        state.put("entriesInRegistry", ScanEntries.entries(player.level()).size());
+        state.put("entriesSeen", progress.scans().size());
+        state.put("blueprints", progress.blueprints().size());
+        state.put(SCREEN, screenName());
     }
 
     private static void writeTuning(StateBuilder state)

@@ -35,9 +35,40 @@ Produces `build/libs/subnautica-1.21.1-<version>.jar`.
 | `runClientDebug` | Client at DEBUG log level |
 | `runClientProfile` | DEBUG plus a 3-minute JFR recording written to `startup.jfr` |
 | `runClientMcp` | Client with the pinned Minecraft MCP mod, so an agent can drive and screenshot it |
+| `runClientBridge` | Client with our own test bridge in `run/bridge`, driven over loopback HTTP |
 | `runServer` | Dedicated server, no GUI, in `run/server` |
 | `runGameTestServer` | GameTest server for the `subnautica` namespace, in `run/gametest`. Runs the dedicated-server smoke check |
 | `runData` | Data generation into `build/datagen`, run directory `run-data` |
+
+### The test bridge, and the checks that use it
+
+`runClientBridge` starts a client with the **test bridge**, a small mod of ours that exposes the
+running game over `http://127.0.0.1:9876`: `/state`, `/command`, `/world`, `/wait`, `/screenshot`,
+`/action`, `/quit`. It is a required-mods-only run on purpose, so it stays a clean baseline rather
+than a measurement of Sodium and Iris.
+
+Two scripts drive it, and both assert against what the client reports rather than what it was told
+to do:
+
+```powershell
+python scripts/dive-check.py
+```
+
+```powershell
+python scripts/databank-check.py
+```
+
+**The bridge cannot send input.** No keypress, no click, no held right-click. That is why the mod
+registers *actions* — `open_databank`, `close_screen`, `learn_entry` — in
+`com.subnautica.client.SubnauticaBridgeHooks`, which is the only class that mentions the bridge and
+is entered only when the bridge mod is loaded. An action gets a check to the part of the client a
+keypress would otherwise be needed for; it is not a second implementation of the rule, since
+`learn_entry` grants knowledge through the same `Knowledge.scan` the scanner calls.
+
+Actions and state sources are **called on the client thread**. Handing work to
+`Minecraft.submit(...)` and waiting for it inside one is that thread waiting for itself; it froze a
+client in this project once, with `/health` still answering and the tick count stuck. Do client work
+directly, and hop threads only for server state.
 
 ### Shaders are always available
 
