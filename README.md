@@ -62,6 +62,11 @@ python scripts/databank-check.py
 python scripts/ocean-check.py
 ```
 
+The ocean's density functions are written by `scripts/make-ocean-noise.py` rather than edited by
+hand, because their numbers are calibrated against the seafloor survey in `SeafloorTests` and the
+arithmetic that justifies them belongs next to them. Change the script, run it, run the game tests
+and read the distribution it prints.
+
 **The bridge cannot send input.** No keypress, no click, no held right-click. That is why the mod
 registers *actions* — `open_databank`, `close_screen`, `learn_entry` — in
 `com.subnautica.client.SubnauticaBridgeHooks`, which is the only class that mentions the bridge and

@@ -753,12 +753,30 @@ Built before P2 it would be rebuilt after it.
   test world, not assumed. `scripts/ocean-check.py` does it in a running client instead: 21 of 21,
   travelling to four depths and reading back dimension, biome, sea level and depth at each.
 
+- **The seafloor is tuned against a measurement, not an opinion.** `SeafloorTests` assembles a
+  generator from the same noise settings a server would use and asks it for the floor height of 576
+  columns 160 blocks apart — no chunk generation, about a second. The shape it reports now:
+
+  | land | shallows | kelp | reef | lava | mean | range |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 11 % | 16 % | 24 % | 25 % | 24 % | −251 | −784 to +256 |
+
+  The bounds are asserted, so a later change to the generator has to argue with them. They were
+  written loose at first and had to be tightened: a pass that satisfied "every band is reachable"
+  put 56 % of the floor in the lava zone, which is a trench with an ocean in it.
+
+  Two findings came out of the loop. The first shape had its mean floor 410 blocks down because
+  vanilla's noise functions do not produce the range a reading of the gradient suggests — the
+  numbers here are calibrated from measurements, and `scripts/make-ocean-noise.py` keeps the
+  arithmetic next to them. The second is sharper: **`minecraft:ridge` contributes nothing.** The
+  basin term was written against it and raising its factor from 9 to 16 to 100 left the survey
+  identical to the digit, which is how a term that is exactly zero announces itself; the same
+  expression against `minecraft:continentalness` bit immediately.
+
 **Still to do in this phase**
 
-- **Terrain shaping is not tuned.** The ladder is right and the floor is not: at the spawn column
-  the seafloor sits far below the shallow band, so y −10 is open water rather than a reef. The
-  biome a player is in is correct; what they would see there is not yet what the band is named
-  after.
+- The lava zone is a depth band with no lava in it. It is named for what it will hold, not for what
+  generates there today.
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
   box below; P11's structures are where that belongs.
 - Flora, the Y −2032 benchmark, the Distant Horizons comparison and the spark profile are all
