@@ -773,8 +773,28 @@ Built before P2 it would be rebuilt after it.
   identical to the digit, which is how a term that is exactly zero announces itself; the same
   expression against `minecraft:continentalness` bit immediately.
 
+- **Flora grows per biome.** Three plants of our own: ribbon weed in the shallows, kelp fronds that
+  stack into a bed, and the glow bulb, which carries light into the reef and the deep. One feature
+  places all three from data (`SeafloorFloraFeature`), gated on the `plants` feature setting, and
+  the seafloor scan it needs was lifted out of the outcrop feature into `Seafloor` rather than
+  copied.
+
+  The game tests cover the planting, the stacking, the opt-in, the glow bulb's light, and the
+  configured feature read from its own JSON and grown. What they cannot cover is chunk generation;
+  the step after the data — whether each biome lists the placed feature — fails loudly on its own,
+  since an unresolved id aborts registry loading before any test runs.
+
+  **Found while writing them: the outcrop test had been passing on its own scaffolding.** Its
+  helper flooded y=1 and laid no floor, and the template's stone is at y=-1, so the only sturdy
+  block beneath the water was the game test's own structure block in one corner — sixteen scattered
+  attempts could only ever succeed there. Both tests now lay a seabed and ignore that corner.
+
 **Still to do in this phase**
 
+- **The flora has not been seen.** Placed by hand at y=-350 the blocks exist and the deep renders
+  black: at that depth P2's fog beats a light level of 11. Either the glow needs to be stronger or
+  the fog needs to let block light through, and until that is settled the deep is unlit rather than
+  moody. The shallow scene was photographed but not yet read.
 - The lava zone is a depth band with no lava in it. It is named for what it will hold, not for what
   generates there today.
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first

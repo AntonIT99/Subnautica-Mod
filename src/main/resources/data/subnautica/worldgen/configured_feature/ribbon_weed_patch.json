@@ -1,0 +1,14 @@
+{
+  "type": "subnautica:seafloor_flora",
+  "config": {
+    "plant": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "subnautica:ribbon_weed"
+      }
+    },
+    "height": 1,
+    "attempts": 30,
+    "spread": 7
+  }
+}

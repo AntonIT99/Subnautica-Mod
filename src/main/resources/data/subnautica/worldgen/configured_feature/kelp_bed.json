@@ -1,0 +1,18 @@
+{
+  "type": "subnautica:seafloor_flora",
+  "config": {
+    "plant": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "subnautica:kelp_frond"
+      }
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 11
+    },
+    "attempts": 22,
+    "spread": 6
+  }
+}

@@ -13,7 +13,9 @@ Re-run it after editing a map; the output is committed.
 
 from __future__ import annotations
 
+import math
 import pathlib
+import random
 import struct
 import zlib
 
@@ -306,6 +308,63 @@ def rock(colours: tuple, seed: int) -> list[list[tuple]]:
     return pixels
 
 
+# The flora, drawn rather than mapped. Blades are too fiddly to count out by hand in a character
+# grid, and a map would give every patch the same silhouette: these are grown from a seed, so each
+# plant has its own lean while staying the same species.
+PLANT_COLOURS = {
+    "ribbon_weed": ((0x1C, 0x55, 0x43), (0x2E, 0x87, 0x5D), (0x58, 0xBC, 0x88)),
+    "kelp_frond": ((0x19, 0x3E, 0x20), (0x2B, 0x66, 0x30), (0x50, 0x97, 0x41)),
+}
+
+GLOW_STALK = ((0x12, 0x36, 0x42), (0x20, 0x58, 0x62))
+GLOW_HEAD = ((0x3A, 0xC8, 0xD4), (0xEA, 0xFF, 0xFF))
+
+
+def blades(colours: tuple, seed: int, count: int, shortest: int, tallest: int, thickness: int) -> list[list[tuple]]:
+    """Grows a tuft of leaves from the bottom edge, each leaning on its own phase."""
+    dark, mid, light = colours
+    shades = (dark, mid, light)
+    pixels = [[TRANSPARENT] * 16 for _ in range(16)]
+    rng = random.Random(seed)
+    for _ in range(count):
+        root = rng.randrange(1, 15)
+        height = rng.randint(shortest, tallest)
+        phase = rng.random() * math.tau
+        lean = rng.uniform(0.25, 0.45)
+        for step in range(height):
+            row = 15 - step
+            # The sway grows with height, so a blade is anchored at the floor and loose at the tip.
+            sway = int(round(math.sin(step * lean + phase) * (0.4 + step * 0.22)))
+            for offset in range(thickness):
+                column = root + sway + offset
+                if 0 <= column < 16:
+                    pixels[row][column] = shades[min(offset, 2)] + (0xFF,)
+    return pixels
+
+
+def glow_bulb() -> list[list[tuple]]:
+    """A few stalks, each ending in a lit head. The light is the point: see ModBlocks.GLOW_BULB."""
+    dark, stalk = GLOW_STALK
+    halo, core = GLOW_HEAD
+    pixels = [[TRANSPARENT] * 16 for _ in range(16)]
+    rng = random.Random(97)
+    for root, height in ((4, 9), (9, 12), (12, 6)):
+        lean = rng.uniform(-0.2, 0.2)
+        tip = root
+        for step in range(height):
+            row = 15 - step
+            tip = root + int(round(step * lean))
+            for column, shade in ((tip, dark), (tip + 1, stalk)):
+                if 0 <= column < 16:
+                    pixels[row][column] = shade + (0xFF,)
+        head = 15 - height
+        for dy, dx, shade in ((0, 0, halo), (0, 1, halo), (-1, 0, core), (-1, 1, core), (-2, 0, halo), (-2, 1, halo), (-1, -1, halo), (-1, 2, halo)):
+            row, column = head + dy, tip + dx
+            if 0 <= row < 16 and 0 <= column < 16:
+                pixels[row][column] = shade + (0xFF,)
+    return pixels
+
+
 def chunk(tag: bytes, payload: bytes) -> bytes:
     return (struct.pack(">I", len(payload)) + tag + payload
             + struct.pack(">I", zlib.crc32(tag + payload) & 0xFFFFFFFF))
@@ -417,6 +476,10 @@ def main() -> None:
     for seed, (name, colours) in enumerate(ROCKS.items()):
         (blocks / f"{name}.png").write_bytes(png(rock(colours, seed)))
         written += 1
+    (blocks / "ribbon_weed.png").write_bytes(png(blades(PLANT_COLOURS["ribbon_weed"], 11, 7, 6, 14, 2)))
+    (blocks / "kelp_frond.png").write_bytes(png(blades(PLANT_COLOURS["kelp_frond"], 23, 4, 11, 16, 3)))
+    (blocks / "glow_bulb.png").write_bytes(png(glow_bulb()))
+    written += 3
     print(f"wrote {written} textures under {textures}")
 
 

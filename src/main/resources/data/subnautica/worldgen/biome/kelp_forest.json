@@ -38,7 +38,9 @@
     [],
     [
       "subnautica:limestone_outcrop_patch",
-      "subnautica:sandstone_outcrop_patch"
+      "subnautica:sandstone_outcrop_patch",
+      "subnautica:kelp_bed",
+      "subnautica:ribbon_weed_patch"
     ],
     []
   ]

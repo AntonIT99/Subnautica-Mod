@@ -3,12 +3,14 @@ package com.subnautica.registry;
 import com.subnautica.Subnautica;
 import com.subnautica.block.FabricatorBlock;
 import com.subnautica.block.OutcropBlock;
+import com.subnautica.block.SeaPlantBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Block registry. The three outcrops are the whole of P3's placed content: what a diver finds on
@@ -35,6 +37,22 @@ public final class ModBlocks
      */
     public static final DeferredBlock<FabricatorBlock> FABRICATOR = REGISTER.register("fabricator",
         () -> new FabricatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+
+    /**
+     * The flora. Heights here are the block's own shape, not how tall a growth gets — that is the
+     * feature's business, and a kelp bed is several of these stacked.
+     */
+    public static final DeferredBlock<SeaPlantBlock> RIBBON_WEED = REGISTER.register("ribbon_weed",
+        () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY), 14.0));
+    public static final DeferredBlock<SeaPlantBlock> KELP_FROND = REGISTER.register("kelp_frond",
+        () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY), 16.0));
+
+    /**
+     * The one that earns its keep in the deep. P2 makes the water dark with depth on purpose, so
+     * below the reef the only thing to see by is what grows there.
+     */
+    public static final DeferredBlock<SeaPlantBlock> GLOW_BULB = REGISTER.register("glow_bulb",
+        () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY).lightLevel(state -> 11), 12.0));
 
     private ModBlocks()
     {}

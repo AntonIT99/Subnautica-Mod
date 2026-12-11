@@ -5,7 +5,6 @@ import com.subnautica.config.FeatureSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -38,7 +37,6 @@ public class OutcropPatchFeature extends Feature<SimpleBlockConfiguration>
     private static final int ATTEMPTS = 14;
     private static final int SPREAD = 6;
     /** How far below the origin a floor is still worth looking for. */
-    private static final int MAX_DROP = 16;
 
     public OutcropPatchFeature()
     {
@@ -72,7 +70,7 @@ public class OutcropPatchFeature extends Feature<SimpleBlockConfiguration>
         for (int attempt = 0; attempt < attempts; attempt++)
         {
             BlockPos scattered = origin.offset(random.nextInt(spread * 2 + 1) - spread, 0, random.nextInt(spread * 2 + 1) - spread);
-            BlockPos floor = seafloorUnder(level, scattered);
+            BlockPos floor = Seafloor.under(level, scattered);
             if (floor == null)
             {
                 continue;
@@ -84,43 +82,4 @@ public class OutcropPatchFeature extends Feature<SimpleBlockConfiguration>
         return placed;
     }
 
-    /**
-     * Walks down from a position to the first spot that can hold an outcrop, or null if there is
-     * none within reach.
-     *
-     * <p>
-     * Deliberately a scan rather than the ocean-floor heightmap this used at first. That heightmap
-     * is a worldgen one: it is maintained while a chunk is being generated and not afterwards, so
-     * anything built on it can only be exercised by generating a world — the game test over a
-     * flooded floor placed nothing at all, and the code was right while the test could not see it.
-     * The scan reads the same two blocks the heightmap would have pointed at, works in a finished
-     * world as well as a generating one, and finds the floor under an overhang or inside a flooded
-     * cave, which the heightmap steps over.
-     */
-    private static BlockPos seafloorUnder(WorldGenLevel level, BlockPos start)
-    {
-        BlockPos cursor = start;
-        for (int drop = 0; drop < MAX_DROP; drop++)
-        {
-            if (canHold(level, cursor))
-            {
-                return cursor;
-            }
-            BlockState here = level.getBlockState(cursor);
-            // Anything that is neither water nor air is seabed or wall: stop, rather than tunnel
-            // through it looking for a pocket underneath.
-            if (!here.is(Blocks.WATER) && !here.isAir())
-            {
-                return null;
-            }
-            cursor = cursor.below();
-        }
-        return null;
-    }
-
-    /** True where an outcrop would stand in water on solid ground, which is the only place it belongs. */
-    private static boolean canHold(WorldGenLevel level, BlockPos position)
-    {
-        return level.getBlockState(position).is(Blocks.WATER) && level.getBlockState(position.below()).isFaceSturdy(level, position.below(), net.minecraft.core.Direction.UP);
-    }
 }

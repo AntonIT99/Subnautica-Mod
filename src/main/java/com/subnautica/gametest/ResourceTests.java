@@ -94,13 +94,27 @@ public final class ResourceTests
         helper.succeed();
     }
 
-    /** Fills the layer above the template's floor with water, which is a seafloor in miniature. */
+    /**
+     * Lays a seabed at y=0 and floods the layer above it.
+     *
+     * <p>
+     * This used to flood y=1 and lay no floor, which looked like a seafloor and was not: the
+     * template's stone is at y=-1, y=0 is air, and an outcrop needs something sturdy directly
+     * beneath it. The only sturdy block at y=0 was the game test's own structure block in the
+     * corner, so sixteen scattered attempts could succeed in exactly one column — the test passed
+     * on its own scaffolding. Found while writing the flora tests, which copied the same helper.
+     */
     private static void flood(GameTestHelper helper)
     {
         for (int x = 0; x < 3; x++)
         {
             for (int z = 0; z < 3; z++)
             {
+                if (x == 0 && z == 0)
+                {
+                    continue;
+                }
+                helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
                 helper.setBlock(new BlockPos(x, 1, z), Blocks.WATER);
             }
         }
@@ -115,7 +129,7 @@ public final class ResourceTests
             {
                 for (int z = 0; z < 3; z++)
                 {
-                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.LIMESTONE_OUTCROP.get()))
+                    if ((x != 0 || z != 0) && helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.LIMESTONE_OUTCROP.get()))
                     {
                         found++;
                     }

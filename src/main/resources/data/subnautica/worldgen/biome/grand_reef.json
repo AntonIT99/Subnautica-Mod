@@ -38,7 +38,9 @@
     [],
     [
       "subnautica:sandstone_outcrop_patch",
-      "subnautica:shale_outcrop_patch"
+      "subnautica:shale_outcrop_patch",
+      "subnautica:glow_bulb_patch",
+      "subnautica:ribbon_weed_patch"
     ],
     []
   ]

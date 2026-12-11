@@ -1,7 +1,9 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.world.feature.FloraConfiguration;
 import com.subnautica.world.feature.OutcropPatchFeature;
+import com.subnautica.world.feature.SeafloorFloraFeature;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,8 @@ public final class ModFeatures
     public static final DeferredRegister<Feature<?>> REGISTER = DeferredRegister.create(Registries.FEATURE, Subnautica.MOD_ID);
 
     public static final Supplier<Feature<SimpleBlockConfiguration>> OUTCROP_PATCH = REGISTER.register("outcrop_patch", OutcropPatchFeature::new);
+
+    public static final Supplier<Feature<FloraConfiguration>> SEAFLOOR_FLORA = REGISTER.register("seafloor_flora", SeafloorFloraFeature::new);
 
     private ModFeatures()
     {}

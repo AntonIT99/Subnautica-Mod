@@ -65,5 +65,8 @@
   "voice.subnautica.low_oxygen": "Oxygen reserves low.",
   "voice.subnautica.no_oxygen": "Oxygen depleted. Ascend.",
   "voice.subnautica.pressure_warning": "Depth exceeds current suit rating.",
-  "voice.subnautica.tank_switched": "Switched to reserve tank."
+  "voice.subnautica.tank_switched": "Switched to reserve tank.",
+  "block.subnautica.ribbon_weed": "Ribbon Weed",
+  "block.subnautica.kelp_frond": "Kelp Frond",
+  "block.subnautica.glow_bulb": "Glow Bulb"
 }
