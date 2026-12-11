@@ -325,15 +325,22 @@ String requiredModPrefix = 'zz-req-'
 def clientDevelopmentModFiles = configurations.clientDevelopmentMods.incoming.artifactView {}.files
 def requiredModFiles = configurations.requiredMods.incoming.artifactView {}.files
 
-List<File> clientModDirectories = [new File(file('run'), 'mods'), new File(secondClientRunDirectory, 'mods')]
+List<File> clientModDirectories = [
+        new File(file('run'), 'mods'),
+        new File(secondClientRunDirectory, 'mods'),
+        // The bridged run has its own game directory, set in scripts/test-bridge.gradle. It is a
+        // client like any other and it is the one every check script drives, so it needs the
+        // client mods too. It was listed only under the required mods below, which meant every
+        // bridged run rendered with vanilla while this project's notes promised Sodium and Iris,
+        // and -PwithDistantHorizons resolved the dependency and then installed it nowhere.
+        new File(file('run/bridge'), 'mods'),
+]
 // Required mods belong in every run, servers and datagen included, because the mod declares them
 // as hard dependencies: FML refuses to load without them.
 List<File> allRunModDirectories = clientModDirectories + [
         new File(serverRunDirectory, 'mods'),
         new File(gameTestServerRunDirectory, 'mods'),
         new File(dataRunDirectory, 'mods'),
-        // The bridged run has its own game directory, set in scripts/test-bridge.gradle.
-        new File(file('run/bridge'), 'mods'),
 ]
 
 // One body for both installs: copy a resolved set of jars into mods folders under the task's own
@@ -382,10 +389,10 @@ def installRequiredMods = registerModInstallTask('installRequiredMods',
         'Install the mods this mod requires at runtime, currently GeckoLib, into every run directory.',
         requiredModPrefix, requiredModFiles, allRunModDirectories)
 
-List<String> clientRunTaskNames = ['runClient', 'runClient2', 'runClientDebug', 'runClientProfile', 'runClientMcp']
-// Every run needs the required mods, the bridged one included: it is a client like any other, and
-// a run that skips this refuses to load with a missing mandatory dependency.
-List<String> allRunTaskNames = clientRunTaskNames + ['runServer', 'runGameTestServer', 'runData', 'runClientBridge']
+List<String> clientRunTaskNames = ['runClient', 'runClient2', 'runClientDebug', 'runClientProfile', 'runClientMcp', 'runClientBridge']
+// Every run needs the required mods, servers and datagen included: a run that skips this refuses
+// to load with a missing mandatory dependency.
+List<String> allRunTaskNames = clientRunTaskNames + ['runServer', 'runGameTestServer', 'runData']
 
 tasks.matching { it.name in clientRunTaskNames }.configureEach { dependsOn installClientDevelopmentMods }
 tasks.matching { it.name in allRunTaskNames }.configureEach { dependsOn installRequiredMods }

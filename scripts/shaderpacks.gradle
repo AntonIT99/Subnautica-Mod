@@ -40,6 +40,11 @@ File shaderStagedRoot = layout.buildDirectory.dir('shaderpacks/seus-gfme').get()
 List<File> shaderPackDirectories = [
         new File(file('run'), 'shaderpacks'),
         new File(file('run/second-client'), 'shaderpacks'),
+        // The bridged run, which is the one the check scripts drive. It was left out here and in
+        // build.gradle's client mods, so the run that can take screenshots was the one run that
+        // could not load a shader pack - and Euphoria Patcher, finding nothing to patch, wrote an
+        // error shader into the empty folder on every start.
+        new File(file('run/bridge'), 'shaderpacks'),
 ]
 // Records what this task installed, so a changed pin removes the old pack and hand-added packs stay.
 String shaderStateFileName = '.installed-by-gradle'

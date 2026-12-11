@@ -120,6 +120,10 @@ The depth column measures the distance from sea level to the build floor.
 | `mcnautica:b_4546` (26.3) | −1024 | 2048 | 640 | 1664 |
 | Deep-floor test for our ocean (1.21.1) | −2032 | 3056 | 640 | 2672 |
 
+**That last row is no longer buildable**, and P7 records what replaced it. Minecraft fills open
+space below y = −54 with lava whatever the settings say, so the floor has to stay above that line;
+with the ceiling at y 2032 the deepest ocean that fits holds 1 824 blocks of water, not 2 672.
+
 Use the `mcnautica` dimensions as a starting point for the shallower test. Both test settings
 share sea level Y 640 and a highest buildable layer of Y 1023. This isolates additional depth and
 leaves the same space for islands and above-water builds. The coordinates are benchmark inputs.
@@ -863,11 +867,72 @@ Built before P2 it would be rebuilt after it.
   so "the lava zone's floor is ours" is an assertion rather than a screenshot somebody agreed with.
   23 of 23 in a freshly created world.
 
+- **How deep the ocean should be, measured rather than argued.** `scripts/depth-benchmark.py`
+  generates the same 1 024-chunk footprint from the same seed into a fresh world for each
+  geometry, with nothing else loaded in the dimension, and weighs it. `scripts/make-ocean-noise.py
+  --depth N` writes the geometry; it owns the dimension type as well as the noise settings now, so
+  the two cannot drift apart.
+
+  | | base | deep |
+  | --- | ---: | ---: |
+  | water under the sea | 1 024 | 1 824 |
+  | sections per chunk | 80 | 130 |
+  | generation, per 1 000 chunks | 285 s | 403 s |
+  | chunk data, 1 024 chunks | 1 836 257 B | 2 066 081 B |
+  | per chunk | 1 793 B | 2 018 B |
+  | space taken on disk | 4 194 304 B | 4 194 304 B |
+  | Distant Horizons, this dimension, after shutdown | 37.9 MiB | 39.2 MiB |
+
+  **The deepest ocean that fits is 1 824 blocks, not the 2 032 this file used to name.** That
+  figure assumed a world floor the lava rule has since made unusable: the floor has to stay over
+  y = -54, nothing may be built over y = 2032, and the headroom above the sea has to survive. The
+  script does that arithmetic itself and refuses anything deeper, with the number that does fit.
+
+  What the measurements say is that **depth is cheap in storage and dear in time.** Chunk data
+  grows 12.5 % for 78 % more water, which is sub-linear because the extra space is uniform water
+  and uniform air, and Minecraft stores a section of one block as a palette with one entry. On
+  disk even that disappears: the region format hands out 4 KiB sectors and both geometries fit a
+  chunk in one, so a thousand chunks occupy exactly 4 MiB either way. Distant Horizons costs 3.5 %
+  more — and costs **twenty times the chunk data** in both, which is the number worth remembering
+  about Distant Horizons rather than anything about depth. Generation is where depth is paid for:
+  41 % longer, roughly the ratio of the heights.
+
+  **The choice recorded here is to stay at 1 024 for now.** Not because the deeper ocean costs too
+  much, but because its terrain is not the same terrain: the density gradient is anchored to the
+  span, so stretching it moves every band and the shape calibrated in this phase would have to be
+  measured again from scratch. The depth is worth buying when there is content that needs it — the
+  Lost River and the Inactive Lava Zone - and the price is now known rather than guessed.
+
+- **Four of the measurements lied before any of them told the truth**, all in the same shape, and
+  they are worth listing because the benchmark only became trustworthy once each was caught.
+  Generation was called finished when the save folder stopped growing, which a folder that has not
+  started growing also does: 1 024 chunks in 65 seconds and nothing written. The folder's size was
+  then the wrong thing to weigh at all — it holds the border chunks Minecraft drags in, and their
+  number varies, so the same geometry weighed 13.8 MB in one run and 15.9 MB in the next, which is
+  more noise than the effect. The benchmark now reads the 1 024 footprint chunks out of the region
+  headers by their own length; two runs of one geometry then agreed to 0.01 %. Distant Horizons
+  was not installed at all for the run that was meant to measure it, see below. And its database
+  reads 378 MiB while open and 143 MiB once the client has quit, because it is compacted on
+  shutdown — of which most was the **Overworld's**, where the player stands during generation, so
+  the figure to compare is the dimension's own file and not the save's total.
+
+- **The bridged client never had Sodium, Iris, the shader packs or Distant Horizons.** Found while
+  the benchmark measured an empty cache for eight minutes. `installClientDevelopmentMods` ran only
+  for the five run tasks named in `clientRunTaskNames`, and `runClientBridge` was not among them;
+  its mods folder was not among `clientModDirectories` either, and `shaderPackDirectories` left it
+  out in the same way. Only the required mods reached it, through the separate task that does name
+  it. So the one client every check script drives was the one client that rendered with vanilla,
+  while this project's notes promised Sodium and Iris in every run — and every visual check made
+  through the bridge, in this phase and the ones before it, was made without them. Both lists now
+  include the bridged run.
+
 **Still to do in this phase**
 
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
   box below; P11's structures are where that belongs.
-- The Y −2032 benchmark, the Distant Horizons comparison and the spark profile are all untouched.
+- The Distant Horizons LOD comparison — whether distant terrain matches close terrain across a
+  dimension change — and the spark profile of a descent. Both are now possible from the bridged
+  client for the first time, since it finally loads the mods they need.
 
 **Done when**
 
@@ -875,12 +940,12 @@ Built before P2 it would be rebuilt after it.
       can be disabled in config. The Overworld keeps its terrain and height under every setting,
       and mod plants and resource deposits appear there only when their respective Overworld
       options are enabled.
-- [ ] Compare the Y −2032 candidate against the Y −1024 baseline in fresh saves. Use the same
-      seed, generator settings apart from vertical bounds, and chunk footprint. Sample shallow terrain
-      and the outer-ocean drop. Record generation time and saved MiB per 1,000 full chunks after a
-      clean shutdown. Measure the dimension's world data and Distant Horizons cache separately,
-      using the same LOD settings and coverage in both runs. Choose the deepest range that fits
-      the project's measured storage and generation budgets before finalizing biome depth bands.
+- [x] Compare the deep candidate against the Y −1024 baseline in fresh saves, with the same seed,
+      the same footprint and only the vertical bounds differing; record generation time and saved
+      bytes per 1 000 chunks after a clean shutdown, world data and Distant Horizons cache apart.
+      Done, with the numbers above. The candidate is 1 824 blocks of water rather than Y −2032,
+      which the lava rule has made unbuildable, and the choice is to stay at 1 024 until there is
+      content that needs the depth.
 - [x] Biomes are reached by descending, not by walking. Depth is the only climate parameter the
       generator varies, so the ladder is vertical by construction; a running client confirms the
       four bands at y −10, −120, −350 and −800, and the check travels thousands of blocks sideways

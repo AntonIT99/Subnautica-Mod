@@ -9,10 +9,13 @@ One block of floor is about 0.00244 of density, which is the slope of the gradie
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 
-PATH = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/subnautica/worldgen/noise_settings/ocean.json"
+DATA = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/subnautica"
+PATH = DATA / "worldgen/noise_settings/ocean.json"
+DIMENSION_TYPE = DATA / "dimension_type/ocean.json"
 
 # The sea sits at 1024 rather than 0, and the floor of the world at -48.
 #
@@ -23,12 +26,27 @@ PATH = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data
 # same water and the same terrain, measured from a different number.
 #
 # The span stays exactly 1024 blocks so the shape calibrated below is unchanged.
-MIN_Y, SEA_LEVEL = 0, 1024
+SEA_LEVEL = 1024
 
-# Where the world itself begins and how tall it is. These have to match the dimension type, and
-# they are also what the noise is generated over: leaving them behind once left the terrain capped
-# at the old range's top edge, which the survey reported as a seafloor 244 to 256 blocks up.
+# Where the world itself begins and how tall it is. These have to match the dimension type, which
+# is why this script writes both files: they were allowed to drift apart once and the terrain came
+# out capped at the old range's top edge, which the survey reported as a seafloor 244 to 256
+# blocks up. They are also what the noise is generated over.
 WORLD_FLOOR, WORLD_HEIGHT = -48, 1280
+
+# How much solid ground sits under the deepest water the gradient can cut. The gradient is anchored
+# this far above the world's floor, so the bottom of the map is rock rather than a surprise.
+BEDROCK_BELOW = 48
+
+# What is left over the sea for islands and anything built above water. Keeping it fixed is what
+# makes two geometries comparable: the only thing that differs between them is the water.
+HEADROOM = 208
+
+# Minecraft's own limit: nothing may be built above 2032. With the floor held over the lava line
+# at -54 and the headroom above, that caps the water at 1 824 blocks - so "the deepest practical
+# ocean" is a smaller number than the roadmap's original Y -2032 framing suggested, which assumed
+# a floor the lava rule has since made unusable.
+WORLD_CEILING = 2032
 
 # The gradient's own slope is 2.5 / 1024, but what the floor actually does per unit of offset is
 # less, because the basin term is one-sided and bends the curve near the crossing. This is the
@@ -74,9 +92,13 @@ def add(*parts: object) -> object:
     return out
 
 
+def gradient_floor() -> int:
+    return WORLD_FLOOR + BEDROCK_BELOW
+
+
 def final_density() -> object:
     return add(
-        {"type": "minecraft:y_clamped_gradient", "from_y": MIN_Y, "to_y": SEA_LEVEL, "from_value": 1.5, "to_value": -1.0},
+        {"type": "minecraft:y_clamped_gradient", "from_y": gradient_floor(), "to_y": SEA_LEVEL, "from_value": 1.5, "to_value": -1.0},
         OFFSET,
         noise("minecraft:continentalness", 0.08, 0.0, SHELF),
         noise("minecraft:erosion", 0.25, 0.0, RELIEF),
@@ -89,7 +111,32 @@ def final_density() -> object:
     )
 
 
+def geometry(depth: int) -> None:
+    """Sets the whole vertical geometry from one number: how deep the ocean is under its sea.
+
+    Everything else follows. The floor stays where it is, because it has to stay over the lava
+    line at -54 whatever the depth is; the sea rises instead, and the world's height grows with
+    it. The terrain's shape is written against the span rather than against fixed heights, so a
+    deeper ocean is the same ocean stretched — which is what "the same settings apart from the
+    vertical bounds" has to mean for the benchmark to compare anything.
+    """
+    global SEA_LEVEL, WORLD_HEIGHT
+    SEA_LEVEL = WORLD_FLOOR + BEDROCK_BELOW + depth
+    WORLD_HEIGHT = SEA_LEVEL - WORLD_FLOOR + HEADROOM
+    if WORLD_HEIGHT % 16:
+        raise SystemExit(f"a {depth}-block ocean is {WORLD_HEIGHT} tall, which is not whole sections")
+    if WORLD_FLOOR + WORLD_HEIGHT > WORLD_CEILING:
+        deepest = WORLD_CEILING - HEADROOM - BEDROCK_BELOW - WORLD_FLOOR
+        raise SystemExit(f"a {depth}-block ocean would build above {WORLD_CEILING}; the deepest that fits is {deepest}")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--depth", type=int, help="how far the sea floor's deepest point lies under sea level; default keeps what is shipped")
+    depth = parser.parse_args().depth
+    if depth is not None:
+        geometry(depth)
+
     settings = json.loads(PATH.read_text(encoding="utf-8"))
     density = final_density()
     settings["sea_level"] = SEA_LEVEL
@@ -97,9 +144,18 @@ def main() -> None:
     settings["noise"]["height"] = WORLD_HEIGHT
     settings["noise_router"]["final_density"] = density
     settings["noise_router"]["initial_density_without_jaggedness"] = density
-    # What picks the biome: 1 at the world's floor, -1 at the surface. It has to move with the sea.
-    settings["noise_router"]["depth"] = {"type": "minecraft:y_clamped_gradient", "from_y": MIN_Y, "to_y": SEA_LEVEL, "from_value": 1.0, "to_value": -1.0}
+    # What picks the biome: 1 at the bottom of the water, -1 at the surface. It has to move with
+    # the sea, or the ladder bands a range the ocean no longer occupies.
+    settings["noise_router"]["depth"] = {"type": "minecraft:y_clamped_gradient", "from_y": gradient_floor(), "to_y": SEA_LEVEL, "from_value": 1.0, "to_value": -1.0}
     PATH.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+
+    dimension = json.loads(DIMENSION_TYPE.read_text(encoding="utf-8"))
+    dimension["min_y"] = WORLD_FLOOR
+    dimension["height"] = WORLD_HEIGHT
+    dimension["logical_height"] = WORLD_HEIGHT
+    DIMENSION_TYPE.write_text(json.dumps(dimension, indent=2) + "\n", encoding="utf-8")
+
+    print(f"sea level {SEA_LEVEL}, floor {WORLD_FLOOR}, height {WORLD_HEIGHT}, {SEA_LEVEL - gradient_floor()} blocks of water")
     print(f"offset {OFFSET}, shelf {SHELF}, relief {RELIEF}, basin {BASIN}")
 
 
