@@ -931,13 +931,43 @@ Built before P2 it would be rebuilt after it.
   through the bridge, in this phase and the ones before it, was made without them. Both lists now
   include the bridged run.
 
+- **A descent costs nothing worth worrying about, and the budget is now a number.**
+  `scripts/descent-profile.py` falls from the surface to 844 blocks down at fourteen blocks a
+  second — far faster than anyone swims, which is the point, since it asks for chunks faster than
+  play ever will — and reads the frame rate off the bridge rather than off a screenshot, because
+  the client publishes its own counter. spark runs alongside and is stopped into a local file.
+  Never with `--timeout`: a profiler that stops by itself uploads its result to a web service, and
+  this project's work does not go there.
+
+  Measured in the configuration PX asks for rather than against vanilla: Sodium, Iris with
+  Complementary Unbound r5.10.1, and Distant Horizons 3.4.1, on a machine with an RTX 5070 Ti and
+  twenty cores. From a cold client, 61 readings: **96 fps at worst, 112 on average**, crossing all
+  four biomes and ending in the lava zone. The budget the script asserts is 30 fps at worst and 60
+  on average, which leaves the better part of a threefold margin; both numbers and the machine are
+  written down here because a frame rate without them is an anecdote.
+
+  Two things the dive showed that an opinion would have got backwards. The slow steps are all in
+  the **kelp forest**, between 88 and 144 blocks down, where the flora is; the lava zone at 800
+  down is among the fastest parts of the dive. Depth is not what costs — content is. And the first
+  dive of all dipped to 15 fps once, which looked like a finding until the same dive from a cold
+  client with a longer warm-up held 96: the dip was the shader pack still compiling and the first
+  chunks still arriving. The warm-up in the script is 45 seconds for that reason, and the dip is
+  recorded here rather than quietly dropped, because "it was only the warm-up" is exactly the kind
+  of explanation that should be shown rather than asserted.
+
+  The three captures are in `run/bridge/config/spark`, which is where they land and which
+  `tools/spark` could not see until now: its capture roots named the plain and second-client runs
+  and not the bridged one, the same omission as the mods and the shader packs. Reading them needs
+  `scripts/setup-spark.ps1` and the spark MCP server; the frame rate answered the question without
+  them.
+
 **Still to do in this phase**
 
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
   box below; P11's structures are where that belongs.
 - The Distant Horizons LOD comparison — whether distant terrain matches close terrain across a
-  dimension change — and the spark profile of a descent. Both are now possible from the bridged
-  client for the first time, since it finally loads the mods they need.
+  dimension change. Possible from the bridged client for the first time, since it finally loads
+  the mods it needs.
 
 **Done when**
 
@@ -958,7 +988,8 @@ Built before P2 it would be rebuilt after it.
 - [x] Flora generates per biome with the P2 emissive handling.
 - [ ] Verified with `-PwithDistantHorizons` that LOD terrain matches close terrain after switching
       between the Overworld and the ocean dimension.
-- [ ] `spark` profile of a descent from surface to lava zone stays inside budget.
+- [x] `spark` profile of a descent from surface to lava zone stays inside budget: 96 fps at worst
+      against a 30 fps floor, with Distant Horizons and a shader pack loaded.
 
 ---
 

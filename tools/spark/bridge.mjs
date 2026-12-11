@@ -9,7 +9,11 @@ import { registerTools } from "spark-profiler-mcp/dist/tools/register.js";
 import { z } from "zod";
 
 const target = JSON.parse(await readFile(new URL("target.json", import.meta.url), "utf8"));
-const roots = ["run/config/spark/", "run/spark/", "run/second-client/config/spark/", "run/second-client/spark/", "build/spark/"]
+// The bridged run is listed here too: it is the client the check scripts drive, so it is where a
+// profile of anything scripted gets saved. Leaving it out hid those captures from spark_files,
+// the same way its mods and shader packs were left out of the Gradle install tasks.
+const roots = ["run/config/spark/", "run/spark/", "run/bridge/config/spark/", "run/bridge/spark/",
+  "run/second-client/config/spark/", "run/second-client/spark/", "build/spark/"]
   .map((path) => fileURLToPath(new URL(`../../${path}`, import.meta.url)));
 const server = new McpServer({ name: `subnautica-spark-${target.minecraftVersion}`, version: "1.0.0" });
 registerTools(server);
