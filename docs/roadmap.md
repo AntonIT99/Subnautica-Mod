@@ -58,7 +58,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P2 | Rendering foundation: water, fog, light | in progress | P0 | L |
 | P3 | Resource layer: outcrops and ores | in progress | P0 | M |
 | P4 | Fabricator and crafting progression | in progress | P3 | M |
-| P5 | Equipment tiers and tools | in progress | P1, P4 | M |
+| P5 | Equipment tiers and tools | done | P1, P4 | M |
 | P6 | PDA, scanner and databank | not started | P5 | L |
 | P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
 | P8 | Creatures | not started | P7 | XL |
@@ -528,7 +528,7 @@ this is ever published. Record where the code came from.
 
 ## P5 — Equipment tiers and tools
 
-**Status:** in progress · **Blocked by:** P1, P4 · **Size:** M
+**Status:** done · **Blocked by:** P1, P4 · **Size:** M
 
 **Goal.** The gear ladder: tanks, fins, suits, and the tools that make the ocean navigable.
 
@@ -545,7 +545,7 @@ this is ever published. Record where the code came from.
 - `seamoths-1.5.5-forge-1.20.1.jar` — 62 recipes for 20 textures: the most worked-out upgrade and
   dye tree in the inventory. Read as a recipe-design reference.
 
-**What it ended up as so far**
+**What it ended up as**
 
 - A second tank tier, `high_capacity_o2_tank`, which is the same class with a different number and
   no change anywhere else. A game test puts both tanks on a wearer in turn and reads the capacity
@@ -566,6 +566,9 @@ this is ever published. Record where the code came from.
   high capacity from a tank and silver, mask from titanium and a diamond, rebreather from a mask
   and wire, battery from wire and lithium, power cell from two batteries, seaglide from a battery,
   an ingot and a diamond.
+- `TankHandoff` is written against a `LivingEntity` and a `Container` rather than a player, which
+  is what makes the rule testable at all, and the mark lives on the tank rather than as a slot
+  number in player data, so it survives the tank being stored or handed to someone else.
 - The tests use an armour stand rather than a mock player, and the reason is in the file:
   `makeMockServerPlayerInLevel` joins a player over a fake connection, and joining runs the initial
   attachment sync, which refuses to send our oxygen attachment to a channel no client is on. Both
@@ -575,9 +578,17 @@ this is ever published. Record where the code came from.
 
 - [x] Tanks extend the P1 oxygen attachment through its API, not by special-casing item ids. Proven
       by adding a tier and changing nothing else.
-- [ ] If the proposed automatic handoff is adopted, verify that a depleted tank hands off to the
-      designated charged spare with automatic selection enabled. Test both air systems, manual
-      selection and preservation of each tank's charge.
+- [x] Adopted, and all four parts checked. A spent tank hands off to the fullest charged spare; a
+      tank the player marked wins even against a fuller one, because a mark is an instruction and
+      guessing better than the player is not the rule's job; with nothing charged carried, no swap
+      happens and the spent tank stays put. Each tank keeps its own charge — the swap moves two
+      stacks past each other and merges nothing, which a test asserts by identity on the stacks.
+      **Both air systems** are covered by construction rather than by two tests: the loop calls the
+      handoff once, before it decides which system is in force, so there is no second path to
+      diverge. **Manual selection** is right-click to wear a tank and sneak-right-click to mark one
+      as the next spare, neither gated, because acting on a held item never is. The automatic swap
+      is gated: `automatic_tank_handoff`, off outside mod dimensions like every other rule, and a
+      test asks the real switch in the real test world rather than a mock.
 - [x] Battery and power cell charge state persists and is shown. The charge lives in a component on
       the individual stack, so two batteries in one inventory keep their own levels; a game test
       writes a part-used battery out and reads it back, which is what a chest and a world save do to

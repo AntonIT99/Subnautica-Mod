@@ -1,5 +1,6 @@
 package com.subnautica.registry;
 
+import com.mojang.serialization.Codec;
 import com.subnautica.Subnautica;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -33,6 +34,14 @@ public final class ModDataComponents
      */
     public static final Supplier<DataComponentType<Integer>> CHARGE = REGISTER.register("charge",
         () -> DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    /**
+     * Set on the tank a player wants reached for first when the worn one runs dry. A flag on the
+     * item rather than a slot number in a player's data, so it survives the tank being moved,
+     * stored or handed to someone else.
+     */
+    public static final Supplier<DataComponentType<Boolean>> PREFERRED_SPARE = REGISTER.register("preferred_spare",
+        () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
 
     private ModDataComponents()
     {}

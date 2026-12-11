@@ -48,6 +48,7 @@ These are the categories in `com.subnautica.config.Feature`. Each is a key in
 | `story` | Radio messages, triggers, cinematics, the ending | P12 |
 | `custom_oxygen` | Custom oxygen and drowning instead of vanilla air | P1, live |
 | `ambient_pressure` | Pressure penalties while submerged | P1, live |
+| `automatic_tank_handoff` | Automatic handoff from a spent tank to a charged spare | P5, live |
 | `progression_gates` | Gates on blueprints and fragments | P4, P6 |
 
 Per-species spawn weights and group sizes are a separate, finer layer that belongs to P8. They sit
@@ -71,6 +72,7 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     story = false
     custom_oxygen = false
     ambient_pressure = false
+    automatic_tank_handoff = false
     progression_gates = false
 ```
 

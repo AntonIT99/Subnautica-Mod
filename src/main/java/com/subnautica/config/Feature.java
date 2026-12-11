@@ -31,6 +31,8 @@ public enum Feature
     CUSTOM_OXYGEN("custom_oxygen", "Custom oxygen and drowning instead of vanilla air"),
     /** Depth pressure effects from P1. */
     AMBIENT_PRESSURE("ambient_pressure", "Ambient pressure penalties while submerged"),
+    /** Automatic tank swapping from P5. Changing tanks by hand needs no switch. */
+    AUTOMATIC_TANK_HANDOFF("automatic_tank_handoff", "Automatic handoff from a spent tank to a charged spare"),
     /** Blueprint and fragment gating from P4 and P6. */
     PROGRESSION_GATES("progression_gates", "Progression gates on blueprints and fragments");
 

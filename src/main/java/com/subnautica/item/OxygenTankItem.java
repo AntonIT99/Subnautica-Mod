@@ -1,12 +1,17 @@
 package com.subnautica.item;
 
 import com.subnautica.registry.ModDataComponents;
+import com.subnautica.survival.TankHandoff;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -56,6 +61,44 @@ public class OxygenTankItem extends Item
         return EquipmentSlot.CHEST;
     }
 
+    /**
+     * Right-click wears the tank; sneak-right-click marks it as the spare to reach for next.
+     *
+     * <p>
+     * Both are the player acting on an item they are holding, so neither is gated: only the
+     * automatic swap in {@link com.subnautica.survival.TankHandoff} is a rule, and a diver can
+     * always change tanks by hand. Wearing it this way exists because the alternative at forty
+     * blocks down is opening the inventory screen with no air left.
+     */
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+    {
+        ItemStack held = player.getItemInHand(hand);
+        if (player.isShiftKeyDown())
+        {
+            if (!level.isClientSide())
+            {
+                boolean marked = TankHandoff.toggleMark(held);
+                player.displayClientMessage(Component.translatable(marked ? "item.subnautica.oxygen_tank.marked" : "item.subnautica.oxygen_tank.unmarked"), true);
+            }
+            return InteractionResultHolder.sidedSuccess(held, level.isClientSide());
+        }
+
+        ItemStack worn = player.getItemBySlot(EquipmentSlot.CHEST);
+        // Chest armour is not ours to take off: a player who wants the tank there can remove the
+        // chestplate themselves, and having a click silently unequip armour would be a trap.
+        if (!worn.isEmpty() && !(worn.getItem() instanceof OxygenTankItem))
+        {
+            return InteractionResultHolder.pass(held);
+        }
+        if (!level.isClientSide())
+        {
+            player.setItemSlot(EquipmentSlot.CHEST, held);
+            player.setItemInHand(hand, worn);
+        }
+        return InteractionResultHolder.sidedSuccess(held, level.isClientSide());
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack)
     {
@@ -78,5 +121,9 @@ public class OxygenTankItem extends Item
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag)
     {
         tooltip.add(Component.translatable("item.subnautica.oxygen_tank.charge", charge(stack) / 20, capacity / 20).withStyle(net.minecraft.ChatFormatting.AQUA));
+        if (TankHandoff.isMarkedAsSpare(stack))
+        {
+            tooltip.add(Component.translatable("item.subnautica.oxygen_tank.spare").withStyle(net.minecraft.ChatFormatting.GOLD));
+        }
     }
 }

@@ -50,6 +50,10 @@ public final class SurvivalTicker
         SurvivalTuning tuning = SubnauticaConfig.survivalTuning();
         int depth = (int) Depths.below(level, player.getEyeY());
 
+        // Before either air system runs, because a spent tank should be swapped whichever one is
+        // in force, and one call site is the only way that stays true.
+        TankHandoff.consider(player);
+
         if (FeatureSettings.isEnabled(Feature.CUSTOM_OXYGEN, level))
         {
             tickCustomOxygen(player, level, tuning, depth);
