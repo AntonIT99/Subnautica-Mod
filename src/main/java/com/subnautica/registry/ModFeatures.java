@@ -2,8 +2,10 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.world.feature.FloraConfiguration;
+import com.subnautica.world.feature.LavaVentFeature;
 import com.subnautica.world.feature.OutcropPatchFeature;
 import com.subnautica.world.feature.SeafloorFloraFeature;
+import com.subnautica.world.feature.VentConfiguration;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.core.registries.Registries;
@@ -20,6 +22,8 @@ public final class ModFeatures
     public static final Supplier<Feature<SimpleBlockConfiguration>> OUTCROP_PATCH = REGISTER.register("outcrop_patch", OutcropPatchFeature::new);
 
     public static final Supplier<Feature<FloraConfiguration>> SEAFLOOR_FLORA = REGISTER.register("seafloor_flora", SeafloorFloraFeature::new);
+
+    public static final Supplier<Feature<VentConfiguration>> LAVA_VENT = REGISTER.register("lava_vent", LavaVentFeature::new);
 
     private ModFeatures()
     {}

@@ -75,6 +75,7 @@ public final class FloraTests
         helper.assertTrue(FeatureSettings.isModDimension(ocean), "the ocean is not recognised as one of ours");
         helper.assertTrue(FeatureSettings.isEnabled(Feature.PLANTS, ocean), "plants are switched off in the ocean, so nothing would ever grow there");
         helper.assertTrue(FeatureSettings.isEnabled(Feature.RESOURCE_DEPOSITS, ocean), "resource deposits are switched off in the ocean");
+        helper.assertTrue(FeatureSettings.isEnabled(Feature.TERRAIN_FEATURES, ocean), "terrain features are switched off in the ocean, so the lava zone would have no vents");
         helper.succeed();
     }
 

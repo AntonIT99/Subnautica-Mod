@@ -25,6 +25,12 @@ public enum Feature
     STRUCTURES("structures", "Generation of this mod's structures"),
     /** Outcrops and ore deposits from P3. */
     RESOURCE_DEPOSITS("resource_deposits", "Generation of this mod's resource deposits"),
+    /**
+     * Generated terrain of this mod's own: the lava vents from P7 and anything later that rewrites
+     * the floor rather than standing on it. Separate from {@code structures} because a server that
+     * wants no wrecks may still want the seafloor it already has.
+     */
+    TERRAIN_FEATURES("terrain_features", "Generation of this mod's terrain features, such as lava vents"),
     /** Radio messages, story triggers and the ending from P12. */
     STORY("story", "The story: radio messages, triggers, cinematics and the ending"),
     /** The custom oxygen and drowning loop from P1. Vanilla air is the baseline when this is off. */

@@ -824,14 +824,50 @@ Built before P2 it would be rebuilt after it.
   block beneath the water was the game test's own structure block in one corner — sixteen scattered
   attempts could only ever succeed there. Both tests now lay a seabed and ignore that corner.
 
+- **The lava zone has lava, and it is buried because Minecraft will not keep it any other way.**
+  `LiquidBlock#shouldSpreadLiquid` turns a lava source with water above it or beside it into
+  obsidian on the next block update, and flowing lava into cobblestone. An open lava lake on the
+  floor of an ocean is therefore not something this game permits — not a placement detail, but the
+  shape of the whole biome. So a vent is two halves: a sealed chamber of real lava a few blocks
+  under the seabed, wrapped in one block of rock on every side, and a chimney over it whose cracks
+  and mouth glow, which is the sign that says there is lava under this spot. `LavaVentFeature`
+  writes nothing until it knows the chamber fits, because a chimney with no lava under it is the
+  thing the feature exists to stop being true.
+
+  The rule is a game test of its own — a bare lava block placed in water, asserted to be obsidian
+  a line later — so that a later change which tidies the shell away fails with the explanation
+  attached rather than in a world nobody is looking at. A second test sweeps the whole basin and
+  asserts no lava block anywhere touches water on any side, and that there was lava to find.
+
+  Two blocks came with it. **Volcanic rock** is the floor, and it is laid by a surface rule keyed
+  to the biome rather than by a feature, so the deep is burnt rock before anything decorates it;
+  the rule lives in the noise settings next to the density functions, which are still written by
+  `scripts/make-ocean-noise.py`. **Molten rock** is what shows in the cracks, at light 13, and is
+  rock rather than lava for exactly the reason above: the only glow that can stand in open water
+  down here is a glow that is not lava. Nothing here adds a gameplay rule — what the lava does to
+  a diver who digs into it is Minecraft's business — so the only new switch is the `terrain_features`
+  category, which exists so that turning off P11's wrecks does not also turn off the seafloor.
+
+  Counted in a running client on a seabed 812 down, in a box of 27 648 blocks: **169 lava, 15
+  molten rock and 2 268 volcanic rock** — about five chambers, which is the density `count: 2` per
+  chunk predicts. The grand reef above gets one vent in five chunks, as a word about what is below.
+
+- **Two measurements lied first, in the same way.** Twelve probes thousands of blocks apart
+  reported the same seabed to the digit: the arrival wait watched the dimension and the height, and
+  every probe flew at one height, so each reading came back from the column before it. That is the
+  second time this phase that a number which does not move turned out to be a number that was never
+  taken — the first was `minecraft:ridge`. Then the fixed probes found nothing below 471 in an ocean
+  whose floor reaches 812, because the deep lies in basins a thousand blocks and more across and a
+  scatter of points misses them; `scripts/ocean-check.py` now walks downhill from its deepest probe.
+  It also reads the seabed from the bridge, which publishes the first solid block under the player,
+  so "the lava zone's floor is ours" is an assertion rather than a screenshot somebody agreed with.
+  23 of 23 in a freshly created world.
+
 **Still to do in this phase**
 
-- The lava zone is a depth band with no lava in it. It is named for what it will hold, not for what
-  generates there today.
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
   box below; P11's structures are where that belongs.
-- Flora, the Y −2032 benchmark, the Distant Horizons comparison and the spark profile are all
-  untouched.
+- The Y −2032 benchmark, the Distant Horizons comparison and the spark profile are all untouched.
 
 **Done when**
 
@@ -849,7 +885,7 @@ Built before P2 it would be rebuilt after it.
       generator varies, so the ladder is vertical by construction; a running client confirms the
       four bands at y −10, −120, −350 and −800, and the check travels thousands of blocks sideways
       without the biome changing.
-- [ ] Flora generates per biome with the P2 emissive handling.
+- [x] Flora generates per biome with the P2 emissive handling.
 - [ ] Verified with `-PwithDistantHorizons` that LOD terrain matches close terrain after switching
       between the Overworld and the ocean dimension.
 - [ ] `spark` profile of a descent from surface to lava zone stays inside budget.

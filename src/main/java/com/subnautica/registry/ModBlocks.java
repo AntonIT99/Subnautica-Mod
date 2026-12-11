@@ -7,6 +7,7 @@ import com.subnautica.block.SeaPlantBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -53,6 +54,23 @@ public final class ModBlocks
      */
     public static final DeferredBlock<SeaPlantBlock> GLOW_BULB = REGISTER.register("glow_bulb",
         () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY).lightLevel(state -> 11), 12.0));
+
+    /**
+     * The lava zone's floor and the rock its vents are built of. A surface rule in the ocean's
+     * noise settings lays it wherever that biome is, so the deep looks burnt rather than sandy
+     * before a single feature has run.
+     */
+    public static final DeferredBlock<Block> VOLCANIC_ROCK = REGISTER.register("volcanic_rock",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.8F, 9.0F).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+    /**
+     * What shows through the cracks of a vent, and the brightest thing in the ocean. It is rock and
+     * not a fluid on purpose: Minecraft turns lava that touches water into obsidian, so the only
+     * glow that can stand in the open down here is a glow that is not lava. The lava itself is
+     * sealed under the vent, where the game will keep it.
+     */
+    public static final DeferredBlock<Block> MOLTEN_ROCK = REGISTER.register("molten_rock",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 9.0F).sound(SoundType.BASALT).requiresCorrectToolForDrops().lightLevel(state -> 13)));
 
     private ModBlocks()
     {}

@@ -35,7 +35,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "subnautica:lone_lava_vent"
+    ],
     [
       "subnautica:sandstone_outcrop_patch",
       "subnautica:shale_outcrop_patch",

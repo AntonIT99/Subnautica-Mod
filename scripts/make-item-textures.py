@@ -265,7 +265,15 @@ ROCKS = {
     "limestone_outcrop": ((0xCB, 0xC3, 0xA6), (0xE0, 0xD9, 0xBE), (0xA3, 0x9B, 0x80), (0xB6, 0xC2, 0xC8)),
     "sandstone_outcrop": ((0xC8, 0x9E, 0x6A), (0xDF, 0xB9, 0x8A), (0x9B, 0x76, 0x4A), (0xD8, 0xC0, 0x7A)),
     "shale_outcrop": ((0x4C, 0x4F, 0x58), (0x63, 0x67, 0x72), (0x33, 0x35, 0x3C), (0x8E, 0xE8, 0xE0)),
+    # The lava zone's floor. Appended rather than inserted: the seed each rock is drawn from is its
+    # position in this table, so a new entry in the middle would redraw the three above it.
+    "volcanic_rock": ((0x2B, 0x27, 0x29), (0x3B, 0x36, 0x38), (0x1A, 0x17, 0x18), (0x6E, 0x3B, 0x27)),
 }
+
+# What shows through a vent's cracks. Dark basalt with heat in it, and the heat is the point: see
+# ModBlocks.MOLTEN_ROCK for why this is a rock and not lava.
+MOLTEN_BASE = ((0x24, 0x1E, 0x1E), (0x31, 0x29, 0x28), (0x16, 0x12, 0x12))
+MOLTEN_HEAT = ((0x8A, 0x2B, 0x0E), (0xD4, 0x5A, 0x11), (0xF5, 0xA6, 0x29), (0xFF, 0xE9, 0x8A))
 
 
 def recoloured_chunk(colours: tuple) -> list[list[tuple]]:
@@ -362,6 +370,38 @@ def glow_bulb() -> list[list[tuple]]:
             row, column = head + dy, tip + dx
             if 0 <= row < 16 and 0 <= column < 16:
                 pixels[row][column] = shade + (0xFF,)
+    return pixels
+
+
+def molten() -> list[list[tuple]]:
+    """Cracked rock with lava in the cracks, drawn as walks rather than as a pattern.
+
+    Three cracks wander across the face, each hot at its centre and cooling outwards, so the seams
+    read as depth rather than as orange lines painted on stone.
+    """
+    base, light, dark = MOLTEN_BASE
+    deep, body, bright, white = MOLTEN_HEAT
+    rng = random.Random(61)
+    pixels = []
+    for _ in range(16):
+        row = []
+        for _ in range(16):
+            roll = rng.random()
+            row.append((light if roll < 0.18 else dark if roll < 0.38 else base) + (0xFF,))
+        pixels.append(row)
+
+    def heat(x: int, y: int, colour: tuple) -> None:
+        pixels[y % 16][x % 16] = colour + (0xFF,)
+
+    for start, vertical in ((2, False), (9, False), (6, True)):
+        position = start
+        for step in range(16):
+            position += rng.choice((-1, 0, 0, 1))
+            x, y = (position, step) if vertical else (step, position)
+            # Hottest at the seam, with one cooler pixel either side: a crack has edges.
+            heat(x, y, white if rng.random() < 0.25 else bright)
+            heat(x + (0 if vertical else 0), y + (0 if vertical else 1), body)
+            heat(x + (1 if vertical else 0), y - (0 if vertical else 1), deep)
     return pixels
 
 
@@ -479,7 +519,8 @@ def main() -> None:
     (blocks / "ribbon_weed.png").write_bytes(png(blades(PLANT_COLOURS["ribbon_weed"], 11, 7, 6, 14, 2)))
     (blocks / "kelp_frond.png").write_bytes(png(blades(PLANT_COLOURS["kelp_frond"], 23, 4, 11, 16, 3)))
     (blocks / "glow_bulb.png").write_bytes(png(glow_bulb()))
-    written += 3
+    (blocks / "molten_rock.png").write_bytes(png(molten()))
+    written += 4
     print(f"wrote {written} textures under {textures}")
 
 

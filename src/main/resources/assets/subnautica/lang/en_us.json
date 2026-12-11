@@ -68,5 +68,7 @@
   "voice.subnautica.tank_switched": "Switched to reserve tank.",
   "block.subnautica.ribbon_weed": "Ribbon Weed",
   "block.subnautica.kelp_frond": "Kelp Frond",
-  "block.subnautica.glow_bulb": "Glow Bulb"
+  "block.subnautica.glow_bulb": "Glow Bulb",
+  "block.subnautica.volcanic_rock": "Volcanic Rock",
+  "block.subnautica.molten_rock": "Molten Rock"
 }

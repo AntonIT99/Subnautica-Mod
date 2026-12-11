@@ -19,10 +19,13 @@ import com.subnautica.world.Depths;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
@@ -44,6 +47,13 @@ import dev.testbridge.api.TestBridge;
 final class SubnauticaBridgeHooks
 {
     private static final String SCREEN = "screen";
+    /**
+     * How far under the player to look for a seabed before reporting none: the whole of this
+     * ocean, because a seabed here can be eight hundred blocks under a floating player and a
+     * shorter scan answers "none" for exactly the deep columns a check cares about. The column is
+     * one the client already holds, so the scan costs nothing worth saving.
+     */
+    private static final int FLOOR_SEARCH = 1024;
     private static final String ERROR = "error";
 
     private SubnauticaBridgeHooks()
@@ -179,6 +189,34 @@ final class SubnauticaBridgeHooks
         state.put("dimension", player.level().dimension().location().toString());
         state.put("biome", player.level().getBiome(player.blockPosition()).unwrapKey().map(key -> key.location().toString()).orElse("unknown"));
         state.put("y", player.getY());
+        writeFloor(state, player);
+    }
+
+    /**
+     * What the player is swimming over.
+     *
+     * <p>
+     * Worldgen is the one part of this mod a check can otherwise only photograph: the bridge
+     * cannot read a command's chat output, and the measurement channels that work around that have
+     * each produced a confident zero at least once. The seabed under the player is a fact the
+     * client already holds, so a check can assert that the lava zone's floor is volcanic rock
+     * instead of asking someone to look at a screenshot and agree.
+     */
+    private static void writeFloor(StateBuilder state, LocalPlayer player)
+    {
+        BlockPos cursor = player.blockPosition();
+        for (int drop = 0; drop < FLOOR_SEARCH; drop++)
+        {
+            BlockState here = player.level().getBlockState(cursor);
+            if (!here.isAir() && here.getFluidState().isEmpty())
+            {
+                state.put("floor", BuiltInRegistries.BLOCK.getKey(here.getBlock()).toString());
+                state.put("floorY", cursor.getY());
+                return;
+            }
+            cursor = cursor.below();
+        }
+        state.put("floor", "none");
     }
 
     private static String screenName()

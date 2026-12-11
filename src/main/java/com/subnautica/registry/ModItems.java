@@ -87,6 +87,8 @@ public final class ModItems
     public static final DeferredItem<BlockItem> RIBBON_WEED = REGISTER.registerSimpleBlockItem(ModBlocks.RIBBON_WEED);
     public static final DeferredItem<BlockItem> KELP_FROND = REGISTER.registerSimpleBlockItem(ModBlocks.KELP_FROND);
     public static final DeferredItem<BlockItem> GLOW_BULB = REGISTER.registerSimpleBlockItem(ModBlocks.GLOW_BULB);
+    public static final DeferredItem<BlockItem> VOLCANIC_ROCK = REGISTER.registerSimpleBlockItem(ModBlocks.VOLCANIC_ROCK);
+    public static final DeferredItem<BlockItem> MOLTEN_ROCK = REGISTER.registerSimpleBlockItem(ModBlocks.MOLTEN_ROCK);
 
     /**
      * 600 ticks, so 30 seconds of reserve air: the capacity the BetterDiving donor gave its

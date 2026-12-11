@@ -45,6 +45,7 @@ These are the categories in `com.subnautica.config.Feature`. Each is a key in
 | `plants` | Generation of this mod's plants | P7 |
 | `structures` | Lifepod, wrecks, Aurora and the rest | P11 |
 | `resource_deposits` | Outcrops and ore deposits | P3 |
+| `terrain_features` | Terrain of this mod's own, such as the lava zone's vents | P7 |
 | `story` | Radio messages, triggers, cinematics, the ending | P12 |
 | `custom_oxygen` | Custom oxygen and drowning instead of vanilla air | P1, live |
 | `ambient_pressure` | Pressure penalties while submerged | P1, live |
@@ -69,6 +70,7 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     plants = false
     structures = false
     resource_deposits = false
+    terrain_features = false
     story = false
     custom_oxygen = false
     ambient_pressure = false
@@ -153,8 +155,8 @@ entirely — spawning in the Overworld does not depend on them:
     natural_spawns = true
 ```
 
-Leave `plants`, `structures` and `resource_deposits` off and the Overworld keeps its own
-generation; turn one on and only that category is added.
+Leave `plants`, `structures`, `resource_deposits` and `terrain_features` off and the Overworld
+keeps its own generation; turn one on and only that category is added.
 
 ## Client settings
 
