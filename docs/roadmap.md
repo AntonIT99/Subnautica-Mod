@@ -883,6 +883,11 @@ Built before P2 it would be rebuilt after it.
   | space taken on disk | 4 194 304 B | 4 194 304 B |
   | Distant Horizons, this dimension, after shutdown | 37.9 MiB | 39.2 MiB |
 
+  Measured with Distant Horizons 3.4.0, eight minutes parked at one spot with its stock LOD
+  radius. The figure is the dimension's own database read after the client has quit, for the two
+  reasons below: a live one reads two and a half times larger, and the save's total is mostly the
+  Overworld's.
+
   **The deepest ocean that fits is 1 824 blocks, not the 2 032 this file used to name.** That
   figure assumed a world floor the lava rule has since made unusable: the floor has to stay over
   y = -54, nothing may be built over y = 2032, and the headroom above the sea has to survive. The
