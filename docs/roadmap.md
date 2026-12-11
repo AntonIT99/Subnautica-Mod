@@ -784,6 +784,17 @@ Built before P2 it would be rebuilt after it.
   the step after the data — whether each biome lists the placed feature — fails loudly on its own,
   since an unresolved id aborts registry loading before any test runs.
 
+  **Seen, finally, and the first reading of it was wrong.** Three screenshots came back black and
+  were written up here as "P2's fog beats a light level of 11". They were not: the camera was
+  inside the seabed. Teleporting into an unloaded chunk drops the player — one jump to y=-20 ended
+  at y=-79 two seconds later — so every shot was taken from wherever they had fallen to, which
+  twice was solid rock. A red-orange frame from the same run had the same shape of cause: falling
+  through air leaves the camera dry, our fog hook returns early, and vanilla paints the biome's own
+  fog, which in `lava_zone` is red. There was never any lava. Teleport twice, so the second jump
+  lands in a chunk the first one loaded, cut a pocket of water, and the deep reads as intended: the
+  glow bulbs light a pool of seabed around themselves at y=-350, with the dark closing in at the
+  nine blocks P2's profile allows.
+
   **Found while writing them: the outcrop test had been passing on its own scaffolding.** Its
   helper flooded y=1 and laid no floor, and the template's stone is at y=-1, so the only sturdy
   block beneath the water was the game test's own structure block in one corner — sixteen scattered
@@ -791,10 +802,6 @@ Built before P2 it would be rebuilt after it.
 
 **Still to do in this phase**
 
-- **The flora has not been seen.** Placed by hand at y=-350 the blocks exist and the deep renders
-  black: at that depth P2's fog beats a light level of 11. Either the glow needs to be stronger or
-  the fog needs to let block light through, and until that is settled the deep is unlit rather than
-  moody. The shallow scene was photographed but not yet read.
 - The lava zone is a depth band with no lava in it. It is named for what it will hold, not for what
   generates there today.
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
