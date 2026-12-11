@@ -1,6 +1,8 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.config.Feature;
+import com.subnautica.config.FeatureSettings;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.world.feature.FloraConfiguration;
 import com.subnautica.world.feature.SeafloorFloraFeature;
@@ -14,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -53,6 +56,25 @@ public final class FloraTests
 
         helper.assertFalse(placed, "a plant grew in a dimension that never opted in");
         helper.assertValueEqual(count(helper, ModBlocks.RIBBON_WEED.get()), 0, "plants in an unmodified dimension");
+        helper.succeed();
+    }
+
+    /**
+     * The other half of the opt-in: that a mod dimension says yes.
+     *
+     * <p>
+     * Everything else here either calls {@code grow} directly, which skips the gate on purpose, or
+     * asserts the gate's no. Nothing asserted its yes, and that is the half that can fail silently:
+     * a world where nothing grows looks like a world where nothing was planted.
+     */
+    @GameTest(template = "empty")
+    public static void aModDimensionSaysYes(GameTestHelper helper)
+    {
+        ResourceKey<Level> ocean = ResourceKey.create(Registries.DIMENSION, Subnautica.id("ocean"));
+
+        helper.assertTrue(FeatureSettings.isModDimension(ocean), "the ocean is not recognised as one of ours");
+        helper.assertTrue(FeatureSettings.isEnabled(Feature.PLANTS, ocean), "plants are switched off in the ocean, so nothing would ever grow there");
+        helper.assertTrue(FeatureSettings.isEnabled(Feature.RESOURCE_DEPOSITS, ocean), "resource deposits are switched off in the ocean");
         helper.succeed();
     }
 

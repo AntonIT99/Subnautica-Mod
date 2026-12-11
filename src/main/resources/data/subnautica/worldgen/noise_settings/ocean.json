@@ -1,5 +1,5 @@
 {
-  "sea_level": 0,
+  "sea_level": 1024,
   "disable_mob_generation": false,
   "aquifers_enabled": false,
   "ore_veins_enabled": false,
@@ -14,7 +14,7 @@
     }
   },
   "noise": {
-    "min_y": -1024,
+    "min_y": -48,
     "height": 1280,
     "size_horizontal": 1,
     "size_vertical": 2
@@ -30,8 +30,8 @@
     "erosion": 0,
     "depth": {
       "type": "minecraft:y_clamped_gradient",
-      "from_y": -1024,
-      "to_y": 0,
+      "from_y": 0,
+      "to_y": 1024,
       "from_value": 1.0,
       "to_value": -1.0
     },
@@ -48,8 +48,8 @@
               "type": "minecraft:add",
               "argument1": {
                 "type": "minecraft:y_clamped_gradient",
-                "from_y": -1024,
-                "to_y": 0,
+                "from_y": 0,
+                "to_y": 1024,
                 "from_value": 1.5,
                 "to_value": -1.0
               },
@@ -119,8 +119,8 @@
               "type": "minecraft:add",
               "argument1": {
                 "type": "minecraft:y_clamped_gradient",
-                "from_y": -1024,
-                "to_y": 0,
+                "from_y": 0,
+                "to_y": 1024,
                 "from_value": 1.5,
                 "to_value": -1.0
               },

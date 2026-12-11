@@ -14,7 +14,21 @@ import pathlib
 
 PATH = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/subnautica/worldgen/noise_settings/ocean.json"
 
-MIN_Y, SEA_LEVEL = -1024, 0
+# The sea sits at 1024 rather than 0, and the floor of the world at -48.
+#
+# Not a preference: below y = -54 Minecraft fills open space with lava rather than with the
+# settings' own default_fluid, so an ocean that reached -1024 was water down to -54 and lava under
+# it. Nothing that needs water could live there - no plant, no outcrop, nothing - and a diver who
+# swam down far enough died in it. Lifting the whole column over that line is the fix; it is the
+# same water and the same terrain, measured from a different number.
+#
+# The span stays exactly 1024 blocks so the shape calibrated below is unchanged.
+MIN_Y, SEA_LEVEL = 0, 1024
+
+# Where the world itself begins and how tall it is. These have to match the dimension type, and
+# they are also what the noise is generated over: leaving them behind once left the terrain capped
+# at the old range's top edge, which the survey reported as a seafloor 244 to 256 blocks up.
+WORLD_FLOOR, WORLD_HEIGHT = -48, 1280
 
 # The gradient's own slope is 2.5 / 1024, but what the floor actually does per unit of offset is
 # less, because the basin term is one-sided and bends the curve near the crossing. This is the
@@ -78,8 +92,13 @@ def final_density() -> object:
 def main() -> None:
     settings = json.loads(PATH.read_text(encoding="utf-8"))
     density = final_density()
+    settings["sea_level"] = SEA_LEVEL
+    settings["noise"]["min_y"] = WORLD_FLOOR
+    settings["noise"]["height"] = WORLD_HEIGHT
     settings["noise_router"]["final_density"] = density
     settings["noise_router"]["initial_density_without_jaggedness"] = density
+    # What picks the biome: 1 at the world's floor, -1 at the surface. It has to move with the sea.
+    settings["noise_router"]["depth"] = {"type": "minecraft:y_clamped_gradient", "from_y": MIN_Y, "to_y": SEA_LEVEL, "from_value": 1.0, "to_value": -1.0}
     PATH.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
     print(f"offset {OFFSET}, shelf {SHELF}, relief {RELIEF}, basin {BASIN}")
 

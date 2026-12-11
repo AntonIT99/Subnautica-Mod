@@ -12,7 +12,7 @@
   "respawn_anchor_works": false,
   "has_raids": false,
   "logical_height": 1280,
-  "min_y": -1024,
+  "min_y": -48,
   "height": 1280,
   "infiniburn": "#minecraft:infiniburn_overworld",
   "effects": "minecraft:overworld"

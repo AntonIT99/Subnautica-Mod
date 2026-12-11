@@ -19,8 +19,14 @@ import urllib.request
 BASE = "http://127.0.0.1:9876"
 OCEAN = "subnautica:ocean"
 
-# The ladder as the data lays it out, with a sample depth inside each band.
-LADDER = [(-10, "subnautica:safe_shallows"), (-120, "subnautica:kelp_forest"), (-350, "subnautica:grand_reef"), (-800, "subnautica:lava_zone")]
+# Where the sea surface is. The ocean was lifted here because Minecraft fills open space below
+# y = -54 with lava whatever the settings say, which left everything under that line unlivable.
+# The script asserts this rather than trusting it.
+SEA_LEVEL = 1024
+
+# The ladder as the data lays it out, with a sample depth inside each band. Depths, not heights:
+# which height that is depends on where the sea is.
+LADDER = [(10, "subnautica:safe_shallows"), (120, "subnautica:kelp_forest"), (350, "subnautica:grand_reef"), (800, "subnautica:lava_zone")]
 
 checks: list[tuple[bool, str, str]] = []
 
@@ -100,16 +106,16 @@ def main() -> int:
     command("gamemode spectator")
 
     for depth, expected in LADDER:
-        command(f"execute in {OCEAN} run tp @s 0 {depth} 0")
-        here = arrive(OCEAN, depth)
-        check(here.get("dimension") == OCEAN, f"y {depth}: in the ocean", here.get("dimension"))
-        check(here.get("biome") == expected, f"y {depth}: {expected.split(':')[1]}", here.get("biome"))
-        check(water(here).get("seaLevel") == 0, f"y {depth}: sea level is the generator's, not 63", water(here).get("seaLevel"))
-        # Depth is -y here, which is the whole reason sea level was put at zero.
+        height = SEA_LEVEL - depth
+        command(f"execute in {OCEAN} run tp @s 0 {height} 0")
+        here = arrive(OCEAN, height)
+        check(here.get("dimension") == OCEAN, f"{depth} down: in the ocean", here.get("dimension"))
+        check(here.get("biome") == expected, f"{depth} down: {expected.split(':')[1]}", here.get("biome"))
+        check(water(here).get("seaLevel") == SEA_LEVEL, f"{depth} down: sea level is the generator's, not 63", water(here).get("seaLevel"))
         measured = water(here).get("eyeDepth", -999)
-        check(abs(measured - abs(depth)) < 3, f"y {depth}: depth reads as {abs(depth)}", round(measured, 1))
-        if depth in (-10, -350):
-            print(f"  [shot] {shot(f'ocean-{abs(depth)}.png')}")
+        check(abs(measured - depth) < 3, f"{depth} down: depth reads as {depth}", round(measured, 1))
+        if depth in (10, 350):
+            print(f"  [shot] {shot(f'ocean-{depth}.png')}")
 
     # And back, because a dimension you cannot leave is a trap rather than a place.
     command("execute in minecraft:overworld run tp @s 0 80 0")

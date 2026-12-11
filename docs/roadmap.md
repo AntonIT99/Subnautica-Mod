@@ -784,6 +784,30 @@ Built before P2 it would be rebuilt after it.
   the step after the data — whether each biome lists the placed feature — fails loudly on its own,
   since an unresolved id aborts registry loading before any test runs.
 
+- **The ocean was half lava, and that is why nothing grew.** Minecraft fills open space below
+  y = -54 with lava rather than with the settings' own `default_fluid`, whatever that says. The
+  ocean ran from y 0 down to -1024, so it was water for fifty-four blocks and lava for the other
+  nine hundred and seventy. Every feature that needs to stand in water — all the flora, and the
+  P3 outcrops with it — found none and placed nothing, anywhere below the first few metres.
+
+  The fix is to lift the whole column over that line: the sea now sits at **y 1024** and the floor
+  of the world at **-48**, with the same 1024-block span and the same calibrated terrain, measured
+  from a different number. Depth is what the bands and the checks talk about now, not height,
+  because height turned out to be the thing that had to move. `SeafloorTests` asserts the world's
+  floor stays above -54, so this cannot come back quietly.
+
+  Counted afterwards on a located seafloor, in a 16-by-16 column: **100 ribbon weed and 25 glow
+  bulbs**, and no kelp and no limestone — which is exactly what `grand_reef` lists and does not
+  list. The ladder, the biomes and the planting all work; they had simply never had water to work
+  in.
+
+  How it was found is worth keeping, because three wrong answers came first. The symptom was that
+  nothing generated. A hand-placed garden proved the blocks and the light were fine. A game test
+  proved the feature plants and that the dimension's gate says yes. `/place feature` then failed
+  in the world where vanilla's own seagrass succeeded in the same column, which ruled out the
+  position — and one log line printed what the feature was actually looking at:
+  `here=minecraft:lava, below=minecraft:sand`.
+
   **Seen, finally, and the first reading of it was wrong.** Three screenshots came back black and
   were written up here as "P2's fog beats a light level of 11". They were not: the camera was
   inside the seabed. Teleporting into an unloaded chunk drops the player — one jump to y=-20 ended

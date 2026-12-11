@@ -42,33 +42,36 @@ import java.util.Map;
 @PrefixGameTestTemplate(false)
 public final class SeafloorTests
 {
-    /** Where each band starts, counted downwards; see the biome ladder in the dimension. */
+    /**
+     * Where each band starts, in blocks below the sea rather than in heights.
+     *
+     * <p>
+     * Heights were the wrong unit. The whole ocean had to be lifted a thousand blocks when it
+     * turned out that Minecraft fills anything below y = -54 with lava, and a ladder written in
+     * absolute y would have had to move with it. Depth is what the biomes actually mean.
+     */
     private enum Band
     {
-        LAND(Integer.MAX_VALUE), SHALLOWS(0), KELP(-60), REEF(-200), LAVA(-500);
+        LAND(Integer.MIN_VALUE), SHALLOWS(0), KELP(60), REEF(200), LAVA(500);
 
-        private final int top;
+        private final int from;
 
-        Band(int top)
+        Band(int from)
         {
-            this.top = top;
+            this.from = from;
         }
 
-        static Band of(int y)
+        static Band of(int depth)
         {
-            if (y > 0)
+            if (depth < SHALLOWS.from)
             {
                 return LAND;
             }
-            if (y > KELP.top)
+            if (depth < KELP.from)
             {
                 return SHALLOWS;
             }
-            if (y > REEF.top)
-            {
-                return KELP;
-            }
-            return y > LAVA.top ? REEF : LAVA;
+            return depth < REEF.from ? KELP : depth < LAVA.from ? REEF : LAVA;
         }
     }
 
@@ -99,7 +102,7 @@ public final class SeafloorTests
             for (int iz = 0; iz < SAMPLES; iz++)
             {
                 int floor = generator.getBaseHeight(ix * STRIDE, iz * STRIDE, Heightmap.Types.OCEAN_FLOOR_WG, height, random);
-                counts.merge(Band.of(floor), 1, Integer::sum);
+                counts.merge(Band.of(settings.value().seaLevel() - floor), 1, Integer::sum);
                 lowest = Math.min(lowest, floor);
                 highest = Math.max(highest, floor);
                 total += floor;
@@ -112,7 +115,8 @@ public final class SeafloorTests
         int reef = counts.getOrDefault(Band.REEF, 0);
         int lava = counts.getOrDefault(Band.LAVA, 0);
         int land = counts.getOrDefault(Band.LAND, 0);
-        Subnautica.LOGGER.info("Seafloor over {} columns ({} blocks apart): mean {}, from {} to {}", columns, STRIDE, total / columns, lowest, highest);
+        int sea = settings.value().seaLevel();
+        Subnautica.LOGGER.info("Seafloor over {} columns ({} blocks apart): mean {} down, from {} down to {} down", columns, STRIDE, sea - total / columns, sea - highest, sea - lowest);
         Subnautica.LOGGER.info("  land {}%, shallows {}%, kelp {}%, reef {}%, lava {}%", percent(land, columns), percent(shallows, columns), percent(kelp, columns), percent(reef, columns),
             percent(lava, columns));
 
@@ -127,7 +131,16 @@ public final class SeafloorTests
         helper.assertTrue(percent(lava, columns) >= 3, "the lava zone is " + percent(lava, columns) + "% of columns, so the deep is a rumour");
         helper.assertTrue(percent(lava, columns) <= 25, "the lava zone is " + percent(lava, columns) + "% of columns, which makes the deepest band the ordinary one");
         helper.assertTrue(percent(land, columns) <= 15, "land is " + percent(land, columns) + "% of columns, which is a coastline rather than an ocean");
-        helper.assertTrue(lowest <= -500, "the deepest column found was " + lowest + ", so nothing reaches the lava zone");
+        helper.assertTrue(sea - lowest >= 500, "the deepest column found was " + (sea - lowest) + " down, so nothing reaches the lava zone");
+
+        // The rule that cost an afternoon. Minecraft's generator fills open space below y = -54
+        // with lava rather than with the settings' own default_fluid, whatever that says. An ocean
+        // reaching -1024 was therefore water down to -54 and lava under it: no plant and no
+        // outcrop could generate there, because both need to stand in water, and a diver who swam
+        // deep enough burned. Keeping the world's floor above that line is what makes this an
+        // ocean, and it is one number away from being broken again.
+        helper.assertTrue(type.minY() > -54, "the ocean reaches y " + type.minY() + ", and below -54 Minecraft fills it with lava instead of water");
+        Subnautica.LOGGER.info("Sea level {}, world floor {}, deepest column {} down", sea, type.minY(), sea - lowest);
 
         helper.succeed();
     }
