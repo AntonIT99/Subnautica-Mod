@@ -961,6 +961,30 @@ Built before P2 it would be rebuilt after it.
   `scripts/setup-spark.ps1` and the spark MCP server; the frame rate answered the question without
   them.
 
+- **Distant Horizons and the ocean do not agree under water. The Overworld is fine.**
+  `scripts/lod-check.py` puts the camera in the same three places before and after a dimension
+  change, waits the same ninety seconds for the level of detail each time, and photographs the
+  seam. Vanilla render distance 8 so the seam is close, no shader pack so that what the frames
+  differ by is the LOD alone. Six frames in `run/bridge/screenshots/lod-*.png`.
+
+  The Overworld passes, and passes *after* a round trip through the ocean: near trees run into
+  distant hills with no step and no stale ocean terrain in sight. That is the control, and it
+  matters — it says the dimension change itself does not poison the cache, so what follows is
+  about this dimension rather than about switching.
+
+  The sea surface looks right. Three hundred blocks down does not. The first frame shows **sky and
+  clouds** out where the loaded chunks end, with the distant sea floor standing in it as dry
+  columns: the level of detail carries no water, so beyond the real chunks the ocean simply stops
+  being an ocean. The second frame, same spot after the round trip, is worse in a different way —
+  the far sea floor is shot through with dense black striping where LOD geometry and real geometry
+  occupy the same space and fight over it.
+
+  Not ticked, and not a blocker for anything in this phase. Two things are worth knowing before
+  anyone works on it. It is invisible in play as long as the player is below the surface and P2's
+  fog is doing its work, which is why the descent profile never showed it; the frames above were
+  taken by a spectator who outran the fog. And it is Distant Horizons' own water handling, not our
+  terrain — the same geometry renders correctly close up in every other check this phase.
+
 **Still to do in this phase**
 
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
