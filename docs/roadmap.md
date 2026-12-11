@@ -59,7 +59,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P3 | Resource layer: outcrops and ores | in progress | P0 | M |
 | P4 | Fabricator and crafting progression | in progress | P3 | M |
 | P5 | Equipment tiers and tools | done | P1, P4 | M |
-| P6 | PDA, scanner and databank | in progress | P5 | L |
+| P6 | PDA, scanner and databank | done | P5 | L |
 | P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
 | P8 | Creatures | not started | P7 | XL |
 | P9 | Vehicles | not started | P4, P5, P7 | L |
@@ -605,7 +605,7 @@ this is ever published. Record where the code came from.
 
 ## P6 — PDA, scanner and databank
 
-**Status:** in progress · **Blocked by:** P5 · **Size:** L
+**Status:** done · **Blocked by:** P5 · **Size:** L
 
 **Goal.** The PDA: scanning, the databank, blueprints unlocked by scanning fragments, and the
 voice that comments on it.
@@ -686,11 +686,27 @@ gates the fragment-driven progression that P9 vehicles and P11 structures rely o
       fragment, opens the screen and photographs it, then finishes the fragment and photographs it
       again; 14 of 14 checks pass and the two screenshots show the categories, the dimmed incomplete
       entry turning bright, and the count going from 3 of 5 to 4 of 5.
-- [ ] Voice lines fire on their events and can be muted. **Not started.** The audio is donor
-      material, so this one also needs the attribution recorded in the inventory before anything
-      ships.
+- [x] Voice lines fire on their events and can be muted. Lines are datapack objects: a trigger, a
+      sound id, a caption, a cooldown. Every trigger is something the client can see in state the
+      server already syncs — breath, depth, tank charge, scan progress — so the voice costs no
+      packets and muting it on the client genuinely silences it rather than asking the server to
+      stop sending. Checked in a running client: with the voice muted, three entries were completed
+      and nothing was said; unmuting replayed no backlog; finishing the fragment announced the
+      blueprint. **The audio is a placeholder.** The lines point at vanilla sounds, because the
+      recorded PDA voice in the donor packs is somebody else's work and does not enter this
+      repository until its attribution is in the resource inventory. Swapping it in is a change to
+      six JSON files.
 
-**Hand-off.** The blueprint-unlock API that P9 and P11 gate their content behind.
+**Hand-off.** `com.subnautica.pda.Knowledge` is the blueprint-unlock API: `isBlueprintLocked` for a
+player, `isBlueprintLockedAt` for a machine at a position. A recipe no scan entry claims is never
+gated, so P9 and P11 gate a thing by adding an entry that unlocks it, not by writing a check.
+
+**A bug worth remembering.** The cooldown gate used `tickCount - Integer.MIN_VALUE` as "never
+played", which overflows to a negative gap and silenced every line for the whole session. The unit
+tests passed throughout: they covered the decision about *what* should fire and not the gate in
+front of *whether* it may. It was only visible in a running client, and only diagnosable because the
+bridge published the watcher's tick count and last sampled moment — which told apart "never ran"
+from "ran and saw the change". Both the fix and that pair of counters are kept.
 
 ---
 

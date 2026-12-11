@@ -179,6 +179,7 @@ Each switch covers one thing a player might object to on its own:
 | `camera` | The slow roll while submerged | A still camera |
 | `hud` | The oxygen and tank bars | No bars |
 | `oxygen_vignette` | The screen closes in on the last air | No darkening |
+| `voice_lines` | The PDA speaks: a sound and a caption when something happens. Muting silences both | `true` |
 
 `lighting` is separate from `water` for a reason: the deep is meant to be dark, and someone who
 finds it too dark to play in can keep the colour and lose the darkening rather than turn the water

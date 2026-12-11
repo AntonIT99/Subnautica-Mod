@@ -1,0 +1,9 @@
+{
+  "trigger": "blueprint_unlocked",
+  "sound": "minecraft:entity.player.levelup",
+  "volume": 0.5,
+  "pitch": 1.2,
+  "caption": "voice.subnautica.blueprint_unlocked",
+  "cooldown": 40,
+  "once": false
+}

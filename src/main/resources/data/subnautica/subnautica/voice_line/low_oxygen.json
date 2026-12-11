@@ -1,0 +1,9 @@
+{
+  "trigger": "low_oxygen",
+  "sound": "minecraft:block.note_block.pling",
+  "volume": 0.6,
+  "pitch": 0.8,
+  "caption": "voice.subnautica.low_oxygen",
+  "cooldown": 200,
+  "once": false
+}

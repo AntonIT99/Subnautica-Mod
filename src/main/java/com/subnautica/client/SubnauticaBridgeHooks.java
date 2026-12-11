@@ -9,6 +9,7 @@ import com.subnautica.pda.Knowledge;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.ScanEntry;
 import com.subnautica.pda.ScanProgress;
+import com.subnautica.pda.VoiceLines;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.survival.AirSource;
 import com.subnautica.survival.AirSources;
@@ -67,6 +68,7 @@ final class SubnauticaBridgeHooks
             writeOxygen(state, player);
             writeWater(state, player);
             writeDatabank(state, player);
+            writeVoice(state, player);
         });
 
         registerActions();
@@ -101,6 +103,14 @@ final class SubnauticaBridgeHooks
         // Scanning needs a right-click, which the bridge cannot send. This grants the knowledge
         // through the same Knowledge.scan the scanner calls, so what a check sets up is what
         // playing would have produced rather than a second way of writing the attachment.
+        // Muting is a client setting, so a check that wants to prove silence has to be able to
+        // reach it. Setting it here is the same value the watcher reads, not a second switch.
+        TestBridge.registerAction("set_voice", (request, result) ->
+        {
+            SubnauticaConfig.VOICE_LINES.set(request.flag("enabled", true));
+            result.put("voiceEnabled", SubnauticaConfig.VOICE_LINES.get());
+        });
+
         TestBridge.registerAction("learn_entry", (request, result) ->
         {
             ResourceLocation id = ResourceLocation.parse(request.require("entry"));
@@ -136,6 +146,30 @@ final class SubnauticaBridgeHooks
         }
         result.put("scans", applied);
         result.put("known", Knowledge.knows(player, entry));
+    }
+
+    /**
+     * What the PDA last said, and whether it is allowed to say anything.
+     *
+     * <p>
+     * A check cannot hear a sound, so the line that played is published instead. It is what the
+     * voice actually did, not what it was asked to do, which is the rule the rest of this file
+     * follows too.
+     *
+     * <p>
+     * The tick counts and the last sampled moment look like debug noise and are kept on purpose:
+     * when the voice stayed silent with every other number correct, they were what told apart "the
+     * watcher never ran" from "the watcher ran and saw the change" — and the second answer put the
+     * bug in the five lines between the two.
+     */
+    private static void writeVoice(StateBuilder state, LocalPlayer player)
+    {
+        state.put("voiceEnabled", SubnauticaConfig.VOICE_LINES.get());
+        state.put("voiceLines", VoiceLines.lines(player.level()).size());
+        state.put("lastVoiceLine", VoiceWatcher.lastLine());
+        state.put("voiceTicks", VoiceWatcher.ticks());
+        state.put("voiceWatchedTicks", VoiceWatcher.watchedTicks());
+        state.put("voiceLastMoment", VoiceWatcher.lastMoment());
     }
 
     private static String screenName()

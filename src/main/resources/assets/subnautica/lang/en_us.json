@@ -59,5 +59,11 @@
   "screen.subnautica.databank.count": "%1$s of %2$s entries",
   "screen.subnautica.databank.empty": "Nothing scanned yet. Point a scanner at a rock, a machine or a fish.",
   "screen.subnautica.databank.fragment": "Fragment %1$s of %2$s",
-  "screen.subnautica.databank.incomplete": "Incomplete. Scan more of these to finish the entry."
+  "screen.subnautica.databank.incomplete": "Incomplete. Scan more of these to finish the entry.",
+  "voice.subnautica.blueprint_unlocked": "Blueprint synthesized.",
+  "voice.subnautica.entry_complete": "Databank updated.",
+  "voice.subnautica.low_oxygen": "Oxygen reserves low.",
+  "voice.subnautica.no_oxygen": "Oxygen depleted. Ascend.",
+  "voice.subnautica.pressure_warning": "Depth exceeds current suit rating.",
+  "voice.subnautica.tank_switched": "Switched to reserve tank."
 }

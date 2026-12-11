@@ -52,6 +52,7 @@ public class SubnauticaClient
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, SubnauticaClient::hideVanillaAirMeter);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, SubnauticaClient::openDatabankIfAsked);
         UnderwaterRendering.register(NeoForge.EVENT_BUS);
+        VoiceWatcher.register(NeoForge.EVENT_BUS);
         // Our own development bridge, when a run asked for it. The literal mod id is deliberate:
         // naming a constant from the bridge would load a bridge class before the check that exists
         // to prevent exactly that.
@@ -85,6 +86,8 @@ public class SubnauticaClient
     private static void onJoin()
     {
         OxygenDisplay.forget();
+        // The voice starts over with the world: a moment from the last one would fire a backlog.
+        VoiceWatcher.forget();
         if (OptionalMods.isLoaded(OptionalMods.IRIS))
         {
             Subnautica.LOGGER.info("Iris shader pack in use: {}", IrisCompat.isShaderPackInUse());

@@ -1,0 +1,9 @@
+{
+  "trigger": "pressure_warning",
+  "sound": "minecraft:block.note_block.bass",
+  "volume": 0.7,
+  "pitch": 0.5,
+  "caption": "voice.subnautica.pressure_warning",
+  "cooldown": 400,
+  "once": false
+}

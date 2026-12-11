@@ -1,0 +1,9 @@
+{
+  "trigger": "tank_switched",
+  "sound": "minecraft:item.bucket.fill",
+  "volume": 0.6,
+  "pitch": 1.2,
+  "caption": "voice.subnautica.tank_switched",
+  "cooldown": 60,
+  "once": false
+}

@@ -1,0 +1,9 @@
+{
+  "trigger": "no_oxygen",
+  "sound": "minecraft:block.note_block.bass",
+  "volume": 0.8,
+  "pitch": 0.6,
+  "caption": "voice.subnautica.no_oxygen",
+  "cooldown": 100,
+  "once": false
+}

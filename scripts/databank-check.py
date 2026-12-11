@@ -73,6 +73,10 @@ def main() -> int:
     check(before.get("entriesInRegistry") == 5, "the client received the scan entries", before.get("entriesInRegistry"))
     check(before.get("entriesSeen") == 0, "a fresh player knows nothing", before.get("entriesSeen"))
 
+    # Muted first, so that what follows proves silence rather than inferring it: three entries are
+    # completed with the voice off and nothing may have played.
+    check(action("set_voice", enabled="false").get("voiceEnabled") is False, "the voice is muted")
+
     # Two finished entries in different categories, and one fragment deliberately left part done,
     # so the screen has to render a complete entry and an incomplete one side by side.
     # Entry ids, not scan targets: the cod entry is subnautica:cod and only its target is
@@ -84,7 +88,15 @@ def main() -> int:
     partial = action("learn_entry", entry="subnautica:fabricator", scans=2)
     check(partial.get("scans") == 2 and partial.get("known") is False, "the fabricator entry is part done", partial.get("scans"))
 
-    call("POST", "wait?ticks=10")
+    call("POST", "wait?ticks=20")
+    check(state().get("lastVoiceLine") == "none", "nothing was said while muted", state().get("lastVoiceLine"))
+
+    # Unmuting must not deliver a backlog: the watcher forgets the moment it was muted at, so the
+    # three entries just completed stay unannounced.
+    check(action("set_voice", enabled="true").get("voiceEnabled") is True, "the voice is back on")
+    call("POST", "wait?ticks=20")
+    check(state().get("lastVoiceLine") == "none", "unmuting did not replay what was missed", state().get("lastVoiceLine"))
+
     learned = state()
     check(learned.get("entriesSeen") == 4, "four entries are on record", learned.get("entriesSeen"))
     # The one finished fragment-free entry that unlocks nothing must not have granted a blueprint;
@@ -101,9 +113,13 @@ def main() -> int:
     # should exist, which is the whole promise of fragment scanning.
     finished = action("learn_entry", entry="subnautica:fabricator")
     check(finished.get("known") is True, "the fabricator entry completed", finished.get("scans"))
-    call("POST", "wait?ticks=10")
+    call("POST", "wait?ticks=20")
     after = state()
     check(after.get("blueprints") == 1, "finishing it granted the blueprint", after.get("blueprints"))
+    # Both lines fire on the same tick and the blueprint is the later of the two, so this is the
+    # one the PDA was left saying.
+    check(after.get("lastVoiceLine") == "subnautica:blueprint_unlocked", "the PDA announced the blueprint", after.get("lastVoiceLine"))
+    check(after.get("voiceLines") == 6, "the voice lines came from data", after.get("voiceLines"))
     action("open_databank")
     call("POST", "wait?ticks=10")
     print(f"  [shot] {shot('databank-complete.png')}")

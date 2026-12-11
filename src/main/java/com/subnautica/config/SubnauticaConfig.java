@@ -71,6 +71,9 @@ public final class SubnauticaConfig
     public static final ModConfigSpec.BooleanValue HUD;
     /** The screen darkening that closes in as the air runs out. */
     public static final ModConfigSpec.BooleanValue OXYGEN_VIGNETTE;
+
+    /** The PDA's voice. Muting it silences the sound and the caption both. */
+    public static final ModConfigSpec.BooleanValue VOICE_LINES;
     /** Whether the above apply in dimensions that are not ours, the Overworld included. */
     public static final ModConfigSpec.BooleanValue APPLY_OUTSIDE_MOD_DIMENSIONS;
 
@@ -139,6 +142,8 @@ public final class SubnauticaConfig
         CAMERA = client.comment("Use the mod's camera behaviour, cinematic scenes included.").define("camera", true);
         HUD = client.comment("Draw the mod's HUD elements, such as oxygen and depth.").define("hud", true);
         OXYGEN_VIGNETTE = client.comment("Darken the edges of the screen as the air runs out.").define("oxygen_vignette", true);
+        VOICE_LINES = client.comment("Let the PDA speak: a sound and a line of text when something happens.", "Muting it silences both, and nothing is queued up while it is off.")
+            .define("voice_lines", true);
         APPLY_OUTSIDE_MOD_DIMENSIONS = client
             .comment("Use the settings above in dimensions that are not ours, the Overworld included.", "Off, so an unmodified world looks unmodified: our water is a different colour and",
                 "far murkier than Minecraft's, which is wanted in our ocean and a surprise in yours.", "This is a client setting because it changes nothing but what you see.")

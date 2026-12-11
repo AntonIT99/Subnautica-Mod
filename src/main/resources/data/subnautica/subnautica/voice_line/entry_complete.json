@@ -1,0 +1,9 @@
+{
+  "trigger": "entry_complete",
+  "sound": "minecraft:block.note_block.chime",
+  "volume": 0.6,
+  "pitch": 1.4,
+  "caption": "voice.subnautica.entry_complete",
+  "cooldown": 40,
+  "once": false
+}

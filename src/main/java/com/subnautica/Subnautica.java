@@ -2,6 +2,7 @@ package com.subnautica;
 
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.pda.ScanEntries;
+import com.subnautica.pda.VoiceLines;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.registry.ModBlockEntities;
 import com.subnautica.registry.ModBlocks;
@@ -47,6 +48,7 @@ public class Subnautica
         ModAttachments.REGISTER.register(modEventBus);
         SubnauticaConfig.registerServer(modContainer, modEventBus);
         modEventBus.addListener(ScanEntries::register);
+        modEventBus.addListener(VoiceLines::register);
         modEventBus.addListener(this::commonSetup);
         // The survival loop listens on the game bus, not the mod bus, and acts only on the server.
         SurvivalTicker.register(NeoForge.EVENT_BUS);
