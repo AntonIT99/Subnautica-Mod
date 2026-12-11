@@ -2,6 +2,7 @@ package com.subnautica.block;
 
 import com.subnautica.crafting.FabricatingRecipe;
 import com.subnautica.crafting.FabricatorInput;
+import com.subnautica.pda.Knowledge;
 import com.subnautica.registry.ModBlockEntities;
 import com.subnautica.registry.ModRecipes;
 
@@ -101,6 +102,15 @@ public class FabricatorBlockEntity extends BaseContainerBlockEntity
 
         FabricatingRecipe recipe = found.get().value();
         ItemStack result = recipe.getResultItem(level.registryAccess());
+        // A locked blueprint stops the machine before it spends anything. The check is by position
+        // rather than by owner: see Knowledge#isBlueprintLockedAt for why a fabricator honours the
+        // diver standing at it.
+        if (Knowledge.isBlueprintLockedAt(level, position, found.get().id()))
+        {
+            machine.reset();
+            return;
+        }
+
         if (!machine.canHold(result))
         {
             machine.reset();

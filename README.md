@@ -262,10 +262,17 @@ Modrinth version id because their version numbers contain characters Maven coord
 
 Formatting is never checked by `build`: run `spotlessApply` yourself.
 
-**SonarLint is part of `build`**, through `check`, and `ignoreFailures` does not cover everything:
-a finding the rule set rates **ERROR** fails the build, while warnings and notes only print. The
-one we hit was a method and a field whose names differed only in capitalization, which is worth
-knowing before it looks like a mysterious build break. To see the findings on their own:
+**SonarLint is part of `build`**, through `check`, but it never fails it: `build.gradle` sets
+`ignoreFailures = true` for those tasks, so a finding only prints — including one printed as
+`ERROR:`. Measured, not assumed: an `ERROR:` finding for `java:S1845` went past a green
+`./gradlew build` with exit code 0. The consequence is that findings are easy to walk past, so
+search the output rather than trusting the exit code:
+
+```powershell
+./gradlew build | Select-String "ERROR:|WARN:"
+```
+
+To see the findings on their own:
 
 ```powershell
 ./gradlew sonarlintMain sonarlintTest

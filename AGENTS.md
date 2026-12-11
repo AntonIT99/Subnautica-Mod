@@ -64,8 +64,10 @@ Do not pipe a Gradle run through `head`: SonarLint prints a long rule explanatio
 `head` closes the pipe after its lines, and Gradle then blocks forever on the write — a build that
 takes six seconds can look like a ten-minute hang. Redirect to a file and search the file.
 
-`build` runs SonarLint as part of `check`: a finding rated **ERROR** fails it, warnings only print.
-It does not check formatting, so run `./gradlew spotlessApply` before you finish. Deprecation
+`build` runs SonarLint as part of `check`, but `build.gradle` sets `ignoreFailures = true` for
+those tasks, so **no finding fails the build at any severity** — not even one printed as `ERROR:`.
+Read the output: `./gradlew build | grep -E "ERROR:|WARN:"`, or redirect to a file and search it.
+`build` does not check formatting either, so run `./gradlew spotlessApply` before you finish. Deprecation
 details, which matter because NeoForge replaces vanilla methods, come from
 `./gradlew compileJava --rerun-tasks -Pdeprecation`.
 

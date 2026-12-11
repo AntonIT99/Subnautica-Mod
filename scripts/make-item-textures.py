@@ -152,11 +152,32 @@ SEAGLIDE = [
     "................",
 ]
 
+# A handheld with a lens at the top and a grip below.
+SCANNER = [
+    "................",
+    "....oooooooo....",
+    "...oHHBBBBBso...",
+    "...oHBoooooso...",
+    "...oHBoCCCoso...",
+    "...oHBoCCCoso...",
+    "...oHBoooooso...",
+    "...oHHBBBBBso...",
+    "...osssssssso...",
+    "....oBBBBBBo....",
+    "....oBssssso....",
+    "....oooooooo....",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
 # Everything else that is one shape in one colour: the accent says which item it is.
 PAINTED = {
     "battery": (BATTERY, (0xE8, 0xBB, 0x2E)),
     "power_cell": (POWER_CELL, (0xF0, 0x7A, 0x2E)),
     "seaglide": (SEAGLIDE, (0x4F, 0xC3, 0xF7)),
+    "scanner": (SCANNER, (0x7D, 0xE8, 0x6A)),
 }
 
 # The band around a tank says which tank it is.

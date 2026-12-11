@@ -1,0 +1,7 @@
+{
+  "kind": "block",
+  "target": "subnautica:fabricator",
+  "scans": 3,
+  "unlocks": "subnautica:power_cell",
+  "category": "technology"
+}

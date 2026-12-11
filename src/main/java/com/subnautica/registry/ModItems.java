@@ -4,6 +4,7 @@ import com.subnautica.Subnautica;
 import com.subnautica.item.BatteryItem;
 import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.OxygenTankItem;
+import com.subnautica.item.ScannerItem;
 import com.subnautica.item.SeaglideItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -72,6 +73,9 @@ public final class ModItems
 
     /** The first thing in this mod that spends power: about twenty seconds of travel when full. */
     public static final DeferredItem<SeaglideItem> SEAGLIDE = REGISTER.registerItem("seaglide", properties -> new SeaglideItem(properties, 400));
+
+    /** Twenty scans on a full charge, which is a dive's worth of curiosity. */
+    public static final DeferredItem<ScannerItem> SCANNER = REGISTER.registerItem("scanner", properties -> new ScannerItem(properties, 200));
 
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);

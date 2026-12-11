@@ -1,6 +1,7 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.pda.ScanProgress;
 import com.subnautica.survival.OxygenState;
 import com.subnautica.world.Depths;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -43,6 +44,17 @@ public final class ModAttachments
      * client sees for the moment between joining and the sync arriving.
      */
     public static final Supplier<AttachmentType<Integer>> SEA_LEVEL = REGISTER.register("sea_level", () -> AttachmentType.builder(() -> Depths.VANILLA_SEA_LEVEL).sync(ByteBufCodecs.VAR_INT).build());
+
+    /**
+     * What the player has scanned and unlocked.
+     *
+     * <p>
+     * Serialized, synced to its owner, and kept across death: knowledge is the one thing a diver
+     * should never have to earn twice, and a respawn that forgot the databank would be a reason
+     * not to explore.
+     */
+    public static final Supplier<AttachmentType<ScanProgress>> SCAN_PROGRESS = REGISTER.register("scan_progress",
+        () -> AttachmentType.builder(() -> ScanProgress.EMPTY).serialize(ScanProgress.CODEC).sync((holder, to) -> holder == to, ScanProgress.STREAM_CODEC).copyOnDeath().build());
 
     private ModAttachments()
     {}

@@ -59,7 +59,7 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P3 | Resource layer: outcrops and ores | in progress | P0 | M |
 | P4 | Fabricator and crafting progression | in progress | P3 | M |
 | P5 | Equipment tiers and tools | done | P1, P4 | M |
-| P6 | PDA, scanner and databank | not started | P5 | L |
+| P6 | PDA, scanner and databank | in progress | P5 | L |
 | P7 | Ocean worldgen and biomes | not started | P1, P2, P3 | XL |
 | P8 | Creatures | not started | P7 | XL |
 | P9 | Vehicles | not started | P4, P5, P7 | L |
@@ -605,7 +605,7 @@ this is ever published. Record where the code came from.
 
 ## P6 — PDA, scanner and databank
 
-**Status:** not started · **Blocked by:** P5 · **Size:** L
+**Status:** in progress · **Blocked by:** P5 · **Size:** L
 
 **Goal.** The PDA: scanning, the databank, blueprints unlocked by scanning fragments, and the
 voice that comments on it.
@@ -634,12 +634,48 @@ gates the fragment-driven progression that P9 vehicles and P11 structures rely o
 - `subnauticauiandmore-1.0-1.20.4.jar` — 93 GUI textures in the Subnautica style.
 - `subnautica.zip` — 3 988 translation keys, the tone reference for every string written here.
 
+**What it ended up as so far**
+
+- `ScanEntry` is a **datapack registry** (`data/<pack>/subnautica/scan_entry/`), not a list in
+  code. An entry names a block or an entity type, how many scans complete it, and optionally the
+  blueprint it grants. Nothing in Java names a specific block, creature or recipe, and because the
+  registry is sent to clients a databank screen will be able to read titles without asking the
+  server. Entry titles and bodies follow from the entry id by convention, so a new entry is a JSON
+  file and two language keys.
+- The directory is the trap worth knowing about: a custom datapack registry loads from
+  `data/<pack>/<registry namespace>/<registry path>/`, one segment longer than it looks, and a
+  wrong path yields an empty registry in silence — a PDA that knows nothing, looking like a scanner
+  bug. A game test counts the entries for exactly that reason.
+- `ScanProgress` is a synced, serialized attachment kept **across death**, because knowledge is the
+  one thing a diver should not have to earn twice. Half-finished fragments are stored separately
+  from finished blueprints, so a datapack raising a fragment count keeps earlier progress; a unit
+  test pins that.
+- `Knowledge` is the hand-off P9 and P11 were promised: one answer to "may this player build this",
+  one switch that turns it off. Its logic is split from its storage — `apply` is arithmetic on a
+  progress record, `scan` only saves the result — which is what makes any of it testable, since a
+  game test cannot create a player without joining one.
+- The fabricator honours the blueprint of **a diver standing at it** rather than remembering whoever
+  last touched it, which would tie a machine to a player who may have left the world and save a
+  UUID to do it. A recipe no entry claims is never gated, so gating is opt-in from the data side.
+- Five entries to exercise it: the three outcrops, a cod to prove entity scanning, and the
+  fabricator as a three-scan fragment that unlocks the power cell. Their text is written for this
+  mod rather than taken from a donor.
+
 **Done when**
 
-- [ ] Scanning a target writes a databank entry and can unlock a blueprint.
-- [ ] Fragments are scannable and partial progress persists.
-- [ ] The PDA screen is data-driven: adding an entry needs no Java.
-- [ ] Voice lines fire on their events and can be muted.
+- [x] Scanning a target writes a databank entry and can unlock a blueprint. The transition is unit
+      tested in both directions, including an entry that unlocks nothing. **Not seen:** a scan in a
+      running client — that needs a right-click and the test bridge has no input injection, so the
+      item's wiring is reasoned and its logic is proven.
+- [x] Fragments are scannable and partial progress persists. Progress is kept per entry and only
+      the last scan completes one; the attachment is serialized and copied on death. **Not
+      verified:** a save-and-reload round trip of the attachment itself, as opposed to the record's
+      own arithmetic.
+- [ ] The PDA screen is data-driven: adding an entry needs no Java. **Half done:** the entries are
+      data and that half is proven by test; there is no screen yet.
+- [ ] Voice lines fire on their events and can be muted. **Not started.** The audio is donor
+      material, so this one also needs the attribution recorded in the inventory before anything
+      ships.
 
 **Hand-off.** The blueprint-unlock API that P9 and P11 gate their content behind.
 
