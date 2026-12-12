@@ -43,6 +43,12 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     {
         FaunaVariant variant = animatable.variant();
         float scale = variant != null ? variant.renderScale() : 1.0F;
+        float lift = variant != null ? variant.renderOffsetY() : 0.0F;
+        if (lift != 0.0F)
+        {
+            // Before the scale, so the figure means blocks in the world rather than model units.
+            poseStack.translate(0.0F, lift, 0.0F);
+        }
         super.scaleModelForRender(widthScale * scale, heightScale * scale, poseStack, animatable, model, isReRender, partialTick, packedLight, packedOverlay);
     }
 }

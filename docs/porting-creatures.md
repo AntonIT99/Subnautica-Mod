@@ -126,6 +126,25 @@ The cheaper check is a game test. `aHunterBitesWhatItIsAimingAt` sets the target
 the prey within reach, so it answers one question - does the melee goal land a blow - and it
 answers it in a second, every build, for good.
 
+### The donor's renderer holds more than the scale
+
+A model's scale is not in its model file; it is in the renderer, and so is its vertical offset.
+Minenautica's stalker is modelled a whole block above its own origin and its renderer puts it
+back with a `translate` standing next to the `scale`:
+
+```java
+GlStateManager.scale(1.5F, 1.5F, 1.5F);
+GlStateManager.translate(0.0F, 1.0F, 0.0F);
+```
+
+Read both, or the creature swims a block above where it is - and it does so silently, because
+nothing about it is an error. `FaunaVariant.renderOffsetY` carries the figure, in blocks. Only
+one donor has needed it so far, so it defaults to nothing; a variant that needs one states it in
+its own constant body rather than adding a parameter every other variant would pass as zero.
+
+Remember that the third argument of an old renderer's `super(...)` is the shadow radius, not a
+scale.
+
 ### Two donors' models may be one model
 
 `se`'s stalker has exactly the dimensions of `subnautica_flow`'s, re-rigged from 18 bones to 116.

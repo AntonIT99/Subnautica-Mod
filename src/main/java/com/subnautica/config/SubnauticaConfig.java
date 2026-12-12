@@ -53,6 +53,9 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
+    /** Said on every one of these settings, because every one of them is overruled the same way. */
+    private static final String EGG_NOTE = "Each has its own spawn egg, which names its donor and is unaffected by this setting.";
+
     private static final ModConfigSpec.EnumValue<PeeperVariant> NATURAL_PEEPER_MODEL;
     private static final ModConfigSpec.EnumValue<BleederVariant> NATURAL_BLEEDER_MODEL;
     private static final ModConfigSpec.EnumValue<CrashfishVariant> NATURAL_CRASHFISH_MODEL;
@@ -134,27 +137,21 @@ public final class SubnauticaConfig
             "the one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own, whatever is set here. A setting goes once that species' model is chosen.",
             "The defaults follow one rule: Subnautica Ember where it drew the creature, subnautica_flow", "where it did not, because Ember's models are consistently the most detailed.")
             .push("creatures");
-        NATURAL_PEEPER_MODEL = server
-            .comment("Which model a naturally spawned peeper wears, while there is more than one to choose from.",
-                "Ten are in the mod, one from every donor that drew a peeper: FLOW, FLOW_ARCTIC, LOSTRIVER, ZOLI,",
-                "EMBER, EMBER_ARCTIC, AFTERZERO, BELOWZERO, BELOWZERO_ARCTIC, MINENAUTICA. Each has its own spawn", "egg, which names its donor and is unaffected by this setting.")
+        NATURAL_PEEPER_MODEL = server.comment("Which model a naturally spawned peeper wears, while there is more than one to choose from.",
+            "Ten are in the mod, one from every donor that drew a peeper: FLOW, FLOW_ARCTIC, LOSTRIVER, ZOLI,", "EMBER, EMBER_ARCTIC, AFTERZERO, BELOWZERO, BELOWZERO_ARCTIC, MINENAUTICA.", EGG_NOTE)
             .defineEnum("natural_peeper_model", PeeperVariant.EMBER);
         NATURAL_BLEEDER_MODEL = server
             .comment("Which model a naturally spawned bleeder wears, while there is more than one to choose from.",
-                "Four are in the mod: FLOW, EMBER, MCNAUTICA, BELOWZERO. Only subnautica_flow shipped a model",
-                "file; the other three were recovered from their donors' Java. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
+                "Four are in the mod: FLOW, EMBER, MCNAUTICA, BELOWZERO. Only subnautica_flow shipped a model", "file; the other three were recovered from their donors' Java.", EGG_NOTE)
             .defineEnum("natural_bleeder_model", BleederVariant.EMBER);
         NATURAL_CRASHFISH_MODEL = server
-            .comment("Which model a naturally spawned crashfish wears, while there is more than one to choose from.",
-                "Five are in the mod: FLOW, ZOLI, CRASHFISHMOD, MCNAUTICA, EMBER. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
+            .comment("Which model a naturally spawned crashfish wears, while there is more than one to choose from.", "Five are in the mod: FLOW, ZOLI, CRASHFISHMOD, MCNAUTICA, EMBER.", EGG_NOTE)
             .defineEnum("natural_crashfish_model", CrashfishVariant.EMBER);
         NATURAL_STALKER_MODEL = server
-            .comment("Which model a naturally spawned stalker wears, while there is more than one to choose from.",
-                "Four are in the mod: EMBER, FLOW, LOSTRIVER, ZOLI. Each has its own spawn egg, which names", "its donor and is unaffected by this setting.")
+            .comment("Which model a naturally spawned stalker wears, while there is more than one to choose from.", "Five are in the mod: EMBER, FLOW, LOSTRIVER, ZOLI, MINENAUTICA.", EGG_NOTE)
             .defineEnum("natural_stalker_model", StalkerVariant.EMBER);
         NATURAL_AMPEEL_MODEL = server
-            .comment("Which model a naturally spawned ampeel wears, while there is more than one to choose from.",
-                "Four are in the mod: EMBER, FLOW, ZOLI, MCNAUTICA. Each has its own spawn egg, which names", "its donor and is unaffected by this setting.")
+            .comment("Which model a naturally spawned ampeel wears, while there is more than one to choose from.", "Four are in the mod: EMBER, FLOW, ZOLI, MCNAUTICA.", EGG_NOTE)
             .defineEnum("natural_ampeel_model", AmpeelVariant.EMBER);
         server.pop();
 

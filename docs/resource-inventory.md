@@ -320,6 +320,13 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   `mcnautica` chose for its own copy and roughly Subnautica's four metres.
 
 
+  **A fifth stalker** came from Minenautica, which was missed on the first pass: its texture sat
+  in the archive listing and was read past. Only the 1.13.2 build has it - `ModelStalker.java` in
+  source, a texture, four sounds and a loot table; the 1.7.10 build has nothing but the tooth
+  item. 51 bones, scaled 0.74 and lifted -0.95 blocks, licence unrecorded. Checked at the same
+  time: Minenautica has **nothing at all** for the bleeder, the crashfish or the ampeel, so that
+  donor is now fully accounted for across P8's five species.
+
   **The ampeel**, P8's fifth and the first with reach, came from four donors: `subnautica_flow`
   and zoli2D's shipped geometry, `se` and `mcnautica` keep theirs in Java. `se`'s is flow's body
   again, re-rigged from 55 bones to 125 - the second time that donor has done this.

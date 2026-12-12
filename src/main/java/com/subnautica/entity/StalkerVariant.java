@@ -32,7 +32,19 @@ public enum StalkerVariant implements FaunaVariant
     LOSTRIVER("stalker_lostriver", "stalker_lostriver", "misc.idle", "lostriver (also in mcnautica)", "MIT", new Egg(0x54B494, 0x85DCBC), 0.62F),
 
     /** zoli2D's: nine bones, with its own attack animation. */
-    ZOLI("stalker_zoli", "stalker_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x497A96, 0xFFFFFF), 0.53F);
+    ZOLI("stalker_zoli", "stalker_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x497A96, 0xFFFFFF), 0.53F),
+
+    /**
+     * Minenautica, recovered: 51 bones, and the only one modelled a block above its own origin.
+     * Its donor pushes it back down with a translate beside the scale, so this does too.
+     */
+    MINENAUTICA("stalker_minenautica", "stalker_minenautica", "animation.stalker_minenautica.swim", "Minenautica", "unrecorded", new Egg(0x7E737E, 0xBCB8AE), 0.74F) {
+        @Override
+        public float renderOffsetY()
+        {
+            return -0.95F;
+        }
+    };
 
     private final String model;
     private final String texture;

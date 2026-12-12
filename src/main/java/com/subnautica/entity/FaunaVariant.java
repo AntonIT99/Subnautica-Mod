@@ -65,4 +65,18 @@ public interface FaunaVariant
     {
         return 1.0F;
     }
+
+    /**
+     * How far the donor's model is moved up or down when drawn, in blocks.
+     *
+     * <p>
+     * The same kind of thing as the scale, and found in the same place. Minenautica's stalker is
+     * modelled a block above its own origin and its renderer pushes it back down with a
+     * {@code translate} beside the {@code scale}; taken without that, it swims a block above
+     * where it is. Most donors need none of this, so the default is nothing.
+     */
+    default float renderOffsetY()
+    {
+        return 0.0F;
+    }
 }
