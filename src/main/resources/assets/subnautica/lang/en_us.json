@@ -72,9 +72,19 @@
   "block.subnautica.volcanic_rock": "Volcanic Rock",
   "block.subnautica.molten_rock": "Molten Rock",
   "entity.subnautica.peeper": "Peeper",
+  "tooltip.subnautica.model_from": "Model from %s",
+  "tooltip.subnautica.model_licence": "Licence: %s",
   "item.subnautica.flow_peeper_spawn_egg": "Peeper Spawn Egg (Flow)",
+  "item.subnautica.flow_arctic_peeper_spawn_egg": "Arctic Peeper Spawn Egg (Flow)",
   "item.subnautica.lostriver_peeper_spawn_egg": "Peeper Spawn Egg (Lost River)",
   "item.subnautica.zoli_peeper_spawn_egg": "Peeper Spawn Egg (zoli2D)",
-  "tooltip.subnautica.model_from": "Model from %s",
-  "tooltip.subnautica.model_licence": "Licence: %s"
+  "item.subnautica.zoli_old_peeper_spawn_egg": "Peeper Spawn Egg (zoli2D, older texture)",
+  "item.subnautica.ember_peeper_spawn_egg": "Peeper Spawn Egg (Ember)",
+  "item.subnautica.ember_arctic_peeper_spawn_egg": "Arctic Peeper Spawn Egg (Ember)",
+  "item.subnautica.afterzero_peeper_spawn_egg": "Arctic Peeper Spawn Egg (After Zero)",
+  "item.subnautica.minenautica12_peeper_spawn_egg": "Peeper Spawn Egg (Minenautica 1.2)",
+  "item.subnautica.minenautica13_peeper_spawn_egg": "Peeper Spawn Egg (Minenautica 1.13)",
+  "item.subnautica.belowzero_peeper_spawn_egg": "Peeper Spawn Egg (Below Zero)",
+  "item.subnautica.belowzero_arctic_peeper_spawn_egg": "Arctic Peeper Spawn Egg (Below Zero)",
+  "item.subnautica.pack4546b_peeper_spawn_egg": "Peeper Spawn Egg (4546B Pack)"
 }

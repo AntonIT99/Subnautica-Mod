@@ -16,16 +16,23 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The fauna, checked where it swims rather than where it is declared.
@@ -186,6 +193,48 @@ public final class FaunaTests
             helper.assertValueEqual(data.copyTag().getInt("Variant"), variant.ordinal(), "the model inside the " + variant.key() + " egg");
         }
         helper.succeed();
+    }
+
+    /**
+     * The donor is named on the egg.
+     *
+     * <p>
+     * Tested rather than looked at, because a tooltip needs a mouse held still over an item and
+     * the development bridge cannot hold a mouse. The assertion reads the translation arguments
+     * instead of the rendered line, so it does not depend on a language file being loaded.
+     */
+    @GameTest(template = "empty")
+    public static void eachEggNamesItsDonor(GameTestHelper helper)
+    {
+        for (PeeperVariant variant : PeeperVariant.values())
+        {
+            List<Component> lines = new ArrayList<>();
+            ModItems.PEEPER_SPAWN_EGGS.get(variant).get().getDefaultInstance().getItem().appendHoverText(ModItems.PEEPER_SPAWN_EGGS.get(variant).get().getDefaultInstance(), Item.TooltipContext.EMPTY,
+                lines, TooltipFlag.NORMAL);
+
+            helper.assertTrue(mentions(lines, variant.donor()), "the " + variant.key() + " egg does not name its donor");
+            helper.assertTrue(mentions(lines, variant.licence()), "the " + variant.key() + " egg does not name its licence");
+        }
+        helper.succeed();
+    }
+
+    /** Looks in the translation arguments, which carry the donor and licence verbatim. */
+    private static boolean mentions(List<Component> lines, String wanted)
+    {
+        for (Component line : lines)
+        {
+            if (line.getContents() instanceof TranslatableContents translatable)
+            {
+                for (Object argument : translatable.getArgs())
+                {
+                    if (wanted.equals(argument))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private static boolean canSpawn(GameTestHelper helper, MobSpawnType reason)

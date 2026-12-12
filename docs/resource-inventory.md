@@ -223,19 +223,39 @@ menu, network/packets, tooltip, util
 
   | Ours | From | Licence | Files |
   | --- | --- | --- | --- |
-  | `peeper_flow` | `subnautica_flow` (author Pyro) | Academic Free License v3.0 | geometry, texture, glow map, animation |
-  | `peeper_lostriver` | `lostriver` (also in `mcnautica`, identical) | MIT | geometry, texture, animation |
-  | `peeper_zoli` | `zoli2D`, where it is `newpeeper` | All Rights Reserved | geometry, texture, animation |
+  | `peeper_flow` | `subnautica_flow` (author Pyro) | Academic Free License v3.0 | geometry (4 bones), texture, glow map, animation |
+  | `peeper_flow_arctic` | `subnautica_flow`, its Below Zero arctic peeper | Academic Free License v3.0 | geometry (4 bones), texture, glow map, animation |
+  | `peeper_lostriver` | `lostriver` (also in `mcnautica`, identical) | MIT | geometry (1 bone), texture, animation |
+  | `peeper_zoli` | `zoli2D`, where it is `newpeeper` | All Rights Reserved | geometry (1 bone), texture, animation |
+  | `peeper_zoli_old` | `zoli2D`, its older peeper texture | All Rights Reserved | texture |
+  | `peeper_ember` | `se` (Subnautica Ember, author Pyro_Os) | All Rights Reserved | texture |
+  | `peeper_ember_arctic` | `se`, arctic | All Rights Reserved | texture, glow map |
+  | `peeper_afterzero` | `subanuticaafterzero`, arctic | Not specified | texture |
+  | `peeper_minenautica12` | `Minenautica v1.2.0` | unrecorded | texture |
+  | `peeper_minenautica13` | `1.13.2 minenautica 2.0.0 pre1` | unrecorded | texture |
+  | `peeper_belowzero` | `Below Zero.zip` | unrecorded | texture |
+  | `peeper_belowzero_arctic` | `Below Zero.zip`, arctic | unrecorded | texture, glow map |
+  | `peeper_pack4546b` | `All Files.zip`, the 4546B resource pack | unrecorded | texture |
 
-  All three are in the mod to be compared against each other in a running client, not because
-  three peepers are wanted. When one wins, the others and their assets go.
+  Thirteen peepers are in the mod to be compared against each other in a running client, not
+  because thirteen peepers are wanted. When one wins, the other twelve and their assets go.
+
+  Four of them brought geometry; the other nine are a texture worn by one of those four bodies,
+  because their donors ship no model data at all — Ember has 143 mobs and not one geometry, all of
+  it compiled Java. A texture drawn against another model's UV layout will not line up, and finding
+  out which ones do is what the comparison is for. `mcnautica`'s peeper is left out as the only
+  deliberate omission: it is byte-identical to `lostriver`'s, down to the md5 of both model and
+  texture, so it would add an egg and nothing to look at.
+
+  Two surprises worth keeping. The 4546B resource pack draws its fish entirely in the Optifine
+  emissive layer: `creatures/peeper.png` is a 1×1 transparent stub and `peeper_e.png` carries the
+  art, so the emissive file is what was imported. And GeckoLib finds a glow map by appending
+  `_glowmask` to the texture's own name, which is why the importer renames every donor's `glow`,
+  `_e` or `overlay` file on the way in.
 
   Licence is not a filter on what gets imported — the choice is made by looking, and a model left
   out cannot be looked at — but it is recorded here on every row, because it decides nothing
   privately and everything on the day any of this is published.
-
-  These three are the whole field. Ten archives hold something named peeper and only four hold
-  geometry: `se` has none, and both Minenautica builds have textures only.
 
 - **Licences, for the record** (irrelevant privately, decisive if this is ever published):
   MIT — `lostriver`, `mcnautica`, `CrashfishMod`, `nauticality`, `oxygen-critical`,

@@ -82,17 +82,32 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
 
 ```toml
 [creatures]
-    natural_peeper_model = "FLOW"   # FLOW, LOSTRIVER or ZOLI
+    natural_peeper_model = "FLOW"
 ```
 
-Temporary, and it says so in the file. The peeper currently has three models from three donor
-mods, and this picks the one natural spawning uses: `FLOW` from `subnautica_flow`, four bones with
-its own glow map; `LOSTRIVER` from `lostriver` and `mcnautica`, one bone; `ZOLI` from `zoli2D`, one
-bone and the brightest texture of the three.
+Temporary, and it says so in the file. The peeper currently has thirteen models in the mod at
+once, taken from every donor that drew one, and this picks the one natural spawning uses:
+
+| Value | Body | Texture from |
+| --- | --- | --- |
+| `FLOW` | `subnautica_flow`, four bones, own glow map | the same |
+| `FLOW_ARCTIC` | `subnautica_flow`'s arctic peeper, four bones | the same |
+| `LOSTRIVER` | `lostriver`, one bone | the same |
+| `ZOLI` | `zoli2D`, one bone | the same |
+| `ZOLI_OLD` | `zoli2D` | `zoli2D`'s older texture |
+| `EMBER` | `subnautica_flow` | `se` (Subnautica Ember) |
+| `EMBER_ARCTIC` | `subnautica_flow` arctic | `se`, arctic, with glow map |
+| `AFTERZERO` | `subnautica_flow` arctic | `subanuticaafterzero` |
+| `MINENAUTICA12` | `subnautica_flow` | `Minenautica v1.2.0` |
+| `MINENAUTICA13` | `subnautica_flow` | `1.13.2 minenautica` |
+| `BELOWZERO` | `subnautica_flow` | `Below Zero.zip` |
+| `BELOWZERO_ARCTIC` | `subnautica_flow` arctic | `Below Zero.zip`, with glow map |
+| `PACK4546B` | `subnautica_flow` | the 4546B resource pack's emissive layer |
 
 Server-side, because it changes what the world contains rather than how it is drawn. Spawn eggs
-ignore it entirely: there is one egg per model, each spawns its own, and each names its donor in
-the tooltip. The setting and the other two models go once a model is chosen.
+ignore it entirely: there is one egg per model, each spawns its own, and each names its donor and
+that donor's licence in the tooltip. The setting and the twelve losing models go once a model is
+chosen.
 
 ### The survival numbers
 
