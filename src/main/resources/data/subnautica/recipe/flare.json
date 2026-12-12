@@ -1,0 +1,22 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:copper_ore"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:flare",
+    "count": 4
+  },
+  "time": 60
+}

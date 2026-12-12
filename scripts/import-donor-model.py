@@ -81,6 +81,22 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The sand shark, which buries itself. Only subnautica_flow shipped geometry; se and
+    # mcnautica keep theirs in Java. zoli2D's and Below Zero have textures and an entity but no
+    # model of their own, so there is nothing of theirs to put a texture on.
+    Import(target="sandshark_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="sandshark",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/sandshark.geo.json",
+           texture="assets/subnautica_flow/textures/entities/sandshark.png",
+           glow="assets/subnautica_flow/textures/entities/sandsharkglow.png",
+           animation="assets/subnautica_flow/animations/sandshark.animation.json"),
+    Import(target="sandshark_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="sandshark",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/sandshark.png"),
+    Import(target="sandshark_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="sandshark",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/sand_shark.png"),
+
     # The crabsnake, which keeps a den. zoli2D's shipped three bodies and we take the one its
     # animation names; its baby is a life stage the mod has no notion of yet.
     #

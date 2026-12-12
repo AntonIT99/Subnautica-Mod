@@ -5,8 +5,13 @@
 
 Each texture is a 16x16 RGBA PNG written under src/main/resources/assets/subnautica/textures.
 The map is the source: a PNG cannot be reviewed in a diff, and a texture whose only definition is
-a binary file is a texture nobody can correct. Donor packs are not used here; these are ours, and
-they are meant to be replaced when the art pass for the HUD and item set happens.
+a binary file is a texture nobody can correct.
+
+What is left here is the material and terrain art - the things no donor draws the way this mod
+needs them. **The equipment icons are no longer drawn here**: the art pass this file's docstring
+once promised happened, and they come from the donors instead, declared row by row in
+`import-donor-item-textures.py`. Do not add an item shape back: the two scripts write to the same
+directory and the last one run would win.
 
 Re-run it after editing a map; the output is committed.
 """
@@ -31,28 +36,6 @@ PALETTE = {
     "V": (0x6E, 0x7F, 0x8A, 0xFF),  # valve
 }
 
-# An upright tank with a valve on top and a band around the middle.
-OXYGEN_TANK = [
-    "................",
-    "......ooo.......",
-    "......oVo.......",
-    "......oVo.......",
-    ".....oooooo.....",
-    "....oHBBBBso....",
-    "....oHBBBBso....",
-    "....oHCCCCso....",
-    "....oHCCCCso....",
-    "....oHBBBBso....",
-    "....oHBBBBso....",
-    "....oHBBBBso....",
-    "....oHBBBBso....",
-    "....oHBBBBso....",
-    ".....oooooo.....",
-    "................",
-]
-
-TEXTURES = {"oxygen_tank": OXYGEN_TANK}
-
 # The fabricator's face: a steel panel with a lit screen in it.
 FABRICATOR = [
     "oooooooooooooooo",
@@ -73,119 +56,6 @@ FABRICATOR = [
     "oooooooooooooooo",
 ]
 BLOCK_MAPS = {"fabricator": FABRICATOR}
-
-# A lens with a strap. One shape for the whole mask line; the tier is the colour of the glass.
-MASK = [
-    "................",
-    "................",
-    "...oooooooooo...",
-    "..oHHHHHHHHHHo..",
-    ".oHBooooooooBso.",
-    "oHBoCCCCCCCCoBso",
-    "oHBoCCCCCCCCoBso",
-    "oHBoCCCCCCCCoBso",
-    "oHBoCCCCCCCCoBso",
-    ".oBoooooooooBso.",
-    "..oBBBBBBBBBso..",
-    "...osssssssso...",
-    "....oo....oo....",
-    "................",
-    "................",
-    "................",
-]
-
-# A cell standing on end, with a terminal on top.
-BATTERY = [
-    "................",
-    "................",
-    ".....oooo.......",
-    ".....oCCo.......",
-    "...oooooooo.....",
-    "...oHHBBBso.....",
-    "...oHHBBBso.....",
-    "...oHHBBBso.....",
-    "...oHHBBBso.....",
-    "...oHHBBBso.....",
-    "...oHHBBBso.....",
-    "...oHHBBBso.....",
-    "...osssssso.....",
-    "...oooooooo.....",
-    "................",
-    "................",
-]
-
-# The same idea, wider and with two terminals: more of it, in one block.
-POWER_CELL = [
-    "................",
-    "...oooo..oooo...",
-    "...oCCo..oCCo...",
-    ".oooooooooooooo.",
-    ".oHHBBBBBBBBBso.",
-    ".oHHBBBBBBBBBso.",
-    ".oHHBBBBBBBBBso.",
-    ".oHHBBBBBBBBBso.",
-    ".oHHBBBBBBBBBso.",
-    ".oHHBBBBBBBBBso.",
-    ".oHHBBBBBBBBBso.",
-    ".osssssssssssso.",
-    ".oooooooooooooo.",
-    "................",
-    "................",
-    "................",
-]
-
-# A body with an intake at the nose and a grip underneath.
-SEAGLIDE = [
-    "................",
-    "................",
-    "...oooooooooo...",
-    "..oCHHBBBBBBso..",
-    "..oCHHBBBBBBso..",
-    "..oCHHBBBBBBso..",
-    "...oossBBssoo...",
-    "......oBBo......",
-    "......oBBo......",
-    "......oBBo......",
-    "......osso......",
-    "......oooo......",
-    "................",
-    "................",
-    "................",
-    "................",
-]
-
-# A handheld with a lens at the top and a grip below.
-SCANNER = [
-    "................",
-    "....oooooooo....",
-    "...oHHBBBBBso...",
-    "...oHBoooooso...",
-    "...oHBoCCCoso...",
-    "...oHBoCCCoso...",
-    "...oHBoooooso...",
-    "...oHHBBBBBso...",
-    "...osssssssso...",
-    "....oBBBBBBo....",
-    "....oBssssso....",
-    "....oooooooo....",
-    "................",
-    "................",
-    "................",
-    "................",
-]
-
-# Everything else that is one shape in one colour: the accent says which item it is.
-PAINTED = {
-    "battery": (BATTERY, (0xE8, 0xBB, 0x2E)),
-    "power_cell": (POWER_CELL, (0xF0, 0x7A, 0x2E)),
-    "seaglide": (SEAGLIDE, (0x4F, 0xC3, 0xF7)),
-    "scanner": (SCANNER, (0x7D, 0xE8, 0x6A)),
-}
-
-# The band around a tank says which tank it is.
-TANK_BANDS = {"oxygen_tank": (0x4F, 0xC3, 0xF7), "high_capacity_o2_tank": (0xE8, 0xBB, 0x2E)}
-# The glass of a mask says how deep it takes you.
-MASK_GLASS = {"diving_mask": (0x8E, 0xE8, 0xE0), "rebreather": (0xB4, 0xA8, 0xF0)}
 
 # One silhouette for every gathered material, recoloured per material. A set of resources should
 # read as a set: same lump, different mineral, so a diver tells them apart by colour at a glance in
@@ -477,9 +347,6 @@ def main() -> None:
     blocks.mkdir(parents=True, exist_ok=True)
 
     written = 0
-    for name, rows in TEXTURES.items():
-        (items / f"{name}.png").write_bytes(png(rows))
-        written += 1
     for name, colours in MATERIALS.items():
         (items / f"{name}.png").write_bytes(png(recoloured_chunk(colours)))
         written += 1
@@ -489,22 +356,6 @@ def main() -> None:
         palette = {".": TRANSPARENT, "o": outline + (0xFF,), "H": highlight + (0xFF,),
                    "B": body + (0xFF,), "s": shade + (0xFF,)}
         (items / f"{name}.png").write_bytes(png([[palette[key] for key in row] for row in shape]))
-        written += 1
-    # Tanks and masks share a shape and differ by one colour, so they are painted, not re-drawn.
-    for name, band in TANK_BANDS.items():
-        painted = dict(PALETTE)
-        painted["C"] = band + (0xFF,)
-        (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in OXYGEN_TANK]))
-        written += 1
-    for name, glass in MASK_GLASS.items():
-        painted = dict(PALETTE)
-        painted["C"] = glass + (0xFF,)
-        (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in MASK]))
-        written += 1
-    for name, (rows, accent) in PAINTED.items():
-        painted = dict(PALETTE)
-        painted["C"] = accent + (0xFF,)
-        (items / f"{name}.png").write_bytes(png([[painted[key] for key in row] for row in rows]))
         written += 1
     for name, rows in BLOCK_MAPS.items():
         (blocks / f"{name}.png").write_bytes(png(rows))

@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:kelp_frond"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:silver_ore"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:first_aid_kit"
+  },
+  "time": 100
+}

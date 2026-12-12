@@ -43,6 +43,15 @@ public final class ModDataComponents
     public static final Supplier<DataComponentType<Boolean>> PREFERRED_SPARE = REGISTER.register("preferred_spare",
         () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
 
+    /**
+     * Whether a switched tool is switched on. The flashlight is the first, and the reason this is
+     * a component and not player state: the client has to know, because the light it casts is a
+     * rendering change rather than a block in the world, and components on a held stack reach the
+     * client for free.
+     */
+    public static final Supplier<DataComponentType<Boolean>> LIT = REGISTER.register("lit",
+        () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
+
     private ModDataComponents()
     {}
 }

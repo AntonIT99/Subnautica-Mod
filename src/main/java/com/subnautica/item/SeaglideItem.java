@@ -1,8 +1,9 @@
 package com.subnautica.item;
 
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.GearSounds;
+
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,6 +29,7 @@ public class SeaglideItem extends PoweredItem
     private static final int DRAIN_PER_TICK = 1;
     private static final double THRUST = 0.045;
     private static final double TOP_SPEED = 0.52;
+    private static final int MOTOR_PERIOD_TICKS = 24;
 
     public SeaglideItem(Properties properties, int capacity)
     {
@@ -89,9 +91,12 @@ public class SeaglideItem extends PoweredItem
         // Without this the server's decision never reaches the client, which keeps swimming by its
         // own reckoning and snaps back when the two disagree.
         user.hurtMarked = true;
-        if (user instanceof ServerPlayer player && player.tickCount % 10 == 0)
+        // The donor's motor is a stereo recording, so it is sent to the diver rather than played
+        // into the level; GearSounds says why that is not a shortcut. Re-triggered just inside the
+        // clip's own length, which is what makes a held trigger sound continuous.
+        if (user instanceof ServerPlayer player && player.tickCount % MOTOR_PERIOD_TICKS == 0)
         {
-            player.level().playSound(null, player.blockPosition(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, 0.35F, 1.6F);
+            GearSounds.toDiver(player, ModSounds.SEAGLIDE_LOOP, 0.45F, 1.0F);
         }
         return true;
     }

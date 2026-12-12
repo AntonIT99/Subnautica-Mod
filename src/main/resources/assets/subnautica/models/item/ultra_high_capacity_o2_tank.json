@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "subnautica:item/ultra_high_capacity_o2_tank"
+  }
+}

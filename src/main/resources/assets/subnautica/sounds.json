@@ -1,0 +1,47 @@
+{
+  "equipment.seaglide_loop": {
+    "subtitle": "subtitles.subnautica.seaglide",
+    "sounds": [{ "name": "subnautica:equipment/seaglide_loop", "stream": false }]
+  },
+  "equipment.scanner_scan": {
+    "subtitle": "subtitles.subnautica.scanner",
+    "sounds": ["subnautica:equipment/scanner_scan"]
+  },
+  "equipment.scanner_complete": {
+    "subtitle": "subtitles.subnautica.scanner_complete",
+    "sounds": ["subnautica:equipment/scanner_complete"]
+  },
+  "equipment.gear_equip": {
+    "subtitle": "subtitles.subnautica.gear_equip",
+    "sounds": ["subnautica:equipment/gear_equip"]
+  },
+  "equipment.charge_insert": {
+    "subtitle": "subtitles.subnautica.charge_insert",
+    "sounds": ["subnautica:equipment/charge_insert"]
+  },
+  "equipment.switch": {
+    "subtitle": "subtitles.subnautica.switch",
+    "sounds": ["subnautica:equipment/switch"]
+  },
+  "survival.oxygen_50": {
+    "subtitle": "subtitles.subnautica.oxygen_warning",
+    "sounds": ["subnautica:survival/oxygen_50"]
+  },
+  "survival.oxygen_25": {
+    "subtitle": "subtitles.subnautica.oxygen_warning",
+    "sounds": ["subnautica:survival/oxygen_25"]
+  },
+  "survival.oxygen_10": {
+    "subtitle": "subtitles.subnautica.oxygen_warning",
+    "sounds": ["subnautica:survival/oxygen_10"]
+  },
+  "survival.mask_breath": {
+    "subtitle": "subtitles.subnautica.breathing",
+    "sounds": [
+      "subnautica:survival/mask_breath_1",
+      "subnautica:survival/mask_breath_2",
+      "subnautica:survival/mask_breath_3",
+      "subnautica:survival/mask_breath_4"
+    ]
+  }
+}

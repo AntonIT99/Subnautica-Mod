@@ -1,8 +1,11 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.equipment.SwimCharge;
 import com.subnautica.item.DivingGear;
+import com.subnautica.item.FlashlightItem;
 import com.subnautica.item.OxygenTankItem;
+import com.subnautica.item.PoweredItem;
 import com.subnautica.registry.ModItems;
 import com.subnautica.survival.AirSource;
 import com.subnautica.survival.AirSources;
@@ -17,6 +20,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -161,6 +165,112 @@ public final class EquipmentTests
         helper.assertValueEqual(DivingGear.bonusFor(diver), 40, "a tank changed the safe depth");
 
         diver.discard();
+        helper.succeed();
+    }
+
+    /**
+     * Ticks for a wearer to notice what it is wearing. Equipment attribute modifiers are applied
+     * when {@code LivingEntity} detects the change on its own tick, not when the slot is written,
+     * so a test that reads the attribute in the same tick reads the value from before the gear
+     * went on - and passes or fails for the wrong reason.
+     */
+    private static final int EQUIP_TICKS = 3;
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void finsAreAnAttributeRatherThanCodeOfOurs(GameTestHelper helper)
+    {
+        LivingEntity diver = wearer(helper);
+        double bare = diver.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY);
+
+        diver.setItemSlot(EquipmentSlot.FEET, ModItems.ULTRA_GLIDE_FINS.toStack());
+
+        helper.startSequence().thenExecuteAfter(EQUIP_TICKS, () ->
+        {
+            // The value vanilla's own travel code reads. Going through the attribute is what makes
+            // the fins work with sprint-swimming, currents and Dolphin's Grace without this mod
+            // writing a line about any of them.
+            helper.assertTrue(diver.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) > bare + 0.4, "ultra glide fins did not move the water movement attribute");
+
+            diver.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+        }).thenExecuteAfter(EQUIP_TICKS, () ->
+        {
+            helper.assertTrue(diver.getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) == bare, "taking the fins off left their speed behind");
+            diver.discard();
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void capacityIsPaidForInSpeed(GameTestHelper helper)
+    {
+        LivingEntity diver = wearer(helper);
+        double bare = diver.getAttributeValue(Attributes.MOVEMENT_SPEED);
+
+        diver.setItemSlot(EquipmentSlot.CHEST, ModItems.ULTRA_HIGH_CAPACITY_O2_TANK.toStack());
+
+        helper.startSequence().thenExecuteAfter(EQUIP_TICKS, () ->
+        {
+            helper.assertTrue(diver.getAttributeValue(Attributes.MOVEMENT_SPEED) < bare, "the heaviest tank cost nothing to wear");
+
+            // The point of the Lightweight tier: the same ninety seconds as the high capacity
+            // tank, bought with materials instead of with speed.
+            diver.setItemSlot(EquipmentSlot.CHEST, ModItems.LIGHTWEIGHT_HIGH_CAPACITY_O2_TANK.toStack());
+        }).thenExecuteAfter(EQUIP_TICKS, () ->
+        {
+            helper.assertTrue(diver.getAttributeValue(Attributes.MOVEMENT_SPEED) == bare, "the lightweight tank slowed the diver down");
+            helper.assertValueEqual(AirSources.active(diver).map(AirSource::capacity).orElse(0), 1800, "the lightweight tank's capacity");
+            diver.discard();
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theSuitIsDivingGearAsWellAsArmour(GameTestHelper helper)
+    {
+        LivingEntity diver = wearer(helper);
+
+        diver.setItemSlot(EquipmentSlot.LEGS, ModItems.REINFORCED_DIVE_SUIT.toStack());
+        helper.assertValueEqual(DivingGear.bonusFor(diver), 10, "safe depth bonus from the suit");
+
+        // Gear adds up across slots, which is the whole reason the survival loop asks an interface
+        // instead of looking at one slot.
+        diver.setItemSlot(EquipmentSlot.HEAD, ModItems.REBREATHER.toStack());
+        helper.assertValueEqual(DivingGear.bonusFor(diver), 50, "safe depth bonus from suit and rebreather together");
+
+        diver.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void swimChargeFillsAToolAndStopsWhenItIsFull(GameTestHelper helper)
+    {
+        ItemStack seaglide = ModItems.SEAGLIDE.toStack();
+        PoweredItem.setCharge(seaglide, 10);
+
+        helper.assertValueEqual(SwimCharge.charge(seaglide), SwimCharge.UNITS_PER_TICK, "charge added to a part-used seaglide");
+        helper.assertValueEqual(PoweredItem.charge(seaglide), 10 + SwimCharge.UNITS_PER_TICK, "the seaglide's charge after a tick of swimming");
+
+        // A full tool and an empty hand are equally silent, which is what the ticker reads to
+        // decide whether to try the other hand.
+        PoweredItem.setCharge(seaglide, ((PoweredItem) seaglide.getItem()).capacity());
+        helper.assertValueEqual(SwimCharge.charge(seaglide), 0, "charge forced into a full seaglide");
+        helper.assertValueEqual(SwimCharge.charge(ItemStack.EMPTY), 0, "charge put into an empty hand");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aFlashlightGoesOutWhenItRunsDry(GameTestHelper helper)
+    {
+        ItemStack torch = ModItems.FLASHLIGHT.toStack();
+        FlashlightItem.setLit(torch, true);
+        PoweredItem.setCharge(torch, 1);
+
+        helper.assertTrue(FlashlightItem.isShining(torch), "a lit flashlight with charge was not shining");
+
+        // One tick of burning is all it has left. The next one takes it below the drain, and the
+        // lamp switches itself off rather than sitting lit and useless.
+        torch.getItem().inventoryTick(torch, helper.getLevel(), wearer(helper), 0, false);
+        helper.assertFalse(FlashlightItem.isShining(torch), "a flat flashlight was still shining");
+
         helper.succeed();
     }
 }

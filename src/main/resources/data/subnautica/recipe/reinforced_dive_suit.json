@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:kelp_frond"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "subnautica:reinforced_dive_suit"
+  },
+  "time": 160
+}

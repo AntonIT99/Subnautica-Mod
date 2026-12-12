@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:survival_knife"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:lithium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:battery"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:thermoblade"
+  },
+  "time": 160
+}

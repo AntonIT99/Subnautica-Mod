@@ -1,16 +1,25 @@
 package com.subnautica.item;
 
+import com.subnautica.Subnautica;
 import com.subnautica.registry.ModDataComponents;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.GearSounds;
 import com.subnautica.survival.TankHandoff;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -28,11 +37,23 @@ import java.util.List;
 public class OxygenTankItem extends Item
 {
     private final int capacity;
+    private final double drag;
 
-    public OxygenTankItem(Properties properties, int capacity)
+    /**
+     * @param drag
+     *            share of movement speed the tank costs while worn, 0 for none. Subnautica's big
+     *            tanks slow the diver down, and that trade is what keeps the small one worth
+     *            wearing and the Lightweight tier worth the materials it costs to avoid it.
+     */
+    public OxygenTankItem(Properties properties, String id, int capacity, double drag)
     {
-        super(properties.stacksTo(1));
+        super(properties.stacksTo(1)
+            .attributes(drag <= 0.0
+                ? ItemAttributeModifiers.EMPTY
+                : ItemAttributeModifiers.builder()
+                    .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(Subnautica.id("tank_" + id), -drag, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.CHEST).build()));
         this.capacity = capacity;
+        this.drag = drag;
     }
 
     /** Air this tank holds when full, in ticks of surface breathing. */
@@ -95,6 +116,10 @@ public class OxygenTankItem extends Item
         {
             player.setItemSlot(EquipmentSlot.CHEST, held);
             player.setItemInHand(hand, worn);
+            if (player instanceof ServerPlayer diver)
+            {
+                GearSounds.toDiver(diver, ModSounds.GEAR_EQUIP, 0.6F, 1.0F);
+            }
         }
         return InteractionResultHolder.sidedSuccess(held, level.isClientSide());
     }
@@ -120,10 +145,14 @@ public class OxygenTankItem extends Item
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag)
     {
-        tooltip.add(Component.translatable("item.subnautica.oxygen_tank.charge", charge(stack) / 20, capacity / 20).withStyle(net.minecraft.ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("item.subnautica.oxygen_tank.charge", charge(stack) / 20, capacity / 20).withStyle(ChatFormatting.AQUA));
+        if (drag > 0.0)
+        {
+            tooltip.add(Component.translatable("item.subnautica.oxygen_tank.drag", Math.round(drag * 100)).withStyle(ChatFormatting.RED));
+        }
         if (TankHandoff.isMarkedAsSpare(stack))
         {
-            tooltip.add(Component.translatable("item.subnautica.oxygen_tank.spare").withStyle(net.minecraft.ChatFormatting.GOLD));
+            tooltip.add(Component.translatable("item.subnautica.oxygen_tank.spare").withStyle(ChatFormatting.GOLD));
         }
     }
 }

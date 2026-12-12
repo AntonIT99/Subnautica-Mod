@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:high_capacity_o2_tank"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:lithium"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:diamond"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:lightweight_high_capacity_o2_tank"
+  },
+  "time": 200
+}

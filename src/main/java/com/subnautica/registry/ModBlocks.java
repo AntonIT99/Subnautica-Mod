@@ -2,6 +2,7 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.block.FabricatorBlock;
+import com.subnautica.block.LitFlareBlock;
 import com.subnautica.block.OutcropBlock;
 import com.subnautica.block.PrecursorGatewayBlock;
 import com.subnautica.block.SeaPlantBlock;
@@ -85,6 +86,14 @@ public final class ModBlocks
      */
     public static final DeferredBlock<Block> MOLTEN_ROCK = REGISTER.register("molten_rock",
         () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 9.0F).sound(SoundType.BASALT).requiresCorrectToolForDrops().lightLevel(state -> 13)));
+
+    /**
+     * A flare burning where a diver planted it. Bright, breakable by hand, and gone in five
+     * minutes; {@link LitFlareBlock} explains why the mod's portable light is a block you put down
+     * rather than one you carry.
+     */
+    public static final DeferredBlock<LitFlareBlock> LIT_FLARE = REGISTER.register("lit_flare", () -> new LitFlareBlock(
+        BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).noCollission().instabreak().sound(SoundType.CANDLE).lightLevel(state -> 14).pushReaction(PushReaction.DESTROY).noOcclusion()));
 
     private ModBlocks()
     {}

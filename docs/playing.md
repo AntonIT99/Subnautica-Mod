@@ -39,16 +39,48 @@ Your air is your own, not the vanilla bubble bar.
 
 ## Gear
 
+Everything here is made at the fabricator, and most of it is made out of something simpler you
+made there first.
+
+**Air.** Worn on the chest. A tank hands air to your lungs in gulps as you need it, and refills
+whenever you can breathe.
+
+| Tank | Air | Cost |
+| --- | --- | --- |
+| Oxygen tank | 30 s | — |
+| High capacity | 90 s | 5 % of your speed |
+| Ultra high capacity | 135 s | 10 % of your speed |
+| Lightweight high capacity | 90 s | nothing — you pay in materials instead |
+
+A tank that runs dry hands over to a charged spare automatically, if you carry one. Right-click a
+tank to put it on; sneak-right-click one to mark it as the spare you want reached for first.
+
+**Worn.**
+
 | Item | What it does |
 | --- | --- |
-| Diving mask | Worn on the head. Moves your safe depth from 20 blocks to 40. |
-| Rebreather | Worn on the head. Moves it to 60. The same idea, further down. |
-| Oxygen tank | Carried. Hands air to your lungs in gulps as you need it, and refills in air. |
+| Diving mask | Head. Moves your safe depth from 20 blocks to 40. |
+| Rebreather | Head. Moves it to 60. |
+| Reinforced dive suit | Legs. Three points of armour, and ten more blocks of safe depth. |
+| Fins | Feet. You swim about a fifth faster. |
+| Ultra glide fins | Feet. Nearly half again. |
+| Swim charge fins | Feet. Fins, and they charge what you are holding while you swim. |
+
+**Held.**
+
+| Item | What it does |
+| --- | --- |
 | Seaglide | Hold use underwater and it pulls you where you are looking. Runs on charge. |
 | Scanner | Point at something and hold use. Fills in your databank. |
+| Survival knife | Swings about twice as fast as a sword, and hits for less. |
+| Thermoblade | The same, hotter: what it kills comes up cooked. |
+| Flashlight | Right-click to switch on. The water opens out ahead of you while it burns. |
+| Flare | Plant it. It burns for five minutes and lights the seafloor, underwater included. |
+| Air bladder | Use it underwater and it hauls you up. The way out when the air and the charge are both gone. |
+| First aid kit | Five hearts, over a second of standing still. |
 | Battery, power cell | Charge for the tools above. A power cell holds more. |
 
-A tank that runs dry hands over to a charged spare automatically, if you carry one.
+Nothing here wears out, and nothing here can be repaired — the two go together.
 
 ## The PDA
 

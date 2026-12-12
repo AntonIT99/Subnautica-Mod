@@ -61,8 +61,26 @@ costs declared per recipe. It is exposed to JEI through its own recipe category.
 
 ## Equipment
 
-Diving mask, rebreather, battery, power cell, seaglide, scanner, oxygen tank. Charge-carrying
-items share one `PoweredItem` base and a `charge` data component; the seaglide adds propulsion.
+Twenty pieces of gear, every one of them from Subnautica by name, with donor art and a fabricator
+recipe. `docs/equipment.md` is the audit: the canon set game by game, what is built, what is
+blocked and on what, and where each icon came from.
+
+| Line | Pieces |
+| --- | --- |
+| Air | Oxygen Tank, High Capacity, Ultra High Capacity, Lightweight High Capacity. The big two cost movement speed; the Lightweight tier buys that back with materials. |
+| Head | Diving Mask (+20 blocks of safe depth), Rebreather (+40). |
+| Body | Reinforced Dive Suit: three armour points and +10 blocks, worn on the legs. |
+| Feet | Fins, Ultra Glide Fins, Swim Charge Fins — speed as a water-movement attribute, so vanilla's own travel code applies it. Swim Charge feeds the tool in hand while you swim. |
+| Blades | Survival Knife and Thermoblade, both twice as fast as a sword and weaker. The Thermoblade cooks what it kills, through Minecraft's own smelting recipes. |
+| Light | Flashlight, which opens the water out instead of placing a light, and Flare, which is planted and burns for five minutes. |
+| Rest | Air Bladder (a shove to the surface), First Aid Kit (five hearts), Scanner, Seaglide, Battery, Power Cell. |
+
+Charge-carrying items share one `PoweredItem` base and a `charge` data component. Nothing wears
+out: no piece of gear has durability, because there is no way to repair one at depth.
+
+**Not built, and why:** suits for radiation and cold, the repair tool, the laser cutter and the
+habitat builder all wait on a system that does not exist yet. Chips — the Compass first — wait on
+a gear screen, because vanilla has nowhere to put one; `equipment.md` S7 specifies it.
 
 ## PDA
 
@@ -109,11 +127,24 @@ Individuals differ. A synced, saved `Size` multiplies both the drawn model and t
 every spawn from `natural_size_variation` (default 0.15 either way, 0 for a fixed size), with two
 draws averaged so most are ordinary and the extremes are rare.
 
+## Sound
+
+A sound registry, ten events, and fourteen donor recordings behind them: the seaglide's motor, the
+scanner working and finishing, gear sealing, charge moving, a switch, the PDA calling the air down
+at a half, a quarter and a tenth of a lung, and four takes of breathing through a tank.
+
+Gear sounds are sent to the diver who caused them rather than played into the level. Not style:
+the donor files are mostly **stereo**, and Minecraft does not attenuate a stereo sound with
+distance, so one played into the world is heard at full volume across the map. `GearSounds` holds
+that reasoning, and `scripts/import-donor-sounds.py` prints each file's channel count.
+
 ## Rendering
 
 Underwater rendering and a water profile per biome, an oxygen HUD layer, a vignette layer and
 the mesmer's hypnosis overlay — all three in the GUI pass, which is why they behave the same with
-shaders, with Sodium alone and with neither.
+shaders, with Sodium alone and with neither. A lit flashlight is part of this rather than part of
+the world: it opens the fog out and lifts the water's colour through the same viewport events, so
+there is no moving light block for Sodium and Distant Horizons to fight over.
 **No rendering mixins** - the package holds only a `package-info`. Iris is reached through a
 compat class behind a presence check.
 
@@ -136,12 +167,14 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 | `scripts/import-donor-model.py` | Declares every donor import; can hide unwanted bones and write a still pose. |
 | `scripts/convert-java-model.py` | Recovers models that donors keep in Java, from source or compiled class, and samples a donor's procedural animation into keyframes. |
 | `scripts/survey-donor-models.py` | Regenerates `docs/donor-models.md`. |
+| `scripts/import-donor-item-textures.py` | Declares every equipment icon's donor, path and licence; `--check` says whether a shipped icon still matches it. |
+| `scripts/import-donor-sounds.py` | The same for sounds, and prints each one's channel count. |
 | Test Bridge | Drives and screenshots a live client over loopback HTTP, for visual checks. It has no right-click, so an interaction is tested by posting its event in a game test instead. |
 | `installShaderPacks` | Puts 22 pinned shader packs in `run/shaderpacks`. |
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 45 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 64 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

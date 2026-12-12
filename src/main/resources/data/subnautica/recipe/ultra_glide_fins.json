@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:fins"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:lithium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:titanium_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:ultra_glide_fins"
+  },
+  "time": 140
+}

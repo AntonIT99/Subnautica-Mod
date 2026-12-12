@@ -2,8 +2,11 @@ package com.subnautica;
 
 import com.subnautica.block.GatewayIgnition;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.equipment.EquipmentTicker;
+import com.subnautica.equipment.ThermalCooking;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.VoiceLines;
+import com.subnautica.registry.ModArmorMaterials;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.registry.ModBlockEntities;
 import com.subnautica.registry.ModBlocks;
@@ -15,6 +18,7 @@ import com.subnautica.registry.ModFeatures;
 import com.subnautica.registry.ModItems;
 import com.subnautica.registry.ModMenus;
 import com.subnautica.registry.ModRecipes;
+import com.subnautica.registry.ModSounds;
 import com.subnautica.survival.SurvivalTicker;
 import com.subnautica.world.FirstDescent;
 import com.subnautica.world.SeaLevelTracker;
@@ -48,6 +52,8 @@ public class Subnautica
         ModRecipes.TYPES.register(modEventBus);
         ModRecipes.SERIALIZERS.register(modEventBus);
         ModEffects.REGISTER.register(modEventBus);
+        ModSounds.REGISTER.register(modEventBus);
+        ModArmorMaterials.REGISTER.register(modEventBus);
         ModEntities.REGISTER.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);
         ModCreativeTabs.REGISTER.register(modEventBus);
@@ -64,6 +70,10 @@ public class Subnautica
         // Publishes each dimension's sea level, which a client cannot work out for itself.
         SeaLevelTracker.register(NeoForge.EVENT_BUS);
         GatewayIgnition.register(NeoForge.EVENT_BUS);
+        // Gear a player chose to put on is never gated, so this listens beside the survival loop
+        // rather than inside it.
+        EquipmentTicker.register(NeoForge.EVENT_BUS);
+        ThermalCooking.register(NeoForge.EVENT_BUS);
         FirstDescent.register(NeoForge.EVENT_BUS);
     }
 

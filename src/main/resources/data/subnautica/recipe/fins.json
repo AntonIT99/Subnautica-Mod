@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:kelp_frond"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:fins"
+  },
+  "time": 80
+}

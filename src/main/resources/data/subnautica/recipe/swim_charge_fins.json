@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:fins"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:copper_wire"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:battery"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:swim_charge_fins"
+  },
+  "time": 140
+}

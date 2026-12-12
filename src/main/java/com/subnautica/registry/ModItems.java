@@ -10,9 +10,15 @@ import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.entity.StalkerVariant;
+import com.subnautica.item.AirBladderItem;
 import com.subnautica.item.BatteryItem;
+import com.subnautica.item.DiveSuitItem;
 import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.FaunaSpawnEggItem;
+import com.subnautica.item.FinsItem;
+import com.subnautica.item.FirstAidKitItem;
+import com.subnautica.item.FlashlightItem;
+import com.subnautica.item.KnifeItem;
 import com.subnautica.item.OxygenTankItem;
 import com.subnautica.item.ScannerItem;
 import com.subnautica.item.SeaglideItem;
@@ -20,8 +26,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tiers;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -70,7 +78,22 @@ public final class ModItems
      * this is the same class with a different number, and no code outside this line changed to
      * make a diver able to breathe from it. 1800 ticks, 90 seconds, is the donor's value.
      */
-    public static final DeferredItem<OxygenTankItem> HIGH_CAPACITY_O2_TANK = REGISTER.registerItem("high_capacity_o2_tank", properties -> new OxygenTankItem(properties, 1800));
+    public static final DeferredItem<OxygenTankItem> HIGH_CAPACITY_O2_TANK = REGISTER.registerItem("high_capacity_o2_tank", properties -> new OxygenTankItem(properties, "high_capacity", 1800, 0.05));
+
+    /**
+     * The top of the tank line, and the bottom of it for speed: 135 seconds of air for a tenth of
+     * a diver's pace. Subnautica's own trade, and the one that makes the next line worth building.
+     */
+    public static final DeferredItem<OxygenTankItem> ULTRA_HIGH_CAPACITY_O2_TANK = REGISTER.registerItem("ultra_high_capacity_o2_tank",
+        properties -> new OxygenTankItem(properties, "ultra_high_capacity", 2700, 0.10));
+
+    /**
+     * The same ninety seconds as the high capacity tank with none of its weight, bought with
+     * materials rather than with speed. It exists so that a diver who has worked for it stops
+     * having to choose.
+     */
+    public static final DeferredItem<OxygenTankItem> LIGHTWEIGHT_HIGH_CAPACITY_O2_TANK = REGISTER.registerItem("lightweight_high_capacity_o2_tank",
+        properties -> new OxygenTankItem(properties, "lightweight", 1800, 0.0));
 
     /**
      * Gear that moves the safe depth down. The base safe depth is 20 blocks, so a mask reaches 40
@@ -92,12 +115,58 @@ public final class ModItems
     /** Twenty scans on a full charge, which is a dive's worth of curiosity. */
     public static final DeferredItem<ScannerItem> SCANNER = REGISTER.registerItem("scanner", properties -> new ScannerItem(properties, 200));
 
+    /**
+     * Fins, three pairs of them. The numbers are the water-movement attribute vanilla's own Depth
+     * Strider moves, so they behave like something Minecraft already knows how to do; {@link
+     * com.subnautica.item.FinsItem} says why the felt speed is about half of what they read.
+     *
+     * <p>
+     * Swim Charge Fins trade the top speed for a trickle of power into whatever is in hand, which
+     * is the piece that makes a seaglide something a diver can live on rather than a battery they
+     * have to plan around.
+     */
+    public static final DeferredItem<FinsItem> FINS = REGISTER.registerItem("fins", properties -> new FinsItem(properties, "standard", 0.20, false));
+    public static final DeferredItem<FinsItem> ULTRA_GLIDE_FINS = REGISTER.registerItem("ultra_glide_fins", properties -> new FinsItem(properties, "ultra_glide", 0.45, false));
+    public static final DeferredItem<FinsItem> SWIM_CHARGE_FINS = REGISTER.registerItem("swim_charge_fins", properties -> new FinsItem(properties, "swim_charge", 0.20, true));
+
+    /**
+     * The Reinforced Dive Suit: the first thing in the mod that makes a creature's bite survivable
+     * rather than avoidable. It sits in the legs slot for now, which {@code docs/equipment.md} S2
+     * records as the one compromise in the set.
+     */
+    public static final DeferredItem<DiveSuitItem> REINFORCED_DIVE_SUIT = REGISTER.registerItem("reinforced_dive_suit",
+        properties -> new DiveSuitItem(ModArmorMaterials.REINFORCED_DIVE_SUIT, ArmorItem.Type.LEGGINGS, properties, 10));
+
+    /**
+     * The two blades. Both swing roughly twice as fast as a sword of the same tier and hit for
+     * less, which is what a knife is: the thing in your hand while you work, not the thing you
+     * draw. The Thermoblade cooks what it kills, which is the whole of its upgrade.
+     */
+    public static final DeferredItem<KnifeItem> SURVIVAL_KNIFE = REGISTER.registerItem("survival_knife", properties -> new KnifeItem(Tiers.IRON, properties, 1.0F, -1.6F, false));
+    public static final DeferredItem<KnifeItem> THERMOBLADE = REGISTER.registerItem("thermoblade", properties -> new KnifeItem(Tiers.DIAMOND, properties, 1.0F, -1.6F, true));
+
+    /** Two minutes of light on a full charge, and the only way to see into a cave down here. */
+    public static final DeferredItem<FlashlightItem> FLASHLIGHT = REGISTER.registerItem("flashlight", properties -> new FlashlightItem(properties, 2400));
+
+    /** A way up when the air and the charge are both gone. */
+    public static final DeferredItem<AirBladderItem> AIR_BLADDER = REGISTER.registerItem("air_bladder", AirBladderItem::new);
+
+    /** Five hearts for a kit, because Minecraft's answer - eat and wait - is no answer at depth. */
+    public static final DeferredItem<FirstAidKitItem> FIRST_AID_KIT = REGISTER.registerItem("first_aid_kit", FirstAidKitItem::new);
+
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> PRECURSOR_GATEWAY_FRAME = REGISTER.registerSimpleBlockItem(ModBlocks.PRECURSOR_GATEWAY_FRAME);
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);
     public static final DeferredItem<BlockItem> SANDSTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SANDSTONE_OUTCROP);
     public static final DeferredItem<BlockItem> FABRICATOR = REGISTER.registerSimpleBlockItem(ModBlocks.FABRICATOR);
     public static final DeferredItem<BlockItem> SHALE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SHALE_OUTCROP);
+
+    /**
+     * The flare, which is a block item rather than a tool: it is planted, and {@link
+     * com.subnautica.block.LitFlareBlock} is why a light that moves with a diver is not what this
+     * mod does. Stacks, because a trail of them is the point.
+     */
+    public static final DeferredItem<BlockItem> FLARE = REGISTER.registerItem("flare", properties -> new BlockItem(ModBlocks.LIT_FLARE.get(), properties.stacksTo(16)));
 
     /** The flora, so a diver can carry a frond home and plant it where they like. */
     public static final DeferredItem<BlockItem> RIBBON_WEED = REGISTER.registerSimpleBlockItem(ModBlocks.RIBBON_WEED);
@@ -111,7 +180,7 @@ public final class ModItems
      * standard tank. Bigger tanks and the gear that carries them belong to P5. This one exists
      * because the survival loop needs something to breathe from, and something to be tested with.
      */
-    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK = REGISTER.registerItem("oxygen_tank", properties -> new OxygenTankItem(properties, 600));
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK = REGISTER.registerItem("oxygen_tank", properties -> new OxygenTankItem(properties, "standard", 600, 0.0));
 
     /**
      * One spawn egg per peeper model, so all three can be compared in the water with the donor

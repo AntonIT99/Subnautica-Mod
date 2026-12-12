@@ -5,12 +5,16 @@ import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.item.DivingGear;
 import com.subnautica.registry.ModAttachments;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.GearSounds;
 import com.subnautica.world.Depths;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 
@@ -101,6 +105,8 @@ public final class SurvivalTicker
             player.setData(ModAttachments.OXYGEN.get(), new OxygenState(outcome.breath()));
         }
 
+        announceAir(player, state.breath(capacity), outcome.breath(), capacity);
+
         if (outcome.suffocating() && player.tickCount % 20 == 0)
         {
             player.hurt(SurvivalDamageTypes.source(level, SurvivalDamageTypes.SUFFOCATION), tuning.drowningDamagePerSecond());
@@ -132,6 +138,36 @@ public final class SurvivalTicker
                 player.setAirSupply(player.getAirSupply() + supplied);
             }
         });
+    }
+
+    /**
+     * The sound of the air going: the PDA's warnings on the way down, and a breath every few
+     * seconds while there is a tank to take it from.
+     *
+     * <p>
+     * Both are sent to the diver alone rather than played into the level, because the recordings
+     * are stereo and Minecraft would not attenuate them - {@link GearSounds} has the whole of that
+     * reasoning. It is also where these sounds belong: a diver hears their own breathing.
+     */
+    private static void announceAir(ServerPlayer player, float previousBreath, float breath, int capacity)
+    {
+        BreathSounds.crossed(previousBreath, breath, capacity).ifPresent(warning -> GearSounds.toDiver(player, voiceOf(warning), 0.8F, 1.0F));
+
+        if (breath < previousBreath && BreathSounds.breathesOn(player.tickCount))
+        {
+            GearSounds.toDiver(player, ModSounds.MASK_BREATH, 0.35F, 1.0F);
+        }
+    }
+
+    /** The recording for a mark. Three takes rather than one played thrice: they are three different warnings, and a diver learns which is which. */
+    private static Holder<SoundEvent> voiceOf(BreathSounds.Warning warning)
+    {
+        return switch (warning)
+        {
+            case CRITICAL -> ModSounds.OXYGEN_CRITICAL;
+            case QUARTER -> ModSounds.OXYGEN_QUARTER;
+            case HALF -> ModSounds.OXYGEN_HALF;
+        };
     }
 
     /** Pressure only reaches a submerged player, so a dry air pocket at any depth is safe. */

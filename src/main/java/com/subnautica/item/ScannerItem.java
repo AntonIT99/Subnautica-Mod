@@ -3,12 +3,12 @@ package com.subnautica.item;
 import com.subnautica.pda.Knowledge;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.ScanEntry;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.GearSounds;
 
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -94,8 +94,7 @@ public class ScannerItem extends PoweredItem
         drain(scanner, COST_PER_SCAN);
         Knowledge.Outcome outcome = Knowledge.scan(player, entry);
         announce(player, title, outcome);
-        player.level().playSound(null, player.blockPosition(), outcome.result() == Knowledge.Result.COMPLETED ? SoundEvents.PLAYER_LEVELUP : SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS,
-            0.4F, outcome.result() == Knowledge.Result.COMPLETED ? 1.4F : 1.8F);
+        GearSounds.toDiver(player, outcome.result() == Knowledge.Result.COMPLETED ? ModSounds.SCANNER_COMPLETE : ModSounds.SCANNER_SCAN, 0.7F, 1.0F);
         return InteractionResult.SUCCESS;
     }
 

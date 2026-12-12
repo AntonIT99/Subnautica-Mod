@@ -25,6 +25,9 @@ comes before every biome and creature phase. Do not reorder it to reach somethin
 - `docs/configuration.md` — which setting belongs to the server and which to the player, what it
   defaults to, and the three setups the mod has to support. Read it before adding a setting.
 - `docs/resource-inventory.md` — what the donor material is worth, with quantities and licences.
+- `docs/equipment.md` — the gear a diver wears and carries: the canon set of all three games, what
+  is built against it, what each missing piece is blocked on, and where every icon and sound came
+  from. Read it before adding a piece of equipment, and keep its tables in step.
 - `docs/porting-creatures.md` — how to get a creature out of a donor and into the mod, and the
   faults that cost a day each. Read it before porting one.
 - `../Resources/Inhalt-der-Resources.md` — what each donor file contains **by name**: every mob,
@@ -99,6 +102,12 @@ it three ways: under a shader pack, with `-PwithoutIris` for vanilla rendering, 
 
 ## Reusing donor material
 
+- **Equipment icons and sounds are declared, not copied by hand.**
+  `scripts/import-donor-item-textures.py` and `scripts/import-donor-sounds.py` hold one row per
+  file: our name, the donor archive, the path inside it and the licence. Add a row and re-run the
+  script; both take `--check`, which says whether a shipped file still matches its donor.
+  `make-item-textures.py` draws the materials and the terrain and must not draw gear again - the
+  two write to the same directory and the last one run would win.
 - **Take an existing model or texture rather than building one.** `docs/donor-models.md` compares
   all 180 donor geometries by creature — bones, cubes, texture size, glow map, animations and
   licence — so the choice is a lookup, not a guess. Build something new only when no donor covers

@@ -605,6 +605,33 @@ this is ever published. Record where the code came from.
       a held right-click and the test bridge has no input injection, so the server half is proven
       and the ride is not.
 
+**The audit, and what followed.** P5 called itself done with four pieces of gear, generated
+placeholder icons and no sounds at all. `docs/equipment.md` is the audit that followed: the canon
+set of Subnautica, Below Zero and Subnautica 2 item by item, what we have against it, what each
+missing piece is blocked on, and where every icon comes from. Acting on it closed most of the gap:
+
+- **Twelve more pieces**, all canon and all with behaviour — Ultra High Capacity and Lightweight
+  tanks, three pairs of fins, the Reinforced Dive Suit, Survival Knife, Thermoblade, Flashlight,
+  Flare, Air Bladder and First Aid Kit — each with a fabricator recipe and a donor icon.
+- **The art pass this phase deferred.** Every equipment icon now comes from a donor, declared row
+  by row with its licence in `scripts/import-donor-item-textures.py`. `mcnautica` is the house set
+  because it covers most of the ladder in one hand. `make-item-textures.py` keeps the materials
+  and the terrain and has stopped drawing gear.
+- **The mod's first sounds**: a registry, ten events and fourteen donor recordings, including the
+  PDA counting the air down. They are sent to the diver rather than played into the level, because
+  the donor files are stereo and Minecraft does not attenuate those with distance.
+- **Speed is an attribute**, not a tick of our code: fins and heavy tanks move
+  `WATER_MOVEMENT_EFFICIENCY` and `MOVEMENT_SPEED`, so vanilla's own travel code applies them and
+  sprint-swimming, currents and Dolphin's Grace keep working without a line here.
+
+**What it is still blocked on.** Suits for radiation and cold, the repair tool, the laser cutter
+and the habitat builder each wait on a system that does not exist (P9, P10, P11), and that is the
+right order. **Chips wait on nothing but a slot**: vanilla has four armour slots and the tank is
+already in one of them, so a chip has nowhere to live and the suit is squatting in the leggings
+slot. `equipment.md` S7 specifies the gear screen that ends both — an attachment with seven slots,
+its own menu and screen behind a keybind, no mixin — and it unblocks the Compass, the Scanner Room
+chip, the Booster Tank and the body slot in one go. It is the next equipment work.
+
 ---
 
 ## P6 — PDA, scanner and databank
