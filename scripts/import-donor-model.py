@@ -81,6 +81,26 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The mesmer. Two donors shipped geometry; se and mcnautica keep theirs in Java.
+    Import(target="mesmer_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="mesmer",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/mesmer.geo.json",
+           texture="assets/subnautica_flow/textures/entities/mesmer.png",
+           glow="assets/subnautica_flow/textures/entities/mesmerglow.png",
+           animation="assets/subnautica_flow/animations/mesmer.animation.json"),
+    Import(target="mesmer_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="mesmer",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/mesmer.geo.json",
+           texture="assets/subnautica/textures/entities/mesmer.png",
+           animation="assets/subnautica/animations/mesmer.animation.json"),
+    Import(target="mesmer_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="mesmer",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/mesmer.png",
+           glow="assets/se/textures/entities/mesmerglow.png"),
+    Import(target="mesmer_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="mesmer",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/mesmer.png"),
+
     # The ampeel, which electrocutes rather than bites. Two donors shipped geometry; se and
     # mcnautica keep theirs in Java and only their textures come from here.
     Import(target="ampeel_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="ampeel",

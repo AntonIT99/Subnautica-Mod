@@ -1,0 +1,250 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mesmer_mcnautica.move": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "wing0_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [0.0, 0.0, 22.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [0.0, 0.0, -10.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "wing1_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [0.0, 0.0, 22.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [0.0, 0.0, -10.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "wing2_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [0.0, 0.0, 22.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [0.0, 0.0, -10.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "wing3_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [0.0, 0.0, 22.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [0.0, 0.0, -10.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.mesmer_mcnautica.idle": {
+      "animation_length": 4.0,
+      "loop": true,
+      "bones": {
+        "wing0_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 8.0],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "wing1_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 8.0],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "wing2_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 8.0],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "wing3_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 8.0],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "vector": [0.0, -180.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "4.0": {
+              "vector": [0.0, -360.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.mesmer_mcnautica.attack": {
+      "animation_length": 0.4,
+      "bones": {
+        "wing0_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.15": {
+              "vector": [0.0, 0.0, 40.0]
+            },
+            "0.4": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "wing1_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.15": {
+              "vector": [0.0, 0.0, 40.0]
+            },
+            "0.4": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "wing2_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.15": {
+              "vector": [0.0, 0.0, 40.0]
+            },
+            "0.4": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "wing3_flap": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.15": {
+              "vector": [0.0, 0.0, 40.0]
+            },
+            "0.4": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        }
+      }
+    }
+  }
+}

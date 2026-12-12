@@ -334,6 +334,24 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   time: Minenautica has **nothing at all** for the bleeder, the crashfish or the ampeel, so that
   donor is now fully accounted for across P8's five species.
 
+  **The mesmer**, P8's sixth, came from the same four donors as the ampeel, in the same split:
+  `subnautica_flow` and zoli2D's shipped geometry, `se` and `mcnautica` keep theirs in Java.
+  `se`'s is flow's body a **third** time - identical extents, re-rigged from 21 bones to 79 -
+  which makes that donor's method plain. It is also the only one with an `idlelure` animation.
+  `subnautica_flow` carries more than a body here: a status-effect icon and two screen overlays
+  for the hypnosis, unused so far and the obvious material if the lure ever gets a visual.
+
+  | Variant | Model | Scaled by | Licence |
+  | --- | --- | --- | --- |
+  | `EMBER` | `se`, 79 bones, 95 cubes, recovered, own glow map, five animations | 0.95 | All Rights Reserved |
+  | `FLOW` | `subnautica_flow`, 21 bones, 256px skin, idle/swim/aggro/attack | 0.93 | Academic Free License v3.0 |
+  | `ZOLI` | zoli2D's, 13 bones, the smallest as drawn | 2.29 | All Rights Reserved |
+  | `MCNAUTICA` | `mcnautica`, 9 bones, a body and four radial wings | 1.46 | MIT |
+
+  Mcnautica's is the model that showed why a render scale must not be read off a stated extent:
+  it states its wings along one axis and fans them out with bone rotations, so it measures two
+  units tall and draws twenty-two across. See `docs/porting-creatures.md`.
+
   **The ampeel**, P8's fifth and the first with reach, came from four donors: `subnautica_flow`
   and zoli2D's shipped geometry, `se` and `mcnautica` keep theirs in Java. `se`'s is flow's body
   again, re-rigged from 55 bones to 125 - the second time that donor has done this.

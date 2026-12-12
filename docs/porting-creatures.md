@@ -176,6 +176,46 @@ its own constant body rather than adding a parameter every other variant would p
 Remember that the third argument of an old renderer's `super(...)` is the shadow radius, not a
 scale.
 
+### An extent is not a size: bone rotations move the cubes
+
+`bounds` adds up cube corners where the cubes are *stated*, which is the right check on a
+conversion and the wrong number to read a render scale off. A rig that states its limbs along one
+axis and fans them out with bone rotations measures nothing like what it draws.
+
+mcnautica's mesmer is the clear case: nine bones, four of them empty wings turned to -45, -135,
+-225 and -315 degrees so the wings they parent spread around the body. Stated, it is 17 x 2 x 8.
+Turned, it is 21.9 x 2 x 21.9. A scale read off the flat figure put it in the water at a third of
+the size of the other three donors' mesmers, and the screenshot was what caught it.
+
+`scripts/convert-java-model.py` now prints both, and the second is the one to use:
+
+```
+    9 bones, 21 cubes, texture 64x32, extent [-14.5, 5.0, -4.0] to [2.5, 7.0, 4.0]
+    turned, it spans 21.92 x 2.0 x 21.92
+```
+
+`javamodel.rotated_extent(document)` computes it from the written geometry, walking each bone's
+parent chain and turning the corners about every pivot on the way.
+
+### A game test cannot give a creature a player to react to
+
+`GameTestHelper#makeMockPlayer` builds a `Player` and never adds it to the level. It is in no
+player list, so `Level#getNearestPlayer` cannot see it, and it never ticks, so `isInWater()` stays
+false however much water is around it. It exists for `useBlock`, which needs a holder for an item
+and nothing else.
+
+Anything whose behaviour keys on a player - the mesmer's lure, and whatever else follows - is
+therefore not testable end to end in a game test. Two things do work:
+
+- Pull the decision out as a function over plain values and test that. `Mesmer.isFacing` is the
+  rule the hold turns on, and a test feeds it vectors directly.
+- Check the behaviour itself against a real player in the bridged client, and measure it rather
+  than looking at it. Teleport in, wait a fixed number of ticks, read the position back.
+
+Keep the two halves of a measurement apart. The mesmer's first run showed the pull working and
+then stopping, which read as the counterplay succeeding; it was the bite, which releases the hold
+and starts a 600-tick pause. Looking away had not been tested at all.
+
 ### Two donors' models may be one model
 
 `se`'s stalker has exactly the dimensions of `subnautica_flow`'s, re-rigged from 18 bones to 116.

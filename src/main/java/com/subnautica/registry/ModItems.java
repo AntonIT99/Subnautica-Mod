@@ -6,6 +6,7 @@ import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
+import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.item.BatteryItem;
@@ -128,6 +129,8 @@ public final class ModItems
     public static final Map<CrashfishVariant, DeferredItem<Item>> CRASHFISH_SPAWN_EGGS = registerVariantEggs("crashfish", ModEntities.CRASHFISH, CrashfishVariant.values(), CrashfishVariant.class);
 
     public static final Map<StalkerVariant, DeferredItem<Item>> STALKER_SPAWN_EGGS = registerVariantEggs("stalker", ModEntities.STALKER, StalkerVariant.values(), StalkerVariant.class);
+
+    public static final Map<MesmerVariant, DeferredItem<Item>> MESMER_SPAWN_EGGS = registerVariantEggs("mesmer", ModEntities.MESMER, MesmerVariant.values(), MesmerVariant.class);
 
     public static final Map<AmpeelVariant, DeferredItem<Item>> AMPEEL_SPAWN_EGGS = registerVariantEggs("ampeel", ModEntities.AMPEEL, AmpeelVariant.values(), AmpeelVariant.class);
 

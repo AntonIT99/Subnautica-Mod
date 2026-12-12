@@ -107,5 +107,11 @@
   "entity.subnautica.ampeel": "Ampeel",
   "item.subnautica.minenautica_stalker_spawn_egg": "Stalker Spawn Egg (Minenautica)",
   "block.subnautica.precursor_gateway_frame": "Precursor Gateway Frame",
-  "block.subnautica.precursor_gateway": "Precursor Gateway"
+  "block.subnautica.precursor_gateway": "Precursor Gateway",
+  "item.subnautica.ember_mesmer_spawn_egg": "Ember Mesmer Spawn Egg",
+  "item.subnautica.flow_mesmer_spawn_egg": "Flow Mesmer Spawn Egg",
+  "item.subnautica.zoli_mesmer_spawn_egg": "Zoli Mesmer Spawn Egg",
+  "item.subnautica.mcnautica_mesmer_spawn_egg": "Mcnautica Mesmer Spawn Egg",
+  "entity.subnautica.mesmer": "Mesmer",
+  "message.subnautica.mesmer": "Your eyes will not leave it."
 }

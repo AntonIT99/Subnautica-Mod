@@ -210,6 +210,7 @@ public final class FaunaTests
         eachEggCarriesItsOwnModel(helper, ModItems.CRASHFISH_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.STALKER_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.AMPEEL_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.MESMER_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -240,6 +241,7 @@ public final class FaunaTests
         eachEggNamesItsDonor(helper, ModItems.CRASHFISH_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.STALKER_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.AMPEEL_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.MESMER_SPAWN_EGGS);
         helper.succeed();
     }
 

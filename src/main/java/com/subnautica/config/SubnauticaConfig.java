@@ -3,6 +3,7 @@ package com.subnautica.config;
 import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrashfishVariant;
+import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.survival.SurvivalTuning;
@@ -62,6 +63,7 @@ public final class SubnauticaConfig
     private static final NaturalModels<CrashfishVariant> NATURAL_CRASHFISH_MODELS;
     private static final NaturalModels<StalkerVariant> NATURAL_STALKER_MODELS;
     private static final NaturalModels<AmpeelVariant> NATURAL_AMPEEL_MODELS;
+    private static final NaturalModels<MesmerVariant> NATURAL_MESMER_MODELS;
     private static final List<NaturalModels<?>> NATURAL_MODELS;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
@@ -137,7 +139,8 @@ public final class SubnauticaConfig
         NATURAL_CRASHFISH_MODELS = new NaturalModels<>(server, "crashfish", CrashfishVariant.EMBER);
         NATURAL_STALKER_MODELS = new NaturalModels<>(server, "stalker", StalkerVariant.EMBER);
         NATURAL_AMPEEL_MODELS = new NaturalModels<>(server, "ampeel", AmpeelVariant.EMBER);
-        NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS);
+        NATURAL_MESMER_MODELS = new NaturalModels<>(server, "mesmer", MesmerVariant.EMBER);
+        NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS, NATURAL_MESMER_MODELS);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -221,6 +224,11 @@ public final class SubnauticaConfig
     public static List<AmpeelVariant> naturalAmpeelModels()
     {
         return NATURAL_AMPEEL_MODELS.enabled;
+    }
+
+    public static List<MesmerVariant> naturalMesmerModels()
+    {
+        return NATURAL_MESMER_MODELS.enabled;
     }
 
     /** The survival numbers in force, or the defaults while no world config is loaded. */

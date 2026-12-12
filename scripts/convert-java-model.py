@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from javamodel import bounds, read_animations, read_model, write_animations, write_geometry  # noqa: E402
+from javamodel import bounds, read_animations, read_model, rotated_extent, write_animations, write_geometry  # noqa: E402
 from javamodel import procedural  # noqa: E402
 
 SOURCES = Path(__file__).resolve().parents[2] / "Resources" / "Mods Source Code"
@@ -87,6 +87,12 @@ CONVERSIONS = [
     Conversion("stalker_minenautica", "Minenautica", "unrecorded",
                "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelStalker.java",
                note="its renderer scales by 1.5; here it is normalised with the other stalkers instead"),
+    Conversion("mesmer_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelMesmer.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/MesmerAnimation.java"),
+    Conversion("mesmer_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/MesmerModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/MesmerAnims.java"),
     Conversion("ampeel_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelAmpeel.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/AmpeelAnimation.java"),
@@ -113,7 +119,8 @@ def convert(entry, quiet=False):
     if not path.exists():
         raise SystemExit(f"{entry.target}: no source at {path}")
     model = read_model(path)
-    write_geometry(model, entry.target, ASSETS / f"geo/entity/{entry.target}.geo.json")
+    path_geo = ASSETS / f"geo/entity/{entry.target}.geo.json"
+    write_geometry(model, entry.target, path_geo)
 
     import json
     path_out = ASSETS / f"animations/entity/{entry.target}.animation.json"
@@ -136,6 +143,11 @@ def convert(entry, quiet=False):
         print(f"    {len(model.bones)} bones, {model.cube_count()} cubes, texture "
               f"{model.texture_width}x{model.texture_height}, "
               f"extent {extent[0]} to {extent[1]}")
+        span = rotated_extent(json.loads(path_geo.read_text(encoding="utf-8")))
+        if span:
+            # Read a render scale off this line, not off the extent above: that one adds up cube
+            # corners where they are stated and ignores the bone that turns them elsewhere.
+            print(f"    turned, it spans {span[0]} x {span[1]} x {span[2]}")
         if animations:
             kind = "baked from the donor's trigonometry" if baked else "read as keyframes"
             print(f"    animations ({kind}): " + ", ".join(

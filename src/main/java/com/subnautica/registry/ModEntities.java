@@ -5,6 +5,7 @@ import com.subnautica.entity.Ampeel;
 import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.Mesmer;
 import com.subnautica.entity.Peeper;
 import com.subnautica.entity.Stalker;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -54,6 +55,10 @@ public final class ModEntities
     public static final Supplier<EntityType<Ampeel>> AMPEEL = REGISTER.register("ampeel",
         () -> EntityType.Builder.of(Ampeel::new, MobCategory.MONSTER).sized(1.2F, 1.0F).clientTrackingRange(14).build("ampeel"));
 
+    /** A flat disc of a fish. Tracked far, because it starts working at sixteen blocks. */
+    public static final Supplier<EntityType<Mesmer>> MESMER = REGISTER.register("mesmer",
+        () -> EntityType.Builder.of(Mesmer::new, MobCategory.MONSTER).sized(1.0F, 0.9F).clientTrackingRange(16).build("mesmer"));
+
     private ModEntities()
     {}
 
@@ -64,6 +69,7 @@ public final class ModEntities
         event.put(CRASHFISH.get(), Crashfish.attributes().build());
         event.put(STALKER.get(), Stalker.attributes().build());
         event.put(AMPEEL.get(), Ampeel.attributes().build());
+        event.put(MESMER.get(), Mesmer.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -75,5 +81,6 @@ public final class ModEntities
         event.register(CRASHFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(STALKER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(AMPEEL.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(MESMER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

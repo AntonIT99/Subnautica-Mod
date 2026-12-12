@@ -65,7 +65,7 @@ JEI.
 
 ## What lives down there
 
-Five species so far, in the order you will wish you had met them:
+Six species so far, in the order you will wish you had met them:
 
 | | |
 | --- | --- |
@@ -74,6 +74,7 @@ Five species so far, in the order you will wish you had met them:
 | **Crashfish** | Detonates on contact. Stays near where it lives, so you can swim around it. |
 | **Stalker** | Hunts you and bites for 4. Fifty health; not a fight you pick lightly. |
 | **Ampeel** | Bites for 5, and every four seconds discharges through the water — everything living within six blocks takes 3. Backing away does not help; leaving the water does. |
+| **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims. **Look away and it loses its hold.** |
 
 Hunters live in the kelp forest and the grand reef. The safe shallows are safe.
 
@@ -87,7 +88,8 @@ your way entirely.
 
 In `config/subnautica-server.toml`:
 
-- `[creatures]` — which model naturally spawning creatures wear, one setting per species.
+- `[creatures]` — which models naturally spawning creatures wear, one list per species. Name
+  several and each spawn picks one of them.
 - `[survival]` — every number above.
 - `[dimensions]` — switch a mod dimension off entirely, which also closes the way to it.
 - `[other_dimensions]` — opt the Overworld into any of the mod's generation or rules. **All off

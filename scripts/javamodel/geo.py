@@ -97,6 +97,58 @@ def write(model, identifier, path, scale=1.0):
     path.write_text(json.dumps(to_geometry(model, identifier, scale), indent=2) + "\n", encoding="utf-8")
 
 
+def rotated_extent(document):
+    """How much space the written geometry really takes up, in Bedrock units.
+
+    `bounds` measures the conversion, so it adds up cube corners where they are stated and
+    ignores that a bone may turn them somewhere else. For choosing a render scale that is not
+    good enough: mcnautica's mesmer states four wings along one axis and fans them out with bone
+    rotations of -45, -135, -225 and -315 degrees, which reads as two units tall and twenty-two
+    across, not seventeen by two. A scale taken from the flat figure made it a third of the size
+    of the other donors' in the water.
+
+    Returns (width, height, depth) with every bone's rotation, and its parents', applied.
+    """
+    geometry = document["minecraft:geometry"][0]
+    bones = {bone["name"]: bone for bone in geometry["bones"]}
+    points = []
+    for bone in geometry["bones"]:
+        chain = []
+        node = bone
+        while node is not None:
+            chain.append(node)
+            node = bones.get(node.get("parent"))
+        for cube in bone.get("cubes", []):
+            origin, size = cube["origin"], cube["size"]
+            corners = [(origin[0] + dx * size[0], origin[1] + dy * size[1], origin[2] + dz * size[2])
+                       for dx in (0, 1) for dy in (0, 1) for dz in (0, 1)]
+            for corner in corners:
+                point = corner
+                for link in chain:
+                    turn = link.get("rotation")
+                    if turn:
+                        pivot = link.get("pivot", [0.0, 0.0, 0.0])
+                        moved = _turn([point[i] - pivot[i] for i in range(3)], turn)
+                        point = tuple(moved[i] + pivot[i] for i in range(3))
+                points.append(point)
+    if not points:
+        return None
+    return tuple(round(max(p[i] for p in points) - min(p[i] for p in points), 2) for i in range(3))
+
+
+def _turn(point, degrees):
+    """One bone's rotation, in the order Bedrock applies it: Z, then Y, then X."""
+    x, y, z = point
+    rx, ry, rz = (math.radians(d) for d in degrees)
+    cos, sin = math.cos(rz), math.sin(rz)
+    x, y = x * cos - y * sin, x * sin + y * cos
+    cos, sin = math.cos(ry), math.sin(ry)
+    x, z = x * cos + z * sin, -x * sin + z * cos
+    cos, sin = math.cos(rx), math.sin(rx)
+    y, z = y * cos - z * sin, y * sin + z * cos
+    return [x, y, z]
+
+
 def bounds(model, scale=1.0):
     """The model's extent in Bedrock coordinates, as a sanity check on the conversion."""
     corners = []

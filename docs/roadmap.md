@@ -1086,6 +1086,16 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The mesmer**, the first that does not come to you at all. It takes hold of a diver's gaze
+  at sixteen blocks and pulls, about a fifth of a block each tick, with nausea, until it is close
+  enough to bite for four; then it lets go for half a minute. **Looking away for fifteen ticks
+  breaks the hold** - `mcnautica`'s rule, and the best idea in any of the donors, because it is
+  the counterplay a player will reach for unprompted. Measured in the client: 5.8 blocks drawn in
+  30 ticks while facing it, 0 once turned away. Four donor models, 60 health, `se`'s numbers
+  rather than `mcnautica`'s 100 and 7 - the threat is the pull, not the fight. The lure cannot
+  be game-tested, because a mock player never joins the level; the rule it turns on is tested as
+  a function instead, and the lure itself in the bridged client.
+
 - **The ampeel**, the first creature here that does not have to reach you: it discharges, and
   everything living in the water within six blocks takes three points of lightning damage at
   once. Both donors that implement it agree on six blocks; `mcnautica` deals three and `se`

@@ -16,12 +16,12 @@ either. See `scripts/convert-java-model.py` for the command line over this.
 from pathlib import Path
 
 from .animations import to_document, write as write_animations
-from .geo import bounds, to_geometry, write as write_geometry
+from .geo import bounds, rotated_extent, to_geometry, write as write_geometry
 from .model import Animation, Bone, Cube, Keyframe, Model
 from . import source
 
 __all__ = ["read_model", "read_animations", "write_geometry", "write_animations",
-           "to_geometry", "to_document", "bounds", "Model", "Bone", "Cube", "Animation", "Keyframe"]
+           "to_geometry", "to_document", "bounds", "rotated_extent", "Model", "Bone", "Cube", "Animation", "Keyframe"]
 
 
 def read_animations(path):
