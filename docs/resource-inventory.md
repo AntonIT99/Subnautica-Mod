@@ -340,9 +340,9 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
 
   Half of them had no model file. Their donors keep models in Java, which is how most donor
   material is kept and why the geometry survey finds so little: Subnautica Ember has 143
-  creatures and not one geometry file. `scripts/convert-java-model.py` recovers them, and the
-  scale the donor's own renderer applies is part of the conversion - Minenautica halves its
-  peeper and Ember's arctic peeper is drawn at 1.2, neither of which is in the model class.
+  creatures and not one geometry file. `scripts/convert-java-model.py` recovers them at their
+  original cube dimensions for texture mapping. The renderer draws Minenautica's Peeper at half
+  scale and Ember's Arctic Peeper at 1.2, matching their donor renderers.
 
   Three deliberate omissions. `mcnautica`'s peeper is byte-identical to `lostriver`'s, down to
   the md5 of model and texture. Minenautica's 1.7.10 build is the same fish with its pivots

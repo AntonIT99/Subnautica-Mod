@@ -1115,9 +1115,8 @@ scavengers → ambush predators → leviathans.
   and let the fish move to the shallows where Subnautica puts it. See the pack's entry in
   `docs/resource-inventory.md`.
 
-- **Natural spawns default to Subnautica Ember's model**, and to `subnautica_flow`'s where Ember
-  drew none. Every other donor's model stays in the mod with its own spawn egg; only natural
-  spawning follows the setting.
+- **Natural spawns default to Subnautica Ember's model**, and each species can list multiple models
+  to spawn together. Each spawn egg offers one donor's model.
 
 - **The bleeder**, the first creature here that hunts the player: four donor models to choose
   between, a spawn egg each, a server setting for natural spawns, and a home in the kelp forest
@@ -1158,8 +1157,8 @@ scavengers → ambush predators → leviathans.
   Thirteen variants, listed with their bodies and licences in `docs/configuration.md` and
   `docs/resource-inventory.md`. Four brought geometry (`subnautica_flow` and its arctic peeper,
   `lostriver`, `zoli2D`); the other nine are a donor's texture worn by one of those bodies. One
-  spawn egg each, naming the donor and its licence in the tooltip, and `natural_peeper_model` in
-  the server config picks the one natural spawning uses.
+  spawn egg each, naming the donor on the item and its licence in the tooltip. The server config's
+  `natural_peeper_model` lists the models natural spawning can use.
 
 - **Every donor that drew a peeper has one worth looking at, model or no model.** The first pass
   took only donors that shipped geometry and called four archives the whole field. That was the

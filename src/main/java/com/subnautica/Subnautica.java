@@ -47,6 +47,7 @@ public class Subnautica
         ModEntities.REGISTER.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);
         ModCreativeTabs.REGISTER.register(modEventBus);
+        modEventBus.addListener(ModCreativeTabs::addSpawnEggs);
         ModAttachments.REGISTER.register(modEventBus);
         SubnauticaConfig.registerServer(modContainer, modEventBus);
         modEventBus.addListener(ModEntities::registerAttributes);

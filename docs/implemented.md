@@ -59,9 +59,10 @@ scanned, and a voice director that queues spoken lines. Scan entries are data-dr
 
 ## Creatures
 
-Five species, **28 donor models between them**, each selectable as its own spawn egg. Natural
-spawns use one model per species, set in the config; the default is Subnautica Ember's where it
-drew the creature and `subnautica_flow`'s where it did not.
+Five species, **28 donor models between them**, each with its own `Creature Spawn Egg (Origin Mod)`
+in the Subnautica and vanilla Spawn Eggs creative tabs. Natural spawns choose independently from
+the species' configured variant list, so several donor variants can share one group. Each list
+defaults to Subnautica Ember.
 
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
@@ -79,7 +80,8 @@ to leave them still rather than make one up.
 
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and
-`FaunaModel` resolve assets from the variant.
+`FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
+keep their donor cube sizes for texture mapping and scale when drawn.
 
 ## Rendering
 

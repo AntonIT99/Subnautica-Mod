@@ -31,6 +31,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cod;
 import net.minecraft.world.item.Item;
@@ -42,8 +43,11 @@ import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 /**
  * The fauna, checked where it swims rather than where it is declared.
@@ -167,22 +171,26 @@ public final class FaunaTests
         helper.succeed();
     }
 
-    /**
-     * The world's fish wear the server's choice of model; a player's fish wear the player's.
-     *
-     * <p>
-     * The pair is the point. One setting deciding both would make two of the three spawn eggs
-     * indistinguishable from the first, which is exactly what the comparison exists to avoid.
-     */
+    /** Natural groups mix configured variants, while an egg carries a specific variant. */
     @GameTest(template = "empty")
     public static void theWorldPicksAModelAndAnEggOverrulesIt(GameTestHelper helper)
     {
         flood(helper);
         DifficultyInstance difficulty = new DifficultyInstance(Difficulty.NORMAL, 0L, 0L, 0.0F);
 
-        Peeper natural = helper.spawn(ModEntities.PEEPER.get(), WET);
-        natural.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.NATURAL, null);
-        helper.assertValueEqual(natural.variant(), SubnauticaConfig.naturalPeeperModel(), "the model the world gave a naturally spawned peeper");
+        List<PeeperVariant> enabled = SubnauticaConfig.naturalPeeperModels();
+        Set<FaunaVariant> spawned = new HashSet<>();
+        RandomSource seeds = RandomSource.create(7);
+        SpawnGroupData group = null;
+        int samples = enabled.size() == 1 ? 1 : 128;
+        for (int i = 0; i < samples; i++)
+        {
+            Peeper natural = Objects.requireNonNull(ModEntities.PEEPER.get().create(helper.getLevel()));
+            natural.getRandom().setSeed(seeds.nextLong());
+            group = natural.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.NATURAL, group);
+            spawned.add(natural.variant());
+        }
+        helper.assertValueEqual(spawned, Set.copyOf(enabled), "the models the world used in a naturally spawned group");
 
         Peeper fromEgg = helper.spawn(ModEntities.PEEPER.get(), WET);
         CompoundTag asked = new CompoundTag();
@@ -278,7 +286,7 @@ public final class FaunaTests
 
         Bleeder natural = helper.spawn(ModEntities.BLEEDER.get(), WET);
         natural.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.NATURAL, null);
-        helper.assertValueEqual(natural.variant(), SubnauticaConfig.naturalBleederModel(), "the model the world gave a naturally spawned bleeder");
+        helper.assertTrue(SubnauticaConfig.naturalBleederModels().contains(natural.variant()), "the world gave a naturally spawned bleeder a disabled model");
 
         Bleeder fromEgg = helper.spawn(ModEntities.BLEEDER.get(), WET);
         CompoundTag asked = new CompoundTag();

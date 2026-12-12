@@ -5,6 +5,7 @@ import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.item.OxygenTankItem;
+import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModItems;
 import com.subnautica.survival.OxygenState;
 import com.subnautica.survival.SurvivalDamageTypes;
@@ -12,12 +13,21 @@ import com.subnautica.world.Depths;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * The dedicated-server smoke check, run by {@code ./gradlew runGameTestServer}.
@@ -69,6 +79,21 @@ public final class ServerSmokeTests
         helper.assertValueEqual(Depths.below(level, seaLevel), 0.0, "depth at sea level");
         helper.assertValueEqual(Depths.below(level, seaLevel - Depths.BLOCKS_PER_ATMOSPHERE), (double) Depths.BLOCKS_PER_ATMOSPHERE, "depth one atmosphere below sea level");
 
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void spawnEggsAppearInBothCreativeTabs(GameTestHelper helper)
+    {
+        ServerLevel level = helper.getLevel();
+        CreativeModeTabs.tryRebuildTabContents(level.enabledFeatures(), false, level.registryAccess());
+        CreativeModeTab vanilla = BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.SPAWN_EGGS);
+        List<? extends Item> eggs = ModItems.REGISTER.getEntries().stream().map(DeferredHolder::get).filter(SpawnEggItem.class::isInstance).toList();
+        for (CreativeModeTab tab : List.of(vanilla, ModCreativeTabs.MAIN.get()))
+        {
+            Set<Item> displayed = tab.getDisplayItems().stream().map(ItemStack::getItem).collect(Collectors.toSet());
+            helper.assertTrue(displayed.containsAll(eggs), tab.getDisplayName().getString() + " is missing Subnautica spawn eggs");
+        }
         helper.succeed();
     }
 

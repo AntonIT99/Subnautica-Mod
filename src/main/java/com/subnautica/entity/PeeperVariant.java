@@ -19,10 +19,6 @@ import software.bernie.geckolib.animation.RawAnimation;
  * The two egg colours are the texture's own mean and its brightest repeated colour, measured from
  * the file. Licences are carried here because the winner's has to be findable without working out
  * again which donor it came from; none of them kept a model out.
- *
- * <p>
- * All of this is a comparison, not a feature. One variant survives it, and the rest of this file
- * goes with the losers.
  */
 public enum PeeperVariant implements FaunaVariant
 {
@@ -42,7 +38,13 @@ public enum PeeperVariant implements FaunaVariant
     EMBER("peeper_ember", "peeper_ember", "animation.peeper_ember.swim", Shared.EMBER_DONOR, Shared.RESERVED, new Egg(0x263925, 0xF9E989)),
 
     /** Ember's arctic peeper, 15 bones, with a glow map it brought along. */
-    EMBER_ARCTIC("peeper_ember_arctic", "peeper_ember_arctic", "animation.peeper_ember_arctic.swim", Shared.EMBER_DONOR, Shared.RESERVED, new Egg(0xAEBAC5, 0xEAEF66)),
+    EMBER_ARCTIC("peeper_ember_arctic", "peeper_ember_arctic", "animation.peeper_ember_arctic.swim", Shared.EMBER_DONOR, Shared.RESERVED, new Egg(0xAEBAC5, 0xEAEF66)) {
+        @Override
+        public float renderScale()
+        {
+            return 1.2F;
+        }
+    },
 
     /** {@code subanuticaafterzero}, whose licence field says "Not specified" in as many words. */
     AFTERZERO("peeper_afterzero", "peeper_afterzero", "animation.peeper_afterzero.animation", "subanuticaafterzero", "Not specified", new Egg(0xCDE3F7, 0xD0E6FB)),
@@ -54,7 +56,13 @@ public enum PeeperVariant implements FaunaVariant
     BELOWZERO_ARCTIC(Shared.BELOW_ZERO_BODY, "peeper_belowzero_arctic", Shared.SWIM_BELOW_ZERO, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, new Egg(0xB2B0A7, 0xECF8FD)),
 
     /** Minenautica, 31 bones. Its 1.7.10 build is the same fish with the pivots moved. */
-    MINENAUTICA("peeper_minenautica", "peeper_minenautica", "animation.peeper_minenautica.swim", "Minenautica", Shared.UNRECORDED, new Egg(0x2B4F61, 0xFFF248));
+    MINENAUTICA("peeper_minenautica", "peeper_minenautica", "animation.peeper_minenautica.swim", "Minenautica", Shared.UNRECORDED, new Egg(0x2B4F61, 0xFFF248)) {
+        @Override
+        public float renderScale()
+        {
+            return 0.5F;
+        }
+    };
 
     private static final PeeperVariant[] ALL = values();
 

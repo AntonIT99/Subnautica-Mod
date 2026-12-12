@@ -78,24 +78,27 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     progression_gates = false
 ```
 
-### Which peeper the world spawns
+### Natural creature variants
 
 ```toml
 [creatures]
-    natural_peeper_model = "EMBER"
-    natural_bleeder_model = "EMBER"
-    natural_crashfish_model = "EMBER"
+    natural_peeper_model = ["EMBER", "FLOW", "MINENAUTICA"]
+    natural_bleeder_model = ["EMBER"]
+    natural_crashfish_model = ["EMBER"]
+    natural_stalker_model = ["EMBER"]
+    natural_ampeel_model = ["EMBER"]
 ```
 
-The defaults follow one rule, which holds for creatures not yet added: **Subnautica Ember where
-it drew the creature, `subnautica_flow` where it did not.** Ember's models are consistently the
-most detailed of the donors'. A third fallback is not decided yet; nothing has needed one.
+Each naturally spawned creature independently picks a variant with equal probability from its
+species' list, so one group can contain several versions. Every current species defaults to
+`["EMBER"]`. An existing single value such as `natural_peeper_model = "FLOW"` still works. Names
+are case-insensitive, and duplicate entries count once. Use at least one valid entry per species.
+NeoForge restores the default for an empty list or a list containing an unknown name.
 
-Only natural spawning is affected. Every donor's model stays in the mod with its own spawn egg,
-because the comparison is the point and an egg is a deliberate act rather than an automatic one.
+The dimension's `natural_spawns` switch still controls whether the lists apply. Each spawn egg
+always uses the variant named on the item, such as **Peeper Spawn Egg (Minenautica)**.
 
-Temporary, and it says so in the file. The peeper has ten models in the mod at once, one from
-every donor that drew one, and this picks the one natural spawning uses:
+#### Peeper variants
 
 | Value | Body | Texture from |
 | --- | --- | --- |
@@ -110,9 +113,7 @@ every donor that drew one, and this picks the one natural spawning uses:
 | `BELOWZERO_ARCTIC` | the same body, which is what its donor uses | Below Zero, arctic |
 | `MINENAUTICA` | Minenautica, 31 bones, drawn at half size | the same |
 
-### Which bleeder the world spawns
-
-The same arrangement for the bleeder, which has four:
+#### Bleeder variants
 
 | Value | Body | Where it came from |
 | --- | --- | --- |
@@ -123,14 +124,13 @@ The same arrangement for the bleeder, which has four:
 
 Below Zero's animates procedurally in its donor rather than from keyframes, so it does not move.
 
+#### Other species
 
-Every one of them wears its own donor's model. Five were recovered from Java by
-`scripts/convert-java-model.py`, because their donors keep models in code rather than in files.
-
-Server-side, because it changes what the world contains rather than how it is drawn. Spawn eggs
-ignore it entirely: there is one egg per model, each spawns its own, and each names its donor and
-that donor's licence in the tooltip. The setting and the nine losing models go once a model is
-chosen.
+| Species | Values |
+| --- | --- |
+| Crashfish | `FLOW`, `ZOLI`, `CRASHFISHMOD`, `MCNAUTICA`, `EMBER` |
+| Stalker | `EMBER`, `FLOW`, `LOSTRIVER`, `ZOLI`, `MINENAUTICA` |
+| Ampeel | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA` |
 
 ### The survival numbers
 
@@ -275,5 +275,5 @@ of the three rendering stacks this project exists to support.
 2. If it switches off something automatic, it is a `Feature`, not a loose boolean, so it inherits
    the per-dimension off switch and the opt-in default.
 3. Comment it for whoever reads the generated `.toml`, not for whoever reads the Java.
-4. Values read every tick or every spawn attempt are cached on config load, as the two lists in
-   `SubnauticaConfig` are.
+4. Values read every tick or every spawn attempt are cached on config load, like the dimension
+   and creature variant lists in `SubnauticaConfig`.

@@ -8,9 +8,8 @@ import software.bernie.geckolib.animation.RawAnimation;
  * <p>
  * Several donors modelled the same animals, and which of their models is best is decided by
  * looking at them side by side in the water rather than by reading bone counts. Every species
- * that is still being chosen has an enum of these, one spawn egg per constant, and a server
- * setting naming the one that natural spawning uses. When a species' choice is made, its enum
- * collapses to a single constant and the losing assets go.
+ * with multiple models has an enum of these, one spawn egg per constant, and a server setting
+ * listing the variants eligible for natural spawning.
  *
  * <p>
  * Model and texture are named separately because they do not always come from the same donor:

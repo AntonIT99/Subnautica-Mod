@@ -113,8 +113,7 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     }
 
     /**
-     * Which version the world gives a creature it spawns itself. A species with a comparison
-     * running reads its own config setting; one without a comparison has nothing to choose.
+     * Chooses the variant for one individual when the world spawns it.
      */
     protected FaunaVariant naturalVariant()
     {
@@ -154,10 +153,13 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData group)
     {
-        FaunaVariant chosen = naturalVariant();
-        if (chosen != null && (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION))
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION)
         {
-            this.entityData.set(VARIANT, chosen.ordinal());
+            FaunaVariant chosen = naturalVariant();
+            if (chosen != null)
+            {
+                this.entityData.set(VARIANT, chosen.ordinal());
+            }
         }
         return super.finalizeSpawn(level, difficulty, reason, group);
     }

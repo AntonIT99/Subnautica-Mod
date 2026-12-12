@@ -2,6 +2,7 @@ package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
 
+import net.minecraft.Util;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -57,7 +58,7 @@ public class Bleeder extends Fauna
     @Override
     protected FaunaVariant naturalVariant()
     {
-        return SubnauticaConfig.naturalBleederModel();
+        return Util.getRandom(SubnauticaConfig.naturalBleederModels(), this.random);
     }
 
     @Override

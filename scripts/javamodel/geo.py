@@ -58,11 +58,8 @@ def _cube(cube, bone_absolute, scale):
 def to_geometry(model, identifier, scale=1.0):
     """The model as a Bedrock geometry document, ready to be written out.
 
-    `scale` is whatever the donor's own renderer applied before drawing the model, which is part
-    of the model as the donor intended it and is nowhere in the model class: Minenautica's
-    renderer halves its peeper and Ember's arctic peeper is drawn at 1.2. Baking it in here keeps
-    the fish the size its donor meant, and scaling about the feet - the origin in this format -
-    is what the renderer did too.
+    Keep the donor's cube dimensions for box UVs. GeckoLib uses those dimensions to derive the
+    face rectangles on the texture, so apply the donor's render scale in the entity renderer.
     """
     bones = []
     for bone in model.bones:

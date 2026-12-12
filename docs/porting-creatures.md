@@ -43,7 +43,7 @@ a reader and nothing else.
 ```python
 from javamodel import read_model, write_geometry
 model = read_model(path)                      # .java, or .class when there is no source
-write_geometry(model, "peeper_ember", out, scale=1.0)
+write_geometry(model, "peeper_ember", out)
 ```
 
 Prefer the source. 23 of the donor archives ship one, with 784 model classes among them, and the
@@ -65,7 +65,8 @@ have no tree.
 - **The donor's render scale is part of the model and is nowhere in the model class.** Look in the
   renderer: a `scale()` override in modern code, `GlStateManager.scale(...)` in
   `preRenderCallback` in old code. Minenautica halves its peeper, Ember draws its arctic peeper at
-  1.2. Without it a fish stands twice as tall as it should and reads as floating.
+  1.2. Set it in `FaunaVariant.renderScale()` so GeckoLib can use the original cube dimensions
+  for box UVs. Resizing the cubes changes the rectangles GeckoLib samples from the skin.
 - **The third argument to a renderer's `super(...)` is the shadow radius, not a scale.** Both are
   often `0.5F`. Mistaking one for the other silently halves a model.
 
@@ -255,8 +256,6 @@ result backwards.
 
 ## What a comparison costs
 
-Keeping several variants of one creature in the mod at once is cheap and worth it: a variant is
-an enum constant, a spawn egg and a row in two tables. Give every variant its own spawn egg
-naming its donor and licence in the tooltip, so the choice can be made later and by someone who
-was not there when it was imported. Put the natural-spawn choice in the server config, because it
-changes what the world contains. Then delete the losers.
+Each variant has an enum constant, its own spawn egg and a row in the donor tables. Name the egg
+`Creature Spawn Egg (Origin Mod)` and include the licence in its tooltip. List the variants eligible
+for natural spawning in the server config so players can see several versions in the same world.

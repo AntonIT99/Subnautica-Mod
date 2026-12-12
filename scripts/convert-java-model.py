@@ -37,7 +37,6 @@ class Conversion:
     donor: str
     licence: str
     model: str
-    scale: float = 1.0  # what the donor's own renderer applied before drawing it
     animations: str = ""  # the donor's keyframe animations, where it has any
     note: str = ""
 
@@ -46,9 +45,9 @@ CONVERSIONS = [
     Conversion("peeper_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelPeeper.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/PeeperAnimation.java"),
-    # Its renderer overrides scale() with 1.2, so the fish is meant to be bigger than the model.
+    # PeeperVariant applies the donor renderer's 1.2 scale to preserve the original box UVs.
     Conversion("peeper_ember_arctic", "se (Subnautica Ember)", "All Rights Reserved",
-               "se-1.21.8/src/net/mcreator/se/client/model/ModelArcticPeeper.java", scale=1.2,
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelArcticPeeper.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/ArcticPeeperAnimation.java"),
     Conversion("peeper_afterzero", "subanuticaafterzero", "Not specified",
                "subnautica-after-zero-26.1.2/src/net/mcreator/subanuticaafterzero/client/model/Modelarctic_peeper.java",
@@ -58,10 +57,9 @@ CONVERSIONS = [
                "below-zero-1.15.2/src/net/mcreator/subnautica/entity/PeeperEntity.java",
                note="shared with the arctic texture; animates procedurally, now sampled into keyframes"),
     # The 1.7.10 build has the same fish with its pivots moved, so it is not taken twice.
-    # Its renderer halves the model in preRenderCallback; without that it stands twice as tall
-    # as it should and reads as floating.
+    # PeeperVariant applies the donor renderer's half scale to preserve the original box UVs.
     Conversion("peeper_minenautica", "Minenautica", "unrecorded",
-               "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java", scale=0.5,
+               "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java",
                note="animates procedurally in setRotationAngles, now sampled into keyframes"),
 
     # The bleeder. Three donors keep its model in Java; subnautica_flow ships a file instead and
@@ -115,7 +113,7 @@ def convert(entry, quiet=False):
     if not path.exists():
         raise SystemExit(f"{entry.target}: no source at {path}")
     model = read_model(path)
-    write_geometry(model, entry.target, ASSETS / f"geo/entity/{entry.target}.geo.json", entry.scale)
+    write_geometry(model, entry.target, ASSETS / f"geo/entity/{entry.target}.geo.json")
 
     import json
     path_out = ASSETS / f"animations/entity/{entry.target}.animation.json"
@@ -127,16 +125,16 @@ def convert(entry, quiet=False):
         animations = procedural.read(path.read_text(encoding="utf-8", errors="replace"), "swim", note)
         baked = bool(animations)
     if animations:
-        write_animations(animations, entry.target, path_out, entry.scale)
+        write_animations(animations, entry.target, path_out)
     else:
         path_out.parent.mkdir(parents=True, exist_ok=True)
         path_out.write_text(json.dumps(still_pose(entry.target), indent=2) + "\n", encoding="utf-8")
 
     if not quiet:
-        extent = bounds(model, entry.scale)
+        extent = bounds(model)
         print(f"{entry.target}  <- {entry.donor}  [{entry.licence}]")
         print(f"    {len(model.bones)} bones, {model.cube_count()} cubes, texture "
-              f"{model.texture_width}x{model.texture_height}, scale {entry.scale}, "
+              f"{model.texture_width}x{model.texture_height}, "
               f"extent {extent[0]} to {extent[1]}")
         if animations:
             kind = "baked from the donor's trigonometry" if baked else "read as keyframes"

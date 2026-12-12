@@ -14,10 +14,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Configuration ownership for the whole mod, settled in P0 so later phases add keys instead of
@@ -53,14 +57,12 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
-    /** Said on every one of these settings, because every one of them is overruled the same way. */
-    private static final String EGG_NOTE = "Each has its own spawn egg, which names its donor and is unaffected by this setting.";
-
-    private static final ModConfigSpec.EnumValue<PeeperVariant> NATURAL_PEEPER_MODEL;
-    private static final ModConfigSpec.EnumValue<BleederVariant> NATURAL_BLEEDER_MODEL;
-    private static final ModConfigSpec.EnumValue<CrashfishVariant> NATURAL_CRASHFISH_MODEL;
-    private static final ModConfigSpec.EnumValue<StalkerVariant> NATURAL_STALKER_MODEL;
-    private static final ModConfigSpec.EnumValue<AmpeelVariant> NATURAL_AMPEEL_MODEL;
+    private static final NaturalModels<PeeperVariant> NATURAL_PEEPER_MODELS;
+    private static final NaturalModels<BleederVariant> NATURAL_BLEEDER_MODELS;
+    private static final NaturalModels<CrashfishVariant> NATURAL_CRASHFISH_MODELS;
+    private static final NaturalModels<StalkerVariant> NATURAL_STALKER_MODELS;
+    private static final NaturalModels<AmpeelVariant> NATURAL_AMPEEL_MODELS;
+    private static final List<NaturalModels<?>> NATURAL_MODELS;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
@@ -106,11 +108,6 @@ public final class SubnauticaConfig
      * without a config at all.
      */
     private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
-    private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.EMBER;
-    private static volatile BleederVariant naturalBleederModel = BleederVariant.EMBER;
-    private static volatile CrashfishVariant naturalCrashfishModel = CrashfishVariant.EMBER;
-    private static volatile StalkerVariant naturalStalkerModel = StalkerVariant.EMBER;
-    private static volatile AmpeelVariant naturalAmpeelModel = AmpeelVariant.EMBER;
 
     static
     {
@@ -133,26 +130,14 @@ public final class SubnauticaConfig
         }
         server.pop();
 
-        server.comment("Creatures. While a species still has competing models from several donor mods, these pick",
-            "the one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own, whatever is set here. A setting goes once that species' model is chosen.",
-            "The defaults follow one rule: Subnautica Ember where it drew the creature, subnautica_flow", "where it did not, because Ember's models are consistently the most detailed.")
-            .push("creatures");
-        NATURAL_PEEPER_MODEL = server.comment("Which model a naturally spawned peeper wears, while there is more than one to choose from.",
-            "Ten are in the mod, one from every donor that drew a peeper: FLOW, FLOW_ARCTIC, LOSTRIVER, ZOLI,", "EMBER, EMBER_ARCTIC, AFTERZERO, BELOWZERO, BELOWZERO_ARCTIC, MINENAUTICA.", EGG_NOTE)
-            .defineEnum("natural_peeper_model", PeeperVariant.EMBER);
-        NATURAL_BLEEDER_MODEL = server
-            .comment("Which model a naturally spawned bleeder wears, while there is more than one to choose from.",
-                "Four are in the mod: FLOW, EMBER, MCNAUTICA, BELOWZERO. Only subnautica_flow shipped a model", "file; the other three were recovered from their donors' Java.", EGG_NOTE)
-            .defineEnum("natural_bleeder_model", BleederVariant.EMBER);
-        NATURAL_CRASHFISH_MODEL = server
-            .comment("Which model a naturally spawned crashfish wears, while there is more than one to choose from.", "Five are in the mod: FLOW, ZOLI, CRASHFISHMOD, MCNAUTICA, EMBER.", EGG_NOTE)
-            .defineEnum("natural_crashfish_model", CrashfishVariant.EMBER);
-        NATURAL_STALKER_MODEL = server
-            .comment("Which model a naturally spawned stalker wears, while there is more than one to choose from.", "Five are in the mod: EMBER, FLOW, LOSTRIVER, ZOLI, MINENAUTICA.", EGG_NOTE)
-            .defineEnum("natural_stalker_model", StalkerVariant.EMBER);
-        NATURAL_AMPEEL_MODEL = server
-            .comment("Which model a naturally spawned ampeel wears, while there is more than one to choose from.", "Four are in the mod: EMBER, FLOW, ZOLI, MCNAUTICA.", EGG_NOTE)
-            .defineEnum("natural_ampeel_model", AmpeelVariant.EMBER);
+        server.comment("List one or more variants per species. Each naturally spawned creature independently",
+            "picks from the listed variants with equal chances. Each spawn egg still spawns its own variant.").push("creatures");
+        NATURAL_PEEPER_MODELS = new NaturalModels<>(server, "peeper", PeeperVariant.EMBER);
+        NATURAL_BLEEDER_MODELS = new NaturalModels<>(server, "bleeder", BleederVariant.EMBER);
+        NATURAL_CRASHFISH_MODELS = new NaturalModels<>(server, "crashfish", CrashfishVariant.EMBER);
+        NATURAL_STALKER_MODELS = new NaturalModels<>(server, "stalker", StalkerVariant.EMBER);
+        NATURAL_AMPEEL_MODELS = new NaturalModels<>(server, "ampeel", AmpeelVariant.EMBER);
+        NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -213,34 +198,29 @@ public final class SubnauticaConfig
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
     }
 
-    /** Which model a naturally spawned peeper wears, while there is more than one to choose from. */
-    public static PeeperVariant naturalPeeperModel()
+    public static List<PeeperVariant> naturalPeeperModels()
     {
-        return naturalPeeperModel;
+        return NATURAL_PEEPER_MODELS.enabled;
     }
 
-    /** Which model a naturally spawned bleeder wears. Spawn eggs ignore this; each carries its own. */
-    public static BleederVariant naturalBleederModel()
+    public static List<BleederVariant> naturalBleederModels()
     {
-        return naturalBleederModel;
+        return NATURAL_BLEEDER_MODELS.enabled;
     }
 
-    /** Which model a naturally spawned crashfish wears. Spawn eggs ignore this; each carries its own. */
-    public static CrashfishVariant naturalCrashfishModel()
+    public static List<CrashfishVariant> naturalCrashfishModels()
     {
-        return naturalCrashfishModel;
+        return NATURAL_CRASHFISH_MODELS.enabled;
     }
 
-    /** Which model a naturally spawned stalker wears. Spawn eggs ignore this; each carries its own. */
-    public static StalkerVariant naturalStalkerModel()
+    public static List<StalkerVariant> naturalStalkerModels()
     {
-        return naturalStalkerModel;
+        return NATURAL_STALKER_MODELS.enabled;
     }
 
-    /** Which model a naturally spawned ampeel wears. Spawn eggs ignore this; each carries its own. */
-    public static AmpeelVariant naturalAmpeelModel()
+    public static List<AmpeelVariant> naturalAmpeelModels()
     {
-        return naturalAmpeelModel;
+        return NATURAL_AMPEEL_MODELS.enabled;
     }
 
     /** The survival numbers in force, or the defaults while no world config is loaded. */
@@ -273,11 +253,7 @@ public final class SubnauticaConfig
         {
             disabledDimensions = Set.copyOf(DISABLED_DIMENSIONS.get());
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
-            naturalPeeperModel = NATURAL_PEEPER_MODEL.get();
-            naturalBleederModel = NATURAL_BLEEDER_MODEL.get();
-            naturalCrashfishModel = NATURAL_CRASHFISH_MODEL.get();
-            naturalStalkerModel = NATURAL_STALKER_MODEL.get();
-            naturalAmpeelModel = NATURAL_AMPEEL_MODEL.get();
+            NATURAL_MODELS.forEach(NaturalModels::reload);
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());
@@ -290,6 +266,7 @@ public final class SubnauticaConfig
         {
             disabledDimensions = Set.of();
             disabledFeatures = Set.of();
+            NATURAL_MODELS.forEach(NaturalModels::reset);
             survivalTuning = SurvivalTuning.DEFAULTS;
         }
     }
@@ -307,5 +284,51 @@ public final class SubnauticaConfig
         }
         int separator = entry.lastIndexOf('/');
         return separator > 0 && isDimensionId(entry.substring(0, separator)) && Feature.byKey(entry.substring(separator + 1)).isPresent();
+    }
+
+    private static final class NaturalModels<V extends Enum<V>>
+    {
+        private final List<V> defaults;
+        private final Map<String, V> choices;
+        private final ModConfigSpec.ConfigValue<Object> setting;
+        @SuppressWarnings("java:S3077") // Config reloads atomically replace this immutable list.
+        private volatile List<V> enabled;
+
+        private NaturalModels(ModConfigSpec.Builder builder, String species, V defaultModel)
+        {
+            this.defaults = List.of(defaultModel);
+            this.enabled = this.defaults;
+            V[] models = defaultModel.getDeclaringClass().getEnumConstants();
+            this.choices = Arrays.stream(models).collect(Collectors.toUnmodifiableMap(Enum::name, Function.identity()));
+            this.setting = builder.comment("Natural " + species + " variants. Allowed values: " + Arrays.toString(models), "A single quoted value from an existing config still works.")
+                .define("natural_" + species + "_model", List.of(defaultModel.name()), this::isValid);
+        }
+
+        private boolean isValid(Object value)
+        {
+            // The previous config stored a string at this key. Accept it as a one-entry list.
+            if (value instanceof List<?> entries)
+            {
+                return !entries.isEmpty() && entries.stream().allMatch(entry -> model(entry) != null);
+            }
+            return model(value) != null;
+        }
+
+        private V model(Object value)
+        {
+            return value instanceof String name ? this.choices.get(name.toUpperCase(Locale.ROOT)) : null;
+        }
+
+        private void reload()
+        {
+            Object value = this.setting.get();
+            List<?> entries = value instanceof List<?> list ? list : List.of(value);
+            this.enabled = entries.stream().map(this::model).distinct().toList();
+        }
+
+        private void reset()
+        {
+            this.enabled = this.defaults;
+        }
     }
 }

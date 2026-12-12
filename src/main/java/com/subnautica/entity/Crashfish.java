@@ -2,6 +2,7 @@ package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
 
+import net.minecraft.Util;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -66,7 +67,7 @@ public class Crashfish extends Fauna
     @Override
     protected FaunaVariant naturalVariant()
     {
-        return SubnauticaConfig.naturalCrashfishModel();
+        return Util.getRandom(SubnauticaConfig.naturalCrashfishModels(), this.random);
     }
 
     @Override
