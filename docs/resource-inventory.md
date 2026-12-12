@@ -334,6 +334,12 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   time: Minenautica has **nothing at all** for the bleeder, the crashfish or the ampeel, so that
   donor is now fully accounted for across P8's five species.
 
+  **The quiet four** - bladderfish, hoverfish, rockgrub, cuddlefish - take fifteen models
+  between them, which is the most any single piece of work here has used. `subnautica_flow` has
+  shipped geometry for all four; `se` has Java models for all four and the only animations among
+  the recovered ones; zoli2D's adds a hoverfish and a cuddlefish. Two bladderfish donors, After
+  Zero's and Minenautica's, ship a model with no animation at all, so theirs hold a still pose.
+
   **The sand shark**, P8's eighth, has three models from five donors. `subnautica_flow` is the
   only one shipping geometry, and it comes with a `hide` pose; `se` and `mcnautica` keep theirs in
   Java and recover at 60 and 5 bones. zoli2D's and Below Zero have a sand shark entity, a spawn

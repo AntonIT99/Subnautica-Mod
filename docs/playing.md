@@ -115,6 +115,10 @@ Seven species so far, in the order you will wish you had met them:
 | **Crashfish** | Detonates on contact. Stays near where it lives, so you can swim around it. |
 | **Stalker** | Hunts you and bites for 4. Fifty health; not a fight you pick lightly. |
 | **Ampeel** | Bites for 5, and every four seconds discharges through the water — everything living within six blocks takes 3. Backing away does not help; leaving the water does. |
+| **Bladderfish** | Slow, round and incurious. It lets you get close, which is just as well — it is what you will be drinking. |
+| **Hoverfish** | Hangs in the water rather than swimming about, and leaves in short darts. |
+| **Rockgrub** | Barely bigger than your hand and entirely uninterested in you. Stays near the floor, including in the lava zone, where nothing else lives yet. |
+| **Cuddlefish** | Comes to you. The only thing in the water that does, and it wants nothing. |
 | **Sand Shark** | You will not see this one first. Over sand, gravel or clay it lies buried with only its back showing, and comes up through the floor when you are within about six blocks. Over stone it has nowhere to hide, so rocky ground is honest ground. |
 | **Crabsnake** | Big, armoured, and tied to one place. It will not follow you home — swim forty blocks from where it lives and it forgets you. Hurt it enough and it breaks off on its own, so you rarely have to kill one. |
 | **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |

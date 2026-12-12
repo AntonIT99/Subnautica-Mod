@@ -215,9 +215,17 @@ each other far more often than against a ruler.
 
 Everything below comes from `javamodel.rotated_extent`, never from the stated extent.
 
-1. **The length is the long horizontal axis**, `max(x, z)` - *not* the longest dimension. Several
-   fish are taller than they are long, and scaling a peeper by its height makes it a third too
-   small.
+1. **Say which axis the lore figure measures**, per species, and write it down beside the
+   length. Almost everything here *swims*: it is drawn lying along a horizontal axis, so its
+   length is `max(x, z)` and not its longest dimension - several fish are as tall as they are
+   long once their fins are counted, and scaling a peeper by its height makes it a third too
+   small. The cuddlefish *hangs*: it is drawn upright with its tentacles down, so its eighty
+   centimetres are its height, and measuring it horizontally gave it a box two blocks tall.
+
+   The two cases do separate cleanly in the numbers - fish come out between 0.90 and 1.13 times
+   as tall as they are long, the cuddlefish between 1.34 and 2.46 - but the choice is stated per
+   species rather than read off that ratio. A threshold would quietly decide it for the next
+   creature, and quietly be wrong for the first one that is neither.
 2. `scale = metres * 16 / length_in_units`.
 3. The box, in blocks at that scale: `width = min(length, 4)` and
    `height = clamp(drawn height, 0.2, 4)`. A Minecraft hitbox has a square footprint, so the
@@ -253,6 +261,19 @@ failure is quiet: a creature drawn larger than what you can hit looks like bad a
 **A lore-sized giant will not fit a game test arena.** `basin` is nine blocks across and an ampeel
 fills four of them. Shrink it with `setSize(0.25F)` and say so in a comment; the behaviour being
 tested - a den, a discharge radius, a change of heart - is the same at any size.
+
+### Riding a creature to find out where it is moves it
+
+The bridge reports the diver's position and nothing else, so the trick for locating a mob is
+`tp @s @e[type=...,limit=1]` and then reading the position back. It works, and on anything small
+it also shoves the animal: the diver materialises inside it and the collision pushes it clear,
+upward for preference. A rockgrub measured this way settled at exactly 2.00 blocks above the
+floor three readings running - a tidy number produced entirely by the measuring. Server-side, in
+a game test where nobody is standing on it, the same grub settles under a block from the rock.
+
+Use it to find a creature that is far away and stationary, as the sand shark's probe does. Do not
+use it to measure a distance that the teleport itself can change, and when a reading looks
+suspiciously round, suspect the probe before the code.
 
 ### Put the probe's diver in survival before expecting to be attacked
 

@@ -1117,6 +1117,28 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **Four quiet species at once**: bladderfish, hoverfish, rockgrub and cuddlefish. Built together
+  because the reef had seven predators and one prey fish, and the lava zone had nothing at all -
+  P8's "species in every band" box cannot close on predators alone.
+
+  They share `PreyFish`, pulled out of the peeper, which holds the pattern that was by then
+  written five times: a flee distance, two flee speeds, a wander interval. Two of the four do not
+  use it, and that is the point. The rockgrub does not flee - it keeps to the floor instead,
+  since a swimming goal alone would drift it up the water column - and the cuddlefish comes
+  *towards* a diver and keeps two and a half blocks' company, which is the first friendly thing
+  in the water.
+
+  Fifteen donor models, the most any one piece of work here has taken. The cuddlefish is the
+  first species measured down its **vertical** axis: it is drawn hanging, so its eighty
+  centimetres are its height, and the horizontal rule had given it a box two blocks tall. The
+  axis is now stated per species in the measuring script rather than guessed from the model's
+  proportions - the two cases separate cleanly in the numbers, but a threshold would decide it
+  silently for the next creature.
+
+  The cuddlefish's approach is the one behaviour here that cannot be game-tested, for the reason
+  the mesmer's lure could not: a mock player never joins the level. It is measured in the bridged
+  client instead. The rockgrub's floor-keeping and all fifteen hitboxes are tested.
+
 - **The sand shark**, the first creature that is invisible while it hunts. Left alone over ground
   it could dig it swims down and settles into the seabed; the renderer sinks it so only its back
   shows, and two of the three donors supply a buried pose of their own (`subnautica_flow`'s

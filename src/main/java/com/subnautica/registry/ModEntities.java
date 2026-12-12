@@ -2,12 +2,16 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Ampeel;
+import com.subnautica.entity.Bladderfish;
 import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Crabsnake;
 import com.subnautica.entity.Crashfish;
+import com.subnautica.entity.Cuddlefish;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.Hoverfish;
 import com.subnautica.entity.Mesmer;
 import com.subnautica.entity.Peeper;
+import com.subnautica.entity.Rockgrub;
 import com.subnautica.entity.Sandshark;
 import com.subnautica.entity.Stalker;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -74,6 +78,22 @@ public final class ModEntities
     public static final Supplier<EntityType<Crabsnake>> CRABSNAKE = REGISTER.register("crabsnake",
         () -> EntityType.Builder.of(Crabsnake::new, MobCategory.MONSTER).sized(4.0F, 2.17F).clientTrackingRange(12).build("crabsnake"));
 
+    /** Half a metre and round; the box is {@code se}'s, the roundest of the four donors. */
+    public static final Supplier<EntityType<Bladderfish>> BLADDERFISH = REGISTER.register("bladderfish",
+        () -> EntityType.Builder.of(Bladderfish::new, MobCategory.WATER_AMBIENT).sized(0.5F, 0.4F).clientTrackingRange(4).build("bladderfish"));
+
+    /** Flat enough that its box is the floor the size rule puts under a flat animal. */
+    public static final Supplier<EntityType<Hoverfish>> HOVERFISH = REGISTER.register("hoverfish",
+        () -> EntityType.Builder.of(Hoverfish::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.2F).clientTrackingRange(4).build("hoverfish"));
+
+    /** The smallest box in the mod, and the floor under it at both ends. */
+    public static final Supplier<EntityType<Rockgrub>> ROCKGRUB = REGISTER.register("rockgrub",
+        () -> EntityType.Builder.of(Rockgrub::new, MobCategory.WATER_AMBIENT).sized(0.2F, 0.2F).clientTrackingRange(4).build("rockgrub"));
+
+    /** Taller than it is wide, because it is drawn hanging rather than swimming. */
+    public static final Supplier<EntityType<Cuddlefish>> CUDDLEFISH = REGISTER.register("cuddlefish",
+        () -> EntityType.Builder.of(Cuddlefish::new, MobCategory.WATER_AMBIENT).sized(0.47F, 0.8F).clientTrackingRange(4).build("cuddlefish"));
+
     /**
      * The sand shark, four and a half metres and flat: a wide-finned body that lies in the seabed.
      *
@@ -98,6 +118,10 @@ public final class ModEntities
         event.put(MESMER.get(), Mesmer.attributes().build());
         event.put(CRABSNAKE.get(), Crabsnake.attributes().build());
         event.put(SANDSHARK.get(), Sandshark.attributes().build());
+        event.put(BLADDERFISH.get(), Bladderfish.attributes().build());
+        event.put(HOVERFISH.get(), Hoverfish.attributes().build());
+        event.put(ROCKGRUB.get(), Rockgrub.attributes().build());
+        event.put(CUDDLEFISH.get(), Cuddlefish.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -112,5 +136,9 @@ public final class ModEntities
         event.register(MESMER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(CRABSNAKE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(SANDSHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BLADDERFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(HOVERFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ROCKGRUB.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(CUDDLEFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

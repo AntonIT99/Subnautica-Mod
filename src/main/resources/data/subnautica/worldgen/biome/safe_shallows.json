@@ -34,6 +34,24 @@
         "weight": 14,
         "minCount": 3,
         "maxCount": 6
+      },
+      {
+        "type": "subnautica:bladderfish",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "subnautica:hoverfish",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:cuddlefish",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "misc": []

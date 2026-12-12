@@ -2,13 +2,17 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.AmpeelVariant;
+import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
+import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
+import com.subnautica.entity.HoverfishVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.item.AirBladderItem;
@@ -212,6 +216,16 @@ public final class ModItems
     public static final Map<CrabsnakeVariant, DeferredItem<Item>> CRABSNAKE_SPAWN_EGGS = registerVariantEggs("crabsnake", ModEntities.CRABSNAKE, CrabsnakeVariant.values(), CrabsnakeVariant.class);
 
     public static final Map<SandsharkVariant, DeferredItem<Item>> SANDSHARK_SPAWN_EGGS = registerVariantEggs("sandshark", ModEntities.SANDSHARK, SandsharkVariant.values(), SandsharkVariant.class);
+
+    public static final Map<BladderfishVariant, DeferredItem<Item>> BLADDERFISH_SPAWN_EGGS = registerVariantEggs("bladderfish", ModEntities.BLADDERFISH, BladderfishVariant.values(),
+        BladderfishVariant.class);
+
+    public static final Map<HoverfishVariant, DeferredItem<Item>> HOVERFISH_SPAWN_EGGS = registerVariantEggs("hoverfish", ModEntities.HOVERFISH, HoverfishVariant.values(), HoverfishVariant.class);
+
+    public static final Map<RockgrubVariant, DeferredItem<Item>> ROCKGRUB_SPAWN_EGGS = registerVariantEggs("rockgrub", ModEntities.ROCKGRUB, RockgrubVariant.values(), RockgrubVariant.class);
+
+    public static final Map<CuddlefishVariant, DeferredItem<Item>> CUDDLEFISH_SPAWN_EGGS = registerVariantEggs("cuddlefish", ModEntities.CUDDLEFISH, CuddlefishVariant.values(),
+        CuddlefishVariant.class);
 
     public static final Map<MesmerVariant, DeferredItem<Item>> MESMER_SPAWN_EGGS = registerVariantEggs("mesmer", ModEntities.MESMER, MesmerVariant.values(), MesmerVariant.class);
 

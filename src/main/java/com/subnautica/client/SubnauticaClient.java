@@ -93,6 +93,10 @@ public class SubnauticaClient
         event.registerEntityRenderer(ModEntities.MESMER.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.CRABSNAKE.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.SANDSHARK.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.BLADDERFISH.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.HOVERFISH.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROCKGRUB.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.CUDDLEFISH.get(), FaunaRenderer::new);
     }
 
     private void clientSetup(final FMLClientSetupEvent event)

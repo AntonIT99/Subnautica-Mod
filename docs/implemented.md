@@ -129,6 +129,27 @@ own render scale and vertical offset, both read off the donor's renderer; `Fauna
 `FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
 keep their donor cube sizes for texture mapping and scale when drawn.
 
+## The quiet half of the reef
+
+Seven predators and one prey fish is not an ecosystem, so four species went in together. They
+share `PreyFish` where they can and differ where it matters, because four sets of flee numbers
+would have been one species wearing four skins.
+
+- **Bladderfish** (0.5 m) - the easiest thing in the water to catch: four blocks of patience and
+  a slow retreat. It is what a diver filters for water later, so it is deliberately not a peeper.
+- **Hoverfish** (0.6 m) - holds its place on six legs a side, wandering in short hops rather than
+  crossings. The flattest creature in the mod; every donor draws it under a tenth of a block
+  thick.
+- **Rockgrub** (0.2 m) - the smallest, and the only quiet one that does not flee at all. It keeps
+  to the floor instead: left to a swimming goal it would drift up the water column, which is the
+  one thing an animal named for rock must not do. It emits no light; that is a biome decision.
+- **Cuddlefish** (0.8 m) - the only creature here that comes *to* a diver. It notices one at
+  twelve blocks, swims over, and keeps two and a half blocks' company. Not tameable and not
+  hatched from an egg: both need items and a container, which is P10's.
+
+Fifteen donor models between them, and the cuddlefish is the first species measured down its
+vertical axis - it is drawn hanging, so its length is its height.
+
 ## The sand shark
 
 The first creature that is not there until it is. Left alone over ground it could dig - sand,

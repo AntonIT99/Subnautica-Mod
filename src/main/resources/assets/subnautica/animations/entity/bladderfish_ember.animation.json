@@ -1,0 +1,182 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.bladderfish_ember.idle": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "BladderFish": {
+          "position": {
+            "0.0": {
+              "vector": [0.0, -0.5, -4.4],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, -0.2, -4.4],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, -0.5, -4.4],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "Top": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "vector": [1.02, 1.02, 1.02],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "Bottom": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6667": {
+              "vector": [1.02, 1.02, 1.02],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.bladderfish_ember.idleland": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "BladderFish": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, -90.0]
+            }
+          },
+          "position": {
+            "0.0": {
+              "vector": [0.0, -11.0, 0.0]
+            }
+          }
+        },
+        "Top": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "vector": [1.02, 1.02, 1.02],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "Bottom": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.625": {
+              "vector": [1.02, 1.02, 1.02],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.bladderfish_ember.swim": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "BladderFish": {
+          "position": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.5": {
+              "vector": [0.0, 0.4, -3.2]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "Top": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.25": {
+              "vector": [0.0, 0.0, -5.0]
+            },
+            "0.8333": {
+              "vector": [0.0, 0.0, 5.0]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0]
+            },
+            "0.375": {
+              "vector": [1.02, 1.02, 1.02]
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0]
+            }
+          }
+        },
+        "Bottom": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "0.3333": {
+              "vector": [0.0, 0.0, -2.5]
+            },
+            "0.5833": {
+              "vector": [0.0, 0.0, 5.0]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0]
+            },
+            "0.5833": {
+              "vector": [1.02, 1.02, 1.02]
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0]
+            }
+          }
+        }
+      }
+    }
+  }
+}

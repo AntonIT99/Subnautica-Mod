@@ -1,11 +1,15 @@
 package com.subnautica.config;
 
 import com.subnautica.entity.AmpeelVariant;
+import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
+import com.subnautica.entity.CuddlefishVariant;
+import com.subnautica.entity.HoverfishVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.survival.SurvivalTuning;
@@ -68,6 +72,10 @@ public final class SubnauticaConfig
     private static final NaturalModels<MesmerVariant> NATURAL_MESMER_MODELS;
     private static final NaturalModels<CrabsnakeVariant> NATURAL_CRABSNAKE_MODELS;
     private static final NaturalModels<SandsharkVariant> NATURAL_SANDSHARK_MODELS;
+    private static final NaturalModels<BladderfishVariant> NATURAL_BLADDERFISH_MODELS;
+    private static final NaturalModels<HoverfishVariant> NATURAL_HOVERFISH_MODELS;
+    private static final NaturalModels<RockgrubVariant> NATURAL_ROCKGRUB_MODELS;
+    private static final NaturalModels<CuddlefishVariant> NATURAL_CUDDLEFISH_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
     private static final List<NaturalModels<?>> NATURAL_MODELS;
 
@@ -152,6 +160,10 @@ public final class SubnauticaConfig
         // Flow rather than Ember: se drew a crabsnake, but only as a head and a tail apart.
         NATURAL_CRABSNAKE_MODELS = new NaturalModels<>(server, "crabsnake", CrabsnakeVariant.FLOW);
         NATURAL_SANDSHARK_MODELS = new NaturalModels<>(server, "sandshark", SandsharkVariant.EMBER);
+        NATURAL_BLADDERFISH_MODELS = new NaturalModels<>(server, "bladderfish", BladderfishVariant.EMBER);
+        NATURAL_HOVERFISH_MODELS = new NaturalModels<>(server, "hoverfish", HoverfishVariant.EMBER);
+        NATURAL_ROCKGRUB_MODELS = new NaturalModels<>(server, "rockgrub", RockgrubVariant.EMBER);
+        NATURAL_CUDDLEFISH_MODELS = new NaturalModels<>(server, "cuddlefish", CuddlefishVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
                 "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
@@ -258,6 +270,26 @@ public final class SubnauticaConfig
     public static List<SandsharkVariant> naturalSandsharkModels()
     {
         return NATURAL_SANDSHARK_MODELS.enabled;
+    }
+
+    public static List<BladderfishVariant> naturalBladderfishModels()
+    {
+        return NATURAL_BLADDERFISH_MODELS.enabled;
+    }
+
+    public static List<HoverfishVariant> naturalHoverfishModels()
+    {
+        return NATURAL_HOVERFISH_MODELS.enabled;
+    }
+
+    public static List<RockgrubVariant> naturalRockgrubModels()
+    {
+        return NATURAL_ROCKGRUB_MODELS.enabled;
+    }
+
+    public static List<CuddlefishVariant> naturalCuddlefishModels()
+    {
+        return NATURAL_CUDDLEFISH_MODELS.enabled;
     }
 
     /**
