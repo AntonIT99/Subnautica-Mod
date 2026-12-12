@@ -1,7 +1,10 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.equipment.DiveGear;
+import com.subnautica.equipment.DiveGearContainer;
 import com.subnautica.equipment.SwimCharge;
+import com.subnautica.item.ChipItem;
 import com.subnautica.item.DivingGear;
 import com.subnautica.item.FlashlightItem;
 import com.subnautica.item.OxygenTankItem;
@@ -271,6 +274,96 @@ public final class EquipmentTests
         torch.getItem().inventoryTick(torch, helper.getLevel(), wearer(helper), 0, false);
         helper.assertFalse(FlashlightItem.isShining(torch), "a flat flashlight was still shining");
 
+        helper.succeed();
+    }
+
+    /** A diver with something in a gear slot, since every gear test starts that way. */
+    private static LivingEntity wearerWith(GameTestHelper helper, int slot, ItemStack stack)
+    {
+        LivingEntity diver = wearer(helper);
+        DiveGear.set(diver, DiveGear.of(diver).with(slot, stack));
+        return diver;
+    }
+
+    @GameTest(template = "empty")
+    public static void theGearTankIsBreathedFromBeforeAChestOne(GameTestHelper helper)
+    {
+        LivingEntity diver = wearer(helper);
+
+        // A world from before the gear screen has its tanks in chest slots, and they keep working.
+        diver.setItemSlot(EquipmentSlot.CHEST, ModItems.OXYGEN_TANK.toStack());
+        helper.assertValueEqual(AirSources.active(diver).map(AirSource::capacity).orElse(0), 600, "the capacity of a tank worn the old way");
+
+        // With both, the gear slot is the one the loop drains, which has to be the one the HUD
+        // draws too - they ask this same method, which is why there is only one of it.
+        DiveGear.set(diver, DiveGear.of(diver).with(DiveGear.TANK, ModItems.HIGH_CAPACITY_O2_TANK.toStack()));
+        helper.assertValueEqual(AirSources.active(diver).map(AirSource::capacity).orElse(0), 1800, "the capacity of the tank in the gear slot");
+
+        diver.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void gearSlotsTakeOnlyWhatBelongsInThem(GameTestHelper helper)
+    {
+        helper.assertTrue(DiveGearContainer.fits(DiveGear.TANK, ModItems.OXYGEN_TANK.toStack()), "the tank slot refused a tank");
+        helper.assertFalse(DiveGearContainer.fits(DiveGear.TANK, ModItems.COMPASS.toStack()), "the tank slot took a chip");
+        helper.assertTrue(DiveGearContainer.fits(DiveGear.CHIP_ONE, ModItems.COMPASS.toStack()), "a chip slot refused a chip");
+        helper.assertFalse(DiveGearContainer.fits(DiveGear.CHIP_TWO, ModItems.SEAGLIDE.toStack()), "a chip slot took a seaglide");
+        // Empty always fits, because taking an item out is putting nothing in.
+        helper.assertTrue(DiveGearContainer.fits(DiveGear.TANK, ItemStack.EMPTY), "a slot refused to be emptied");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aChipWorksInItsSlotAndNowhereElse(GameTestHelper helper)
+    {
+        LivingEntity diver = wearer(helper);
+
+        helper.assertFalse(ChipItem.installed(diver, ChipItem::showsHeading), "a bare diver had a compass");
+
+        // In a hand it is a trinket. That is the whole reason chips waited for a slot.
+        diver.setItemSlot(EquipmentSlot.MAINHAND, ModItems.COMPASS.toStack());
+        helper.assertFalse(ChipItem.installed(diver, ChipItem::showsHeading), "a held compass counted as installed");
+
+        // Either slot: which one the player chose is their business.
+        DiveGear.set(diver, DiveGear.of(diver).with(DiveGear.CHIP_TWO, ModItems.COMPASS.toStack()));
+        helper.assertTrue(ChipItem.installed(diver, ChipItem::showsHeading), "an installed compass did nothing");
+
+        diver.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aSpentGearTankHandsOffWithoutOpeningTheScreen(GameTestHelper helper)
+    {
+        LivingEntity diver = wearerWith(helper, DiveGear.TANK, tank(0));
+        SimpleContainer carried = new SimpleContainer(tank(250));
+
+        helper.assertTrue(TankHandoff.handOff(TankHandoff.wornSlot(diver), carried), "no spare was taken for a gear tank");
+        helper.assertValueEqual(OxygenTankItem.charge(DiveGear.of(diver).get(DiveGear.TANK)), 250, "the charge of the tank now in the gear slot");
+        helper.assertValueEqual(OxygenTankItem.charge(carried.getItem(0)), 0, "the spent tank was not put back where the spare came from");
+
+        diver.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theWornSlotIsWhicheverOneHoldsTheTank(GameTestHelper helper)
+    {
+        LivingEntity bare = wearer(helper);
+        helper.assertTrue(TankHandoff.wornSlot(bare).get().isEmpty(), "a diver with no tank was found wearing one");
+
+        // Falls back to the armour slot, which is what keeps an old world's tanks swapping.
+        bare.setItemSlot(EquipmentSlot.CHEST, tank(0));
+        helper.assertTrue(TankHandoff.wornSlot(bare).get().getItem() instanceof OxygenTankItem, "the chest tank was not found");
+
+        LivingEntity equipped = wearerWith(helper, DiveGear.TANK, tank(40));
+        helper.assertValueEqual(OxygenTankItem.charge(TankHandoff.wornSlot(equipped).get()), 40, "the charge of the tank the handoff would replace");
+
+        bare.discard();
+        equipped.discard();
         helper.succeed();
     }
 }

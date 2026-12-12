@@ -17,6 +17,12 @@ public final class ModKeyMappings
     /** P for PDA. Unbound in vanilla, and next to nothing destructive. */
     public static final KeyMapping DATABANK = new KeyMapping("key.subnautica.databank", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, CATEGORY);
 
+    /**
+     * G for gear. Unbound in vanilla, next to the movement keys, and far from anything that drops
+     * or throws what the player is holding.
+     */
+    public static final KeyMapping DIVE_GEAR = new KeyMapping("key.subnautica.dive_gear", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY);
+
     private ModKeyMappings()
     {}
 }

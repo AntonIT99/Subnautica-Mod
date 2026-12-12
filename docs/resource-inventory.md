@@ -334,6 +334,11 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   time: Minenautica has **nothing at all** for the bleeder, the crashfish or the ampeel, so that
   donor is now fully accounted for across P8's five species.
 
+  **The sand shark**, P8's eighth, has three models from five donors. `subnautica_flow` is the
+  only one shipping geometry, and it comes with a `hide` pose; `se` and `mcnautica` keep theirs in
+  Java and recover at 60 and 5 bones. zoli2D's and Below Zero have a sand shark entity, a spawn
+  egg and textures but no model of their own, so their textures have no body here to go on.
+
   **The crabsnake**, P8's seventh, is the first species here that could not use all four donors.
   `se` keeps it as two entities - `Modelcrabsnakehead` and `Modelcrabsnaketail` - and the head
   alone recovers as 8 bones, 6 cubes and no animation at all. It is left out rather than shipped

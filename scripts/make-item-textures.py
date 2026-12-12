@@ -34,7 +34,33 @@ PALETTE = {
     "s": (0x7C, 0x8E, 0x99, 0xFF),  # shaded edge
     "C": (0x4F, 0xC3, 0xF7, 0xFF),  # the band, same cyan as the HUD bar
     "V": (0x6E, 0x7F, 0x8A, 0xFF),  # valve
+    "g": (0x2E, 0x6B, 0x4F, 0xFF),  # circuit board
+    "d": (0x1C, 0x42, 0x31, 0xFF),  # the dial sunk into it
+    "p": (0xE8, 0xBB, 0x2E, 0xFF),  # contact pins
+    "r": (0xE0, 0x4C, 0x4C, 0xFF),  # the needle's north end
 }
+
+# The Compass chip. Drawn here rather than imported because no donor has one: the only compasses
+# in ../Resources are the real game's own HUD frames, and this set stays on art a modder or this
+# project made. A board with contact pins and a sunken dial, so it reads as a chip first.
+COMPASS_CHIP = [
+    "................",
+    "................",
+    "..oooooooooooo..",
+    "..oggggggggggo..",
+    "..oggddddddggo..",
+    ".pogddddddddgop.",
+    "..ogdddrrdddgo..",
+    ".pogdddrrdddgop.",
+    "..ogdddHHdddgo..",
+    ".pogdddHHdddgop.",
+    "..ogddddddddgo..",
+    ".pogddddddddgop.",
+    "..oggddddddggo..",
+    "..oggggggggggo..",
+    "..oooooooooooo..",
+    "................",
+]
 
 # The fabricator's face: a steel panel with a lit screen in it.
 FABRICATOR = [
@@ -316,6 +342,44 @@ PLAYER_SLOTS = ([(8 + column * 18, 84 + row * 18) for row in range(3) for column
                 + [(8 + column * 18, 142) for column in range(9)])
 
 
+# Slot positions, mirrored from DiveGearMenu. Same rule as above: if the two drift, the wells and
+# the slots stop lining up and nothing says so.
+GEAR_SLOTS = [(62 + index * 18, 36) for index in range(3)]
+
+
+def panel() -> list[list[tuple]]:
+    """A blank vanilla-style panel: the bevel every container screen is drawn on."""
+    pixels = [[PANEL for _ in range(GUI_WIDTH)] for _ in range(GUI_HEIGHT)]
+    for column in range(GUI_WIDTH):
+        pixels[0][column] = PANEL_LIGHT
+        pixels[GUI_HEIGHT - 1][column] = PANEL_DARK
+    for row in range(GUI_HEIGHT):
+        pixels[row][0] = PANEL_LIGHT
+        pixels[row][GUI_WIDTH - 1] = PANEL_DARK
+    return pixels
+
+
+def wells(pixels: list[list[tuple]], slots: list[tuple]) -> None:
+    """Sinks a slot-sized well at each position, which is all a slot is in a vanilla screen."""
+    for x, y in slots:
+        for row in range(max(0, y - 1), min(GUI_HEIGHT, y + 17)):
+            for column in range(max(0, x - 1), min(GUI_WIDTH, x + 17)):
+                inside = y <= row < y + 16 and x <= column < x + 16
+                pixels[row][column] = WELL if inside else WELL_DARK
+
+
+def dive_gear() -> list[list[tuple]]:
+    """The gear screen: a tank well and two chip wells over the diver's own inventory."""
+    pixels = panel()
+    wells(pixels, GEAR_SLOTS + PLAYER_SLOTS)
+    # A rule under the gear row, so the three slots read as equipment rather than as storage that
+    # happens to be higher up the screen.
+    for column in range(7, GUI_WIDTH - 7):
+        pixels[62][column] = WELL_DARK
+        pixels[63][column] = PANEL_LIGHT
+    return pixels
+
+
 def gui() -> list[list[tuple]]:
     pixels = [[PANEL for _ in range(GUI_WIDTH)] for _ in range(GUI_HEIGHT)]
 
@@ -357,13 +421,16 @@ def main() -> None:
                    "B": body + (0xFF,), "s": shade + (0xFF,)}
         (items / f"{name}.png").write_bytes(png([[palette[key] for key in row] for row in shape]))
         written += 1
+    (items / "compass.png").write_bytes(png(COMPASS_CHIP))
+    written += 1
     for name, rows in BLOCK_MAPS.items():
         (blocks / f"{name}.png").write_bytes(png(rows))
         written += 1
     screens = textures / "gui"
     screens.mkdir(parents=True, exist_ok=True)
     (screens / "fabricator.png").write_bytes(png(gui()))
-    written += 1
+    (screens / "dive_gear.png").write_bytes(png(dive_gear()))
+    written += 2
     for seed, (name, colours) in enumerate(ROCKS.items()):
         (blocks / f"{name}.png").write_bytes(png(rock(colours, seed)))
         written += 1

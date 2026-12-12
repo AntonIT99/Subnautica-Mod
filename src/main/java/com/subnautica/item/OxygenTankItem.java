@@ -62,6 +62,20 @@ public class OxygenTankItem extends Item
         return capacity;
     }
 
+    /**
+     * Share of movement speed this tank costs while worn.
+     *
+     * <p>
+     * Declared as an attribute modifier for the chest slot, which covers a tank worn the old way.
+     * A tank in the gear screen is not in an armour slot, so nothing vanilla applies it there and
+     * {@link com.subnautica.equipment.EquipmentTicker} reads this and applies it by hand. One
+     * number, two routes to the same effect.
+     */
+    public double drag()
+    {
+        return drag;
+    }
+
     public static int charge(ItemStack stack)
     {
         return stack.getOrDefault(ModDataComponents.OXYGEN_CHARGE.get(), 0);

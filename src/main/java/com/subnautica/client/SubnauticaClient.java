@@ -1,6 +1,7 @@
 package com.subnautica.client;
 
 import com.subnautica.Subnautica;
+import com.subnautica.client.hud.CompassHudLayer;
 import com.subnautica.client.hud.HypnosisOverlayLayer;
 import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
@@ -8,12 +9,14 @@ import com.subnautica.client.hud.OxygenVignetteLayer;
 import com.subnautica.client.render.UnderwaterRendering;
 import com.subnautica.client.render.entity.FaunaRenderer;
 import com.subnautica.client.screen.DatabankScreen;
+import com.subnautica.client.screen.DiveGearScreen;
 import com.subnautica.client.screen.FabricatorScreen;
 import com.subnautica.compat.IrisCompat;
 import com.subnautica.compat.OptionalMods;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.network.ModNetwork;
 import com.subnautica.registry.ModEntities;
 import com.subnautica.registry.ModMenus;
 import net.neoforged.api.distmarker.Dist;
@@ -31,6 +34,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -50,12 +54,21 @@ public class SubnauticaClient
         modEventBus.addListener(this::clientSetup);
         modEventBus.addListener(RegisterGuiLayersEvent.class, SubnauticaClient::registerGuiLayers);
         modEventBus.addListener(EntityRenderersEvent.RegisterRenderers.class, SubnauticaClient::registerEntityRenderers);
-        modEventBus.addListener(RegisterMenuScreensEvent.class, event -> event.register(ModMenus.FABRICATOR.get(), FabricatorScreen::new));
+        modEventBus.addListener(RegisterMenuScreensEvent.class, event ->
+        {
+            event.register(ModMenus.FABRICATOR.get(), FabricatorScreen::new);
+            event.register(ModMenus.DIVE_GEAR.get(), DiveGearScreen::new);
+        });
 
-        modEventBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(ModKeyMappings.DATABANK));
+        modEventBus.addListener(RegisterKeyMappingsEvent.class, event ->
+        {
+            event.register(ModKeyMappings.DATABANK);
+            event.register(ModKeyMappings.DIVE_GEAR);
+        });
 
         NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, SubnauticaClient::hideVanillaAirMeter);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, SubnauticaClient::openDatabankIfAsked);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, SubnauticaClient::openDiveGearIfAsked);
         UnderwaterRendering.register(NeoForge.EVENT_BUS);
         VoiceWatcher.register(NeoForge.EVENT_BUS);
         // Our own development bridge, when a run asked for it. The literal mod id is deliberate:
@@ -79,6 +92,7 @@ public class SubnauticaClient
         event.registerEntityRenderer(ModEntities.AMPEEL.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.MESMER.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.CRABSNAKE.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SANDSHARK.get(), FaunaRenderer::new);
     }
 
     private void clientSetup(final FMLClientSetupEvent event)
@@ -133,9 +147,30 @@ public class SubnauticaClient
         }
     }
 
+    /**
+     * Asks the server for the gear screen. The client cannot open it itself: the container is the
+     * server's, and a screen opened locally would be a menu with nothing behind it.
+     */
+    private static void openDiveGearIfAsked(final ClientTickEvent.Post event)
+    {
+        Minecraft minecraft = Minecraft.getInstance();
+        boolean pressed = false;
+        while (ModKeyMappings.DIVE_GEAR.consumeClick())
+        {
+            pressed = true;
+        }
+        if (pressed && minecraft.player != null && minecraft.screen == null)
+        {
+            PacketDistributor.sendToServer(new ModNetwork.OpenDiveGear());
+        }
+    }
+
     private static void registerGuiLayers(final RegisterGuiLayersEvent event)
     {
         event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Subnautica.id("oxygen"), new OxygenHudLayer());
+        // Above the hotbar rather than over everything: it is a readout, and it should be hidden
+        // by a screen like the rest of the HUD is.
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Subnautica.id("compass"), new CompassHudLayer());
         // Above everything else: it is a state of the player, not a part of the HUD, and it should
         // dim the hotbar and the chat along with the rest of the screen.
         event.registerAboveAll(Subnautica.id("oxygen_vignette"), new OxygenVignetteLayer());

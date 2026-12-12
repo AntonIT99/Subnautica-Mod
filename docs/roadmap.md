@@ -624,13 +624,17 @@ missing piece is blocked on, and where every icon comes from. Acting on it close
   `WATER_MOVEMENT_EFFICIENCY` and `MOVEMENT_SPEED`, so vanilla's own travel code applies them and
   sprint-swimming, currents and Dolphin's Grace keep working without a line here.
 
-**What it is still blocked on.** Suits for radiation and cold, the repair tool, the laser cutter
-and the habitat builder each wait on a system that does not exist (P9, P10, P11), and that is the
-right order. **Chips wait on nothing but a slot**: vanilla has four armour slots and the tank is
-already in one of them, so a chip has nowhere to live and the suit is squatting in the leggings
-slot. `equipment.md` S7 specifies the gear screen that ends both — an attachment with seven slots,
-its own menu and screen behind a keybind, no mixin — and it unblocks the Compass, the Scanner Room
-chip, the Booster Tank and the body slot in one go. It is the next equipment work.
+**Then the gear screen**, which the audit named as the one thing blocked on us rather than on a
+later phase. A three-slot attachment — tank, chip, chip — with its own menu and screen behind `G`,
+synced to its owner, and no mixin: everything vanilla can hold stays in a vanilla slot, where the
+worn textures and the attributes work for nothing, and the screen takes only what was homeless.
+The **Compass** is the first thing it made possible, and the first piece of equipment here bought
+with a slot rather than with a hand. The chest slot is free again as a side effect.
+
+**What is still blocked.** Suits for radiation and cold, the repair tool, the laser cutter and the
+habitat builder each wait on a system that does not exist (P9, P10, P11), and that is the right
+order. The Scanner Room chip and Below Zero's Booster Tank now wait only on their own systems. A
+gloves slot and a body slot wait on something to put in them.
 
 ---
 
@@ -1112,6 +1116,25 @@ scavengers → ambush predators → leviathans.
   sounds. A ready-made distance-attenuation scheme.
 
 **What is built**
+
+- **The sand shark**, the first creature that is invisible while it hunts. Left alone over ground
+  it could dig it swims down and settles into the seabed; the renderer sinks it so only its back
+  shows, and two of the three donors supply a buried pose of their own (`subnautica_flow`'s
+  `hide`, `se`'s `idlesand`). It ignores anything beyond six blocks while it is down - its follow
+  range is 24, and striking at that distance would make the hiding decoration - and comes up
+  through the sand for anything closer, throwing a cloud of whatever it was lying in. Over stone
+  it stays in the open, deliberately: an invisible predator in rock would be a threat with no
+  tell. 70 health behind 6 armour, 7 damage, against `mcnautica`'s 250 and 6, scaled to this
+  ladder.
+
+  Four game tests, all of which need no player: a target can be handed over directly. One of them
+  earned its keep twice over - the shark would not bury at all, first because finding the seabed
+  and being close enough to settle into it had been written as one question, and then because
+  `WaterBoundPathNavigation` reports itself done a good two blocks above the floor. It swims the
+  last stretch itself now.
+
+  **Three donor models, not five.** zoli2D's and Below Zero ship a sand shark entity and a texture
+  but no model of their own, and a texture belongs to one UV layout.
 
 - **The crabsnake**, the first ambush predator and the first danger that is a *place*. It takes
   where it spawned as a den, never wanders, lunges 25 ticks at 0.12 when a target appears, drops

@@ -51,6 +51,12 @@
         "weight": 2,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "subnautica:sandshark",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],

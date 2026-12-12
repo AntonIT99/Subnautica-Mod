@@ -2,6 +2,7 @@ package com.subnautica.registry;
 
 import com.mojang.serialization.Codec;
 import com.subnautica.Subnautica;
+import com.subnautica.equipment.DiveGear;
 import com.subnautica.pda.ScanProgress;
 import com.subnautica.survival.OxygenState;
 import com.subnautica.world.Depths;
@@ -67,6 +68,23 @@ public final class ModAttachments
      */
     public static final Supplier<AttachmentType<ScanProgress>> SCAN_PROGRESS = REGISTER.register("scan_progress",
         () -> AttachmentType.builder(() -> ScanProgress.EMPTY).serialize(ScanProgress.CODEC).sync((holder, to) -> holder == to, ScanProgress.STREAM_CODEC).copyOnDeath().build());
+
+    /**
+     * The tank and chip slots Minecraft has no equivalent for.
+     *
+     * <p>
+     * Serialized, and synced to its owner because the client draws from it: the HUD needs the
+     * tank's charge every frame and the compass tape needs to know a chip is installed, and
+     * neither can be asked of the server at that rate.
+     *
+     * <p>
+     * <b>Not</b> {@code copyOnDeath}. Gear is items, and items follow Minecraft's rules about
+     * dying: they drop unless the world keeps inventories. {@link
+     * com.subnautica.equipment.GearDrops} does both halves of that, and copying here as well would
+     * duplicate a tank on every death in a world with the gamerule on.
+     */
+    public static final Supplier<AttachmentType<DiveGear>> DIVE_GEAR = REGISTER.register("dive_gear",
+        () -> AttachmentType.builder(() -> DiveGear.EMPTY).serialize(DiveGear.CODEC).sync((holder, to) -> holder == to, DiveGear.STREAM_CODEC).build());
 
     private ModAttachments()
     {}

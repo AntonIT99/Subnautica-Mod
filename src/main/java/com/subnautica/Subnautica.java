@@ -3,7 +3,9 @@ package com.subnautica;
 import com.subnautica.block.GatewayIgnition;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.equipment.EquipmentTicker;
+import com.subnautica.equipment.GearDrops;
 import com.subnautica.equipment.ThermalCooking;
+import com.subnautica.network.ModNetwork;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.VoiceLines;
 import com.subnautica.registry.ModArmorMaterials;
@@ -62,6 +64,7 @@ public class Subnautica
         SubnauticaConfig.registerServer(modContainer, modEventBus);
         modEventBus.addListener(ModEntities::registerAttributes);
         modEventBus.addListener(ModEntities::registerSpawnPlacements);
+        modEventBus.addListener(ModNetwork::register);
         modEventBus.addListener(ScanEntries::register);
         modEventBus.addListener(VoiceLines::register);
         modEventBus.addListener(this::commonSetup);
@@ -74,6 +77,8 @@ public class Subnautica
         // rather than inside it.
         EquipmentTicker.register(NeoForge.EVENT_BUS);
         ThermalCooking.register(NeoForge.EVENT_BUS);
+        // Gear is items, so it obeys Minecraft's rules about dying rather than an attachment flag.
+        GearDrops.register(NeoForge.EVENT_BUS);
         FirstDescent.register(NeoForge.EVENT_BUS);
     }
 

@@ -61,7 +61,7 @@ costs declared per recipe. It is exposed to JEI through its own recipe category.
 
 ## Equipment
 
-Twenty pieces of gear, every one of them from Subnautica by name, with donor art and a fabricator
+Twenty-one pieces of gear, every one of them from Subnautica by name, with art and a fabricator
 recipe. `docs/equipment.md` is the audit: the canon set game by game, what is built, what is
 blocked and on what, and where each icon came from.
 
@@ -73,14 +73,28 @@ blocked and on what, and where each icon came from.
 | Feet | Fins, Ultra Glide Fins, Swim Charge Fins — speed as a water-movement attribute, so vanilla's own travel code applies it. Swim Charge feeds the tool in hand while you swim. |
 | Blades | Survival Knife and Thermoblade, both twice as fast as a sword and weaker. The Thermoblade cooks what it kills, through Minecraft's own smelting recipes. |
 | Light | Flashlight, which opens the water out instead of placing a light, and Flare, which is planted and burns for five minutes. |
+| Chips | Compass: slotted, it draws a heading tape across the top of the screen; carried, it does nothing, which is what a chip is. |
 | Rest | Air Bladder (a shove to the surface), First Aid Kit (five hearts), Scanner, Seaglide, Battery, Power Cell. |
 
 Charge-carrying items share one `PoweredItem` base and a `charge` data component. Nothing wears
 out: no piece of gear has durability, because there is no way to repair one at depth.
 
+### Where it is worn
+
+A **dive gear screen** on its own key (`G`) holds the three things vanilla has no slot for: the
+tank and two chips. Everything vanilla can hold stays where vanilla holds it — mask on the head,
+suit on the legs, fins on the feet — because that is where the worn textures and the attributes
+work for free. A menu of its own rather than slots pushed into the inventory screen, so there is
+no mixin on anything shared.
+
+The slots are an immutable attachment synced to their owner, so the HUD can draw the tank's charge
+and the compass without asking the server per frame. Gear drops on death unless the world keeps
+inventories. A tank worn the old way, in the chest slot, still works: the gear slot is asked
+first, not instead.
+
 **Not built, and why:** suits for radiation and cold, the repair tool, the laser cutter and the
-habitat builder all wait on a system that does not exist yet. Chips — the Compass first — wait on
-a gear screen, because vanilla has nowhere to put one; `equipment.md` S7 specifies it.
+habitat builder all wait on a system that does not exist yet. A gloves slot and a body slot wait
+on something to put in them.
 
 ## PDA
 
@@ -115,6 +129,19 @@ own render scale and vertical offset, both read off the donor's renderer; `Fauna
 `FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
 keep their donor cube sizes for texture mapping and scale when drawn.
 
+## The sand shark
+
+The first creature that is not there until it is. Left alone over ground it could dig - sand,
+gravel, clay or dirt - it swims down and settles into the seabed, where the renderer sinks it so
+only its back shows. It stays down for anything further off than six blocks and comes up through
+the sand for anything closer, throwing up a cloud of whatever it was lying in. Over stone it
+cannot hide and behaves like any other predator, which keeps invisible animals out of places the
+player has no way to read.
+
+Armoured rather than healthy: 70 health behind 6 armour, against the crabsnake's 100 behind 4.
+Two of the three donors drew a buried pose - `subnautica_flow` calls it `hide`, `se` `idlesand` -
+and the variant plays its own.
+
 ## Size
 
 Every creature is scaled to its species' length from the Subnautica wiki's size table, one block
@@ -141,7 +168,7 @@ that reasoning, and `scripts/import-donor-sounds.py` prints each file's channel 
 ## Rendering
 
 Underwater rendering and a water profile per biome, an oxygen HUD layer, a vignette layer and
-the mesmer's hypnosis overlay — all three in the GUI pass, which is why they behave the same with
+the mesmer's hypnosis overlay, and the compass tape a chip asks for — all in the GUI pass, which is why they behave the same with
 shaders, with Sodium alone and with neither. A lit flashlight is part of this rather than part of
 the world: it opens the fog out and lifts the water's colour through the same viewport events, so
 there is no moving light block for Sodium and Distant Horizons to fight over.
@@ -174,7 +201,7 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 64 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 73 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

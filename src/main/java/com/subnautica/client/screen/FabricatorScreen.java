@@ -43,7 +43,9 @@ public class FabricatorScreen extends AbstractContainerScreen<FabricatorMenu>
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
     {
-        graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        // The texture is exactly the panel rather than a 256x256 sheet, so its real size is passed.
+        // The short form assumes 256 and would sample the left two thirds of the file.
+        graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight);
 
         int filled = Math.round(TRACK_WIDTH * menu.fabricationFraction());
         if (filled > 0)

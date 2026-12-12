@@ -18,7 +18,7 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum CrabsnakeVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: eight tail segments with paired flaps, a head and two fangs. */
-    FLOW("crabsnake_flow", "crabsnake_flow", "animation.Crabsnake.walk", "subnautica_flow", "Academic Free License v3.0", new Egg(0xDE9CCB, 0xFCF4F9), new Body(2.894F, 4.0F, 2.17F)),
+    FLOW("crabsnake_flow", "crabsnake_flow", "animation.Crabsnake.walk", "subnautica_flow", "Academic Free License v3.0", new Egg(0xDE9CCB, 0xFCF4F9), new Body(2.894F, 4.0F, 1.95F)),
 
     /** zoli2D's, the longest as drawn and the plainest rig. */
     ZOLI("crabsnake_zoli", "crabsnake_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xE169DB, 0xFFF899), new Body(1.786F, 4.0F, 1.79F)),

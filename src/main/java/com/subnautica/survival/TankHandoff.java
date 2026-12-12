@@ -2,6 +2,7 @@ package com.subnautica.survival;
 
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
+import com.subnautica.equipment.DiveGear;
 import com.subnautica.item.OxygenTankItem;
 import com.subnautica.registry.ModDataComponents;
 
@@ -46,9 +47,76 @@ public final class TankHandoff
      */
     public static void consider(ServerPlayer player)
     {
-        if (shouldHandOff(player.getItemBySlot(EquipmentSlot.CHEST), player.level()))
+        TankSlot worn = wornSlot(player);
+        if (shouldHandOff(worn.get(), player.level()))
         {
-            handOff(player, player.getInventory());
+            handOff(worn, player.getInventory());
+        }
+    }
+
+    /**
+     * Where this diver's tank actually is.
+     *
+     * <p>
+     * The gear slot first, because that is where {@link AirSources} looks first and the swap has
+     * to replace the tank the loop is draining rather than some other one. A world from before the
+     * gear screen still has tanks in chest slots, and they keep working.
+     */
+    public static TankSlot wornSlot(LivingEntity diver)
+    {
+        TankSlot gear = TankSlot.gear(diver);
+        return gear.get().getItem() instanceof OxygenTankItem ? gear : TankSlot.armour(diver);
+    }
+
+    /**
+     * Where a worn tank lives, so the swap does not have to know whether that is an armour slot or
+     * the gear screen.
+     *
+     * <p>
+     * Two lines of indirection that buy the thing this file was built for: the rule stays written
+     * against something that holds one tank, and it is still testable on an armour stand, which
+     * has no gear attachment at all.
+     */
+    public interface TankSlot
+    {
+        ItemStack get();
+
+        void set(ItemStack stack);
+
+        static TankSlot armour(LivingEntity diver)
+        {
+            return new TankSlot()
+            {
+                @Override
+                public ItemStack get()
+                {
+                    return diver.getItemBySlot(EquipmentSlot.CHEST);
+                }
+
+                @Override
+                public void set(ItemStack stack)
+                {
+                    diver.setItemSlot(EquipmentSlot.CHEST, stack);
+                }
+            };
+        }
+
+        static TankSlot gear(LivingEntity diver)
+        {
+            return new TankSlot()
+            {
+                @Override
+                public ItemStack get()
+                {
+                    return DiveGear.of(diver).get(DiveGear.TANK);
+                }
+
+                @Override
+                public void set(ItemStack stack)
+                {
+                    DiveGear.set(diver, DiveGear.of(diver).with(DiveGear.TANK, stack));
+                }
+            };
         }
     }
 
@@ -76,15 +144,21 @@ public final class TankHandoff
      */
     public static boolean handOff(LivingEntity diver, Container candidates)
     {
-        ItemStack worn = diver.getItemBySlot(EquipmentSlot.CHEST);
-        OptionalInt choice = chooseSpare(candidates, worn);
+        return handOff(TankSlot.armour(diver), candidates);
+    }
+
+    /** The same swap, told where the worn tank is rather than assuming the chest slot. */
+    public static boolean handOff(TankSlot worn, Container candidates)
+    {
+        ItemStack spent = worn.get();
+        OptionalInt choice = chooseSpare(candidates, spent);
         if (choice.isEmpty())
         {
             return false;
         }
         ItemStack spare = candidates.getItem(choice.getAsInt());
-        candidates.setItem(choice.getAsInt(), worn);
-        diver.setItemSlot(EquipmentSlot.CHEST, spare);
+        candidates.setItem(choice.getAsInt(), spent);
+        worn.set(spare);
         return true;
     }
 

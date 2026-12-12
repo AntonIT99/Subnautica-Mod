@@ -1,5 +1,6 @@
 package com.subnautica.item;
 
+import com.subnautica.equipment.DiveGear;
 import com.subnautica.survival.SurvivalTuning;
 
 import net.minecraft.world.entity.EquipmentSlot;
@@ -37,12 +38,20 @@ public interface DivingGear
         int bonus = 0;
         for (EquipmentSlot slot : EquipmentSlot.values())
         {
-            ItemStack worn = entity.getItemBySlot(slot);
-            if (worn.getItem() instanceof DivingGear gear)
-            {
-                bonus += gear.safeDepthBonus(worn);
-            }
+            bonus += contribution(entity.getItemBySlot(slot));
+        }
+        // And the slots Minecraft does not have. A tank grants no depth and a compass grants none
+        // either, but the question is asked of the gear screen rather than of a list of items that
+        // might, which is what lets a chip grant one without this method changing.
+        for (ItemStack equipped : DiveGear.of(entity).items())
+        {
+            bonus += contribution(equipped);
         }
         return bonus;
+    }
+
+    private static int contribution(ItemStack stack)
+    {
+        return stack.getItem() instanceof DivingGear gear ? gear.safeDepthBonus(stack) : 0;
     }
 }

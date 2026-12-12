@@ -17,16 +17,16 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum BleederVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: ten bones, three tentacles with grabs, its own glow map. */
-    FLOW("bleeder_flow", "bleeder_flow", "animation.Bleeder.idle", "subnautica_flow", "Academic Free License v3.0", new Egg(0x436371, 0xC26A65), new Body(0.383F, 0.25F, 0.11F)),
+    FLOW("bleeder_flow", "bleeder_flow", "animation.Bleeder.idle", "subnautica_flow", "Academic Free License v3.0", new Egg(0x436371, 0xC26A65), new Body(0.383F, 0.25F, 0.2F)),
 
     /** Subnautica Ember, recovered: ten bones, and the only one with a `sucking` animation. */
-    EMBER("bleeder_ember", "bleeder_ember", "animation.bleeder_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x748F8B, 0x60A7D1), new Body(0.383F, 0.25F, 0.11F)),
+    EMBER("bleeder_ember", "bleeder_ember", "animation.bleeder_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x748F8B, 0x60A7D1), new Body(0.383F, 0.25F, 0.2F)),
 
     /** {@code mcnautica}, recovered: three bones, the coarsest of the four. */
-    MCNAUTICA("bleeder_mcnautica", "bleeder_mcnautica", "animation.bleeder_mcnautica.move", "mcnautica", "MIT", new Egg(0xA78C81, 0xD0F0E0), new Body(0.19F, 0.25F, 0.11F)),
+    MCNAUTICA("bleeder_mcnautica", "bleeder_mcnautica", "animation.bleeder_mcnautica.move", "mcnautica", "MIT", new Egg(0xA78C81, 0xD0F0E0), new Body(0.19F, 0.25F, 0.2F)),
 
     /** Below Zero, recovered: six bones, and still, because its donor animates procedurally. */
-    BELOWZERO("bleeder_belowzero", "bleeder_belowzero", "animation.bleeder_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x7C9ABE, 0xFFFFFF), new Body(0.17F, 0.25F, 0.08F));
+    BELOWZERO("bleeder_belowzero", "bleeder_belowzero", "animation.bleeder_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x7C9ABE, 0xFFFFFF), new Body(0.17F, 0.25F, 0.2F));
 
     private final String model;
     private final String texture;

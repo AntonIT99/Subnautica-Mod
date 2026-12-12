@@ -176,6 +176,22 @@ its own constant body rather than adding a parameter every other variant would p
 Remember that the third argument of an old renderer's `super(...)` is the shadow radius, not a
 scale.
 
+### A water navigation stops well short of the floor
+
+`WaterBoundPathNavigation` counts a node as reached once the entity's box overlaps it, so a wide
+flat animal is "there" while it is still two blocks above the sand. The sand shark's bury goal
+pathed down, the navigation reported itself done at 2.5 blocks up, and the shark hung there
+forever - the goal could neither finish nor fail. Path to the seabed, then swim the last stretch
+deliberately with a small downward push, and judge arrival by the distance rather than by
+`isDone()`.
+
+### Read where the debugging went quiet, not only what it printed
+
+The same bug first looked like the bury condition never coming true: a print inside `canUse` ran
+three times and then stopped. The prints stopping *was* the answer - a goal's `canUse` is not
+polled once the goal is running, so the silence meant it had started. Two guesses had already been
+spent on the condition before the absence was read as evidence.
+
 ## How big a creature is
 
 **One block is one metre**, as it is for the player at 1.8. Every creature is scaled to the length
@@ -204,7 +220,11 @@ Everything below comes from `javamodel.rotated_extent`, never from the stated ex
    small.
 2. `scale = metres * 16 / length_in_units`.
 3. The box, in blocks at that scale: `width = min(length, 4)` and
-   `height = min(max(drawn height, girth), 4)`. Past about four blocks a box stops describing an
+   `height = clamp(drawn height, 0.2, 4)`. A Minecraft hitbox has a square footprint, so the
+   width already covers both horizontal axes and the height is only the vertical one - folding
+   girth into the height, as the first version of this rule did, gave mcnautica's flat mesmer a
+   box ten times its own thickness. The floor of 0.2 keeps a flat animal something the physics
+   engine and the crosshair can both find. Past about four blocks a box stops describing an
    animal and starts covering open water, and nothing in Minecraft can give a twenty-five metre
    snake a box that follows its body - which is why `se` ships its crabsnake as two entities.
 4. All three go into the variant's `Body(scale, width, height)` record. One parameter, so a
@@ -233,6 +253,21 @@ failure is quiet: a creature drawn larger than what you can hit looks like bad a
 **A lore-sized giant will not fit a game test arena.** `basin` is nine blocks across and an ampeel
 fills four of them. Shrink it with `setSize(0.25F)` and say so in a comment; the behaviour being
 tested - a den, a discharge radius, a change of heart - is the same at any size.
+
+### Park the probe's diver outside the creature's follow range
+
+The sand shark would not bury in the client however long it was left, while the game tests said it
+buried every time. The diver had been parked twenty blocks away to watch - inside the
+twenty-four-block follow range, so the shark had a target the whole time and was hunting, not
+idling. Anything that waits for a creature to lose interest needs the diver well outside its
+follow range: eighty blocks, not twenty.
+
+### Build the scene from the ground height you read back
+
+The same probe, on its second run, hardcoded the sea floor at y -60 instead of reading the player
+position after the world loaded. The pool was carved inside solid ground, the shark was never in
+water and the diver suffocated. Both failures looked exactly like the creature misbehaving. Read
+the height, build from it, and assert the diver is alive at every step.
 
 ### Check the diver is alive before believing anything a probe says
 

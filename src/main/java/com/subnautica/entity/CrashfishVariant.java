@@ -20,10 +20,10 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum CrashfishVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: six bones, 101 cubes, and the only one with an explosion animation. */
-    FLOW("crashfish_flow", "crashfish_flow", "animation.Crashfish.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x7F4240, 0xFFFFDE), new Body(0.446F, 0.7F, 0.32F)),
+    FLOW("crashfish_flow", "crashfish_flow", "animation.Crashfish.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x7F4240, 0xFFFFDE), new Body(0.446F, 0.7F, 0.31F)),
 
     /** zoli2D's: four bones, the plainest, and the only donor that also drew a juvenile. */
-    ZOLI("crashfish_zoli", "crashfish_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xA9654E, 0xECF8FD), new Body(0.589F, 0.7F, 0.61F)),
+    ZOLI("crashfish_zoli", "crashfish_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xA9654E, 0xECF8FD), new Body(0.589F, 0.7F, 0.48F)),
 
     /** {@code CrashfishMod}, a whole mod for this one fish: thirty bones, mostly spines. */
     CRASHFISHMOD("crashfish_crashfishmod", "crashfish_crashfishmod", "animation.crashfish_crashfishmod.swim", "CrashfishMod", "unrecorded", new Egg(0xE56B57, 0xFAFAFA), new Body(0.933F, 0.7F, 0.63F)),

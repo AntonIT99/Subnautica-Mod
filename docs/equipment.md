@@ -27,23 +27,25 @@ Subnautica gives the diver a dedicated equipment screen: a tank slot, a head slo
 a body slot, gloves and fins, all at once and none of them competing. Minecraft gives four armour
 slots and two hands.
 
-The mod currently maps onto vanilla slots:
+So the mod adds the slots vanilla is missing and leaves the rest alone:
 
-| Vanilla slot | Holds | Collides with |
+| Slot | Holds | Why there |
 | --- | --- | --- |
-| Head | Diving Mask, Rebreather | a helmet |
-| Chest | Oxygen Tank (all tiers) | a chestplate, **and the suit** |
-| Legs | Suits | leggings |
-| Feet | Fins | boots |
+| Head | Diving Mask, Rebreather | vanilla renders it and applies its attributes for nothing |
+| Chest | free | the tank used to squat here; a chestplate or a future suit tier can have it |
+| Legs | Reinforced Dive Suit | the donor's worn texture is a leggings layer, so this is where it is correct |
+| Feet | Fins | the speed is a vanilla attribute, and attributes only apply in vanilla slots |
 | Hands | Tools and weapons | — |
+| **Gear screen** | **Tank, Chip, Chip** | **the three vanilla has no equivalent for** |
 
-Two things do not fit and are **deferred, not forgotten**:
+The gear screen — `G`, or whatever the player rebinds it to — is a menu of its own rather than
+slots pushed into the inventory screen, because reaching into that screen means a mixin on it and
+this project treats a mixin on anything shared as a last resort.
 
-- **The suit and the tank both want the chest.** Until there is a gear screen the suit lives in the
-  legs slot, which is where `BetterDiving` put its wetsuit for the same reason. It is a compromise
-  and it is the only one in this file.
-- **Chips have no slot at all.** A chip is not held, not worn and not armour; there is nowhere in
-  vanilla to put one. The Compass and every HUD chip after it wait on §7.
+**Why only three slots.** Everything that vanilla can hold stays where vanilla holds it, and the
+gear screen takes only what was homeless. A fins slot would have cost the fins their attribute; a
+suit slot would have cost the suit its worn texture; both would have been slots for the sake of
+the picture. Gloves and a body slot go in when there is something to put in them.
 
 ## 3. The canon set, and what we have
 
@@ -81,8 +83,8 @@ Legend: **done** — in the mod with behaviour and art · **art only** — would
 | Habitat Builder | blocked — no bases | hand | waits on P10 |
 | Propulsion Cannon, Repulsion Cannon | — | hand | physics-grab; a project of its own, no donor logic |
 | Stasis Rifle | — | hand | a freeze field; same |
-| Compass chip | blocked — no chip slot | §7 | the art and the 32-frame strip are both ready |
-| Scanner Room HUD chip | blocked — no scanner room | §7 | waits on P10 |
+| Compass chip | done | chip slot | a heading tape across the top of the screen while it is slotted. Nothing in an inventory, which is what a chip is |
+| Scanner Room HUD chip | blocked — no scanner room | chip slot | waits on P10. The slot is there now |
 
 ### 3.2 Below Zero
 
@@ -92,7 +94,7 @@ already designed, not so it is built now.
 | Piece | State | Note |
 | --- | --- | --- |
 | Cold Suit (+ helmet, gloves) | blocked — no cold | the suit set that P13's cold management is built around. `se` and `Below Zero.jar` both ship it |
-| Booster Tank | blocked — needs §7 | trades air for a dash; our tank slot can hold it the moment it exists |
+| Booster Tank | blocked — nothing to build it from yet | trades air for a dash; the tank slot holds it the day it is written |
 | Mineral Detector | blocked — no deposits worth finding | P3's outcrops do not hide anything yet |
 | Spy Pengling | — | a remote-controlled creature, closer to a vehicle than to gear |
 
@@ -172,25 +174,30 @@ A checklist, because the first pass through P5 shipped four items without three 
 5. A sound on the action that defines it, where it has one.
 6. A line in `playing.md`, a row in §3 of this file, and a scan entry if it is scannable.
 
-## 7. The next thing: a gear screen
+## 7. The gear screen, and what it cost
 
-Everything above that is blocked on a slot is blocked on the same slot. Subnautica's equipment
-screen is the piece of UI the whole ladder is designed around, and without it the suit is squatting
-in the leggings slot and chips cannot exist at all.
+Built. An attachment on the player holding three slots, its own menu and screen behind a keybind,
+and no mixin anywhere. The pieces worth knowing, because each one was a decision:
 
-The shape it would take, so the decision is a decision and not a design exercise:
+- **The attachment is an immutable record, synced to its owner.** A mutable handler would never
+  tell the client anything, and the client draws the tank's charge every frame and the compass
+  tape from a chip. `DiveGearContainer` is the working copy a menu edits; every edit writes the
+  whole set back, which is also what syncs it.
+- **A tank in a gear slot syncs on every drain.** `GearAirSource` sets the gear again after the
+  charge moves, because an attachment only reaches the client when it is set. That is one small
+  packet per tick for a diver actually breathing from a tank — the same bargain the breath itself
+  already makes — and nothing for anyone else.
+- **A tank in a gear slot has its weight applied by hand.** Vanilla applies item attribute
+  modifiers from equipment slots, and this is not one, so `EquipmentTicker` reads the tank's drag
+  and writes a transient modifier. Transient on purpose: it is recomputed from the gear every tick
+  and never saved, so nothing can leave a diver permanently slow.
+- **Gear drops on death unless the world keeps inventories**, through `GearDrops`. The attachment
+  is deliberately not `copyOnDeath`, which would have kept a copy *and* dropped the original.
+- **The chest slot is asked after the gear slot, not instead of it.** A world saved before this
+  has tanks in chest slots and they keep working, and an armour stand — which has no gear — can
+  still wear one, which is what the game tests use.
 
-- An attachment on the player holding seven slots — tank, head, body, gloves, fins, chip, chip —
-  serialised with the player and synced like `OxygenState` already is.
-- Its own menu and screen, opened by a keybind, rather than slots injected into the vanilla
-  inventory screen: that needs a mixin on `InventoryScreen`, and rendering mixins are a last resort
-  here for good reasons.
-- `AirSources` reads the tank slot instead of the chest slot; `DivingGear.bonusFor` reads the gear
-  slots as well as the armour ones. Both already ask an interface rather than an item id, which is
-  why this is a small change in both.
-- Chips then become real: the Compass draws its strip from the HUD layer that the oxygen bar
-  already uses, and the Scanner Room chip has somewhere to live when P10 builds the room.
-
-It is a day of work and it unblocks six rows above. It is not in this change because moving where
-the tank is worn is a decision about how the mod plays, and that is not a decision to slip into an
-art pass.
+**What it unblocked, and what it did not.** The Compass exists because of it. The Scanner Room
+chip and Below Zero's Booster Tank now wait only on their own systems rather than on a slot. A
+gloves slot and a body slot are still absent, and deliberately: there is nothing to put in them,
+and a slot with nothing to hold is the same empty promise as an item with nothing to do.

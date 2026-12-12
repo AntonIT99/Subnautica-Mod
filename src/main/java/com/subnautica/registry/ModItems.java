@@ -9,9 +9,11 @@ import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.item.AirBladderItem;
 import com.subnautica.item.BatteryItem;
+import com.subnautica.item.ChipItem;
 import com.subnautica.item.DiveSuitItem;
 import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.FaunaSpawnEggItem;
@@ -154,6 +156,13 @@ public final class ModItems
     /** Five hearts for a kit, because Minecraft's answer - eat and wait - is no answer at depth. */
     public static final DeferredItem<FirstAidKitItem> FIRST_AID_KIT = REGISTER.registerItem("first_aid_kit", FirstAidKitItem::new);
 
+    /**
+     * The Compass: the first chip, and the first piece of equipment that is bought with a slot
+     * rather than with a hand. Slotted in the gear screen, it puts a heading tape on the HUD; in
+     * an inventory it does nothing at all, which is the point of a chip.
+     */
+    public static final DeferredItem<ChipItem> COMPASS = REGISTER.registerItem("compass", properties -> new ChipItem(properties, true));
+
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
     public static final DeferredItem<BlockItem> PRECURSOR_GATEWAY_FRAME = REGISTER.registerSimpleBlockItem(ModBlocks.PRECURSOR_GATEWAY_FRAME);
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);
@@ -201,6 +210,8 @@ public final class ModItems
     public static final Map<StalkerVariant, DeferredItem<Item>> STALKER_SPAWN_EGGS = registerVariantEggs("stalker", ModEntities.STALKER, StalkerVariant.values(), StalkerVariant.class);
 
     public static final Map<CrabsnakeVariant, DeferredItem<Item>> CRABSNAKE_SPAWN_EGGS = registerVariantEggs("crabsnake", ModEntities.CRABSNAKE, CrabsnakeVariant.values(), CrabsnakeVariant.class);
+
+    public static final Map<SandsharkVariant, DeferredItem<Item>> SANDSHARK_SPAWN_EGGS = registerVariantEggs("sandshark", ModEntities.SANDSHARK, SandsharkVariant.values(), SandsharkVariant.class);
 
     public static final Map<MesmerVariant, DeferredItem<Item>> MESMER_SPAWN_EGGS = registerVariantEggs("mesmer", ModEntities.MESMER, MesmerVariant.values(), MesmerVariant.class);
 

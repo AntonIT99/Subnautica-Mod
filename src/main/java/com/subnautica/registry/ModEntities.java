@@ -8,6 +8,7 @@ import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Mesmer;
 import com.subnautica.entity.Peeper;
+import com.subnautica.entity.Sandshark;
 import com.subnautica.entity.Stalker;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -64,14 +65,25 @@ public final class ModEntities
      * Long, armoured and rooted to its den.
      *
      * <p>
-     * A shade larger than the stalker, which is the right order, and nothing like the length of
-     * the drawn animal: all the donors draw a serpent eleven times longer than it is thick, and
-     * an entity gets one box. Covering the whole body would put two blocks of invisible wall
-     * around a tail four tenths of a block thick. {@code se}'s answer was to split the creature
-     * into a head entity and a tail entity, which is a larger change than this is worth.
+     * Twenty-five metres of animal and a box four blocks across, which is as much as a box can
+     * usefully be: past that it stops describing a creature and starts covering open water. The
+     * head and the first few segments are inside it and the rest of the tail is not. {@code se}'s
+     * answer was to split the creature into a head entity and a tail entity, which is a larger
+     * change than this is worth.
      */
     public static final Supplier<EntityType<Crabsnake>> CRABSNAKE = REGISTER.register("crabsnake",
         () -> EntityType.Builder.of(Crabsnake::new, MobCategory.MONSTER).sized(4.0F, 2.17F).clientTrackingRange(12).build("crabsnake"));
+
+    /**
+     * The sand shark, four and a half metres and flat: a wide-finned body that lies in the seabed.
+     *
+     * <p>
+     * Its box is the default variant's, {@code se}'s, whose pectoral fins spread nearly as wide as
+     * the animal is long - so the square footprint a Minecraft hitbox gives it is, for once, close
+     * to the truth rather than a compromise.
+     */
+    public static final Supplier<EntityType<Sandshark>> SANDSHARK = REGISTER.register("sandshark",
+        () -> EntityType.Builder.of(Sandshark::new, MobCategory.MONSTER).sized(4.0F, 1.48F).clientTrackingRange(12).build("sandshark"));
 
     private ModEntities()
     {}
@@ -85,6 +97,7 @@ public final class ModEntities
         event.put(AMPEEL.get(), Ampeel.attributes().build());
         event.put(MESMER.get(), Mesmer.attributes().build());
         event.put(CRABSNAKE.get(), Crabsnake.attributes().build());
+        event.put(SANDSHARK.get(), Sandshark.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -98,5 +111,6 @@ public final class ModEntities
         event.register(AMPEEL.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(MESMER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(CRABSNAKE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(SANDSHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

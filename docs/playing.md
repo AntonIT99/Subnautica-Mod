@@ -42,7 +42,10 @@ Your air is your own, not the vanilla bubble bar.
 Everything here is made at the fabricator, and most of it is made out of something simpler you
 made there first.
 
-**Air.** Worn on the chest. A tank hands air to your lungs in gulps as you need it, and refills
+Press **G** for your dive gear: a slot for your tank and two for chips. Everything else goes in
+the ordinary armour slots — mask on the head, suit on the legs, fins on the feet.
+
+**Air.** Goes in the tank slot. A tank hands air to your lungs in gulps as you need it, and refills
 whenever you can breathe.
 
 | Tank | Air | Cost |
@@ -52,8 +55,8 @@ whenever you can breathe.
 | Ultra high capacity | 135 s | 10 % of your speed |
 | Lightweight high capacity | 90 s | nothing — you pay in materials instead |
 
-A tank that runs dry hands over to a charged spare automatically, if you carry one. Right-click a
-tank to put it on; sneak-right-click one to mark it as the spare you want reached for first.
+A tank that runs dry hands over to a charged spare automatically, if you carry one.
+Sneak-right-click a tank to mark it as the spare you want reached for first.
 
 **Worn.**
 
@@ -65,6 +68,12 @@ tank to put it on; sneak-right-click one to mark it as the spare you want reache
 | Fins | Feet. You swim about a fifth faster. |
 | Ultra glide fins | Feet. Nearly half again. |
 | Swim charge fins | Feet. Fins, and they charge what you are holding while you swim. |
+
+**Chips.** Two slots, and a chip only does anything while it is in one.
+
+| Chip | What it does |
+| --- | --- |
+| Compass | A heading tape across the top of the screen, with the bearing under it. |
 
 **Held.**
 
@@ -106,6 +115,7 @@ Seven species so far, in the order you will wish you had met them:
 | **Crashfish** | Detonates on contact. Stays near where it lives, so you can swim around it. |
 | **Stalker** | Hunts you and bites for 4. Fifty health; not a fight you pick lightly. |
 | **Ampeel** | Bites for 5, and every four seconds discharges through the water — everything living within six blocks takes 3. Backing away does not help; leaving the water does. |
+| **Sand Shark** | You will not see this one first. Over sand, gravel or clay it lies buried with only its back showing, and comes up through the floor when you are within about six blocks. Over stone it has nowhere to hide, so rocky ground is honest ground. |
 | **Crabsnake** | Big, armoured, and tied to one place. It will not follow you home — swim forty blocks from where it lives and it forgets you. Hurt it enough and it breaks off on its own, so you rarely have to kill one. |
 | **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |
 

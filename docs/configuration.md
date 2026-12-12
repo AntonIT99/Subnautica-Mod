@@ -87,6 +87,7 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_crashfish_model = ["EMBER"]
     natural_stalker_model = ["EMBER"]
     natural_ampeel_model = ["EMBER"]
+    natural_sandshark_model = ["EMBER"]
     natural_size_variation = 0.15
 ```
 

@@ -26,10 +26,10 @@ public enum AmpeelVariant implements FaunaVariant
     FLOW("ampeel_flow", "ampeel_flow", "animation.Ampeel.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6F8068, 0xF7FFFF), new Body(2.241F, 4.0F, 4.0F)),
 
     /** zoli2D's: 23 bones, and by far the longest at eleven blocks before scaling. */
-    ZOLI("ampeel_zoli", "ampeel_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x828169, 0xF3F3F3), new Body(1.375F, 4.0F, 1.55F)),
+    ZOLI("ampeel_zoli", "ampeel_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x828169, 0xF3F3F3), new Body(1.375F, 4.0F, 1.4F)),
 
     /** {@code mcnautica}, recovered: 7 bones over 51 cubes, the coarsest rig of the four. */
-    MCNAUTICA("ampeel_mcnautica", "ampeel_mcnautica", "animation.ampeel_mcnautica.move", "mcnautica", "MIT", new Egg(0x879879, 0xFFFFFF), new Body(3.288F, 4.0F, 3.29F));
+    MCNAUTICA("ampeel_mcnautica", "ampeel_mcnautica", "animation.ampeel_mcnautica.move", "mcnautica", "MIT", new Egg(0x879879, 0xFFFFFF), new Body(3.288F, 4.0F, 2.88F));
 
     private final String model;
     private final String texture;

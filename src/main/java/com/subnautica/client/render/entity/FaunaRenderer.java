@@ -1,6 +1,7 @@
 package com.subnautica.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.subnautica.entity.Burrower;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 
@@ -24,6 +25,9 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
  */
 public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
 {
+    /** How much of a buried creature's height goes under the seabed. */
+    private static final float BURIED_DEPTH = 0.8F;
+
     public FaunaRenderer(EntityRendererProvider.Context context)
     {
         super(context, new FaunaModel<>());
@@ -49,6 +53,13 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         {
             // Before the scale, so the figure means blocks in the world rather than model units.
             poseStack.translate(0.0F, lift, 0.0F);
+        }
+        // A burrower in the seabed is drawn sunk into it rather than hidden outright: a little of
+        // the back stays proud of the sand, which is the only warning the ambush gives and the
+        // only thing telling a hidden shark from an empty floor.
+        if (animatable instanceof Burrower burrower && burrower.isBuried())
+        {
+            poseStack.translate(0.0F, -animatable.getBbHeight() * BURIED_DEPTH, 0.0F);
         }
         super.scaleModelForRender(widthScale * scale, heightScale * scale, poseStack, animatable, model, isReRender, partialTick, packedLight, packedOverlay);
     }

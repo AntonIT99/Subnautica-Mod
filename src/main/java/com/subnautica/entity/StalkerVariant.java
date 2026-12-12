@@ -26,7 +26,7 @@ public enum StalkerVariant implements FaunaVariant
     EMBER("stalker_ember", "stalker_ember", "animation.stalker_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x728C9C, 0xCBE1E1), new Body(0.426F, 4.0F, 1.88F)),
 
     /** {@code subnautica_flow}: 18 bones over the same body Ember re-rigged, and a 512px skin. */
-    FLOW("stalker_flow", "stalker_flow", "animation.Stalker.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x688186, 0xBBCA9C), new Body(0.418F, 4.0F, 1.53F)),
+    FLOW("stalker_flow", "stalker_flow", "animation.Stalker.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x688186, 0xBBCA9C), new Body(0.418F, 4.0F, 1.16F)),
 
     /** {@code lostriver}: five bones, the plainest, and shared with {@code mcnautica}. */
     LOSTRIVER("stalker_lostriver", "stalker_lostriver", "misc.idle", "lostriver (also in mcnautica)", "MIT", new Egg(0x54B494, 0x85DCBC), new Body(0.619F, 4.0F, 0.97F)),
@@ -38,7 +38,7 @@ public enum StalkerVariant implements FaunaVariant
      * Minenautica, recovered: 51 bones, and the only one modelled a block above its own origin.
      * Its donor pushes it back down with a translate beside the scale, so this does too.
      */
-    MINENAUTICA("stalker_minenautica", "stalker_minenautica", "animation.stalker_minenautica.swim", "Minenautica", "unrecorded", new Egg(0x7E737E, 0xBCB8AE), new Body(0.769F, 4.0F, 1.59F)) {
+    MINENAUTICA("stalker_minenautica", "stalker_minenautica", "animation.stalker_minenautica.swim", "Minenautica", "unrecorded", new Egg(0x7E737E, 0xBCB8AE), new Body(0.769F, 4.0F, 0.97F)) {
         @Override
         public float renderOffsetY()
         {

@@ -6,6 +6,7 @@ import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
@@ -66,6 +67,7 @@ public final class SubnauticaConfig
     private static final NaturalModels<AmpeelVariant> NATURAL_AMPEEL_MODELS;
     private static final NaturalModels<MesmerVariant> NATURAL_MESMER_MODELS;
     private static final NaturalModels<CrabsnakeVariant> NATURAL_CRABSNAKE_MODELS;
+    private static final NaturalModels<SandsharkVariant> NATURAL_SANDSHARK_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
     private static final List<NaturalModels<?>> NATURAL_MODELS;
 
@@ -149,6 +151,7 @@ public final class SubnauticaConfig
         NATURAL_MESMER_MODELS = new NaturalModels<>(server, "mesmer", MesmerVariant.EMBER);
         // Flow rather than Ember: se drew a crabsnake, but only as a head and a tail apart.
         NATURAL_CRABSNAKE_MODELS = new NaturalModels<>(server, "crabsnake", CrabsnakeVariant.FLOW);
+        NATURAL_SANDSHARK_MODELS = new NaturalModels<>(server, "sandshark", SandsharkVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
                 "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
@@ -250,6 +253,11 @@ public final class SubnauticaConfig
     public static List<CrabsnakeVariant> naturalCrabsnakeModels()
     {
         return NATURAL_CRABSNAKE_MODELS.enabled;
+    }
+
+    public static List<SandsharkVariant> naturalSandsharkModels()
+    {
+        return NATURAL_SANDSHARK_MODELS.enabled;
     }
 
     /**
