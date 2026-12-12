@@ -75,12 +75,32 @@ Convert the same model from the source and from the compiled class and compare t
 should be byte-identical. That disagreement is what found the dropped `inflate`, after the source
 reader had looked correct for a day.
 
-## Animations are not solved
+## Animations
 
-The donors keep animations in Java as well - keyframe classes, not data - and nothing here
-converts them. `convert-java-model.py` writes a stub loop so GeckoLib has a file to ask for, and
-a converted creature is therefore still. For a model that only has to be compared this is enough.
-Converting animations is the obvious next piece of this tool.
+Two kinds, and only one of them converts.
+
+**Keyframe animations convert.** The modern donors state them as code - an `AnimationDefinition`
+built from `Keyframe` arrays - and that is the same thing the format we ship states as a map from
+time to pose. `read_animations` takes them; times are seconds in both, rotations are degrees in
+both, and Catmull-Rom is spelled the same way. Declare the animation source in the conversion row
+beside the model and the whole set comes across under its own names.
+
+Position is the one to watch. The donor writes `KeyframeAnimations.posVec(0, 2, 0)` and Minecraft
+negates Y inside that call, so the number in the source already means what this format means by
+it: the values pass through as written. Where a model was rescaled on the way in, its position
+offsets are scaled with it, and its rotations are not.
+
+**Procedural animations do not.** The older donors move their models with trigonometry inside
+`setRotationAngles`. There are no keyframes there to read, and sampling that curve into keyframes
+is a different job than this one. Those creatures get a still pose, and the conversion says so
+rather than inventing a movement. Of the five peepers recovered from Java, three had keyframes
+and two stand still.
+
+**Check that it moves.** Photograph the same fish four times a few ticks apart and count the
+pixels that change, with a creature known to be still in the same frame as the control. Ember's
+swim changed 294 pixels over three frames where the still Minenautica changed none. Note that
+facing south puts negative world X on the right of the screen, which is an easy way to read the
+result backwards.
 
 ## GeckoLib, as found in 4.9.6
 

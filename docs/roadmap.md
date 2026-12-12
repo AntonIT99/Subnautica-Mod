@@ -1133,6 +1133,13 @@ scavengers → ambush predators → leviathans.
   the emissive file is the texture there. The importer can now take a texture without a model,
   which is what made the other eight possible.
 
+- **Animations come across too, where the donor used keyframes.** `scripts/javamodel` reads an
+  `AnimationDefinition` and writes the animation format GeckoLib loads; the two agree about what a
+  keyframe is, so the reader is short. Three of the five recovered peepers animate - Ember's two
+  and After Zero's - and two stand still, because Below Zero and Minenautica move their models
+  with trigonometry inside `setRotationAngles` and there are no keyframes there to read. Sampling
+  a curve into keyframes is a different job and has not been done.
+
 - **What this phase learned is in `docs/porting-creatures.md`.** The peeper cost a day in faults
   that each render a wrong model rather than failing: a texture on the wrong body, rotations
   negated twice, `inflate` dropped silently, a donor's render scale left behind, and GeckoLib's

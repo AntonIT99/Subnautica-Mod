@@ -45,7 +45,7 @@ public enum PeeperVariant
     EMBER_ARCTIC("peeper_ember_arctic", "peeper_ember_arctic", "animation.peeper_ember_arctic.swim", Shared.EMBER_DONOR, Shared.RESERVED, 0xAEBAC5, 0xEAEF66),
 
     /** {@code subanuticaafterzero}, whose licence field says "Not specified" in as many words. */
-    AFTERZERO("peeper_afterzero", "peeper_afterzero", "animation.peeper_afterzero.swim", "subanuticaafterzero", "Not specified", 0xCDE3F7, 0xD0E6FB),
+    AFTERZERO("peeper_afterzero", "peeper_afterzero", "animation.peeper_afterzero.animation", "subanuticaafterzero", "Not specified", 0xCDE3F7, 0xD0E6FB),
 
     /** The Below Zero asset dump. */
     BELOWZERO(Shared.BELOW_ZERO_BODY, Shared.BELOW_ZERO_BODY, Shared.SWIM_BELOW_ZERO, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, 0x4C6848, 0xECF8FD),

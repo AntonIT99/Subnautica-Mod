@@ -237,6 +237,11 @@ menu, network/packets, tooltip, util
   Ten peepers are in the mod to be compared against each other in a running client, not because
   ten peepers are wanted. When one wins, the other nine and their assets go.
 
+  Three of the recovered models brought their animations too - Ember's peeper and arctic peeper
+  with `idle`, `idleland` and `swim`, After Zero with one - because those donors state animations
+  as keyframes, which convert. Below Zero and Minenautica animate procedurally inside
+  `setRotationAngles`, which does not convert, so those two stand still.
+
   Half of them had no model file. Their donors keep models in Java, which is how most donor
   material is kept and why the geometry survey finds so little: Subnautica Ember has 143
   creatures and not one geometry file. `scripts/convert-java-model.py` recovers them, and the

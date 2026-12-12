@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from javamodel import bounds, read_model, write_geometry  # noqa: E402
+from javamodel import bounds, read_animations, read_model, write_animations, write_geometry  # noqa: E402
 
 SOURCES = Path(__file__).resolve().parents[2] / "Resources" / "Mods Source Code"
 ASSETS = Path(__file__).resolve().parents[1] / "src/main/resources/assets/subnautica"
@@ -37,45 +37,43 @@ class Conversion:
     licence: str
     model: str
     scale: float = 1.0  # what the donor's own renderer applied before drawing it
+    animations: str = ""  # the donor's keyframe animations, where it has any
     note: str = ""
 
 
 CONVERSIONS = [
     Conversion("peeper_ember", "se (Subnautica Ember)", "All Rights Reserved",
-               "se-1.21.8/src/net/mcreator/se/client/model/ModelPeeper.java"),
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelPeeper.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/PeeperAnimation.java"),
     # Its renderer overrides scale() with 1.2, so the fish is meant to be bigger than the model.
     Conversion("peeper_ember_arctic", "se (Subnautica Ember)", "All Rights Reserved",
-               "se-1.21.8/src/net/mcreator/se/client/model/ModelArcticPeeper.java", scale=1.2),
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelArcticPeeper.java", scale=1.2,
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/ArcticPeeperAnimation.java"),
     Conversion("peeper_afterzero", "subanuticaafterzero", "Not specified",
-               "subnautica-after-zero-26.1.2/src/net/mcreator/subanuticaafterzero/client/model/Modelarctic_peeper.java"),
+               "subnautica-after-zero-26.1.2/src/net/mcreator/subanuticaafterzero/client/model/Modelarctic_peeper.java",
+               animations="subnautica-after-zero-26.1.2/src/net/mcreator/subanuticaafterzero/client/model/animations/arctic_peeperAnimation.java"),
     # Its arctic peeper is the same model to the cube, so the arctic texture wears this one.
     Conversion("peeper_belowzero", "Below Zero", "unrecorded",
                "below-zero-1.15.2/src/net/mcreator/subnautica/entity/PeeperEntity.java",
-               note="shared with the arctic texture"),
+               note="shared with the arctic texture; animates procedurally, so it gets a still pose"),
     # The 1.7.10 build has the same fish with its pivots moved, so it is not taken twice.
     # Its renderer halves the model in preRenderCallback; without that it stands twice as tall
     # as it should and reads as floating.
     Conversion("peeper_minenautica", "Minenautica", "unrecorded",
-               "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java", scale=0.5),
+               "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java", scale=0.5,
+               note="animates procedurally in setRotationAngles, so it gets a still pose"),
 ]
 
-STUB_ANIMATION = {
-    "format_version": "1.8.0",
-    "animations": {},
-}
+def still_pose(target):
+    """A do-nothing loop, for a donor whose animation is code rather than keyframes.
 
-
-def stub_animation(target):
-    """A do-nothing loop, so a converted model has an animation to be asked for.
-
-    The donors' animations are Java too - keyframe classes, not data - and converting those is a
-    separate job. A model that only has to be looked at does not need one, but GeckoLib asks for
-    the file regardless, so there is one.
+    The older donors move their models with trigonometry inside `setRotationAngles`. There are no
+    keyframes there to read, and sampling that curve into keyframes would be a different job than
+    this one, so those creatures stand still and this says so rather than inventing a movement.
+    GeckoLib asks for the file either way.
     """
-    import copy
-    document = copy.deepcopy(STUB_ANIMATION)
-    document["animations"][f"animation.{target}.swim"] = {"loop": True, "animation_length": 1.0}
-    return document
+    return {"format_version": "1.8.0",
+            "animations": {f"animation.{target}.swim": {"loop": True, "animation_length": 1.0}}}
 
 
 def convert(entry, quiet=False):
@@ -86,9 +84,13 @@ def convert(entry, quiet=False):
     write_geometry(model, entry.target, ASSETS / f"geo/entity/{entry.target}.geo.json", entry.scale)
 
     import json
-    animation = ASSETS / f"animations/entity/{entry.target}.animation.json"
-    animation.parent.mkdir(parents=True, exist_ok=True)
-    animation.write_text(json.dumps(stub_animation(entry.target), indent=2) + "\n", encoding="utf-8")
+    path_out = ASSETS / f"animations/entity/{entry.target}.animation.json"
+    animations = read_animations(SOURCES / entry.animations) if entry.animations else []
+    if animations:
+        write_animations(animations, entry.target, path_out, entry.scale)
+    else:
+        path_out.parent.mkdir(parents=True, exist_ok=True)
+        path_out.write_text(json.dumps(still_pose(entry.target), indent=2) + "\n", encoding="utf-8")
 
     if not quiet:
         extent = bounds(model, entry.scale)
@@ -96,6 +98,11 @@ def convert(entry, quiet=False):
         print(f"    {len(model.bones)} bones, {model.cube_count()} cubes, texture "
               f"{model.texture_width}x{model.texture_height}, scale {entry.scale}, "
               f"extent {extent[0]} to {extent[1]}")
+        if animations:
+            print("    animations: " + ", ".join(
+                f"{a.name} ({a.length}s, {a.keyframe_count()} keyframes)" for a in animations))
+        else:
+            print("    animations: none to read - a still pose was written")
         if entry.note:
             print(f"    note: {entry.note}")
     return model

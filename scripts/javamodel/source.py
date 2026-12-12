@@ -11,7 +11,7 @@ the scanner.
 """
 import re
 
-from .model import Bone, Cube, Model
+from .model import Animation, Bone, Cube, Keyframe, Model
 
 # Decompiled 1.12-era sources name these by their MCP symbols.
 OLD_NAMES = {
@@ -258,3 +258,61 @@ def read(path):
     if "ModelRenderer" in text:
         return _read_old(text, name, str(path))
     raise ValueError(f"{path.name} holds no entity model this understands")
+
+
+# How Minecraft spells its interpolations, and how this format does.
+INTERPOLATIONS = {"LINEAR": "linear", "CATMULLROM": "catmullrom"}
+
+TARGETS = {"ROTATION": "rotation", "POSITION": "position", "SCALE": "scale"}
+
+
+def read_animations(path):
+    """Every keyframe animation defined in a Java source file.
+
+    Only the keyframe kind. A model that animates procedurally - trigonometry inside
+    `setRotationAngles`, which is how the older donors do it - has no keyframes to read, and
+    sampling that into keyframes would be a different job with a different name. Those come back
+    as an empty list rather than as something invented.
+    """
+    text = path.read_text(encoding="utf-8", errors="replace")
+    text = re.sub(r"//[^\n]*", " ", text)
+    text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+
+    animations = []
+    for match in re.finditer(r"AnimationDefinition\s+(\w+)\s*=\s*(?:AnimationDefinition\.)?Builder\s*\.withLength\s*\(", text):
+        name = match.group(1)
+        arguments, cursor = _split_arguments(text, match.end() - 1)
+        length = _number(arguments[0]) if arguments else 0.0
+
+        # The builder chain runs to the semicolon that ends the field.
+        end = text.index(";", cursor)
+        chain = text[cursor:end]
+        animation = Animation(name=name, length=length or 0.0,
+                              loop=".looping()" in chain.replace(" ", ""), source=str(path))
+
+        index = 0
+        while True:
+            call = re.compile(r"\.addAnimation\s*\(").search(chain, index)
+            if not call:
+                break
+            parts, index = _split_arguments(chain, call.end() - 1)
+            if len(parts) < 2:
+                continue
+            bone = parts[0].strip().strip('"')
+            target = re.search(r"Targets\.(\w+)", parts[1])
+            if not target:
+                continue
+            frames = []
+            for frame in re.finditer(
+                    r"new\s+Keyframe\s*\(\s*([-\d.eEFf]+)\s*,\s*KeyframeAnimations\.\w+\s*\(([^)]*)\)\s*,\s*(?:AnimationChannel\.)?Interpolations\.(\w+)",
+                    parts[1]):
+                values = [_number(v) for v in frame.group(2).split(",")]
+                if len(values) != 3 or any(v is None for v in values):
+                    continue
+                frames.append(Keyframe(time=_number(frame.group(1)) or 0.0, vector=tuple(values),
+                                       interpolation=INTERPOLATIONS.get(frame.group(3), "linear")))
+            if frames:
+                animation.add(bone, TARGETS.get(target.group(1), target.group(1).lower()), frames)
+        if animation.channels:
+            animations.append(animation)
+    return animations

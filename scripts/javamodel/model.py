@@ -59,3 +59,33 @@ class Model:
 
     def cube_count(self):
         return sum(len(bone.cubes) for bone in self.bones)
+
+
+@dataclass
+class Keyframe:
+    """One pose at one moment, in the units the donor wrote it in."""
+
+    time: float  # seconds
+    vector: tuple
+    interpolation: str = "linear"
+
+
+@dataclass
+class Animation:
+    """One named, timed movement of a model's bones.
+
+    `channels` is keyed by bone name, then by what is being moved - rotation, position or scale -
+    because that is how both Minecraft and the format we write state it.
+    """
+
+    name: str
+    length: float
+    loop: bool = False
+    channels: dict = field(default_factory=dict)
+    source: str = ""
+
+    def add(self, bone, target, keyframes):
+        self.channels.setdefault(bone, {})[target] = keyframes
+
+    def keyframe_count(self):
+        return sum(len(frames) for bone in self.channels.values() for frames in bone.values())
