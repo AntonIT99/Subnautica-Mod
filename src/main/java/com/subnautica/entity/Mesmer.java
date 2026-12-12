@@ -1,6 +1,7 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModEffects;
 
 import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
@@ -62,6 +63,16 @@ public class Mesmer extends Fauna
 
     /** Consecutive ticks of looking away that break the hold. */
     private static final int BREAK_TICKS = 15;
+
+    /**
+     * How long the hypnosis effect is renewed for, each tick it holds.
+     *
+     * <p>
+     * Short, because it is a heartbeat rather than a duration: it lapses on its own a moment
+     * after the hold ends, whether the hold ended by looking away, by being bitten, or because
+     * the mesmer was killed outright and is in no position to tidy up after itself.
+     */
+    private static final int HOLD_MARK = 15;
 
     /** Close enough to bite. */
     private static final double BITE_RANGE = 2.2D;
@@ -172,7 +183,11 @@ public class Mesmer extends Fauna
 
         player.push(towards.x * PULL, towards.y * PULL, towards.z * PULL);
         player.hurtMarked = true;
-        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80, 0), this);
+        // Nausea does the disorientation; our own effect carries the icon and tells the
+        // client to draw the hypnosis. Nausea's own icon and particles are off so one thing
+        // shows as one thing.
+        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80, 0, false, false, false), this);
+        player.addEffect(new MobEffectInstance(ModEffects.HYPNOSIS, HOLD_MARK, 0, false, false, true), this);
         if (this.tickCount % 30 == 0)
         {
             playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.0F, 0.6F);

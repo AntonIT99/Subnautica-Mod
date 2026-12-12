@@ -9,6 +9,7 @@ import com.subnautica.registry.ModBlockEntities;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModDataComponents;
+import com.subnautica.registry.ModEffects;
 import com.subnautica.registry.ModEntities;
 import com.subnautica.registry.ModFeatures;
 import com.subnautica.registry.ModItems;
@@ -46,6 +47,7 @@ public class Subnautica
         ModMenus.REGISTER.register(modEventBus);
         ModRecipes.TYPES.register(modEventBus);
         ModRecipes.SERIALIZERS.register(modEventBus);
+        ModEffects.REGISTER.register(modEventBus);
         ModEntities.REGISTER.register(modEventBus);
         ModItems.REGISTER.register(modEventBus);
         ModCreativeTabs.REGISTER.register(modEventBus);

@@ -1096,6 +1096,14 @@ scavengers → ambush predators → leviathans.
   be game-tested, because a mock player never joins the level; the rule it turns on is tested as
   a function instead, and the lure itself in the bridged client.
 
+  The hold shows itself: a `subnautica:hypnosis` status effect carries flow's icon and, because
+  effects sync to the player they are on, tells the client to draw flow's overlay without a packet
+  of our own. Vanilla nausea still does the disorientation, applied beside it with its icon and
+  particles off so one thing reads as one thing. The overlay clouds as the hold takes and clears
+  as it breaks, which is what makes "look away" discoverable rather than something a player has
+  to be told. `hypnosis_overlay` in the client config turns it off; the lure is unchanged without
+  it.
+
 - **The ampeel**, the first creature here that does not have to reach you: it discharges, and
   everything living in the water within six blocks takes three points of lightning damage at
   once. Both donors that implement it agree on six blocks; `mcnautica` deals three and `se`

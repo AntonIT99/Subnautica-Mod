@@ -1,6 +1,7 @@
 package com.subnautica.client;
 
 import com.subnautica.Subnautica;
+import com.subnautica.client.hud.HypnosisOverlayLayer;
 import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.hud.OxygenVignetteLayer;
@@ -137,6 +138,7 @@ public class SubnauticaClient
         // Above everything else: it is a state of the player, not a part of the HUD, and it should
         // dim the hotbar and the chat along with the rest of the screen.
         event.registerAboveAll(Subnautica.id("oxygen_vignette"), new OxygenVignetteLayer());
+        event.registerAboveAll(Subnautica.id("hypnosis"), new HypnosisOverlayLayer());
     }
 
     /**

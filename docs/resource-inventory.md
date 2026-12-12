@@ -348,6 +348,16 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   | `ZOLI` | zoli2D's, 13 bones, the smallest as drawn | 2.29 | All Rights Reserved |
   | `MCNAUTICA` | `mcnautica`, 9 bones, a body and four radial wings | 1.46 | MIT |
 
+  Flow also drew the hypnosis, and both pieces are now in use: `mob_effect/mesmer.png` is the
+  status-effect icon, and `screens/mesmer.png` the overlay. The second was made for the job -
+  it carries its own transparency across the whole image, 29% to 57%, with no pixel either solid
+  or clear - which is why it can be laid over a view at all.
+
+  Its companion `screens/mesmered.png` (540x360) is **deliberately not imported**: an opaque
+  full-screen fractal in saturated rainbow, it leaves nothing of the game visible and flickers
+  hard enough to be a real hazard for a photosensitive player. A donor asset existing is not a
+  reason to ship it.
+
   Mcnautica's is the model that showed why a render scale must not be read off a stated extent:
   it states its wings along one axis and fans them out with bone rotations, so it measures two
   units tall and draws twenty-two across. See `docs/porting-creatures.md`.

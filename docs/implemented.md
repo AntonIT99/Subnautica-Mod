@@ -83,7 +83,7 @@ defaults to Subnautica Ember.
 | Crashfish | 5 | 3 | Detonates on contact for 2 blast, harming what is in it and leaving the floor intact. Tethered to where it spawned. |
 | Stalker | 5 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
 | Ampeel | 4 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
-| Mesmer | 4 | 60 | Does not chase. Takes hold of a diver's gaze at sixteen blocks and pulls them in, with nausea, until it can bite. Looking away for fifteen ticks breaks the hold. |
+| Mesmer | 4 | 60 | Does not chase. Takes hold of a diver's gaze at sixteen blocks and pulls them in, with nausea, until it can bite. Looking away for fifteen ticks breaks the hold, and the screen clouding over is what tells you there is a hold to break. |
 
 All but four variants animate. The donors that compute their animation instead of stating it
 are sampled into keyframes; the four that stand still - Below Zero's bleeder, CrashfishMod's
@@ -98,7 +98,9 @@ keep their donor cube sizes for texture mapping and scale when drawn.
 
 ## Rendering
 
-Underwater rendering and a water profile per biome, an oxygen HUD layer and a vignette layer.
+Underwater rendering and a water profile per biome, an oxygen HUD layer, a vignette layer and
+the mesmer's hypnosis overlay — all three in the GUI pass, which is why they behave the same with
+shaders, with Sodium alone and with neither.
 **No rendering mixins** - the package holds only a `package-info`. Iris is reached through a
 compat class behind a presence check.
 

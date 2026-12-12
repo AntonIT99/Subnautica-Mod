@@ -249,17 +249,31 @@ class BlockTexture:
     these are declared apart rather than bent into `Import`. `frames` is how many stacked
     pictures the strip holds - GeckoLib has nothing to do with it, vanilla reads a `.mcmeta`
     beside the texture - and `frametime` is ticks per picture.
+
+    `folder` is the one under `textures/`, so the same row serves a block, a screen overlay or a
+    status-effect icon. They differ only in where they are looked up.
     """
 
     target: str
     archive: str
     name: str
     licence: str
+    folder: str = "block"
     frames: int = 1
     frametime: int = 1
 
 
 BLOCK_IMPORTS = [
+    # The mesmer's hypnosis. subnautica_flow drew both and used neither in a way we follow: its
+    # other screen, mesmered.png, is an opaque full-screen fractal that leaves nothing visible
+    # and flickers hard enough to be a hazard, so it is deliberately not imported.
+    BlockTexture(target="hypnosis", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", folder="gui",
+                 name="assets/subnautica_flow/textures/screens/mesmer.png",
+                 licence="Academic Free License v3.0"),
+    BlockTexture(target="hypnosis", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", folder="mob_effect",
+                 name="assets/subnautica_flow/textures/mob_effect/mesmer.png",
+                 licence="Academic Free License v3.0"),
+
     # Both halves of the gateway come from one donor, so they match and carry one licence.
     BlockTexture(target="precursor_gateway_frame", archive="mcnautica-1.0.0-neoforge-26.3.jar",
                  name="assets/mcnautica/textures/block/precursor_alloy.png", licence="MIT"),
@@ -272,7 +286,7 @@ BLOCK_IMPORTS = [
 def take_block(entry: BlockTexture) -> None:
     with zipfile.ZipFile(archive_path(entry.archive)) as archive:
         payload = archive.read(entry.name)
-    out = ASSETS / f"textures/block/{entry.target}.png"
+    out = ASSETS / f"textures/{entry.folder}/{entry.target}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(payload)
     wrote = ["texture"]

@@ -74,7 +74,7 @@ Six species so far, in the order you will wish you had met them:
 | **Crashfish** | Detonates on contact. Stays near where it lives, so you can swim around it. |
 | **Stalker** | Hunts you and bites for 4. Fifty health; not a fight you pick lightly. |
 | **Ampeel** | Bites for 5, and every four seconds discharges through the water — everything living within six blocks takes 3. Backing away does not help; leaving the water does. |
-| **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims. **Look away and it loses its hold.** |
+| **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |
 
 Hunters live in the kelp forest and the grand reef. The safe shallows are safe.
 
@@ -85,6 +85,13 @@ twenty-eight in all — and they work in any world. Build no gateway, and the mo
 your way entirely.
 
 ## Settings worth knowing
+
+In `config/subnautica-client.toml`, which is yours alone and changes nothing for anyone else:
+
+- `[presentation]` — the look: our water colour, the depth darkening, the fog, the camera roll,
+  the oxygen bars and vignette, and `hypnosis_overlay`, the clouding a mesmer puts on your screen.
+  Turn any of them off and the rest stays. The mesmer still holds you and looking away still frees
+  you; you just lose the hint.
 
 In `config/subnautica-server.toml`:
 

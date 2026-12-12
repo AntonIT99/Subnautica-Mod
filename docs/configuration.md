@@ -222,6 +222,7 @@ keeps its own generation; turn one on and only that category is added.
     camera = true
     hud = true
     oxygen_vignette = true
+    hypnosis_overlay = true
     apply_outside_mod_dimensions = false
 ```
 
@@ -235,6 +236,7 @@ Each switch covers one thing a player might object to on its own:
 | `camera` | The slow roll while submerged | A still camera |
 | `hud` | The oxygen and tank bars | No bars |
 | `oxygen_vignette` | The screen closes in on the last air | No darkening |
+| `hypnosis_overlay` | The screen clouds and breathes while a mesmer holds you | No overlay |
 | `voice_lines` | The PDA speaks: a sound and a caption when something happens. Muting silences both | `true` |
 
 `lighting` is separate from `water` for a reason: the deep is meant to be dark, and someone who
@@ -246,8 +248,15 @@ water is a different colour and far murkier — wanted in our ocean, a surprise 
 if you want the look everywhere. It is a client setting because it changes nothing but what you
 see, and two players in the same world may disagree about it without consequence.
 
-`hud` and `oxygen_vignette` are live from P1, `water`, `fog`, `lighting` and `camera` from P2.
-The HUD and the vignette are drawn in the GUI pass and the water effects go through NeoForge's
+`hypnosis_overlay` is how the mesmer's lure shows itself, and how a player finds out that
+looking away breaks it: the screen clouds as the hold takes and clears the moment it goes, which
+makes turning your head an answer rather than a guess. It is a switch because a slow full-screen
+pulse is exactly the kind of thing a player may need gone, and turning it off costs only the hint
+- the lure, the pull and the way out all work the same without it.
+
+`hud` and `oxygen_vignette` are live from P1, `water`, `fog`, `lighting` and `camera` from P2,
+`hypnosis_overlay` from P8.
+The HUD, the vignette and the hypnosis overlay are drawn in the GUI pass and the water effects go through NeoForge's
 viewport events, so none of them has a shader program of its own and all of them behave the same
 with Iris and a shader pack, with Sodium alone, and with neither. A shader pack can still override
 the water it draws itself; that is the pack's right, and the switches are how you get our look back

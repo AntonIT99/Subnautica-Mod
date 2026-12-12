@@ -2,6 +2,7 @@ package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Mesmer;
+import com.subnautica.registry.ModEffects;
 import com.subnautica.registry.ModEntities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -9,6 +10,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cod;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
@@ -38,6 +42,24 @@ public final class MesmerTests
         helper.assertTrue(Mesmer.isFacing(new Vec3(0.6D, 0.0D, -0.8D), towards), "a glance from the side should still hold");
         helper.assertTrue(!Mesmer.isFacing(new Vec3(1.0D, 0.0D, 0.0D), towards), "turning side-on should break the hold");
         helper.assertTrue(!Mesmer.isFacing(new Vec3(0.0D, 0.0D, 1.0D), towards), "turning your back should break the hold");
+        helper.succeed();
+    }
+
+    /**
+     * The hypnosis effect exists and can be put on something.
+     *
+     * <p>
+     * Thin, but it is the one part of the overlay that can fail silently: the effect is the whole
+     * channel between the server's hold and the client's screen, and an unregistered one would
+     * only show up as a missing picture while playing.
+     */
+    @GameTest(template = "empty")
+    public static void theHypnosisEffectIsRegistered(GameTestHelper helper)
+    {
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.WATER);
+        Cod fish = helper.spawn(EntityType.COD, new BlockPos(1, 1, 1));
+        fish.addEffect(new MobEffectInstance(ModEffects.HYPNOSIS, 40, 0));
+        helper.assertTrue(fish.hasEffect(ModEffects.HYPNOSIS), "the hypnosis effect did not take");
         helper.succeed();
     }
 
