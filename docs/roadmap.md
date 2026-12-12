@@ -985,13 +985,29 @@ Built before P2 it would be rebuilt after it.
   taken by a spectator who outran the fog. And it is Distant Horizons' own water handling, not our
   terrain — the same geometry renders correctly close up in every other check this phase.
 
+  **There is no handle for it on our side, and that was checked rather than assumed.** The obvious
+  suspicion was sea level: P1 already records that `Level#getSeaLevel()` lies in every dimension,
+  and a renderer that asked the client level where the sea is would be told 63 in an ocean whose
+  surface is at 1 024, which would leave exactly these dry columns. It remains a suspicion — what
+  can be said is that the pinned API offers nothing to correct it. All 155 source files of
+  `distanthorizonsapi` 7.3.0 contain no mention of sea level at all. The one neighbouring handle is
+  `DhApiBlockStateWrapperCreatedEvent` with `EDhApiBlockMaterial`, which says what a *block* is
+  made of, not where a water column begins or ends.
+
+  So this is upstream work or a rendering-pass concern, not a P7 task, and `OptionalMods` keeps
+  the id without any code behind it for now. Anyone picking it up should start by confirming or
+  killing the sea-level suspicion inside Distant Horizons itself, since our end has been ruled out.
+
 **Still to do in this phase**
 
 - Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
-  box below; P11's structures are where that belongs.
-- The Distant Horizons LOD comparison — whether distant terrain matches close terrain across a
-  dimension change. Possible from the bridged client for the first time, since it finally loads
-  the mods it needs.
+  box below; P11's structures are where that belongs. Everything else in that box — own generator
+  and height, a config switch, an untouched Overworld, separate opt-ins for plants and deposits —
+  is done and checked.
+- The two boxes still open both belong somewhere else: the way in to P11, the level-of-detail tear
+  upstream. Nothing in P7 itself is waiting on anyone, so whether P7 counts as finished and P8 may
+  start is a decision about those two, not about more work here.
+
 
 **Done when**
 
