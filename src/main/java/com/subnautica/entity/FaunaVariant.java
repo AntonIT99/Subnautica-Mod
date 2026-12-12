@@ -78,4 +78,34 @@ public interface FaunaVariant
     {
         return 0.0F;
     }
+
+    /**
+     * How wide a box the creature fills, in blocks, at its ordinary size.
+     *
+     * <p>
+     * Taken from the drawn animal rather than guessed: the length it is scaled to, capped, since
+     * past about four blocks a box stops describing a creature and starts covering open water.
+     * Nothing in Minecraft can give a twenty-five metre snake a box that follows its body, which
+     * is exactly why {@code se} ships its crabsnake as two entities.
+     */
+    default float hitboxWidth()
+    {
+        return 1.0F;
+    }
+
+    /** How tall a box it fills, in blocks, at its ordinary size: the drawn height or girth. */
+    default float hitboxHeight()
+    {
+        return 1.0F;
+    }
+
+    /**
+     * What a variant is as a body: how far its model is scaled, and the box that follows from it.
+     *
+     * <p>
+     * One parameter rather than three, so a constructor that already names a model, a texture, an
+     * animation, a donor, a licence and an egg stays inside what a constructor may ask for.
+     */
+    record Body(float scale, float width, float height)
+    {}
 }

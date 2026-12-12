@@ -2,6 +2,7 @@ package com.subnautica.entity;
 
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
+import com.subnautica.config.SubnauticaConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,10 +11,13 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
@@ -49,8 +53,23 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     /** How quickly the swim animation blends in, in ticks. Fish are never still, so it is short. */
     private static final int BLEND_TICKS = 5;
     private static final FaunaVariant[] NONE = new FaunaVariant[0];
+    /** What the mod will draw and give a box to, however the config is set. */
+    private static final float MIN_SIZE = 0.25F;
+    private static final float MAX_SIZE = 4.0F;
+
     private static final String VARIANT_TAG = "Variant";
+    private static final String SIZE_TAG = "Size";
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Fauna.class, EntityDataSerializers.INT);
+
+    /**
+     * How large this individual is, as a multiple of its variant's ordinary size.
+     *
+     * <p>
+     * Synced, because the client draws it and the server decides it, and saved, because a fish
+     * that changed size when the world reloaded would be worse than one that never varied at
+     * all. One number serves both the drawn model and the box it fills.
+     */
+    private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(Fauna.class, EntityDataSerializers.FLOAT);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final RawAnimation swim;
@@ -125,6 +144,7 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     {
         super.defineSynchedData(builder);
         builder.define(VARIANT, 0);
+        builder.define(SIZE, 1.0F);
     }
 
     @Override
@@ -132,6 +152,7 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     {
         super.addAdditionalSaveData(tag);
         tag.putInt(VARIANT_TAG, this.entityData.get(VARIANT));
+        tag.putFloat(SIZE_TAG, this.entityData.get(SIZE));
     }
 
     @Override
@@ -139,6 +160,10 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     {
         super.readAdditionalSaveData(tag);
         this.entityData.set(VARIANT, tag.getInt(VARIANT_TAG));
+        if (tag.contains(SIZE_TAG))
+        {
+            setSize(tag.getFloat(SIZE_TAG));
+        }
     }
 
     /**
@@ -161,7 +186,75 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
                 this.entityData.set(VARIANT, chosen.ordinal());
             }
         }
+        // Every spawn, egg included: which donor drew it and how big this one grew are different
+        // questions, and an egg only answers the first.
+        setSize(rollSize());
         return super.finalizeSpawn(level, difficulty, reason, group);
+    }
+
+    /** How large this individual is, as a multiple of its variant's ordinary size. */
+    public float size()
+    {
+        return this.entityData.get(SIZE);
+    }
+
+    /** Sets it, within what the mod will draw, and resizes the box to match. */
+    public void setSize(float size)
+    {
+        this.entityData.set(SIZE, Mth.clamp(size, MIN_SIZE, MAX_SIZE));
+        refreshDimensions();
+    }
+
+    /**
+     * A size for one individual, drawn from the server's configured spread.
+     *
+     * <p>
+     * Two draws averaged rather than one, so the result clusters near ordinary and the extremes
+     * are rare. A flat distribution would make a shoal of peepers read as a random assortment;
+     * real animals of one species mostly look alike, with the odd runt and the odd big one.
+     */
+    private float rollSize()
+    {
+        float spread = SubnauticaConfig.naturalSizeVariation();
+        if (spread <= 0.0F)
+        {
+            return 1.0F;
+        }
+        float draw = (this.random.nextFloat() + this.random.nextFloat()) / 2.0F;
+        return 1.0F + (draw * 2.0F - 1.0F) * spread;
+    }
+
+    /**
+     * The box this creature fills: its variant's, at this individual's size.
+     *
+     * <p>
+     * Taken from the drawn animal rather than from the entity type, because the donors' models
+     * differ in build as much as in length - mcnautica's mesmer is a flat disc where Ember's is
+     * a body with wings - and because a creature that is drawn a fifth larger should be a fifth
+     * harder to miss.
+     */
+    @Override
+    public EntityDimensions getDefaultDimensions(Pose pose)
+    {
+        FaunaVariant variant = variant();
+        if (variant == null)
+        {
+            return super.getDefaultDimensions(pose);
+        }
+        float size = this.entityData.get(SIZE);
+        return EntityDimensions.scalable(variant.hitboxWidth() * size, variant.hitboxHeight() * size);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key)
+    {
+        super.onSyncedDataUpdated(key);
+        // The variant decides the shape and the size decides how much of it, so either changing
+        // means the box the client draws against is stale.
+        if (SIZE.equals(key) || VARIANT.equals(key))
+        {
+            refreshDimensions();
+        }
     }
 
     /**

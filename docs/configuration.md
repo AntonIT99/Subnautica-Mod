@@ -87,10 +87,21 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_crashfish_model = ["EMBER"]
     natural_stalker_model = ["EMBER"]
     natural_ampeel_model = ["EMBER"]
+    natural_size_variation = 0.15
 ```
 
 Each naturally spawned creature independently picks a variant with equal probability from its
 species' list, so one group can contain several versions. Every current species defaults to
+`natural_size_variation` is how much individuals of one species differ in size, as a fraction
+either way. At the default 0.15 a creature is drawn anywhere from 15 percent under to 15 percent
+over its species' size, with most near the middle and the extremes rare, and its hitbox follows
+what is drawn. Set it to 0 for a fixed size, which is what every creature did before the setting
+existed. A size is rolled once, when the creature spawns, and saved with it: changing the setting
+affects the next thing to hatch, not what is already swimming.
+
+Species sizes themselves are not configurable. They come from the Subnautica wiki's size table -
+one block to the metre - and `docs/porting-creatures.md` has the list and the arithmetic.
+
 `["EMBER"]`. An existing single value such as `natural_peeper_model = "FLOW"` still works. Names
 are case-insensitive, and duplicate entries count once. Use at least one valid entry per species.
 NeoForge restores the default for an empty list or a list containing an unknown name.

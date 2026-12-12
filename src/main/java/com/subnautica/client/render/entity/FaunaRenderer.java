@@ -42,7 +42,8 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         int packedOverlay)
     {
         FaunaVariant variant = animatable.variant();
-        float scale = variant != null ? variant.renderScale() : 1.0F;
+        // The variant says how big the species is drawn; the individual says how big it grew.
+        float scale = (variant != null ? variant.renderScale() : 1.0F) * animatable.size();
         float lift = variant != null ? variant.renderOffsetY() : 0.0F;
         if (lift != 0.0F)
         {

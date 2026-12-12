@@ -176,6 +176,64 @@ its own constant body rather than adding a parameter every other variant would p
 Remember that the third argument of an old renderer's `super(...)` is the shadow radius, not a
 scale.
 
+## How big a creature is
+
+**One block is one metre**, as it is for the player at 1.8. Every creature is scaled to the length
+its species is given in the Subnautica wiki's
+[size comparison table](https://subnautica.fandom.com/wiki/Size_comparison), which is the only
+list that covers the whole roster in one place and in one unit. Those the mod has so far:
+
+| Species | Length | Species | Length |
+| --- | --- | --- | --- |
+| Bleeder | 0.25 m | Stalker | 4 m |
+| Peeper | 0.5 m | Ampeel | 15 m |
+| Crashfish | 0.7 m | Crabsnake | 25 m |
+| Mesmer | 1.5 m | | |
+
+For the ones still to come it also gives Sandshark 4.5 m, Warper 5 m, Boneshark 7 m and Crabsquid
+15 m. The page is community-written and some figures look generous beside the game, but it is
+consistent with itself, which matters more than any one number: creatures are compared against
+each other far more often than against a ruler.
+
+### Working out a variant's numbers
+
+Everything below comes from `javamodel.rotated_extent`, never from the stated extent.
+
+1. **The length is the long horizontal axis**, `max(x, z)` - *not* the longest dimension. Several
+   fish are taller than they are long, and scaling a peeper by its height makes it a third too
+   small.
+2. `scale = metres * 16 / length_in_units`.
+3. The box, in blocks at that scale: `width = min(length, 4)` and
+   `height = min(max(drawn height, girth), 4)`. Past about four blocks a box stops describing an
+   animal and starts covering open water, and nothing in Minecraft can give a twenty-five metre
+   snake a box that follows its body - which is why `se` ships its crabsnake as two entities.
+4. All three go into the variant's `Body(scale, width, height)` record. One parameter, so a
+   constructor that already names six things stays inside what a constructor may ask for.
+5. The entity type's own `sized(...)` gets the **default variant's** box: it is what a creature
+   has before its variant is known, and what spawn placement tests against.
+
+Doing this for the seven species already built changed every one of them. The bleeder had a box
+four times its own height; the stalker, a four-metre animal, had one smaller than the mesmer's.
+Scaling by lore length also fixed something that had looked like a modelling fault: the donors'
+long creatures were drawn eleven times longer than thick and looked like ribbons, because they
+had been squashed to five blocks. At fifteen and twenty-five metres they are as thick as their
+donors drew them.
+
+### Individuals differ
+
+`Fauna` carries a synced, saved `Size` - a multiple of its variant's ordinary size - rolled on
+every spawn from `natural_size_variation` (default 0.15, so 15% either way; 0 for a fixed size).
+Two draws are averaged rather than one, so most are near ordinary and the extremes are rare; a
+flat distribution makes a shoal read as a random assortment rather than a species.
+
+It reaches the drawn model through the renderer and the box through `getDefaultDimensions`, which
+are set in different places and can drift apart. `SizeTests` holds them together, because the
+failure is quiet: a creature drawn larger than what you can hit looks like bad aim.
+
+**A lore-sized giant will not fit a game test arena.** `basin` is nine blocks across and an ampeel
+fills four of them. Shrink it with `setSize(0.25F)` and say so in a comment; the behaviour being
+tested - a den, a discharge radius, a change of heart - is the same at any size.
+
 ### Check the diver is alive before believing anything a probe says
 
 A dead player in the bridged client reads exactly like a harmless creature. Mobs do not target a

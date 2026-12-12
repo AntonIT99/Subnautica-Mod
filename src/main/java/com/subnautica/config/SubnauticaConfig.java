@@ -66,6 +66,7 @@ public final class SubnauticaConfig
     private static final NaturalModels<AmpeelVariant> NATURAL_AMPEEL_MODELS;
     private static final NaturalModels<MesmerVariant> NATURAL_MESMER_MODELS;
     private static final NaturalModels<CrabsnakeVariant> NATURAL_CRABSNAKE_MODELS;
+    private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
     private static final List<NaturalModels<?>> NATURAL_MODELS;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
@@ -114,6 +115,9 @@ public final class SubnauticaConfig
      */
     private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
 
+    /** Cached like the rest: this is asked on every spawn, and the default stands until a load. */
+    private static volatile float naturalSizeVariation = 0.15F;
+
     static
     {
         ModConfigSpec.Builder server = new ModConfigSpec.Builder();
@@ -145,6 +149,10 @@ public final class SubnauticaConfig
         NATURAL_MESMER_MODELS = new NaturalModels<>(server, "mesmer", MesmerVariant.EMBER);
         // Flow rather than Ember: se drew a crabsnake, but only as a head and a tail apart.
         NATURAL_CRABSNAKE_MODELS = new NaturalModels<>(server, "crabsnake", CrabsnakeVariant.FLOW);
+        NATURAL_SIZE_VARIATION = server
+            .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
+                "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
+            .defineInRange("natural_size_variation", 0.15D, 0.0D, 0.5D);
         NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS, NATURAL_MESMER_MODELS,
             NATURAL_CRABSNAKE_MODELS);
         server.pop();
@@ -244,6 +252,19 @@ public final class SubnauticaConfig
         return NATURAL_CRABSNAKE_MODELS.enabled;
     }
 
+    /**
+     * How much individuals of one species differ in size, as a fraction either way.
+     *
+     * <p>
+     * Zero means every creature is its variant's ordinary size. A server that changes this sees
+     * the difference in the next creature to spawn; those already swimming keep the size they
+     * were born with, which is saved with them.
+     */
+    public static float naturalSizeVariation()
+    {
+        return naturalSizeVariation;
+    }
+
     /** The survival numbers in force, or the defaults while no world config is loaded. */
     public static SurvivalTuning survivalTuning()
     {
@@ -275,6 +296,7 @@ public final class SubnauticaConfig
             disabledDimensions = Set.copyOf(DISABLED_DIMENSIONS.get());
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
             NATURAL_MODELS.forEach(NaturalModels::reload);
+            naturalSizeVariation = NATURAL_SIZE_VARIATION.get().floatValue();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());

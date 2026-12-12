@@ -20,16 +20,16 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum AmpeelVariant implements FaunaVariant
 {
     /** Subnautica Ember, recovered: 125 bones, 236 cubes, and its own glow map. */
-    EMBER("ampeel_ember", "ampeel_ember", "animation.ampeel_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x647763, 0xF7FFFF), 0.76F),
+    EMBER("ampeel_ember", "ampeel_ember", "animation.ampeel_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x647763, 0xF7FFFF), new Body(2.244F, 4.0F, 3.85F)),
 
     /** {@code subnautica_flow}: 55 bones, a 512px skin, and a bone named `electricity`. */
-    FLOW("ampeel_flow", "ampeel_flow", "animation.Ampeel.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6F8068, 0xF7FFFF), 0.76F),
+    FLOW("ampeel_flow", "ampeel_flow", "animation.Ampeel.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6F8068, 0xF7FFFF), new Body(2.241F, 4.0F, 4.0F)),
 
     /** zoli2D's: 23 bones, and by far the longest at eleven blocks before scaling. */
-    ZOLI("ampeel_zoli", "ampeel_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x828169, 0xF3F3F3), 0.46F),
+    ZOLI("ampeel_zoli", "ampeel_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x828169, 0xF3F3F3), new Body(1.375F, 4.0F, 1.55F)),
 
     /** {@code mcnautica}, recovered: 7 bones over 51 cubes, the coarsest rig of the four. */
-    MCNAUTICA("ampeel_mcnautica", "ampeel_mcnautica", "animation.ampeel_mcnautica.move", "mcnautica", "MIT", new Egg(0x879879, 0xFFFFFF), 1.10F);
+    MCNAUTICA("ampeel_mcnautica", "ampeel_mcnautica", "animation.ampeel_mcnautica.move", "mcnautica", "MIT", new Egg(0x879879, 0xFFFFFF), new Body(3.288F, 4.0F, 3.29F));
 
     private final String model;
     private final String texture;
@@ -37,9 +37,9 @@ public enum AmpeelVariant implements FaunaVariant
     private final String donor;
     private final String licence;
     private final Egg egg;
-    private final float renderScale;
+    private final Body body;
 
-    AmpeelVariant(String model, String texture, String animation, String donor, String licence, Egg egg, float renderScale)
+    AmpeelVariant(String model, String texture, String animation, String donor, String licence, Egg egg, Body body)
     {
         this.model = model;
         this.texture = texture;
@@ -47,7 +47,7 @@ public enum AmpeelVariant implements FaunaVariant
         this.donor = donor;
         this.licence = licence;
         this.egg = egg;
-        this.renderScale = renderScale;
+        this.body = body;
     }
 
     @Override
@@ -95,7 +95,19 @@ public enum AmpeelVariant implements FaunaVariant
     @Override
     public float renderScale()
     {
-        return this.renderScale;
+        return this.body.scale();
+    }
+
+    @Override
+    public float hitboxWidth()
+    {
+        return this.body.width();
+    }
+
+    @Override
+    public float hitboxHeight()
+    {
+        return this.body.height();
     }
 
     @Override

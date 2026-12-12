@@ -27,7 +27,7 @@ public final class ModEntities
     public static final DeferredRegister<EntityType<?>> REGISTER = DeferredRegister.create(Registries.ENTITY_TYPE, Subnautica.MOD_ID);
 
     public static final Supplier<EntityType<Peeper>> PEEPER = REGISTER.register("peeper",
-        () -> EntityType.Builder.of(Peeper::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.4F).clientTrackingRange(4).build("peeper"));
+        () -> EntityType.Builder.of(Peeper::new, MobCategory.WATER_AMBIENT).sized(0.5F, 0.51F).clientTrackingRange(4).build("peeper"));
 
     /**
      * A monster rather than water ambience, because the category decides the spawn cap a
@@ -36,29 +36,29 @@ public final class ModEntities
      * rather than only in the dark.
      */
     public static final Supplier<EntityType<Bleeder>> BLEEDER = REGISTER.register("bleeder",
-        () -> EntityType.Builder.of(Bleeder::new, MobCategory.MONSTER).sized(0.5F, 0.4F).clientTrackingRange(8).build("bleeder"));
+        () -> EntityType.Builder.of(Bleeder::new, MobCategory.MONSTER).sized(0.25F, 0.11F).clientTrackingRange(8).build("bleeder"));
 
     /**
      * A monster for the same reason the bleeder is one, and tracked further out than either:
      * a creature that detonates has to be drawn before it is on top of the diver.
      */
     public static final Supplier<EntityType<Crashfish>> CRASHFISH = REGISTER.register("crashfish",
-        () -> EntityType.Builder.of(Crashfish::new, MobCategory.MONSTER).sized(0.7F, 0.6F).clientTrackingRange(10).build("crashfish"));
+        () -> EntityType.Builder.of(Crashfish::new, MobCategory.MONSTER).sized(0.7F, 0.54F).clientTrackingRange(10).build("crashfish"));
 
     /**
      * Sized as its donors size it, 1.5 by 1.2, and tracked furthest of the three hunters: a
      * creature this fast has to be drawn well before it arrives.
      */
     public static final Supplier<EntityType<Stalker>> STALKER = REGISTER.register("stalker",
-        () -> EntityType.Builder.of(Stalker::new, MobCategory.MONSTER).sized(1.5F, 1.2F).clientTrackingRange(12).build("stalker"));
+        () -> EntityType.Builder.of(Stalker::new, MobCategory.MONSTER).sized(4.0F, 1.88F).clientTrackingRange(12).build("stalker"));
 
     /** A long eel, and tracked furthest of all: its reach is six blocks beyond its body. */
     public static final Supplier<EntityType<Ampeel>> AMPEEL = REGISTER.register("ampeel",
-        () -> EntityType.Builder.of(Ampeel::new, MobCategory.MONSTER).sized(1.2F, 1.0F).clientTrackingRange(14).build("ampeel"));
+        () -> EntityType.Builder.of(Ampeel::new, MobCategory.MONSTER).sized(4.0F, 3.85F).clientTrackingRange(14).build("ampeel"));
 
     /** A flat disc of a fish. Tracked far, because it starts working at sixteen blocks. */
     public static final Supplier<EntityType<Mesmer>> MESMER = REGISTER.register("mesmer",
-        () -> EntityType.Builder.of(Mesmer::new, MobCategory.MONSTER).sized(1.0F, 0.9F).clientTrackingRange(16).build("mesmer"));
+        () -> EntityType.Builder.of(Mesmer::new, MobCategory.MONSTER).sized(1.5F, 0.81F).clientTrackingRange(16).build("mesmer"));
 
     /**
      * Long, armoured and rooted to its den.
@@ -71,7 +71,7 @@ public final class ModEntities
      * into a head entity and a tail entity, which is a larger change than this is worth.
      */
     public static final Supplier<EntityType<Crabsnake>> CRABSNAKE = REGISTER.register("crabsnake",
-        () -> EntityType.Builder.of(Crabsnake::new, MobCategory.MONSTER).sized(1.6F, 1.3F).clientTrackingRange(12).build("crabsnake"));
+        () -> EntityType.Builder.of(Crabsnake::new, MobCategory.MONSTER).sized(4.0F, 2.17F).clientTrackingRange(12).build("crabsnake"));
 
     private ModEntities()
     {}

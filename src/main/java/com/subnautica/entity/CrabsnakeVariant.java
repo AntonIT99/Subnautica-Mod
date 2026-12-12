@@ -18,13 +18,13 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum CrabsnakeVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: eight tail segments with paired flaps, a head and two fangs. */
-    FLOW("crabsnake_flow", "crabsnake_flow", "animation.Crabsnake.walk", "subnautica_flow", "Academic Free License v3.0", new Egg(0xDE9CCB, 0xFCF4F9), 0.58F),
+    FLOW("crabsnake_flow", "crabsnake_flow", "animation.Crabsnake.walk", "subnautica_flow", "Academic Free License v3.0", new Egg(0xDE9CCB, 0xFCF4F9), new Body(2.894F, 4.0F, 2.17F)),
 
     /** zoli2D's, the longest as drawn and the plainest rig. */
-    ZOLI("crabsnake_zoli", "crabsnake_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xE169DB, 0xFFF899), 0.36F),
+    ZOLI("crabsnake_zoli", "crabsnake_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xE169DB, 0xFFF899), new Body(1.786F, 4.0F, 1.79F)),
 
     /** {@code mcnautica}, recovered, with its move, idle and attack sampled into keyframes. */
-    MCNAUTICA("crabsnake_mcnautica", "crabsnake_mcnautica", "animation.crabsnake_mcnautica.move", "mcnautica", "MIT", new Egg(0xCA96BC, 0xE4EEFA), 0.90F);
+    MCNAUTICA("crabsnake_mcnautica", "crabsnake_mcnautica", "animation.crabsnake_mcnautica.move", "mcnautica", "MIT", new Egg(0xCA96BC, 0xE4EEFA), new Body(4.477F, 4.0F, 4.0F));
 
     private final String model;
     private final String texture;
@@ -32,9 +32,9 @@ public enum CrabsnakeVariant implements FaunaVariant
     private final String donor;
     private final String licence;
     private final Egg egg;
-    private final float renderScale;
+    private final Body body;
 
-    CrabsnakeVariant(String model, String texture, String animation, String donor, String licence, Egg egg, float renderScale)
+    CrabsnakeVariant(String model, String texture, String animation, String donor, String licence, Egg egg, Body body)
     {
         this.model = model;
         this.texture = texture;
@@ -42,7 +42,7 @@ public enum CrabsnakeVariant implements FaunaVariant
         this.donor = donor;
         this.licence = licence;
         this.egg = egg;
-        this.renderScale = renderScale;
+        this.body = body;
     }
 
     @Override
@@ -90,7 +90,19 @@ public enum CrabsnakeVariant implements FaunaVariant
     @Override
     public float renderScale()
     {
-        return this.renderScale;
+        return this.body.scale();
+    }
+
+    @Override
+    public float hitboxWidth()
+    {
+        return this.body.width();
+    }
+
+    @Override
+    public float hitboxHeight()
+    {
+        return this.body.height();
     }
 
     @Override

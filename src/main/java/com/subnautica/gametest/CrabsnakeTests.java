@@ -49,6 +49,10 @@ public final class CrabsnakeTests
     {
         flood(helper);
         Crabsnake snake = helper.spawn(ModEntities.CRABSNAKE.get(), new BlockPos(2, 2, 2));
+        // Twenty-five metres of animal will not swim about in a nine-block box. Shrunk to the
+        // smallest the mod draws, which also exercises the size machinery: a den and a change of
+        // heart are the same whatever size the creature is.
+        snake.setSize(0.25F);
         helper.runAtTickTime(5L, () ->
         {
             Vec3 den = snake.den();
@@ -71,6 +75,10 @@ public final class CrabsnakeTests
     {
         flood(helper);
         Crabsnake snake = helper.spawn(ModEntities.CRABSNAKE.get(), new BlockPos(2, 2, 2));
+        // Twenty-five metres of animal will not swim about in a nine-block box. Shrunk to the
+        // smallest the mod draws, which also exercises the size machinery: a den and a change of
+        // heart are the same whatever size the creature is.
+        snake.setSize(0.25F);
         helper.runAtTickTime(5L, () ->
         {
             helper.assertTrue(!snake.isSulking(), "it was sulking before anything touched it");

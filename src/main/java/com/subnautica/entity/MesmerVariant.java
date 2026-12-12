@@ -21,16 +21,16 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum MesmerVariant implements FaunaVariant
 {
     /** Subnautica Ember, recovered: 79 bones, and the only donor with a lure animation. */
-    EMBER("mesmer_ember", "mesmer_ember", "animation.mesmer_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x6E83BA, 0xAAEFE1), 0.95F),
+    EMBER("mesmer_ember", "mesmer_ember", "animation.mesmer_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x6E83BA, 0xAAEFE1), new Body(0.715F, 1.5F, 0.81F)),
 
     /** {@code subnautica_flow}: 21 bones, a 256px skin, and its own aggro animation. */
-    FLOW("mesmer_flow", "mesmer_flow", "animation.Mesmer.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6D8AA4, 0xC6E1B6), 0.93F),
+    FLOW("mesmer_flow", "mesmer_flow", "animation.Mesmer.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6D8AA4, 0xC6E1B6), new Body(0.7F, 1.5F, 0.79F)),
 
     /** zoli2D's: 13 bones, the smallest as drawn, with idle, swim and a call. */
-    ZOLI("mesmer_zoli", "mesmer_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7697D7, 0xC7FFF8), 2.29F),
+    ZOLI("mesmer_zoli", "mesmer_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7697D7, 0xC7FFF8), new Body(1.714F, 1.5F, 1.18F)),
 
     /** {@code mcnautica}, recovered: a body and four radial wings. */
-    MCNAUTICA("mesmer_mcnautica", "mesmer_mcnautica", "animation.mesmer_mcnautica.move", "mcnautica", "MIT", new Egg(0xA1C3C7, 0xE4F4EA), 1.46F);
+    MCNAUTICA("mesmer_mcnautica", "mesmer_mcnautica", "animation.mesmer_mcnautica.move", "mcnautica", "MIT", new Egg(0xA1C3C7, 0xE4F4EA), new Body(1.095F, 1.5F, 1.5F));
 
     private final String model;
     private final String texture;
@@ -38,9 +38,9 @@ public enum MesmerVariant implements FaunaVariant
     private final String donor;
     private final String licence;
     private final Egg egg;
-    private final float renderScale;
+    private final Body body;
 
-    MesmerVariant(String model, String texture, String animation, String donor, String licence, Egg egg, float renderScale)
+    MesmerVariant(String model, String texture, String animation, String donor, String licence, Egg egg, Body body)
     {
         this.model = model;
         this.texture = texture;
@@ -48,7 +48,7 @@ public enum MesmerVariant implements FaunaVariant
         this.donor = donor;
         this.licence = licence;
         this.egg = egg;
-        this.renderScale = renderScale;
+        this.body = body;
     }
 
     @Override
@@ -96,7 +96,19 @@ public enum MesmerVariant implements FaunaVariant
     @Override
     public float renderScale()
     {
-        return this.renderScale;
+        return this.body.scale();
+    }
+
+    @Override
+    public float hitboxWidth()
+    {
+        return this.body.width();
+    }
+
+    @Override
+    public float hitboxHeight()
+    {
+        return this.body.height();
     }
 
     @Override

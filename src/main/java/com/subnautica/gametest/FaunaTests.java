@@ -335,6 +335,10 @@ public final class FaunaTests
         helper.setBlock(new BlockPos(1, 2, 1), Blocks.AIR);
 
         Ampeel ampeel = helper.spawn(ModEntities.AMPEEL.get(), WET);
+        // An ampeel is fifteen metres and fills a box four blocks across; this arena is three.
+        // The discharge reaches six blocks whatever size the animal is, so a small one tests the
+        // same rule without shouldering the cod out of the water it is supposed to be out of.
+        ampeel.setSize(0.25F);
         Cod swimming = helper.spawn(EntityType.COD, new BlockPos(2, 1, 1));
         Cod dry = helper.spawn(EntityType.COD, new BlockPos(1, 2, 1));
         float wetBefore = swimming.getHealth();

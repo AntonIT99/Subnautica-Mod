@@ -97,6 +97,18 @@ own render scale and vertical offset, both read off the donor's renderer; `Fauna
 `FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
 keep their donor cube sizes for texture mapping and scale when drawn.
 
+## Size
+
+Every creature is scaled to its species' length from the Subnautica wiki's size table, one block
+to the metre: bleeder 0.25 m, peeper 0.5, crashfish 0.7, mesmer 1.5, stalker 4, ampeel 15,
+crabsnake 25. Each donor variant carries its own `Body(scale, width, height)`, measured from the
+model with bone rotations applied, so the hitbox is the drawn animal rather than a guess - capped
+at four blocks, past which a box covers open water instead of a creature.
+
+Individuals differ. A synced, saved `Size` multiplies both the drawn model and the box, rolled on
+every spawn from `natural_size_variation` (default 0.15 either way, 0 for a fixed size), with two
+draws averaged so most are ordinary and the extremes are rare.
+
 ## Rendering
 
 Underwater rendering and a water profile per biome, an oxygen HUD layer, a vignette layer and

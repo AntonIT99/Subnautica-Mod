@@ -85,6 +85,13 @@ You do not have to go anywhere. Every creature has a spawn egg for every donor m
 twenty-eight in all — and they work in any world. Build no gateway, and the mod stays out of
 your way entirely.
 
+## How big things are
+
+One block is one metre, so the creatures are the size the game says they are. A peeper is half a
+metre and a bleeder a quarter; a stalker is four metres and will fill your view; an ampeel is
+fifteen and a crabsnake twenty-five. Individuals vary by about a sixth either way, so the one
+coming at you may be a little bigger than the last.
+
 ## Settings worth knowing
 
 In `config/subnautica-client.toml`, which is yours alone and changes nothing for anyone else:
