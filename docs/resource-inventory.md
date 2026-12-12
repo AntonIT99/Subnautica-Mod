@@ -4,6 +4,10 @@ What is in `../Resources`, and what each item can actually contribute to this mo
 Scanned 2026-12-08: 24 mod jars, 6 resource packs and maps, 2 source repositories, ~1.6 GB.
 (The three CurseForge/Modrinth modpacks scanned on the same date held no unique content and were
 deleted on 2026-12-08.)
+Rescanned 2026-12-12 after 17 new downloads: `Resources/Resource Packs and Maps` now holds
+24 archives plus a `Skins/` folder, 2.3 GB, and `Resources/` as a whole 4.5 GB. No new mod jars —
+§2–§4 are unchanged. The new material is five resource packs, one datapack, ten builds or world
+saves and four player skins; every file is named in `../../Resources/Inhalt-der-Resources.md`.
 
 Every jar below was opened and its metadata, asset tree and class packages counted. Numbers are
 exact file counts, not estimates.
@@ -165,7 +169,7 @@ menu, network/packets, tooltip, util
 - GPLv3 is the only copyleft licence in the inventory. Irrelevant privately; a blocker if this
   ever ships.
 
-## 6. Resource packs, music and maps
+## 6. Resource packs, datapacks, music and maps
 
 | Archive | Size | Contents |
 | --- | --- | --- |
@@ -175,6 +179,29 @@ menu, network/packets, tooltip, util
 | `Subnautica_AI_v2.0.zip` | 4.8 MB | **Correction: not PDA voice.** The 41 ogg files are `ambient/cave/cave1`–`cave19`, 18 `ambient/nether/*` mood sounds, `entity/player/hurt/drown2` and `ui/toast/in` — vanilla ambience replacements. The 34 GUI textures and 233 `mco.*` keys hang off the Realms menu. **Use the 19 cave sounds as underwater ambience; the real PDA voice is in `All Files.zip`.** |
 | `SubnauticaAfterZero.zip` | 562 MB | **A world save, not a pack.** "New World" for `subanuticaafterzero`, with custom dimensions (`intro_start`), a `HigherHeightsUltimateDefault_1.21-1.21.1` datapack, and **`DistantHorizons.sqlite` LOD databases in DIM-1 and DIM1**. Proof that the 1.21.1 DH pipeline works with a Subnautica world, and a ready-made test world. |
 | `Beautiful prot. 4.zip` | 0.3 MB | 97 block textures, 81 block models, 36 mcmeta. A small vanilla-namespace pack; marginal. |
+| `Subnautica resource pack.zip` | 962 MB | **Four nested zips, one pack.** `1.16.2`, `all 1.17`, `all 1.18`, `1.19 - 1.19.2`; CRC-compared, 1.18 and 1.19 share 547 files and differ by 5–6. One branch has 684 entries: **403 oggs** (124 ambient, 93 mob, 50 music, 25 random, 24 step, 21 liquid, 19 entity, 15 dig, 14 ui, 9 records) and **197 PNGs** (69 item incl. 32 compass frames, 63 block — corals, flowers, prismarine, 27 paintings, 21 GUI with a six-image panorama, 14 entity fish, 5 sky), plus its own font, splashes, credits and end text. Description: "welcome to 4546B, enjoy your stay". Only 30 files overlap `All Files.zip`, 9 overlap `subnautica.zip`, **none** overlap the music or AI packs. **Vanilla-path GUI and title-screen art — the one thing the 4546B pack cannot give us without OptiFine. Keep one branch, delete three and save ~720 MB.** |
+| `§6Subnautica Pack.zip` | 0.34 MB | OptiFine CEM/CIT, `pack_format` 15, by -Monke-. **17 `.jem` models and 13 creature textures**: Peeper (cod), Bladderfish (tropical fish), Boomerang, Eyeye (squid), Crash Fish (pufferfish, three sizes), Crab Snake (guardian), Crab Squid (elder guardian), Stalker (drowned), Cave Crawler, Rabbitray (dolphin), Snow Stalker (polar bear), plus 13 CIT spawn eggs and a full rename lang file. OptiFine technique is dead on 1.21.1, but `.jem` opens in Blockbench. **New donor models for Cave Crawler and Crab Squid, which §2–§4 barely cover.** |
+| `sub-hud-2d-v0-2.zip` | 5.1 MB | `pack_format` 7, "The 2D Edition of Sub Hud". **207 PNGs on plain vanilla GUI paths** (widgets, hotbar, bars, icons, every container, advancement windows), 14 oggs, and renames: `iron_sword` → Survival Knife, `turtle_helmet` → Alterra Inc. Rebreather, `crossbow` → Alterra Inc. Stasis Rifle. **The Subnautica UI layer we could ship without rework** — smaller than the 4546B art, but free of CEM/CIT. |
+| `diving-datapack-1-21-4-by-loupieur.zip` + texture pack | 0.28 + 0.24 MB | **The only datapack in the folder, and the only complete pressure implementation anywhere in the inventory.** Namespace `diving`: a `water_pressure` damage type, a `water_pressure_protection` enchantment (3 levels, +25 damage protection, armour slots), 33 mcfunctions, 6 loot tables, 5 recipes, overlays for 1.21.8/1.21.10/26.1/26.2. Numbers: diving mask grants water breathing just under the surface; fins −6 % on the surface, +10 % submerged; seaglide +40 % movement speed, night vision, particle trail home, 500 durability, iron-repairable; depth limit 30 blocks with a mask, 50 with mask + air tank, then 1.25 / 1.5 / 1.75 damage per depth band, with a `Water depth` actionbar readout. Texture pack adds 10 item textures, 9 models and an `equipment/diving_suit.json` with a humanoid layer — **the first ready-made dive-suit armour texture in the inventory.** |
+| `wakemakers.zip` | 0.05 MB | Three textures; retargets `prismarine_crystals` to a wakemaker. Marginal. |
+| `Skins/` | 4 files | Antiradiation Suit (128²), two Subnautica 2 wetsuit variants (128² and 64²), Subnautica Steve (64²), all from planetminecraft. |
+
+### Builds and world saves — the new structure material
+
+Ten of the 17 new files are worlds or builds. None is a mod; none is a `structure` JSON. The route
+is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
+
+| Archive | World | MC | Built chunks | Build footprint | What it is |
+| --- | --- | --- | --- | --- | --- |
+| `AuroraStarship.zip` | world | 1.12.2 | 242 / 7 533 | 368 × 192, y 80–255 | **The Aurora as a build**, ~266 000 non-terrain blocks: 103 417 quartz, 77 844 nether brick, 63 863 planks, 9 626 wool, 5 912 gold. `Info.txt` points at the planetminecraft 4546B project — the same project as `All Files.zip`, whose pack it needs to look right. **Closes the single biggest structure gap.** |
+| `Trydars Atlas Submarine Tutoria.zip` | Trydar's Atlas Submarine Tutoria | 1.12.2 | 1 077 / 11 739 | 200 × 43 × 49 per its own signs, built 10 times over | A walk-in submarine **with a bill of materials on signs**: 32 589 cyan terracotta, 22 855 white concrete, 2 463 sea lanterns, 160 observers, 134 ladders. The reference for Cyclops interior dimensions. |
+| `Trydars Subnautica Buildings 1/2/3.zip` | — | 1.12.2 | 35 / 50 / 170 | 32×304, 256×80, 336×224 | Sea bases: ~4 400, ~37 000 and ~297 000 non-terrain blocks. Room sizes, dome diameters and corridor widths our base blocks have to honour. |
+| `mothra fabu.7z` + `jiguangsub.schematic` | mothra | 1.12.2 | 449 / 580 | 240 × 450 (world), 736 × 256 × 720 (schematic) | **The same build twice** — iron block 121 285, wool 78 909, sea lantern 67 194, coal block 18 169 match exactly. The schematic carries the terrain with it (33.2 M blocks, 17.7 M of them water) plus 28 mob spawners and 23 chest minecarts. The world also contains AUNIS Stargate blocks elsewhere, so it is not clean vanilla. Keep one of the two. |
+| `SubnauticaMmapC.zip` | world (Paper server) | 1.19.4 | 3 292 / 16 861 | 63 regions, one site ~50 000 blocks out | A **played** survival server: 282 distinct blocks, 367 command blocks, 524 signs, 1 202 beds, 257 villagers. Signs name the whole programme — "Planet 4546B", "4546B Planetarian Lifeforms Visual museum", LIFEPODS, PRAWN BAY, SEAMOTH BAY, DRIVE CORE, ARMORY LEVEL 3 ACCESS, CARGO BAY. **The labelling language for an Aurora interior.** |
+| `Modular bases 4.1.3 [1.18.2].zip` | Modular bases | 1.18.2 | all 65 536 | 4 096 × 4 096 superflat | Subnautica base building rebuilt in vanilla: **8 452 command blocks**, 321 distinct blocks, and **1 196 bilingual RU/EN signs that are a module catalogue** — simple and diagonal compartments, interior/exterior modules, external pen/aviary/aquarium/terrarium passages, operating console, specimen analyzer, cargo and supply crates, growbeds, floodlight, plus hull-integrity and power readouts. Also carries a **Distant Horizons LOD database** in 50 `.xz` files under a custom sub-dimension — the second DH proof after AfterZero. **Our module cut and block palette can be read straight off this.** |
+| `mercury-ii.zip` | Mercury II | 1.21.4 | 267 / 29 826 | 240 × 496 | A fully fitted ship interior, built with the Axiom editor (the `axiom` datapack is enabled): 470 signs name BRIDGE, CONTROL ROOM, ENGINE ROOM, LEFT/RIGHT THRUSTER, NUCLEAR REACTOR, RESEARCH DEPARTMENT, LABORATORY, CREW QUARTERS, CAFETERIA, INTERIOR GROWBEDS, PRAWN BAY, SEAMOTH, AIRLOCK. 132 blast furnaces, 106 command blocks, 610 banners. **The best wreck-interior reference in the folder; note `pale_oak_*` is 1.21.4-only and must be substituted on export.** |
+| `VentGardenWorld Download.zip` | VentGarden 2:1 Scale | **1.21.1** | 96 / 3 646 | 176 × 176 | The Below Zero Vent Garden at 2:1, in light blue stained glass, mushroom stem, warped hyphae, waxed copper and prismarine. **The only new world on our exact version — it loads as-is and exports with `/structure save`.** |
+| `subnautica-2.zip` | Subnautica 2 | 1.21.10 | 135 / 6 026 | 304 × 272 | Despite the name, **not Subnautica 2 content**: a base-building catalogue using 2 652 signs, 1 298 banners and 707 shelves as wall panelling, with glyphs (⬛ ■ ● ▼) instead of text. Only five real labels, among them "Half Round Room w/ Hatch" and "Nook". Room shapes and colour choices are the takeaway; the sign trick is useless to a mod. |
 
 ## 7. Coverage against the three games
 
@@ -186,11 +213,11 @@ menu, network/packets, tooltip, util
 | Items and materials | **Strong** | 1 772 item textures, 2 683 item models |
 | Base building | **Good** | `zoli2D` (163 OBJ, 252 block names), `subanuticaafterzero`, `beyond_the_ocean` |
 | Vehicles (Seamoth, Prawn, Cyclops) | **Good, scattered** | `SubCraftica` OBJ parts, `seamoths` upgrade tree, `mcnautica/vehicle`, `subnautica_internal_modules` |
-| Oxygen / diving mechanics | **Good, with source** | `BetterDiving` source, `oxygen-critical` mixin |
+| Oxygen / diving mechanics | **Good, with source and numbers** | `BetterDiving` source, `oxygen-critical` mixin, and `diving-datapack` with depth limits, damage bands and gear bonuses all worked out |
 | Fabricator / crafting stations | **Good, with source** | `FabricatedMod` source (GPLv3), `Descent into Silence` fabricator |
-| PDA, scanner, HUD | **Assets yes, logic no** | `All Files.zip` (225 PDA textures, 114 PDA models, 305 HUD models), `Descent into Silence` scan/screen keys, `subnauticauiandmore` |
-| Structures (Aurora, bases, wrecks) | **Thin** | `beyond_the_ocean` (18 structures / 29 pools) is the only real set |
-| Below Zero specifically | **Thin** | `Below Zero.jar` (1.15.2) and `se`'s claim; little else |
+| PDA, scanner, HUD | **Assets yes, logic no** | `All Files.zip` (225 PDA textures, 114 PDA models, 305 HUD models), `sub-hud-2d` (207 PNGs on vanilla paths, no OptiFine), `Descent into Silence` scan/screen keys, `subnauticauiandmore` |
+| Structures (Aurora, bases, wrecks) | **Builds yes, mod structures no** | As mod data still only `beyond_the_ocean` (18 structures / 29 pools); as world saves now the Aurora, the Atlas sub, three base worlds, the Mercury II interior, a ship build in two formats, the Modular-bases catalogue and the Vent Garden (§6) |
+| Below Zero specifically | **Thin, improving** | `Below Zero.jar` (1.15.2), `se`'s claim, and now the Vent Garden build (1.21.1), the Mercury II interior and the diving pack's floater |
 | **Subnautica 2** | **Essentially nothing** | `the_world_tree` is 14 classes and 2 effects |
 | Story, cutscenes, voice | **Partial** | `se` video frames, the 24 PDA voice lines in `All Files.zip`, `subnautica.zip` text |
 | Leviathans | **Partial** | one good Reaper; the rest inside the creature packs |
@@ -198,9 +225,13 @@ menu, network/packets, tooltip, util
 ### Real gaps
 1. **Subnautica 2 content does not exist in this inventory.** It will have to be authored.
 2. **No PDA/scanner logic anywhere** — only art and lang keys. The system must be written.
-3. **Structures are the weakest asset class.** The Aurora, degasi bases and wrecks are missing.
-4. **Nothing targets Distant Horizons.** No donor has DH-aware code; only the AfterZero world
-   save proves DH runs with this kind of content. Our LOD integration is original work.
+3. **Structures exist as builds, not as mod data.** Since 2026-12-12 the Aurora, a large
+   submarine, sea bases, a ship interior and a module catalogue are all here as world saves
+   (§6) — but every one of them still has to be converted to NBT structures, and the pre-1.13
+   ones have to pass through WorldEdit first. Degasi bases remain missing.
+4. **Nothing targets Distant Horizons.** No donor has DH-aware code; two world saves — AfterZero
+   and `Modular bases 4.1.3`, the latter with LOD data for a custom sub-dimension — only prove
+   DH runs with this kind of content. Our LOD integration is original work.
 5. **No shader-compatible water anywhere.** Every donor either ignores shaders or predates Iris
    on NeoForge. This is the hardest original problem in the project.
 
@@ -354,6 +385,14 @@ quantities; that one carries the names.
 4. **`BetterDiving` source** — port the oxygen capability to NeoForge data attachments.
 5. **`All Files.zip`** — extract the PDA/HUD/vignette art; it fills our biggest art gap.
 6. **`SubnauticaAfterZero.zip`** — keep as the Distant Horizons regression world.
+7. **`VentGardenWorld Download.zip`** — open it first of the new builds. It is on 1.21.1, so it
+   is the one archive where `/structure save` goes straight into our resources with no
+   conversion, and it proves the pipeline before the 1.12.2 builds need WorldEdit.
+8. **`Modular bases 4.1.3` and `mercury-ii`** — read the signs before designing base blocks or
+   wreck interiors. Between them they list which modules a base needs and how a ship interior is
+   laid out and labelled.
+9. **`diving-datapack`** — compare its numbers against `SubnauticaConfig` before tuning pressure
+   and oxygen ourselves.
 
 ## What the 4546B pack is worth, folder by folder
 
