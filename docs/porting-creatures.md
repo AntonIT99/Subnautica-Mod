@@ -102,6 +102,30 @@ The tell is more than one root bone - a bone with no parent - with pivots far fr
 everything under them at import, so the file on disk stays a reproducible copy of the donor's
 rather than something edited by hand afterwards.
 
+### Donors disagree about size more than about anything else
+
+The stalker is drawn at six to ten blocks long by four different donors, where Subnautica's is
+about four metres. Only one of the four scales its own model, and the rest render it as it comes.
+Left alone, putting them side by side compares scales rather than models, and the creature does
+not fit the world either.
+
+`FaunaVariant.renderScale()` is where that is settled: each variant names the factor that brings
+its model to the length the creature should be, and `FaunaRenderer` applies it per entity rather
+than per renderer, because one renderer draws every species. Where a donor states its own scale,
+use that - it is part of the model. Where none does, pick one target length for the species and
+scale every variant to it.
+
+### Test the test before believing it
+
+Two creatures looked broken - neither would bite a diver in the water - and both were fine. The
+diver had been given `resistance 4`, which is Resistance V, which is total immunity: the bites
+landed and did nothing. A failing observation about a creature is worth one look at the
+measurement that produced it before anything is changed in the creature.
+
+The cheaper check is a game test. `aHunterBitesWhatItIsAimingAt` sets the target by hand and puts
+the prey within reach, so it answers one question - does the melee goal land a blow - and it
+answers it in a second, every build, for good.
+
 ## Animations
 
 Two kinds, and only one of them converts.

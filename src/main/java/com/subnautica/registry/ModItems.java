@@ -6,6 +6,7 @@ import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.StalkerVariant;
 import com.subnautica.item.BatteryItem;
 import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.FaunaSpawnEggItem;
@@ -123,6 +124,8 @@ public final class ModItems
     public static final Map<BleederVariant, DeferredItem<Item>> BLEEDER_SPAWN_EGGS = registerVariantEggs("bleeder", ModEntities.BLEEDER, BleederVariant.values(), BleederVariant.class);
 
     public static final Map<CrashfishVariant, DeferredItem<Item>> CRASHFISH_SPAWN_EGGS = registerVariantEggs("crashfish", ModEntities.CRASHFISH, CrashfishVariant.values(), CrashfishVariant.class);
+
+    public static final Map<StalkerVariant, DeferredItem<Item>> STALKER_SPAWN_EGGS = registerVariantEggs("stalker", ModEntities.STALKER, StalkerVariant.values(), StalkerVariant.class);
 
     /**
      * One spawn egg per donor model of a species whose model is still being chosen, so all of

@@ -81,6 +81,27 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The stalker, the kelp forest's predator. Four donors shipped geometry and se keeps its in
+    # Java. The snow stalker and the juveniles several donors also drew are other creatures and
+    # other life stages; they are not variants of this one and are left for their own rows.
+    Import(target="stalker_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="stalker",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/stalker.geo.json",
+           texture="assets/subnautica_flow/textures/entities/stalker.png",
+           animation="assets/subnautica_flow/animations/stalker.animation.json"),
+    # mcnautica's stalker is byte-identical to this one, model and texture both, so only one of
+    # the two is here - the same duplication the peeper had between the same two donors.
+    Import(target="stalker_lostriver", archive="lostriver-1.0.0-beta5.jar", creature="stalker",
+           licence="MIT"),
+    Import(target="stalker_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="stalker",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newstalker.geo.json",
+           texture="assets/subnautica/textures/entities/newstalker.png",
+           animation="assets/subnautica/animations/newstalker.animation.json"),
+    Import(target="stalker_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="stalker",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/stalker.png"),
+
     # The crashfish, the first that lurks and then detonates. Three donors shipped geometry;
     # two more keep theirs in Java and only their textures come from here. Below Zero drew no
     # crashfish texture at all, so its model is left out - a body with nothing to wear.

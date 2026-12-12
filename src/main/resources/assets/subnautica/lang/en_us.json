@@ -94,5 +94,10 @@
   "item.subnautica.crashfishmod_crashfish_spawn_egg": "CrashfishMod Crashfish Spawn Egg",
   "item.subnautica.mcnautica_crashfish_spawn_egg": "Mcnautica Crashfish Spawn Egg",
   "item.subnautica.ember_crashfish_spawn_egg": "Ember Crashfish Spawn Egg",
-  "entity.subnautica.crashfish": "Crashfish"
+  "entity.subnautica.crashfish": "Crashfish",
+  "item.subnautica.ember_stalker_spawn_egg": "Ember Stalker Spawn Egg",
+  "item.subnautica.flow_stalker_spawn_egg": "Flow Stalker Spawn Egg",
+  "item.subnautica.lostriver_stalker_spawn_egg": "Lost River Stalker Spawn Egg",
+  "item.subnautica.zoli_stalker_spawn_egg": "Zoli Stalker Spawn Egg",
+  "entity.subnautica.stalker": "Stalker"
 }

@@ -1086,6 +1086,15 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The stalker**, the kelp forest's predator and the first creature here that is a real fight:
+  four donor models, 50 health, four damage. Measured in the water - it closes on a diver and
+  bites for four after about seven seconds. Its salvage-collecting and its dropped tooth are item
+  behaviour and wait for P10.
+
+- **A variant can state its render scale.** The donors disagree about the stalker's size by a
+  factor of two, so each variant names the factor that brings its model to about four blocks and
+  `FaunaRenderer` applies it per entity. A comparison is then between models, not between scales.
+
 - **The crashfish**, the first that lurks and then detonates: five donor models, a spawn egg
   each, and a blast that hurts what is near it and leaves the seafloor alone - two donors pass
   DESTROY and one passes BREAK, which carves a crater, and nothing here lets a creature edit the

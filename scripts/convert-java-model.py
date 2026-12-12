@@ -82,6 +82,9 @@ CONVERSIONS = [
     Conversion("crashfish_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelCrashfish.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/CrashfishAnimation.java"),
+    Conversion("stalker_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelStalker.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/StalkerAnimation.java"),
 ]
 
 def still_pose(target):

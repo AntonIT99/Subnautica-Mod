@@ -8,6 +8,7 @@ import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.Peeper;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.Stalker;
 import com.subnautica.registry.ModEntities;
 import com.subnautica.registry.ModItems;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -26,9 +27,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Cod;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -196,6 +199,7 @@ public final class FaunaTests
         eachEggCarriesItsOwnModel(helper, ModItems.PEEPER_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.BLEEDER_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.CRASHFISH_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.STALKER_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -224,6 +228,7 @@ public final class FaunaTests
         eachEggNamesItsDonor(helper, ModItems.PEEPER_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.BLEEDER_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.CRASHFISH_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.STALKER_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -279,6 +284,25 @@ public final class FaunaTests
         fromEgg.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.SPAWN_EGG, null);
         helper.assertValueEqual(fromEgg.variant(), BleederVariant.MCNAUTICA, "the model an egg asked for");
         helper.succeed();
+    }
+
+    /**
+     * A hunter given a target actually bites it.
+     *
+     * <p>
+     * The target is set by hand and the prey is put within reach, so this asks one thing only:
+     * whether the melee goal lands a blow. Finding its own target and swimming over are separate
+     * questions, and mixing them in would make a failure say nothing about which broke.
+     */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aHunterBitesWhatItIsAimingAt(GameTestHelper helper)
+    {
+        flood(helper);
+        Stalker stalker = helper.spawn(ModEntities.STALKER.get(), WET);
+        Cod prey = helper.spawn(EntityType.COD, new BlockPos(2, 1, 1));
+        float before = prey.getHealth();
+        stalker.setTarget(prey);
+        helper.succeedWhen(() -> helper.assertTrue(prey.isDeadOrDying() || prey.getHealth() < before, "the stalker never bit what it was aiming at"));
     }
 
     /** Looks in the translation arguments, which carry the donor and licence verbatim. */

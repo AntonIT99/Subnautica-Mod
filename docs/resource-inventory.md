@@ -272,6 +272,22 @@ menu, network/packets, tooltip, util
   | `MCNAUTICA` | `mcnautica`, 15 bones, recovered | MIT |
   | `EMBER` | `se`, 92 bones, recovered | All Rights Reserved |
 
+
+  **The stalker**, P8's fourth, came from four donors after `mcnautica`'s was found byte-identical
+  to `lostriver`'s - model and texture both, the same duplication those two had for the peeper.
+  `se` keeps its in Java; the other three shipped files. `se`'s model is the same body as
+  `subnautica_flow`'s, re-rigged from 18 bones to 116.
+
+  | Variant | Model | Scaled by | Licence |
+  | --- | --- | --- | --- |
+  | `EMBER` | `se`, 116 bones, recovered, with an attack animation | 0.42 | All Rights Reserved |
+  | `FLOW` | `subnautica_flow`, 18 bones, 512px skin | 0.42 | Academic Free License v3.0 |
+  | `LOSTRIVER` | `lostriver`, 5 bones, also shipped by `mcnautica` | 0.62 | MIT |
+  | `ZOLI` | zoli2D's, 9 bones, own attack animation | 0.53 | All Rights Reserved |
+
+  The scales bring four models drawn at six to ten blocks long to about four, which is the size
+  `mcnautica` chose for its own copy and roughly Subnautica's four metres.
+
   Half of them had no model file. Their donors keep models in Java, which is how most donor
   material is kept and why the geometry survey finds so little: Subnautica Ember has 143
   creatures and not one geometry file. `scripts/convert-java-model.py` recovers them, and the

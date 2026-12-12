@@ -46,4 +46,23 @@ public interface FaunaVariant
 
     /** Enum constants supply this; it is what travels in the entity's synced data and its NBT. */
     int ordinal();
+
+    /**
+     * How much the donor's model is shrunk or grown when drawn.
+     *
+     * <p>
+     * A donor's scale is part of its model and is nowhere in the model file: it lives in the
+     * renderer, as a {@code scale()} override or an old {@code GlStateManager.scale} call, and a
+     * model taken without it is the wrong size. Beware the third argument of a renderer's
+     * {@code super(...)} call, which is the shadow radius and is usually 0.5 as well.
+     *
+     * <p>
+     * Where donors disagree wildly about a creature's size - the stalker is drawn anywhere from
+     * six to ten blocks long - this is also where they are brought to one size, so that putting
+     * them side by side compares the models rather than the scales.
+     */
+    default float renderScale()
+    {
+        return 1.0F;
+    }
 }

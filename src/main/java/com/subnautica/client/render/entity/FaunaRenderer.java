@@ -1,9 +1,12 @@
 package com.subnautica.client.render.entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.FaunaVariant;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
+import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 /**
@@ -24,5 +27,22 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     public FaunaRenderer(EntityRendererProvider.Context context)
     {
         super(context, new FaunaModel<>());
+    }
+
+    /**
+     * Applies the variant's own scale.
+     *
+     * <p>
+     * Done here rather than through {@code withScale}, which belongs to the renderer and so would
+     * be one number for every creature it draws. This renderer draws them all, and each donor's
+     * model has its own size.
+     */
+    @Override
+    public void scaleModelForRender(float widthScale, float heightScale, PoseStack poseStack, T animatable, BakedGeoModel model, boolean isReRender, float partialTick, int packedLight,
+        int packedOverlay)
+    {
+        FaunaVariant variant = animatable.variant();
+        float scale = variant != null ? variant.renderScale() : 1.0F;
+        super.scaleModelForRender(widthScale * scale, heightScale * scale, poseStack, animatable, model, isReRender, partialTick, packedLight, packedOverlay);
     }
 }

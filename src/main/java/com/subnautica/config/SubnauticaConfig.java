@@ -3,6 +3,7 @@ package com.subnautica.config;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.StalkerVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -54,6 +55,7 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.EnumValue<PeeperVariant> NATURAL_PEEPER_MODEL;
     private static final ModConfigSpec.EnumValue<BleederVariant> NATURAL_BLEEDER_MODEL;
     private static final ModConfigSpec.EnumValue<CrashfishVariant> NATURAL_CRASHFISH_MODEL;
+    private static final ModConfigSpec.EnumValue<StalkerVariant> NATURAL_STALKER_MODEL;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
@@ -102,6 +104,7 @@ public final class SubnauticaConfig
     private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.EMBER;
     private static volatile BleederVariant naturalBleederModel = BleederVariant.EMBER;
     private static volatile CrashfishVariant naturalCrashfishModel = CrashfishVariant.EMBER;
+    private static volatile StalkerVariant naturalStalkerModel = StalkerVariant.EMBER;
 
     static
     {
@@ -142,6 +145,10 @@ public final class SubnauticaConfig
             .comment("Which model a naturally spawned crashfish wears, while there is more than one to choose from.",
                 "Five are in the mod: FLOW, ZOLI, CRASHFISHMOD, MCNAUTICA, EMBER. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
             .defineEnum("natural_crashfish_model", CrashfishVariant.EMBER);
+        NATURAL_STALKER_MODEL = server
+            .comment("Which model a naturally spawned stalker wears, while there is more than one to choose from.",
+                "Four are in the mod: EMBER, FLOW, LOSTRIVER, ZOLI. Each has its own spawn egg, which names", "its donor and is unaffected by this setting.")
+            .defineEnum("natural_stalker_model", StalkerVariant.EMBER);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -220,6 +227,12 @@ public final class SubnauticaConfig
         return naturalCrashfishModel;
     }
 
+    /** Which model a naturally spawned stalker wears. Spawn eggs ignore this; each carries its own. */
+    public static StalkerVariant naturalStalkerModel()
+    {
+        return naturalStalkerModel;
+    }
+
     /** The survival numbers in force, or the defaults while no world config is loaded. */
     public static SurvivalTuning survivalTuning()
     {
@@ -253,6 +266,7 @@ public final class SubnauticaConfig
             naturalPeeperModel = NATURAL_PEEPER_MODEL.get();
             naturalBleederModel = NATURAL_BLEEDER_MODEL.get();
             naturalCrashfishModel = NATURAL_CRASHFISH_MODEL.get();
+            naturalStalkerModel = NATURAL_STALKER_MODEL.get();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());

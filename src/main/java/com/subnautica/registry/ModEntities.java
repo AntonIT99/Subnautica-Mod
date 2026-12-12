@@ -5,6 +5,7 @@ import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Peeper;
+import com.subnautica.entity.Stalker;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -41,6 +42,13 @@ public final class ModEntities
     public static final Supplier<EntityType<Crashfish>> CRASHFISH = REGISTER.register("crashfish",
         () -> EntityType.Builder.of(Crashfish::new, MobCategory.MONSTER).sized(0.7F, 0.6F).clientTrackingRange(10).build("crashfish"));
 
+    /**
+     * Sized as its donors size it, 1.5 by 1.2, and tracked furthest of the three hunters: a
+     * creature this fast has to be drawn well before it arrives.
+     */
+    public static final Supplier<EntityType<Stalker>> STALKER = REGISTER.register("stalker",
+        () -> EntityType.Builder.of(Stalker::new, MobCategory.MONSTER).sized(1.5F, 1.2F).clientTrackingRange(12).build("stalker"));
+
     private ModEntities()
     {}
 
@@ -49,6 +57,7 @@ public final class ModEntities
         event.put(PEEPER.get(), Peeper.attributes().build());
         event.put(BLEEDER.get(), Bleeder.attributes().build());
         event.put(CRASHFISH.get(), Crashfish.attributes().build());
+        event.put(STALKER.get(), Stalker.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -58,5 +67,6 @@ public final class ModEntities
         event.register(PEEPER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(BLEEDER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(CRASHFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(STALKER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

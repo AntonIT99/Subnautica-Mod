@@ -20,37 +20,35 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum CrashfishVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: six bones, 101 cubes, and the only one with an explosion animation. */
-    FLOW("crashfish_flow", "crashfish_flow", "animation.Crashfish.swim", "subnautica_flow", "Academic Free License v3.0", 0x7F4240, 0xFFFFDE),
+    FLOW("crashfish_flow", "crashfish_flow", "animation.Crashfish.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x7F4240, 0xFFFFDE)),
 
     /** zoli2D's: four bones, the plainest, and the only donor that also drew a juvenile. */
-    ZOLI("crashfish_zoli", "crashfish_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", 0xA9654E, 0xECF8FD),
+    ZOLI("crashfish_zoli", "crashfish_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xA9654E, 0xECF8FD)),
 
     /** {@code CrashfishMod}, a whole mod for this one fish: thirty bones, mostly spines. */
-    CRASHFISHMOD("crashfish_crashfishmod", "crashfish_crashfishmod", "animation.crashfish_crashfishmod.swim", "CrashfishMod", "unrecorded", 0xE56B57, 0xFAFAFA),
+    CRASHFISHMOD("crashfish_crashfishmod", "crashfish_crashfishmod", "animation.crashfish_crashfishmod.swim", "CrashfishMod", "unrecorded", new Egg(0xE56B57, 0xFAFAFA)),
 
     /** {@code mcnautica}, recovered: fifteen bones, wearing the same skin as CrashfishMod's. */
-    MCNAUTICA("crashfish_mcnautica", "crashfish_mcnautica", "animation.crashfish_mcnautica.swim", "mcnautica", "MIT", 0xE56B57, 0xFAFAFA),
+    MCNAUTICA("crashfish_mcnautica", "crashfish_mcnautica", "animation.crashfish_mcnautica.swim", "mcnautica", "MIT", new Egg(0xE56B57, 0xFAFAFA)),
 
     /** Subnautica Ember, recovered: ninety-two bones, by far the most detailed of the five. */
-    EMBER("crashfish_ember", "crashfish_ember", "animation.crashfish_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", 0xA66553, 0xFEECB8);
+    EMBER("crashfish_ember", "crashfish_ember", "animation.crashfish_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0xA66553, 0xFEECB8));
 
     private final String model;
     private final String texture;
     private final RawAnimation swim;
     private final String donor;
     private final String licence;
-    private final int eggBackground;
-    private final int eggHighlight;
+    private final Egg egg;
 
-    CrashfishVariant(String model, String texture, String animation, String donor, String licence, int eggBackground, int eggHighlight)
+    CrashfishVariant(String model, String texture, String animation, String donor, String licence, Egg egg)
     {
         this.model = model;
         this.texture = texture;
         this.swim = RawAnimation.begin().thenLoop(animation);
         this.donor = donor;
         this.licence = licence;
-        this.eggBackground = eggBackground;
-        this.eggHighlight = eggHighlight;
+        this.egg = egg;
     }
 
     @Override
@@ -86,13 +84,13 @@ public enum CrashfishVariant implements FaunaVariant
     @Override
     public int eggBackground()
     {
-        return this.eggBackground;
+        return this.egg.background();
     }
 
     @Override
     public int eggHighlight()
     {
-        return this.eggHighlight;
+        return this.egg.highlight();
     }
 
     @Override
