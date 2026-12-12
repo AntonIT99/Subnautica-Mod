@@ -85,28 +85,28 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_peeper_model = "FLOW"
 ```
 
-Temporary, and it says so in the file. The peeper currently has thirteen models in the mod at
-once, taken from every donor that drew one, and this picks the one natural spawning uses:
+Temporary, and it says so in the file. The peeper has ten models in the mod at once, one from
+every donor that drew one, and this picks the one natural spawning uses:
 
 | Value | Body | Texture from |
 | --- | --- | --- |
 | `FLOW` | `subnautica_flow`, four bones, own glow map | the same |
-| `FLOW_ARCTIC` | `subnautica_flow`'s arctic peeper, four bones | the same |
+| `FLOW_ARCTIC` | `subnautica_flow`'s arctic peeper | the same |
 | `LOSTRIVER` | `lostriver`, one bone | the same |
 | `ZOLI` | `zoli2D`, one bone | the same |
-| `ZOLI_OLD` | `zoli2D` | `zoli2D`'s older texture |
-| `EMBER` | `subnautica_flow` | `se` (Subnautica Ember) |
-| `EMBER_ARCTIC` | `subnautica_flow` arctic | `se`, arctic, with glow map |
-| `AFTERZERO` | `subnautica_flow` arctic | `subanuticaafterzero` |
-| `MINENAUTICA12` | `subnautica_flow` | `Minenautica v1.2.0` |
-| `MINENAUTICA13` | `subnautica_flow` | `1.13.2 minenautica` |
-| `BELOWZERO` | `subnautica_flow` | `Below Zero.zip` |
-| `BELOWZERO_ARCTIC` | `subnautica_flow` arctic | `Below Zero.zip`, with glow map |
-| `PACK4546B` | `subnautica_flow` | the 4546B resource pack's emissive layer |
+| `EMBER` | Subnautica Ember, 14 bones, recovered from its Java model | the same |
+| `EMBER_ARCTIC` | Ember's arctic peeper, 15 bones, drawn at 1.2 | the same |
+| `AFTERZERO` | `subanuticaafterzero`, 3 bones | the same |
+| `BELOWZERO` | Below Zero, 32 cubes | the same |
+| `BELOWZERO_ARCTIC` | the same body, which is what its donor uses | Below Zero, arctic |
+| `MINENAUTICA` | Minenautica, 31 bones, drawn at half size | the same |
+
+Every one of them wears its own donor's model. Five were recovered from Java by
+`scripts/convert-java-model.py`, because their donors keep models in code rather than in files.
 
 Server-side, because it changes what the world contains rather than how it is drawn. Spawn eggs
 ignore it entirely: there is one egg per model, each spawns its own, and each names its donor and
-that donor's licence in the tooltip. The setting and the twelve losing models go once a model is
+that donor's licence in the tooltip. The setting and the nine losing models go once a model is
 chosen.
 
 ### The survival numbers

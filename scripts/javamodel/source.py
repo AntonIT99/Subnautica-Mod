@@ -36,7 +36,17 @@ def _deobfuscate(text):
 
 
 def _number(token):
-    token = token.strip().rstrip("FfDdLl")
+    """A numeric argument, including the one hidden inside `new CubeDeformation(0.2F)`.
+
+    That wrapper is addBox's last argument and it carries the inflate value. Reading it as a bare
+    token drops it silently, which is how it was missed until the bytecode reader - which sees
+    the constant on the stack with no wrapper around it - disagreed with this one.
+    """
+    token = token.strip()
+    match = re.fullmatch(r"new\s+CubeDeformation\s*\(\s*([-\d.eE]+[FfDd]?)\s*\)", token)
+    if match:
+        token = match.group(1)
+    token = token.rstrip("FfDdLl")
     try:
         return float(token)
     except ValueError:

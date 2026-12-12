@@ -36,14 +36,16 @@ class Conversion:
     donor: str
     licence: str
     model: str
+    scale: float = 1.0  # what the donor's own renderer applied before drawing it
     note: str = ""
 
 
 CONVERSIONS = [
     Conversion("peeper_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelPeeper.java"),
+    # Its renderer overrides scale() with 1.2, so the fish is meant to be bigger than the model.
     Conversion("peeper_ember_arctic", "se (Subnautica Ember)", "All Rights Reserved",
-               "se-1.21.8/src/net/mcreator/se/client/model/ModelArcticPeeper.java"),
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelArcticPeeper.java", scale=1.2),
     Conversion("peeper_afterzero", "subanuticaafterzero", "Not specified",
                "subnautica-after-zero-26.1.2/src/net/mcreator/subanuticaafterzero/client/model/Modelarctic_peeper.java"),
     # Its arctic peeper is the same model to the cube, so the arctic texture wears this one.
@@ -51,8 +53,10 @@ CONVERSIONS = [
                "below-zero-1.15.2/src/net/mcreator/subnautica/entity/PeeperEntity.java",
                note="shared with the arctic texture"),
     # The 1.7.10 build has the same fish with its pivots moved, so it is not taken twice.
+    # Its renderer halves the model in preRenderCallback; without that it stands twice as tall
+    # as it should and reads as floating.
     Conversion("peeper_minenautica", "Minenautica", "unrecorded",
-               "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java"),
+               "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java", scale=0.5),
 ]
 
 STUB_ANIMATION = {
@@ -79,7 +83,7 @@ def convert(entry, quiet=False):
     if not path.exists():
         raise SystemExit(f"{entry.target}: no source at {path}")
     model = read_model(path)
-    write_geometry(model, entry.target, ASSETS / f"geo/entity/{entry.target}.geo.json")
+    write_geometry(model, entry.target, ASSETS / f"geo/entity/{entry.target}.geo.json", entry.scale)
 
     import json
     animation = ASSETS / f"animations/entity/{entry.target}.animation.json"
@@ -87,10 +91,11 @@ def convert(entry, quiet=False):
     animation.write_text(json.dumps(stub_animation(entry.target), indent=2) + "\n", encoding="utf-8")
 
     if not quiet:
-        extent = bounds(model)
+        extent = bounds(model, entry.scale)
         print(f"{entry.target}  <- {entry.donor}  [{entry.licence}]")
         print(f"    {len(model.bones)} bones, {model.cube_count()} cubes, texture "
-              f"{model.texture_width}x{model.texture_height}, extent {extent[0]} to {extent[1]}")
+              f"{model.texture_width}x{model.texture_height}, scale {entry.scale}, "
+              f"extent {extent[0]} to {extent[1]}")
         if entry.note:
             print(f"    note: {entry.note}")
     return model
