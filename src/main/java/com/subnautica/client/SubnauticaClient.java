@@ -5,6 +5,7 @@ import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.hud.OxygenVignetteLayer;
 import com.subnautica.client.render.UnderwaterRendering;
+import com.subnautica.client.render.entity.FaunaRenderer;
 import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.client.screen.FabricatorScreen;
 import com.subnautica.compat.IrisCompat;
@@ -12,6 +13,7 @@ import com.subnautica.compat.OptionalMods;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModEntities;
 import com.subnautica.registry.ModMenus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -21,6 +23,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -45,6 +48,7 @@ public class SubnauticaClient
         SubnauticaConfig.registerClient(modContainer);
         modEventBus.addListener(this::clientSetup);
         modEventBus.addListener(RegisterGuiLayersEvent.class, SubnauticaClient::registerGuiLayers);
+        modEventBus.addListener(EntityRenderersEvent.RegisterRenderers.class, SubnauticaClient::registerEntityRenderers);
         modEventBus.addListener(RegisterMenuScreensEvent.class, event -> event.register(ModMenus.FABRICATOR.get(), FabricatorScreen::new));
 
         modEventBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(ModKeyMappings.DATABANK));
@@ -63,6 +67,11 @@ public class SubnauticaClient
         // A fresh player has no history worth animating from.
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> onJoin());
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.Clone.class, event -> OxygenDisplay.forget());
+    }
+
+    private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
+    {
+        event.registerEntityRenderer(ModEntities.PEEPER.get(), context -> new FaunaRenderer<>(context, Subnautica.id("peeper")));
     }
 
     private void clientSetup(final FMLClientSetupEvent event)

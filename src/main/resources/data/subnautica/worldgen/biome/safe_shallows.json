@@ -21,7 +21,14 @@
     "axolotls": [],
     "underground_water_creature": [],
     "water_creature": [],
-    "water_ambient": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:peeper",
+        "weight": 14,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
     "misc": []
   },
   "spawn_costs": {},

@@ -1,0 +1,92 @@
+package com.subnautica.entity;
+
+import com.subnautica.config.Feature;
+import com.subnautica.config.FeatureSettings;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+/**
+ * Shared base for this mod's sea life.
+ *
+ * <p>
+ * Everything here is server-safe: the animation controller only names an animation, and the file
+ * it names is read on the client by {@code DefaultedEntityGeoModel}, which derives
+ * {@code animations/entity/<name>.animation.json} from the entity's registry name. A species adds
+ * its goals and its attributes; it does not repeat the swimming setup.
+ *
+ * <p>
+ * Natural spawning passes {@link Feature#NATURAL_SPAWNS} so a dimension can switch this mod's
+ * fauna off without switching off spawn eggs, which are a player's deliberate act rather than an
+ * automatic rule.
+ */
+public abstract class Fauna extends WaterAnimal implements GeoEntity
+{
+    /** How quickly the swim animation blends in, in ticks. Fish are never still, so it is short. */
+    private static final int BLEND_TICKS = 5;
+
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private final RawAnimation swim;
+
+    protected Fauna(EntityType<? extends WaterAnimal> type, Level level)
+    {
+        super(type, level);
+        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.1F, true);
+        this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        this.swim = RawAnimation.begin().thenLoop("animation." + registryName(type) + ".swim");
+    }
+
+    private static String registryName(EntityType<?> type)
+    {
+        return BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+    }
+
+    /**
+     * Whether this mod's fauna may appear here. Natural spawns answer to the dimension's feature
+     * settings; a spawn egg, a command or a spawner does not, because someone asked for those.
+     */
+    public static boolean canSpawn(EntityType<? extends Fauna> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random)
+    {
+        if (reason == MobSpawnType.NATURAL && !FeatureSettings.isEnabled(Feature.NATURAL_SPAWNS, level.getLevel()))
+        {
+            return false;
+        }
+        return level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above()).is(FluidTags.WATER);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level)
+    {
+        return new WaterBoundPathNavigation(this, level);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers)
+    {
+        controllers.add(new AnimationController<>(this, "swim", BLEND_TICKS, state -> state.setAndContinue(this.swim)));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache()
+    {
+        return this.cache;
+    }
+}

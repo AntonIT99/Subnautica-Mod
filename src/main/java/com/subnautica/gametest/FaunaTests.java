@@ -1,0 +1,147 @@
+package com.subnautica.gametest;
+
+import com.subnautica.Subnautica;
+import com.subnautica.entity.Fauna;
+import com.subnautica.entity.Peeper;
+import com.subnautica.registry.ModEntities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Blocks;
+
+/**
+ * The fauna, checked where it swims rather than where it is declared.
+ *
+ * <p>
+ * The split mirrors the flora tests: one pair for whether a creature may appear at all, which is
+ * the dimension's decision, and the rest for what happens once it may. The pair matters more here
+ * than it did for plants, because a spawn that silently never happens and a spawn that is
+ * correctly suppressed look identical from outside.
+ */
+@GameTestHolder(Subnautica.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class FaunaTests
+{
+    /** Where in the three-by-three template the water sits. */
+    private static final BlockPos WET = new BlockPos(1, 1, 1);
+
+    /** Long enough for the air supply to be handled a few times, short enough to stay quick. */
+    private static final int SETTLE_TICKS = 40;
+
+    private FaunaTests()
+    {}
+
+    /** The opt-in. The test dimension asked for nothing, so nothing may spawn there by itself. */
+    @GameTest(template = "empty")
+    public static void nothingSpawnsNaturallyWhereNobodyOptedIn(GameTestHelper helper)
+    {
+        flood(helper);
+
+        helper.assertFalse(canSpawn(helper, MobSpawnType.NATURAL), "a peeper spawned in a dimension that never opted in");
+        helper.succeed();
+    }
+
+    /**
+     * The other half, and the reason the switch is read only for natural spawns: someone holding a
+     * spawn egg has already said yes, so the dimension is not asked again.
+     */
+    @GameTest(template = "empty")
+    public static void aSpawnEggDoesNotAskTheDimension(GameTestHelper helper)
+    {
+        flood(helper);
+
+        helper.assertTrue(canSpawn(helper, MobSpawnType.SPAWN_EGG), "a spawn egg was refused by the natural-spawn switch");
+        helper.succeed();
+    }
+
+    /** Fish need water, and need it over their heads as well as around them. */
+    @GameTest(template = "empty")
+    public static void aPeeperNeedsWaterOverIt(GameTestHelper helper)
+    {
+        helper.setBlock(WET, Blocks.WATER);
+
+        helper.assertFalse(canSpawn(helper, MobSpawnType.SPAWN_EGG), "a peeper spawned in a single wet block with air above it");
+        helper.succeed();
+    }
+
+    /**
+     * What the creature is once it exists: alive after a while, still wet, and with its air
+     * untouched.
+     *
+     * <p>
+     * Not {@code canBreatheUnderwater}, which is false for every vanilla fish too: a
+     * {@link net.minecraft.world.entity.animal.WaterAnimal} does not breathe water, it refills its
+     * air while submerged and drowns on land. Asserting the flag would have tested a name; this
+     * asserts the behaviour the fish actually depends on.
+     */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aPeeperIsAtHomeUnderWater(GameTestHelper helper)
+    {
+        flood(helper);
+        Peeper peeper = helper.spawn(ModEntities.PEEPER.get(), WET);
+        helper.assertValueEqual(peeper.getMaxHealth(), 3.0F, "the peeper's health");
+
+        helper.startSequence().thenExecuteAfter(SETTLE_TICKS, () ->
+        {
+            helper.assertTrue(peeper.isAlive(), "the peeper did not survive its first seconds in water");
+            helper.assertTrue(peeper.isInWater(), "the peeper left the water it was put in");
+            helper.assertValueEqual(peeper.getAirSupply(), peeper.getMaxAirSupply(), "the peeper's air under water");
+        }).thenSucceed();
+    }
+
+    /**
+     * That the creature is actually in the world's data. The code above would pass just as well
+     * with a peeper no biome has ever heard of, which is the quiet way a mob never appears.
+     */
+    @GameTest(template = "empty")
+    public static void theShallowsAndTheKelpAskForPeepers(GameTestHelper helper)
+    {
+        helper.assertTrue(spawnsPeepers(helper, "safe_shallows"), "the safe shallows ask for no peepers");
+        helper.assertTrue(spawnsPeepers(helper, "kelp_forest"), "the kelp forest asks for no peepers");
+        helper.assertFalse(spawnsPeepers(helper, "lava_zone"), "the lava zone asks for peepers, which do not live there");
+        helper.succeed();
+    }
+
+    private static boolean canSpawn(GameTestHelper helper, MobSpawnType reason)
+    {
+        return Fauna.canSpawn(ModEntities.PEEPER.get(), helper.getLevel(), reason, helper.absolutePos(WET), RandomSource.create(7));
+    }
+
+    private static boolean spawnsPeepers(GameTestHelper helper, String biome)
+    {
+        Biome found = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME, Subnautica.id(biome)));
+        for (MobSpawnSettings.SpawnerData spawner : found.getMobSettings().getMobs(MobCategory.WATER_AMBIENT).unwrap())
+        {
+            if (spawner.type == ModEntities.PEEPER.get())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Fills the template with water, so a fish has somewhere to be. */
+    private static void flood(GameTestHelper helper)
+    {
+        for (int x = 0; x < 3; x++)
+        {
+            for (int y = 0; y < 3; y++)
+            {
+                for (int z = 0; z < 3; z++)
+                {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.WATER);
+                }
+            }
+        }
+    }
+}

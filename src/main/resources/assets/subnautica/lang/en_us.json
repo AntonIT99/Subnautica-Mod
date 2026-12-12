@@ -70,5 +70,7 @@
   "block.subnautica.kelp_frond": "Kelp Frond",
   "block.subnautica.glow_bulb": "Glow Bulb",
   "block.subnautica.volcanic_rock": "Volcanic Rock",
-  "block.subnautica.molten_rock": "Molten Rock"
+  "block.subnautica.molten_rock": "Molten Rock",
+  "entity.subnautica.peeper": "Peeper",
+  "item.subnautica.peeper_spawn_egg": "Peeper Spawn Egg"
 }

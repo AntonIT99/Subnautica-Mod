@@ -716,7 +716,7 @@ from "ran and saw the change". Both the fix and that pair of counters are kept.
 
 ## P7 — Ocean worldgen and biomes
 
-**Status:** in progress · **Blocked by:** P1, P2, P3 · **Size:** XL
+**Status:** done, with two boxes carried elsewhere · **Blocked by:** P1, P2, P3 · **Size:** XL
 
 **Goal.** The first campaign's dedicated ocean dimension, with biomes by depth from Safe Shallows
 down to the Lava Zone.
@@ -1031,11 +1031,34 @@ Built before P2 it would be rebuilt after it.
 - [x] `spark` profile of a descent from surface to lava zone stays inside budget: 96 fps at worst
       against a 30 fps floor, with Distant Horizons and a shader pack loaded.
 
+**Hand-off.** The dimension is `subnautica:ocean`: sea level 1 024, floor −48, bedrock below that,
+and four biomes chosen by depth alone — safe shallows, kelp forest from about 60 down, grand reef
+from 240, lava zone from 520. Depth is a parameter the generator varies and nothing else, so a
+creature that belongs to a band belongs to a biome, and `data/subnautica/worldgen/biome/*.json`
+`spawners` is where it goes. Never compute a depth from `Level#getSeaLevel()`: P1 says why, and P7
+is the reason it matters — ask `Depths`.
+
+`FeatureSettings.isEnabled(Feature.NATURAL_SPAWNS, level)` is the switch every automatic spawn has
+to pass, the same way `TERRAIN_FEATURES` gates vents and `PLANTS` gates flora. Add a category to
+`Feature` rather than a loose boolean, and ask `FeatureSettings` rather than the config.
+
+Two rules of this ocean bite anything placed in it. Lava only survives sealed in rock, because
+water turns a source to obsidian and a flow to cobblestone through the block above and the four
+horizontals — `LavaVentFeature` is the worked example. And Minecraft fills open space below y −54
+with lava whatever the dimension's fluid says, which is why the floor sits at −48 and why nothing
+should be built under it.
+
+Three scripts check a running client and are the fastest way to see a change: `ocean-check.py` for
+the dimension and its biomes, `descent-profile.py` for the frame-rate budget, `lod-check.py` for
+the Distant Horizons seam. All three drive the bridged client, which since this phase finally
+loads Sodium, Iris, the shader packs and Distant Horizons — every visual check made through it
+before that was made with vanilla rendering and is worth repeating.
+
 ---
 
 ## P8 — Creatures
 
-**Status:** not started · **Blocked by:** P7 · **Size:** XL
+**Status:** in progress · **Blocked by:** P7 · **Size:** XL
 
 **Goal.** The fauna, from Peeper to Sea Dragon Leviathan.
 
@@ -1061,10 +1084,50 @@ scavengers → ambush predators → leviathans.
 - `All Files.zip` — `creatures/`, 499 files: per animal a texture **and** separate near and distant
   sounds. A ready-made distance-attenuation scheme.
 
+**What is built**
+
+- **The fauna foundation, and the peeper on top of it.** `com.subnautica.entity.Fauna` is the base
+  every species sits on: smooth swimming control, water-bound navigation, a GeckoLib controller
+  that plays the species' own swim animation, and `canSpawn`, which is the whole spawn rule in one
+  place. A species adds its goals and its attributes and nothing else. `Peeper` is forty lines.
+
+  The spawn switch reads `Feature.NATURAL_SPAWNS`, and reads it **only for natural spawns**. A
+  spawn egg, a command or a spawner is somebody saying yes on purpose, so the dimension is not
+  asked again — the same distinction P0 draws between automatic rules and deliberate acts. The
+  placement is registered with `Operation.REPLACE` rather than `AND`, because a vanilla default
+  left in place would quietly reintroduce the spawning the switch exists to stop.
+
+- **The model is ours, and the donor is the reason why.** `mcnautica` ships an MIT peeper geometry
+  that was free to take, and it is useless: eighteen cubes in a single bone, so no tail and no
+  fins can move. `scripts/make-fauna-models.py` declares the creature once as jointed boxes and
+  derives both the geometry and the texture from that one declaration — box UV written twice is
+  box UV that drifts, and a model whose texture has slipped is invisible in a diff. Four bones,
+  a 32×32 texture, and a hand-written swim animation that wags the tail and beats the fins.
+
+  One thing in it is deliberately unverified: the eye is centred along the flank rather than set
+  forward, because the fore-and-aft orientation of a box-UV side face is easy to get backwards and
+  a centred eye cannot be on the wrong end. Move it once a running client has shown which way the
+  fish faces.
+
+- **Five tests, and one of them taught me the platform.** The first version asserted
+  `canBreatheUnderwater()` and failed: no vanilla fish returns true for it either. A `WaterAnimal`
+  does not breathe water — it refills its air while submerged and drowns on land. The test now
+  asserts that behaviour instead of the flag, which is the difference between testing a name and
+  testing what the fish depends on. 37 tests pass, up from 32.
+
+**Still to do in this phase**
+
+- The peeper drops nothing when killed. Edible fish belong with P10's food and items, so the loot
+  table waits for that rather than inventing an item here.
+- No sounds yet. `All Files.zip` has per-animal near and distant pairs, which is the ready-made
+  scheme for the near/far box below.
+- Everything past the first passive fish: scavengers, ambush predators, leviathans.
+
 **Done when**
 
 - [ ] By default, custom mobs spawn naturally only in enabled mod dimensions, within their
-      configured biomes and depth bands.
+      configured biomes and depth bands. The rule and its tests are in place with the peeper as
+      the first case; the box stays open until there are species in every band.
 - [ ] With Overworld mob spawning enabled, configured species spawn there with mod dimensions,
       story, other Overworld content, progression gates, custom oxygen and ambient pressure off.
 - [ ] Leviathan AI is server-side and does not stutter under DH.
