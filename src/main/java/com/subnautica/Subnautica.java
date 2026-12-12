@@ -1,5 +1,6 @@
 package com.subnautica;
 
+import com.subnautica.block.GatewayIgnition;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.VoiceLines;
@@ -14,6 +15,7 @@ import com.subnautica.registry.ModItems;
 import com.subnautica.registry.ModMenus;
 import com.subnautica.registry.ModRecipes;
 import com.subnautica.survival.SurvivalTicker;
+import com.subnautica.world.FirstDescent;
 import com.subnautica.world.SeaLevelTracker;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -59,6 +61,8 @@ public class Subnautica
         SurvivalTicker.register(NeoForge.EVENT_BUS);
         // Publishes each dimension's sea level, which a client cannot work out for itself.
         SeaLevelTracker.register(NeoForge.EVENT_BUS);
+        GatewayIgnition.register(NeoForge.EVENT_BUS);
+        FirstDescent.register(NeoForge.EVENT_BUS);
     }
 
     /** Namespaced identifier helper, so no call site repeats the mod id. */

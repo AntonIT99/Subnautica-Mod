@@ -1,5 +1,6 @@
 package com.subnautica.registry;
 
+import com.mojang.serialization.Codec;
 import com.subnautica.Subnautica;
 import com.subnautica.pda.ScanProgress;
 import com.subnautica.survival.OxygenState;
@@ -35,7 +36,7 @@ public final class ModAttachments
      * <p>
      * It has to be synced because only the server can know it: the chunk generator holds the
      * value and {@code Level#getSeaLevel()} answers with the vanilla Overworld number in every
-     * dimension. Without this, fog and light at Y 300 in an ocean whose surface is at Y 640 would
+     * dimension. Without this, fog and light at Y 300 in an ocean whose surface is at Y 1024 would
      * be computed as if the camera were far above the water.
      *
      * <p>
@@ -44,6 +45,17 @@ public final class ModAttachments
      * client sees for the moment between joining and the sync arriving.
      */
     public static final Supplier<AttachmentType<Integer>> SEA_LEVEL = REGISTER.register("sea_level", () -> AttachmentType.builder(() -> Depths.VANILLA_SEA_LEVEL).sync(ByteBufCodecs.VAR_INT).build());
+
+    /**
+     * Whether this player has ever stood in the ocean.
+     *
+     * <p>
+     * It survives death on purpose: the first descent is a thing that happened to the player, not
+     * to the body, and P12's story will hang its opening on it. Nothing reads it yet beyond the
+     * trigger itself, which is why it is a plain flag rather than a record.
+     */
+    public static final Supplier<AttachmentType<Boolean>> VISITED_OCEAN = REGISTER.register("visited_ocean",
+        () -> AttachmentType.builder(() -> Boolean.FALSE).serialize(Codec.BOOL).copyOnDeath().build());
 
     /**
      * What the player has scanned and unlocked.

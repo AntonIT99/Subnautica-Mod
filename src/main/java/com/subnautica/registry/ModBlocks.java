@@ -3,6 +3,7 @@ package com.subnautica.registry;
 import com.subnautica.Subnautica;
 import com.subnautica.block.FabricatorBlock;
 import com.subnautica.block.OutcropBlock;
+import com.subnautica.block.PrecursorGatewayBlock;
 import com.subnautica.block.SeaPlantBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -22,6 +23,19 @@ import net.minecraft.world.level.material.PushReaction;
 public final class ModBlocks
 {
     public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(Subnautica.MOD_ID);
+
+    /**
+     * The gateway's frame: inert on its own, and the only block the shape check accepts.
+     *
+     * <p>
+     * Deliberately plain stone-grade: it is built in quantity, so it has to break at a sensible
+     * speed, and it is the first thing in this mod a player can make without ever having dived.
+     */
+    public static final DeferredBlock<Block> PRECURSOR_GATEWAY_FRAME = REGISTER.register("precursor_gateway_frame",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(3.0F, 9.0F).sound(SoundType.COPPER)));
+
+    /** The lit opening. It has no item: like a nether portal, it is made, not placed. */
+    public static final DeferredBlock<PrecursorGatewayBlock> PRECURSOR_GATEWAY = REGISTER.register("precursor_gateway", PrecursorGatewayBlock::new);
 
     /** Titanium and copper: the first two materials a diver meets, and the ones P4 needs first. */
     public static final DeferredBlock<OutcropBlock> LIMESTONE_OUTCROP = REGISTER.register("limestone_outcrop", () -> new OutcropBlock(MapColor.SAND));

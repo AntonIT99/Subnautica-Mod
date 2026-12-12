@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "subnautica:precursor_gateway_frame",
     "subnautica:volcanic_rock",
     "subnautica:molten_rock"
   ]

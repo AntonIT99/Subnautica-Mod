@@ -91,6 +91,7 @@ public final class ModItems
     public static final DeferredItem<ScannerItem> SCANNER = REGISTER.registerItem("scanner", properties -> new ScannerItem(properties, 200));
 
     /** The outcrops as items, so they can be placed back and seen in the creative tab. */
+    public static final DeferredItem<BlockItem> PRECURSOR_GATEWAY_FRAME = REGISTER.registerSimpleBlockItem(ModBlocks.PRECURSOR_GATEWAY_FRAME);
     public static final DeferredItem<BlockItem> LIMESTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.LIMESTONE_OUTCROP);
     public static final DeferredItem<BlockItem> SANDSTONE_OUTCROP = REGISTER.registerSimpleBlockItem(ModBlocks.SANDSTONE_OUTCROP);
     public static final DeferredItem<BlockItem> FABRICATOR = REGISTER.registerSimpleBlockItem(ModBlocks.FABRICATOR);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "subnautica:block/precursor_gateway_ew"
+    },
+    "axis=z": {
+      "model": "subnautica:block/precursor_gateway_ns"
+    }
+  }
+}

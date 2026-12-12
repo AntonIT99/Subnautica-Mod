@@ -221,6 +221,49 @@ def without_bones(payload: bytes, unwanted: tuple[str, ...]) -> tuple[bytes, str
     return json.dumps(document, indent=2).encode("utf-8"), ", ".join(sorted(doomed))
 
 
+@dataclass(frozen=True)
+class BlockTexture:
+    """A block texture taken from a donor, with its animation if it has one.
+
+    Creatures need geometry, a texture and an animation together; a block needs one image, so
+    these are declared apart rather than bent into `Import`. `frames` is how many stacked
+    pictures the strip holds - GeckoLib has nothing to do with it, vanilla reads a `.mcmeta`
+    beside the texture - and `frametime` is ticks per picture.
+    """
+
+    target: str
+    archive: str
+    name: str
+    licence: str
+    frames: int = 1
+    frametime: int = 1
+
+
+BLOCK_IMPORTS = [
+    # Both halves of the gateway come from one donor, so they match and carry one licence.
+    BlockTexture(target="precursor_gateway_frame", archive="mcnautica-1.0.0-neoforge-26.3.jar",
+                 name="assets/mcnautica/textures/block/precursor_alloy.png", licence="MIT"),
+    BlockTexture(target="precursor_gateway", archive="mcnautica-1.0.0-neoforge-26.3.jar",
+                 name="assets/mcnautica/textures/block/precursor_portal.png", licence="MIT",
+                 frames=32, frametime=2),
+]
+
+
+def take_block(entry: BlockTexture) -> None:
+    with zipfile.ZipFile(archive_path(entry.archive)) as archive:
+        payload = archive.read(entry.name)
+    out = ASSETS / f"textures/block/{entry.target}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(payload)
+    wrote = ["texture"]
+    if entry.frames > 1:
+        meta = {"animation": {"frametime": entry.frametime}}
+        out.with_suffix(".png.mcmeta").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        wrote.append(f"an animation of {entry.frames} frames at {entry.frametime} ticks each")
+    print(f"{entry.target}  <- {entry.archive}  [{entry.licence}]")
+    print(f"    took: {', '.join(wrote)}")
+
+
 def take(entry: Import) -> None:
     path = archive_path(entry.archive)
     with zipfile.ZipFile(path) as bundle:
@@ -291,6 +334,8 @@ def describe_geometry(payload: bytes) -> str:
 
 
 def main() -> None:
+    for entry in BLOCK_IMPORTS:
+        take_block(entry)
     for entry in IMPORTS:
         take(entry)
 

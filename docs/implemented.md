@@ -24,6 +24,18 @@ Last reviewed against the code: 2026-12-12.
 
 Sea level is tracked per dimension rather than assumed, so depth means the same thing everywhere.
 
+## Getting in
+
+A **Precursor Gateway**: a nether-style frame of a craftable block, lit by pouring a bucket of
+water into it rather than by fire. It is the mod's only vanilla crafting recipe - eight copper
+ingots around an amethyst shard - because everything else is made at the fabricator, which needs
+the ocean the gateway opens. Travel works both ways; arriving where no gateway stands builds
+one, so nobody is stranded. Both textures come from `mcnautica` (MIT), the opening animated over
+32 frames.
+
+The first time a player enters, a `visited_ocean` flag is set on them, surviving death. Nothing
+reads it yet beyond the trigger; P12's story opening hangs on it.
+
 ## World
 
 One dimension, `subnautica:ocean`, with its own dimension type. Four biomes:
@@ -108,13 +120,18 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 | `scripts/import-donor-model.py` | Declares every donor import; can hide unwanted bones and write a still pose. |
 | `scripts/convert-java-model.py` | Recovers models that donors keep in Java, from source or compiled class, and samples a donor's procedural animation into keyframes. |
 | `scripts/survey-donor-models.py` | Regenerates `docs/donor-models.md`. |
-| Test Bridge | Drives and screenshots a live client over loopback HTTP, for visual checks. |
+| Test Bridge | Drives and screenshots a live client over loopback HTTP, for visual checks. It has no right-click, so an interaction is tested by posting its event in a game test instead. |
 | `installShaderPacks` | Puts 22 pinned shader packs in `run/shaderpacks`. |
 
 ## Testing
 
 `./gradlew runGameTestServer` runs 45 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
+
+## For players
+
+`playing.md` is the player-facing guide: how to get in, how the survival loop works, what each
+piece of gear does, and what lives down there. Keep it in step with this file.
 
 ## Not built yet
 

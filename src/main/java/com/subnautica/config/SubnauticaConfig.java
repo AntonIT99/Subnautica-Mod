@@ -115,11 +115,11 @@ public final class SubnauticaConfig
 
         server.comment("Mod dimensions. An enabled one has all of its features on; these are the off switches.").push("dimensions");
         DISABLED_DIMENSIONS = server
-            .comment("Mod dimensions switched off entirely: no generation, no spawns, no story, no travel to them.", "Dimension ids as the registry spells them, for example \"subnautica:crater\".")
-            .defineListAllowEmpty("disabled", List.of(), () -> "subnautica:crater", SubnauticaConfig::isDimensionId);
+            .comment("Mod dimensions switched off entirely: no generation, no spawns, no story, no travel to them.", "Dimension ids as the registry spells them, for example \"subnautica:ocean\".")
+            .defineListAllowEmpty("disabled", List.of(), () -> "subnautica:ocean", SubnauticaConfig::isDimensionId);
         DISABLED_FEATURES = server.comment("Single rules switched off in one dimension, written \"<dimension id>/<feature>\".",
             "This is the per-dimension off switch for anything that happens automatically.", "Features: " + Feature.keyList())
-            .defineListAllowEmpty("disabled_features", List.of(), () -> "subnautica:crater/story", SubnauticaConfig::isFeatureEntry);
+            .defineListAllowEmpty("disabled_features", List.of(), () -> "subnautica:ocean/story", SubnauticaConfig::isFeatureEntry);
         server.pop();
 
         server.comment("Opt-ins for every dimension that is not ours, the Overworld first among them.", "All off, so an unmodified world stays unmodified. Each line is independent: creatures can be",

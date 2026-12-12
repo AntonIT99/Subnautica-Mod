@@ -320,6 +320,13 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   `mcnautica` chose for its own copy and roughly Subnautica's four metres.
 
 
+  **The gateway** takes both its textures from `mcnautica` (MIT): `precursor_alloy` for the
+  frame, chosen because it stays quiet when repeated ten times over, and `precursor_portal` for
+  the opening, a green vortex over 32 frames. Sixteen frame candidates and eight openings were
+  laid out side by side first; the pair that won is also the only pair from one donor, so the two
+  halves match and carry one licence. The opening was already semi-transparent - not one opaque
+  pixel - and only needed the model to say so.
+
   **A fifth stalker** came from Minenautica, which was missed on the first pass: its texture sat
   in the archive listing and was read past. Only the 1.13.2 build has it - `ModelStalker.java` in
   source, a texture, four sounds and a loot table; the 1.7.10 build has nothing but the tooth
