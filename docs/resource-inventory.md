@@ -106,8 +106,10 @@ Crashfish Mod** — so it is a legitimate, attribution-friendly base.
 - **Use for:** the architecture blueprint. Read this before designing our own package layout.
 - **Checked, not used, for the peeper (P8).** Its `peeper.geo.json` is MIT and would have been
   free to take, but all eighteen cubes sit in one bone called `bone`: a rigid export with no
-  tail, no fins and nothing an animation can turn. Worth knowing before reaching for any of the
-  other twenty geometries — check the bone count first, because the licence is the easy part.
+  tail, no fins and nothing an animation can turn. That is not this donor's habit — 13 of its 18
+  geometries are properly jointed — but it is a larger share of statues than the unlicensed
+  donors carry, and the peeper is one of them. `docs/donor-models.md` has the bone count for
+  every geometry in every donor; consult it before choosing one for a species.
 
 ### `the_reaper_leviathan-1.0.0-neoforge-1.21.4.jar` — 0.8 MB, MC 1.21.4, CC BY-NC-SA 3.0
 20 classes, one entity, 6 sounds, one entity texture. A single well-made Reaper Leviathan.
