@@ -18,6 +18,8 @@ comes before every biome and creature phase. Do not reorder it to reach somethin
 
 ## Where the facts are
 
+- `docs/implemented.md` — what the mod already does, thematically. Read it first to get your
+  bearings, and update the section you touched in the same commit.
 - `README.md` — the commands, the run configurations, the shader setup.
 - `docs/roadmap.md` — what to build next, in what order, with which donors.
 - `docs/configuration.md` — which setting belongs to the server and which to the player, what it
