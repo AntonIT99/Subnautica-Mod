@@ -55,6 +55,7 @@ class Import:
     glow: str | None = None
     animation: str | None = None
     texture_only: bool = False
+    hide: tuple[str, ...] = ()
 
 
 # Every peeper there is, so the choice is made by looking rather than by reading bone counts.
@@ -93,7 +94,10 @@ IMPORTS = [
     Import(target="crashfish_crashfishmod", archive="CrashfishMod.jar", creature="crashfish",
            licence="unrecorded",
            geo="assets/crashfishmod/models/custom/model.geo.json",
-           texture="assets/crashfishmod/textures/entities/crashfish.png"),
+           texture="assets/crashfishmod/textures/entities/crashfish.png",
+           # Three bodies in one file, two of them parked sixteen blocks to either side and shown
+           # one at a time from the donor's code. We render what is in the file, so the spares go.
+           hide=("body_mid", "body_small")),
     Import(target="crashfish_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="crashfish",
            licence="MIT", texture_only=True,
            texture="assets/mcnautica/textures/entities/crashfish.png"),
@@ -150,6 +154,28 @@ def archive_path(name: str) -> pathlib.Path:
     raise SystemExit(f"donor not found under {RESOURCES}: {name}")
 
 
+def without_bones(payload: bytes, unwanted: tuple[str, ...]) -> tuple[bytes, str]:
+    """Drop named bones and everything hanging off them.
+
+    Some donors keep several versions of a body in one file and park the unused ones off to the
+    side - CrashfishMod's `body_mid` and `body_small` sit sixteen blocks either way - then show
+    one at a time from code. Rendered as they come, all of them appear at once and the creature
+    looks like it fell apart. Naming them here drops them at import, so the file stays a
+    reproducible copy of the donor's rather than something edited by hand afterwards.
+    """
+    document = json.loads(payload.decode("utf-8-sig"))
+    geometry = document["minecraft:geometry"][0]
+    doomed = set(unwanted)
+    # Children name their parent, so one pass outward from the named bones catches the whole tree.
+    while True:
+        more = {bone["name"] for bone in geometry["bones"] if bone.get("parent") in doomed}
+        if more <= doomed:
+            break
+        doomed |= more
+    geometry["bones"] = [bone for bone in geometry["bones"] if bone["name"] not in doomed]
+    return json.dumps(document, indent=2).encode("utf-8"), ", ".join(sorted(doomed))
+
+
 def take(entry: Import) -> None:
     path = archive_path(entry.archive)
     with zipfile.ZipFile(path) as bundle:
@@ -171,9 +197,13 @@ def take(entry: Import) -> None:
 
         wrote = []
         if geo:
-            with bundle.open(geo) as source, open(ASSETS / f"geo/entity/{entry.target}.geo.json", "wb") as out:
-                shutil.copyfileobj(source, out)
-            wrote.append(f"geometry ({describe_geometry(bundle.read(geo))})")
+            payload = bundle.read(geo)
+            if entry.hide:
+                payload, dropped = without_bones(payload, entry.hide)
+                wrote.append(f"geometry ({describe_geometry(payload)}), dropping {dropped}")
+            else:
+                wrote.append(f"geometry ({describe_geometry(payload)})")
+            (ASSETS / f"geo/entity/{entry.target}.geo.json").write_bytes(payload)
 
         if texture:
             with bundle.open(texture) as source, open(ASSETS / f"textures/entity/{entry.target}.png", "wb") as out:

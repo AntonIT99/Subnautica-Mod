@@ -89,6 +89,19 @@ on, so a model full of `cube_rN` bones with no rotation on any of them has lost 
 that before looking at the thing in the water - it is faster, and the eye forgives a lot at the
 size these creatures render.
 
+### A donor may keep several bodies in one file
+
+Blockbench lets a modeller park unused parts off to the side, and some donors use that to hold
+several versions of a creature in one geometry: CrashfishMod's file has `body_large`, `body_mid`
+and `body_small` as three separate root bones, the last two sitting sixteen blocks to either
+side, and the mod shows one at a time from code. Imported as it comes, all three render at once
+and the creature looks like it came apart in mid-water.
+
+The tell is more than one root bone - a bone with no parent - with pivots far from the origin.
+`scripts/import-donor-model.py` takes a `hide` list for this, which drops the named bones and
+everything under them at import, so the file on disk stays a reproducible copy of the donor's
+rather than something edited by hand afterwards.
+
 ## Animations
 
 Two kinds, and only one of them converts.

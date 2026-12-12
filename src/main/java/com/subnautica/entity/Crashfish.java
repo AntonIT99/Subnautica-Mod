@@ -2,8 +2,11 @@ package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
 
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -12,6 +15,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 /**
  * Lurks, then charges and detonates.
@@ -96,14 +100,19 @@ public class Crashfish extends Fauna
         discard();
     }
 
-    /** Keeps to where it was spawned, so it is waiting rather than roaming. */
+    /**
+     * Keeps to where it was spawned, so it is waiting rather than roaming.
+     *
+     * <p>
+     * Set here and not in {@code setPos}, which the entity constructor calls before the creature
+     * has a position: doing it there tethered every crashfish to the world origin, and one
+     * spawned beside a diver swam off to meet it instead of charging.
+     */
     @Override
-    public void setPos(double x, double y, double z)
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData group)
     {
-        super.setPos(x, y, z);
-        if (!level().isClientSide() && !hasRestriction())
-        {
-            restrictTo(blockPosition(), TERRITORY);
-        }
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, group);
+        restrictTo(blockPosition(), TERRITORY);
+        return data;
     }
 }

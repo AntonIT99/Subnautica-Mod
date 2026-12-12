@@ -99,9 +99,9 @@ public final class SubnauticaConfig
      * without a config at all.
      */
     private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
-    private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.FLOW;
-    private static volatile BleederVariant naturalBleederModel = BleederVariant.FLOW;
-    private static volatile CrashfishVariant naturalCrashfishModel = CrashfishVariant.FLOW;
+    private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.EMBER;
+    private static volatile BleederVariant naturalBleederModel = BleederVariant.EMBER;
+    private static volatile CrashfishVariant naturalCrashfishModel = CrashfishVariant.EMBER;
 
     static
     {
@@ -124,24 +124,24 @@ public final class SubnauticaConfig
         }
         server.pop();
 
-        server
-            .comment("Creatures. While a species still has competing models from several donor mods, these pick",
-                "the one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own. A setting goes once that species' model is chosen.")
+        server.comment("Creatures. While a species still has competing models from several donor mods, these pick",
+            "the one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own, whatever is set here. A setting goes once that species' model is chosen.",
+            "The defaults follow one rule: Subnautica Ember where it drew the creature, subnautica_flow", "where it did not, because Ember's models are consistently the most detailed.")
             .push("creatures");
         NATURAL_PEEPER_MODEL = server
             .comment("Which model a naturally spawned peeper wears, while there is more than one to choose from.",
                 "Ten are in the mod, one from every donor that drew a peeper: FLOW, FLOW_ARCTIC, LOSTRIVER, ZOLI,",
                 "EMBER, EMBER_ARCTIC, AFTERZERO, BELOWZERO, BELOWZERO_ARCTIC, MINENAUTICA. Each has its own spawn", "egg, which names its donor and is unaffected by this setting.")
-            .defineEnum("natural_peeper_model", PeeperVariant.FLOW);
+            .defineEnum("natural_peeper_model", PeeperVariant.EMBER);
         NATURAL_BLEEDER_MODEL = server
             .comment("Which model a naturally spawned bleeder wears, while there is more than one to choose from.",
                 "Four are in the mod: FLOW, EMBER, MCNAUTICA, BELOWZERO. Only subnautica_flow shipped a model",
                 "file; the other three were recovered from their donors' Java. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
-            .defineEnum("natural_bleeder_model", BleederVariant.FLOW);
+            .defineEnum("natural_bleeder_model", BleederVariant.EMBER);
         NATURAL_CRASHFISH_MODEL = server
             .comment("Which model a naturally spawned crashfish wears, while there is more than one to choose from.",
                 "Five are in the mod: FLOW, ZOLI, CRASHFISHMOD, MCNAUTICA, EMBER. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
-            .defineEnum("natural_crashfish_model", CrashfishVariant.FLOW);
+            .defineEnum("natural_crashfish_model", CrashfishVariant.EMBER);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",

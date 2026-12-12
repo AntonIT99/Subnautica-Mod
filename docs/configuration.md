@@ -82,9 +82,17 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
 
 ```toml
 [creatures]
-    natural_peeper_model = "FLOW"
-    natural_bleeder_model = "FLOW"
+    natural_peeper_model = "EMBER"
+    natural_bleeder_model = "EMBER"
+    natural_crashfish_model = "EMBER"
 ```
+
+The defaults follow one rule, which holds for creatures not yet added: **Subnautica Ember where
+it drew the creature, `subnautica_flow` where it did not.** Ember's models are consistently the
+most detailed of the donors'. A third fallback is not decided yet; nothing has needed one.
+
+Only natural spawning is affected. Every donor's model stays in the mod with its own spawn egg,
+because the comparison is the point and an egg is a deliberate act rather than an automatic one.
 
 Temporary, and it says so in the file. The peeper has ten models in the mod at once, one from
 every donor that drew one, and this picks the one natural spawning uses:

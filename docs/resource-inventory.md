@@ -257,6 +257,21 @@ menu, network/packets, tooltip, util
   | `MCNAUTICA` | `mcnautica`, 3 bones, recovered | the same | MIT |
   | `BELOWZERO` | Below Zero, 6 bones, recovered | the same | unrecorded |
 
+
+  **The crashfish**, P8's third, had the most material of any creature so far: five donors, of
+  which `subnautica_flow`, zoli2D's and CrashfishMod shipped geometry and `mcnautica` and `se`
+  kept theirs in Java. `mcnautica` and CrashfishMod ship a byte-identical texture over different
+  bodies. Below Zero has the entity and no texture, so it is left out. `se`'s is the most
+  detailed model in the mod at 92 bones.
+
+  | Variant | Model | Licence |
+  | --- | --- | --- |
+  | `FLOW` | `subnautica_flow`, 6 bones, 101 cubes, an explosion animation | Academic Free License v3.0 |
+  | `ZOLI` | zoli2D's, 4 bones, the clearest read at a glance | All Rights Reserved |
+  | `CRASHFISHMOD` | CrashfishMod, 15 bones after dropping two parked spare bodies | unrecorded |
+  | `MCNAUTICA` | `mcnautica`, 15 bones, recovered | MIT |
+  | `EMBER` | `se`, 92 bones, recovered | All Rights Reserved |
+
   Half of them had no model file. Their donors keep models in Java, which is how most donor
   material is kept and why the geometry survey finds so little: Subnautica Ember has 143
   creatures and not one geometry file. `scripts/convert-java-model.py` recovers them, and the
@@ -311,3 +326,23 @@ quantities; that one carries the names.
 4. **`BetterDiving` source** — port the oxygen capability to NeoForge data attachments.
 5. **`All Files.zip`** — extract the PDA/HUD/vignette art; it fills our biggest art gap.
 6. **`SubnauticaAfterZero.zip`** — keep as the Distant Horizons regression world.
+
+## The 4546B resource pack's creatures are not creature models
+
+`All Files.zip` holds a 4546B map pack with 65 files under `models/creatures/` covering 54
+animals - a wider roster than any mod donor. They are not usable as entity geometry, and the
+reason is worth writing down so nobody imports them twice:
+
+- **They are vanilla item models, not entity models.** Each is `{textures, elements, display}`,
+  the format of `models/item/*.json`, and the pack drives them through 416 CIT property files.
+  The creatures in that map are items on display, not entities.
+- **Not one has a bone.** All 65 are a flat list of elements with no groups and no hierarchy.
+  Nothing in them can be animated, which by this project's own rule makes them unusable as
+  creatures however good they look.
+- **Each pulls up to ten textures**, 4.5 on average, one per face group. Bedrock geometry allows
+  one texture per model, so converting even a static one means atlasing those images and
+  recomputing 11,214 face UVs.
+
+What the pack is worth is its other two folders: **249 creature textures** and **183 creature
+sounds, 78 of them distant versions** - the ready-made near/far scheme P8's done-when list asks
+for, covering crashfish (including `crashfish_boom`), reaper, stalker, bleeder and the rest.

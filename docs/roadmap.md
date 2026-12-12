@@ -1086,6 +1086,16 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The crashfish**, the first that lurks and then detonates: five donor models, a spawn egg
+  each, and a blast that hurts what is near it and leaves the seafloor alone - two donors pass
+  DESTROY and one passes BREAK, which carves a crater, and nothing here lets a creature edit the
+  world. Measured in the water: it swims eight blocks to a diver in about six seconds and takes
+  twelve of twenty hearts' worth of health, and the concrete floor under it is untouched.
+
+- **Natural spawns default to Subnautica Ember's model**, and to `subnautica_flow`'s where Ember
+  drew none. Every other donor's model stays in the mod with its own spawn egg; only natural
+  spawning follows the setting.
+
 - **The bleeder**, the first creature here that hunts the player: four donor models to choose
   between, a spawn egg each, a server setting for natural spawns, and a home in the kelp forest
   and the grand reef but never the safe shallows. It is a `MONSTER` for spawn-cap purposes, so a
