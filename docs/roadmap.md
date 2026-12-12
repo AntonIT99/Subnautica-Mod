@@ -1133,6 +1133,11 @@ scavengers → ambush predators → leviathans.
   the emissive file is the texture there. The importer can now take a texture without a model,
   which is what made the other eight possible.
 
+- **What this phase learned is in `docs/porting-creatures.md`.** The peeper cost a day in faults
+  that each render a wrong model rather than failing: a texture on the wrong body, rotations
+  negated twice, `inflate` dropped silently, a donor's render scale left behind, and GeckoLib's
+  glowing layer blanking every base texture. The next creature should cost none of them.
+
 - **They rendered dark because of our own renderer, and the first explanation here was wrong.**
   Asked why some peepers came out nearly black, this file first said the donors drew dark
   textures, with median luminances to back it. The measurement was real; the conclusion was not.

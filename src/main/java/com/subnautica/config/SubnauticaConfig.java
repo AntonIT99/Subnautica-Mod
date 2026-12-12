@@ -120,8 +120,11 @@ public final class SubnauticaConfig
 
         server.comment("Creatures. While the peeper has competing models from three donor mods, this picks the",
             "one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own. This setting goes once a model is chosen.").push("creatures");
-        NATURAL_PEEPER_MODEL = server.comment("Which model a naturally spawned peeper wears.", "FLOW: subnautica_flow, four bones and its own glow map. LOSTRIVER: lostriver and mcnautica,",
-            "one bone. ZOLI: zoli2D, one bone, the brightest texture of the three.").defineEnum("natural_peeper_model", PeeperVariant.FLOW);
+        NATURAL_PEEPER_MODEL = server
+            .comment("Which model a naturally spawned peeper wears, while there is more than one to choose from.",
+                "Ten are in the mod, one from every donor that drew a peeper: FLOW, FLOW_ARCTIC, LOSTRIVER, ZOLI,",
+                "EMBER, EMBER_ARCTIC, AFTERZERO, BELOWZERO, BELOWZERO_ARCTIC, MINENAUTICA. Each has its own spawn", "egg, which names its donor and is unaffected by this setting.")
+            .defineEnum("natural_peeper_model", PeeperVariant.FLOW);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",

@@ -1,0 +1,133 @@
+# Porting a creature from a donor
+
+What P8's first fish cost, written down so the next one does not cost it again. Everything here
+was established by doing it: where a claim was checked in a running client, it says so, and where
+it was reasoned out and turned out wrong, it says that too.
+
+Read `docs/resource-inventory.md` for what each donor holds and
+`../Resources/Inhalt-der-Resources.md` for what is in it by name. This file is about getting one
+creature from there to here.
+
+## The order to do it in
+
+1. **Find every donor that has the creature**, not just the ones with a model file. Search the
+   archives for the name across `.geo.json`, `.animation.json`, `.png` and `.class`. Ten archives
+   hold something called peeper; four ship geometry. Stopping at those four left nine peepers out.
+2. **Decide what each donor can give.** A donor with a `.geo.json` gives a model directly. A donor
+   with only textures and compiled classes still has its model - in Java - and
+   `scripts/convert-java-model.py` recovers it. A donor with only a texture and no model anywhere
+   gives nothing usable, because a texture needs the body it was drawn against.
+3. **Check for duplicates before importing.** Compare the md5 of model and texture, and failing
+   that the set of cubes. `mcnautica`'s peeper is byte-identical to `lostriver`'s; Minenautica's
+   two builds are the same fish with the pivots moved. Both would have been an extra variant and
+   nothing to look at.
+4. **Import or convert**, declaring each one as a row in `scripts/import-donor-model.py` or
+   `scripts/convert-java-model.py`. Never edit the assets by hand: the table is what keeps the
+   files and the record from drifting apart.
+5. **Look at it in a client**, side by side with a model known to be right. This is not optional.
+   Every fault below renders a wrong model rather than failing, so nothing here is believed until
+   it has been seen.
+
+## Never put one donor's texture on another donor's body
+
+A texture is drawn against one model's UV layout and is nonsense on any other. This was tried as
+a shortcut for the nine peepers whose donors shipped no model file, and all nine looked wrong.
+Recovering the real model is the only honest option; if that is impossible, drop the variant.
+
+## Recovering a model from Java
+
+`scripts/javamodel` reads a donor's entity model and writes the geometry GeckoLib loads. The
+reader and the writer are separate, so supporting a new era of Minecraft's model API means adding
+a reader and nothing else.
+
+```python
+from javamodel import read_model, write_geometry
+model = read_model(path)                      # .java, or .class when there is no source
+write_geometry(model, "peeper_ember", out, scale=1.0)
+```
+
+Prefer the source. 23 of the donor archives ship one, with 784 model classes among them, and the
+source is exact where the bytecode is inference. The class reader exists for the archives that
+have no tree.
+
+### What the conversion has to get right
+
+- **Y flips, X does not.** Minecraft hangs entity models from a point 24 units above the feet and
+  counts downwards, so `y_out = 24 - y_in`, and a box has to be given by the corner that is lowest
+  once flipped. X and Z are unchanged.
+- **Rotations are passed through unchanged.** This is the one that looks wrong and is not.
+  GeckoLib negates `rotation.x` and `rotation.y` itself while loading, and the entity renderer
+  mirrors them again with `scale(-1, -1, 1)`; the two cancel. Converting them here as well negates
+  them twice, and the symptom is rotated parts hanging in the air beside the model rather than
+  attached to it. Found by putting three conventions side by side in one client.
+- **`inflate` hides inside `new CubeDeformation(0.2F)`.** It is `addBox`'s last argument and it is
+  not a bare number, so a reader that only takes numbers drops it silently.
+- **The donor's render scale is part of the model and is nowhere in the model class.** Look in the
+  renderer: a `scale()` override in modern code, `GlStateManager.scale(...)` in
+  `preRenderCallback` in old code. Minenautica halves its peeper, Ember draws its arctic peeper at
+  1.2. Without it a fish stands twice as tall as it should and reads as floating.
+- **The third argument to a renderer's `super(...)` is the shadow radius, not a scale.** Both are
+  often `0.5F`. Mistaking one for the other silently halves a model.
+
+### The check that catches what reasoning misses
+
+Convert the same model from the source and from the compiled class and compare the output. They
+should be byte-identical. That disagreement is what found the dropped `inflate`, after the source
+reader had looked correct for a day.
+
+## Animations are not solved
+
+The donors keep animations in Java as well - keyframe classes, not data - and nothing here
+converts them. `convert-java-model.py` writes a stub loop so GeckoLib has a file to ask for, and
+a converted creature is therefore still. For a model that only has to be compared this is enough.
+Converting animations is the obvious next piece of this tool.
+
+## GeckoLib, as found in 4.9.6
+
+- Assets go in `assets/subnautica/geo/entity/<name>.geo.json`,
+  `textures/entity/<name>.png` and `animations/entity/<name>.animation.json`.
+- An emissive map must be named `<texture>_glowmask.png`. Donors call theirs `glow`, `_e` or
+  `overlay`; the importer renames them.
+- **Do not add `AutoGlowingGeoLayer`.** It renders the base texture of every model it is attached
+  to pure black, with or without a mask, leaving only the glow pixels visible. Measured: with the
+  layer a peeper is black on white concrete in Overworld noon while a vanilla cod and an armour
+  stand in the same frame are lit correctly; without it, all of them render in colour. No shader
+  pack was loaded. The masks are innocent, at 1 % to 9 % opaque. This is also why the peepers
+  looked "dark" for a while and why this file previously blamed the textures.
+
+## Textures
+
+- Measure the mean and brightest repeated colour over the opaque pixels; it is a fair source for
+  a spawn egg's two colours and tells you how a creature will read in deep water. The donors
+  differ a lot: `flow` sits at median luminance 37 of 255, `zoli` at 65.
+- A declared texture size smaller than the PNG is the ordinary HD trick, not a fault.
+- Resource packs built for Optifine may draw a creature entirely in the emissive layer: the 4546B
+  pack's `creatures/peeper.png` is a 1x1 transparent stub and `peeper_e.png` carries the art.
+
+## Looking at a creature through the bridge
+
+- **Commands run in the Overworld** unless prefixed with `execute in subnautica:ocean run`. A bare
+  `kill @e[type=subnautica:peeper]` silently does nothing.
+- **Sky light dies with depth.** At 14 blocks under the ocean's surface it is down to 1 and every
+  creature is a silhouette. For judging a model, put it in the Overworld at noon on white concrete,
+  or just under the surface with glowstone above and below.
+- **Wait for the chunks.** A screenshot taken too early is a smooth gradient that looks like sky.
+  Around 300 ticks after entering a fresh world, and 40 after each teleport.
+- **Name the creatures.** `CustomNameVisible:1b` with the variant's name in `CustomName` is the
+  difference between a comparison and a row of fish. Keep them 2.4 blocks apart or the labels
+  overlap, and photograph in groups of four or five rather than all at once.
+- Spawn them with `NoAI:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b` and a
+  fixed `Rotation`, or they swim out of frame.
+- The client pauses when its window loses focus, so a long sleep between teleport and screenshot
+  gives a pause menu over the scene. `close_screen` immediately before each shot.
+- A small model at four blocks' distance with a name tag over it can look like a heap of
+  fragments. Before concluding a conversion is broken, put the suspect next to a model known to be
+  right, at the same distance.
+
+## What a comparison costs
+
+Keeping several variants of one creature in the mod at once is cheap and worth it: a variant is
+an enum constant, a spawn egg and a row in two tables. Give every variant its own spawn egg
+naming its donor and licence in the tooltip, so the choice can be made later and by someone who
+was not there when it was imported. Put the natural-spawn choice in the server config, because it
+changes what the world contains. Then delete the losers.

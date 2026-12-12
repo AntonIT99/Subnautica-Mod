@@ -23,6 +23,8 @@ comes before every biome and creature phase. Do not reorder it to reach somethin
 - `docs/configuration.md` — which setting belongs to the server and which to the player, what it
   defaults to, and the three setups the mod has to support. Read it before adding a setting.
 - `docs/resource-inventory.md` — what the donor material is worth, with quantities and licences.
+- `docs/porting-creatures.md` — how to get a creature out of a donor and into the mod, and the
+  faults that cost a day each. Read it before porting one.
 - `../Resources/Inhalt-der-Resources.md` — what each donor file contains **by name**: every mob,
   biome, item, status effect, keybind, model and sound.
 
@@ -98,13 +100,12 @@ it three ways: under a shader pack, with `-PwithoutIris` for vanilla rendering, 
   the import row regardless: it decides nothing while this is private and everything if it is ever
   published. `scripts/import-donor-model.py` is where imports are declared.
 - **A donor that ships no `.geo.json` may still have its model.** Most keep it in Java - a class
-  per creature, built from boxes - which is why `docs/donor-models.md` finds geometry in only a
-  few archives. `scripts/convert-java-model.py` recovers those: `scripts/javamodel` reads the
-  donor's source where its tree has it and the compiled class otherwise, and writes the geometry
-  GeckoLib loads. 23 of the archives ship source and there are 784 model classes among them.
-  Declare a conversion as a row in that script, including the scale the donor's own renderer
-  applies - it is part of the model and is nowhere in the model class. Never put a donor's texture
-  on another donor's body: a texture is drawn against one UV layout and is nonsense on any other.
+  per creature, built from boxes - which is why `docs/donor-models.md` finds geometry in so few
+  archives. `scripts/convert-java-model.py` recovers those, reading the donor's source where its
+  tree has one and the compiled class otherwise. Declare each conversion as a row in that script.
+  Never put a donor's texture on another donor's body: a texture is drawn against one UV layout
+  and is nonsense on any other. `docs/porting-creatures.md` has the rest, including the three
+  faults that each render a wrong model rather than failing.
 - Bones decide whether a model is usable. A geometry with one bone cannot move, however good its
   texture or its licence; 5 of `mcnautica`'s 18 are like that, against 3 of `subnautica_flow`'s 105.
 - Check `docs/resource-inventory.md` first; it says which jars load natively on 1.21.1 (only four)
