@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from javamodel import bounds, read_animations, read_model, write_animations, write_geometry  # noqa: E402
+from javamodel import procedural  # noqa: E402
 
 SOURCES = Path(__file__).resolve().parents[2] / "Resources" / "Mods Source Code"
 ASSETS = Path(__file__).resolve().parents[1] / "src/main/resources/assets/subnautica"
@@ -55,13 +56,13 @@ CONVERSIONS = [
     # Its arctic peeper is the same model to the cube, so the arctic texture wears this one.
     Conversion("peeper_belowzero", "Below Zero", "unrecorded",
                "below-zero-1.15.2/src/net/mcreator/subnautica/entity/PeeperEntity.java",
-               note="shared with the arctic texture; animates procedurally, so it gets a still pose"),
+               note="shared with the arctic texture; animates procedurally, now sampled into keyframes"),
     # The 1.7.10 build has the same fish with its pivots moved, so it is not taken twice.
     # Its renderer halves the model in preRenderCallback; without that it stands twice as tall
     # as it should and reads as floating.
     Conversion("peeper_minenautica", "Minenautica", "unrecorded",
                "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java", scale=0.5,
-               note="animates procedurally in setRotationAngles, so it gets a still pose"),
+               note="animates procedurally in setRotationAngles, now sampled into keyframes"),
 
     # The bleeder. Three donors keep its model in Java; subnautica_flow ships a file instead and
     # is imported rather than converted.
@@ -73,12 +74,12 @@ CONVERSIONS = [
                animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/BleederAnims.java"),
     Conversion("bleeder_belowzero", "Below Zero", "unrecorded",
                "below-zero-1.15.2/src/net/mcreator/subnautica/entity/BleederEntity.java",
-               note="animates procedurally, so it gets a still pose"),
+               note="animates procedurally, now sampled into keyframes"),
 
     # The crashfish. Two donors keep its model in Java; three shipped files and are imported.
     Conversion("crashfish_mcnautica", "mcnautica", "MIT",
                "mcnautica-26.3/src/net/mcreator/mcnautica/client/model/Modelcrashfish.java",
-               note="animates procedurally, so it gets a still pose"),
+               note="animates procedurally, now sampled into keyframes"),
     Conversion("crashfish_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelCrashfish.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/CrashfishAnimation.java"),
@@ -97,12 +98,13 @@ CONVERSIONS = [
 ]
 
 def still_pose(target):
-    """A do-nothing loop, for a donor whose animation is code rather than keyframes.
+    """A do-nothing loop, for a donor that has no animation of any kind.
 
-    The older donors move their models with trigonometry inside `setRotationAngles`. There are no
-    keyframes there to read, and sampling that curve into keyframes would be a different job than
-    this one, so those creatures stand still and this says so rather than inventing a movement.
-    GeckoLib asks for the file either way.
+    Two kinds of donor used to end up here. The ones that animate in code, with trigonometry
+    inside `setRotationAngles`, are now sampled into keyframes by `javamodel.procedural`, so they
+    move. What is left is the donor that genuinely never moves its model - Below Zero's bleeder
+    assigns no rotation at all - and for those this is the honest answer rather than a movement
+    invented here. GeckoLib asks for the file either way.
     """
     return {"format_version": "1.8.0",
             "animations": {f"animation.{target}.swim": {"loop": True, "animation_length": 1.0}}}
@@ -118,6 +120,12 @@ def convert(entry, quiet=False):
     import json
     path_out = ASSETS / f"animations/entity/{entry.target}.animation.json"
     animations = read_animations(SOURCES / entry.animations) if entry.animations else []
+    baked = False
+    if not animations:
+        # No keyframes to read, so look for a curve to sample instead.
+        note = (lambda _line: None) if quiet else print
+        animations = procedural.read(path.read_text(encoding="utf-8", errors="replace"), "swim", note)
+        baked = bool(animations)
     if animations:
         write_animations(animations, entry.target, path_out, entry.scale)
     else:
@@ -131,10 +139,11 @@ def convert(entry, quiet=False):
               f"{model.texture_width}x{model.texture_height}, scale {entry.scale}, "
               f"extent {extent[0]} to {extent[1]}")
         if animations:
-            print("    animations: " + ", ".join(
-                f"{a.name} ({a.length}s, {a.keyframe_count()} keyframes)" for a in animations))
+            kind = "baked from the donor's trigonometry" if baked else "read as keyframes"
+            print(f"    animations ({kind}): " + ", ".join(
+                f"{a.name} ({round(a.length, 3)}s, {a.keyframe_count()} keyframes)" for a in animations))
         else:
-            print("    animations: none to read - a still pose was written")
+            print("    animations: the donor has none at all - a still pose was written")
         if entry.note:
             print(f"    note: {entry.note}")
     return model

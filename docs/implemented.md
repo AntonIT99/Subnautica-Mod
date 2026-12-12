@@ -71,6 +71,10 @@ drew the creature and `subnautica_flow`'s where it did not.
 | Stalker | 5 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
 | Ampeel | 4 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
 
+All but four variants animate. The donors that compute their animation instead of stating it
+are sampled into keyframes; the four that stand still - Below Zero's bleeder, CrashfishMod's
+crashfish and both of lostriver's - do so because their donors carry no movement in any form.
+
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and
 `FaunaModel` resolve assets from the variant.
@@ -98,7 +102,7 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 | Tool | Purpose |
 | --- | --- |
 | `scripts/import-donor-model.py` | Declares every donor import; can hide unwanted bones and write a still pose. |
-| `scripts/convert-java-model.py` | Recovers models that donors keep in Java, from source or compiled class. |
+| `scripts/convert-java-model.py` | Recovers models that donors keep in Java, from source or compiled class, and samples a donor's procedural animation into keyframes. |
 | `scripts/survey-donor-models.py` | Regenerates `docs/donor-models.md`. |
 | Test Bridge | Drives and screenshots a live client over loopback HTTP, for visual checks. |
 | `installShaderPacks` | Puts 22 pinned shader packs in `run/shaderpacks`. |

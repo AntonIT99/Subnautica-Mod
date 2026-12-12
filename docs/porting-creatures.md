@@ -126,6 +126,36 @@ The cheaper check is a game test. `aHunterBitesWhatItIsAimingAt` sets the target
 the prey within reach, so it answers one question - does the melee goal land a blow - and it
 answers it in a second, every build, for good.
 
+### A donor that computes its animation still has one
+
+The older donors state no animation; they compute one, every tick, inside `setRotationAngles`:
+
+```java
+this.tail.rotateAngleY = MathHelper.cos(limbSwing * 0.6662F) * limbSwingAmount;
+```
+
+There is no keyframe to read, so these creatures used to arrive as still poses. But the curve is
+fully determined - amplitude, frequency, phase - so `javamodel.procedural` samples one period of
+it into keyframes. That is the donor's own animation, not one invented here. It runs
+automatically in `convert-java-model.py`: keyframes first, the curve second, a still pose only
+when the donor has neither.
+
+Three things are worth knowing before trusting its output.
+
+- **Runtime scalars are taken at one.** `limbSwingAmount`, and `limbSwing` where it multiplies
+  rather than drives, say how hard the creature is swimming. One is the animation for a creature
+  under way.
+- **The swing often hides inside a bracket.** `bone.rotateAngleX = bone.rotateAngleX + (-0.05F +
+  -0.05F * cos(...))` has the rest pose in the first two terms and the swing in the third. Read
+  the whole expression as a sum and take only the term holding the trig call, or the amplitude
+  comes out as one radian - 57 degrees - and the creature thrashes.
+- **The method is named four ways.** `setRotationAngles`, `setupAnim`, `setAngles`, and the
+  obfuscated `func_78087_a` and `func_225597_a_`. Below Zero uses the last of those, and missing
+  it looks exactly like a donor that never animated.
+
+A donor that assigns no rotation at all is a different case and keeps its still pose: Below
+Zero's bleeder is one, and lostriver ships animation files whose only entries are empty.
+
 ### The donor's renderer holds more than the scale
 
 A model's scale is not in its model file; it is in the renderer, and so is its vertical offset.
