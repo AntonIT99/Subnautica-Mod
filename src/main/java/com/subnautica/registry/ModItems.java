@@ -1,17 +1,21 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.PeeperVariant;
 import com.subnautica.item.BatteryItem;
 import com.subnautica.item.DivingMaskItem;
 import com.subnautica.item.OxygenTankItem;
+import com.subnautica.item.PeeperSpawnEggItem;
 import com.subnautica.item.ScannerItem;
 import com.subnautica.item.SeaglideItem;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Item registry: the materials a diver gathers, the equipment that keeps them alive, and the items
@@ -36,9 +40,6 @@ public final class ModItems
      * texture and nothing behind it, and said the real material belongs to P3. This is it, with a
      * rock that drops it.
      */
-    /** Spawn eggs are a deliberate act, so they ignore the natural-spawn feature switch. */
-    public static final DeferredItem<Item> PEEPER_SPAWN_EGG = REGISTER.register("peeper_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.PEEPER, 0xE8_8A_2E, 0x1A_12_0C, new Item.Properties()));
-
     public static final DeferredItem<Item> TITANIUM = REGISTER.registerSimpleItem("titanium");
     public static final DeferredItem<Item> COPPER_ORE = REGISTER.registerSimpleItem("copper_ore");
     public static final DeferredItem<Item> SILVER_ORE = REGISTER.registerSimpleItem("silver_ore");
@@ -100,6 +101,28 @@ public final class ModItems
      * because the survival loop needs something to breathe from, and something to be tested with.
      */
     public static final DeferredItem<OxygenTankItem> OXYGEN_TANK = REGISTER.registerItem("oxygen_tank", properties -> new OxygenTankItem(properties, 600));
+
+    /**
+     * One spawn egg per peeper model, so all three can be compared in the water with the donor
+     * named on each. Spawn eggs are a deliberate act, so they ignore the natural-spawn feature
+     * switch and the config's choice of model alike: the egg says which model, and nothing
+     * overrides it.
+     *
+     * <p>
+     * Registered from the variant list rather than written out, so retiring the comparison is a
+     * matter of deleting variants.
+     */
+    public static final Map<PeeperVariant, DeferredItem<Item>> PEEPER_SPAWN_EGGS = registerPeeperEggs();
+
+    private static Map<PeeperVariant, DeferredItem<Item>> registerPeeperEggs()
+    {
+        Map<PeeperVariant, DeferredItem<Item>> eggs = new EnumMap<>(PeeperVariant.class);
+        for (PeeperVariant variant : PeeperVariant.values())
+        {
+            eggs.put(variant, REGISTER.register(variant.key() + "_peeper_spawn_egg", () -> new PeeperSpawnEggItem(variant)));
+        }
+        return Map.copyOf(eggs);
+    }
 
     private ModItems()
     {}

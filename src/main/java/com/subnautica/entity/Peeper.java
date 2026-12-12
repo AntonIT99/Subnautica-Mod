@@ -1,17 +1,23 @@
 package com.subnautica.entity;
 
+import com.subnautica.config.SubnauticaConfig;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 import software.bernie.geckolib.animation.RawAnimation;
 
@@ -66,6 +72,25 @@ public class Peeper extends Fauna
     {
         super.readAdditionalSaveData(tag);
         this.entityData.set(VARIANT, tag.getInt(VARIANT_TAG));
+    }
+
+    /**
+     * A fish the world produced wears whatever model the server chose; one a player produced wears
+     * what they asked for.
+     *
+     * <p>
+     * Only natural and generated spawns are touched. A spawn egg carries its model in the stack's
+     * entity data, and overriding that here would make two of the three eggs indistinguishable
+     * from the first — which is the whole point of having three.
+     */
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData group)
+    {
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION)
+        {
+            this.entityData.set(VARIANT, SubnauticaConfig.naturalPeeperModel().ordinal());
+        }
+        return super.finalizeSpawn(level, difficulty, reason, group);
     }
 
     @Override

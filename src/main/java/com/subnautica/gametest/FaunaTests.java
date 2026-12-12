@@ -1,22 +1,28 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Peeper;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.registry.ModEntities;
+import com.subnautica.registry.ModItems;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
@@ -140,6 +146,45 @@ public final class FaunaTests
         tag.putInt("Variant", 99);
         peeper.readAdditionalSaveData(tag);
         helper.assertValueEqual(peeper.variant(), PeeperVariant.FLOW, "the model after being handed nonsense");
+        helper.succeed();
+    }
+
+    /**
+     * The world's fish wear the server's choice of model; a player's fish wear the player's.
+     *
+     * <p>
+     * The pair is the point. One setting deciding both would make two of the three spawn eggs
+     * indistinguishable from the first, which is exactly what the comparison exists to avoid.
+     */
+    @GameTest(template = "empty")
+    public static void theWorldPicksAModelAndAnEggOverrulesIt(GameTestHelper helper)
+    {
+        flood(helper);
+        DifficultyInstance difficulty = new DifficultyInstance(Difficulty.NORMAL, 0L, 0L, 0.0F);
+
+        Peeper natural = helper.spawn(ModEntities.PEEPER.get(), WET);
+        natural.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.NATURAL, null);
+        helper.assertValueEqual(natural.variant(), SubnauticaConfig.naturalPeeperModel(), "the model the world gave a naturally spawned peeper");
+
+        Peeper fromEgg = helper.spawn(ModEntities.PEEPER.get(), WET);
+        CompoundTag asked = new CompoundTag();
+        asked.putInt("Variant", PeeperVariant.ZOLI.ordinal());
+        fromEgg.readAdditionalSaveData(asked);
+        fromEgg.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.SPAWN_EGG, null);
+        helper.assertValueEqual(fromEgg.variant(), PeeperVariant.ZOLI, "the model an egg asked for");
+        helper.succeed();
+    }
+
+    /** Every egg carries its own model, which a copy-and-paste slip would quietly undo. */
+    @GameTest(template = "empty")
+    public static void eachEggCarriesItsOwnModel(GameTestHelper helper)
+    {
+        for (PeeperVariant variant : PeeperVariant.values())
+        {
+            CustomData data = ModItems.PEEPER_SPAWN_EGGS.get(variant).get().getDefaultInstance().get(DataComponents.ENTITY_DATA);
+            helper.assertTrue(data != null, "the " + variant.key() + " egg carries no entity data at all");
+            helper.assertValueEqual(data.copyTag().getInt("Variant"), variant.ordinal(), "the model inside the " + variant.key() + " egg");
+        }
         helper.succeed();
     }
 

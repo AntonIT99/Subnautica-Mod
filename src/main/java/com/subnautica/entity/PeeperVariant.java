@@ -20,10 +20,10 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum PeeperVariant
 {
     /** {@code subnautica_flow}, Academic Free License v3.0: four bones, 128×128, with a glow map. */
-    FLOW("peeper_flow", "animation.Peeper.swim"),
+    FLOW("peeper_flow", "animation.Peeper.swim", "subnautica_flow", "Academic Free License v3.0", 0x2F4128, 0xE0C000),
 
     /** {@code lostriver} and {@code mcnautica}, MIT, byte-identical in both: one bone, 64×64. */
-    LOSTRIVER("peeper_lostriver", "animation.model.idle"),
+    LOSTRIVER("peeper_lostriver", "animation.model.idle", "lostriver", "MIT", 0x283A5E, 0xC0A040),
 
     /**
      * {@code zoli2D}, where it is called {@code newpeeper}: one bone, and All Rights Reserved.
@@ -31,17 +31,25 @@ public enum PeeperVariant
      * be looked at. The licence is recorded in the inventory, where it matters if this is ever
      * published.
      */
-    ZOLI("peeper_zoli", "idle");
+    ZOLI("peeper_zoli", "idle", "zoli2D's Subnautica", "All Rights Reserved", 0x506186, 0xC0C000);
 
     private static final PeeperVariant[] ALL = values();
 
     private final String asset;
     private final RawAnimation swim;
+    private final String donor;
+    private final String licence;
+    private final int eggBackground;
+    private final int eggHighlight;
 
-    PeeperVariant(String asset, String animation)
+    PeeperVariant(String asset, String animation, String donor, String licence, int eggBackground, int eggHighlight)
     {
         this.asset = asset;
         this.swim = RawAnimation.begin().thenLoop(animation);
+        this.donor = donor;
+        this.licence = licence;
+        this.eggBackground = eggBackground;
+        this.eggHighlight = eggHighlight;
     }
 
     /** The base name of this variant's geometry, texture and animation files. */
@@ -53,6 +61,38 @@ public enum PeeperVariant
     public RawAnimation swim()
     {
         return this.swim;
+    }
+
+    /** The mod this model came out of, named in the spawn egg's tooltip so a comparison is attributable. */
+    public String donor()
+    {
+        return this.donor;
+    }
+
+    /** Carried for the day any of this is published; it decides nothing while the project is private. */
+    public String licence()
+    {
+        return this.licence;
+    }
+
+    /**
+     * The spawn egg's two colours, taken from the texture's own mean and its brightest accent, so
+     * the eggs in a creative tab sort themselves the way the fish do in the water.
+     */
+    public int eggBackground()
+    {
+        return this.eggBackground;
+    }
+
+    public int eggHighlight()
+    {
+        return this.eggHighlight;
+    }
+
+    /** The name this variant answers to in the config file. */
+    public String key()
+    {
+        return name().toLowerCase(java.util.Locale.ROOT);
     }
 
     /** Tolerant of nonsense, because the id arrives from saved data and from command NBT. */

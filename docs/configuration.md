@@ -78,6 +78,22 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     progression_gates = false
 ```
 
+### Which peeper the world spawns
+
+```toml
+[creatures]
+    natural_peeper_model = "FLOW"   # FLOW, LOSTRIVER or ZOLI
+```
+
+Temporary, and it says so in the file. The peeper currently has three models from three donor
+mods, and this picks the one natural spawning uses: `FLOW` from `subnautica_flow`, four bones with
+its own glow map; `LOSTRIVER` from `lostriver` and `mcnautica`, one bone; `ZOLI` from `zoli2D`, one
+bone and the brightest texture of the three.
+
+Server-side, because it changes what the world contains rather than how it is drawn. Spawn eggs
+ignore it entirely: there is one egg per model, each spawns its own, and each names its donor in
+the tooltip. The setting and the other two models go once a model is chosen.
+
 ### The survival numbers
 
 ```toml

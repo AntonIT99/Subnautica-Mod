@@ -1,5 +1,6 @@
 package com.subnautica.config;
 
+import com.subnautica.entity.PeeperVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -48,6 +49,8 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
+    private static final ModConfigSpec.EnumValue<PeeperVariant> NATURAL_PEEPER_MODEL;
+
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
     private static final ModConfigSpec.DoubleValue BREATH_REFILL_PER_TICK;
@@ -92,6 +95,7 @@ public final class SubnauticaConfig
      * without a config at all.
      */
     private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
+    private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.FLOW;
 
     static
     {
@@ -112,6 +116,12 @@ public final class SubnauticaConfig
         {
             OTHER_DIMENSION_OPT_INS.put(feature, server.comment(feature.description()).define(feature.key(), false));
         }
+        server.pop();
+
+        server.comment("Creatures. While the peeper has competing models from three donor mods, this picks the",
+            "one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own. This setting goes once a model is chosen.").push("creatures");
+        NATURAL_PEEPER_MODEL = server.comment("Which model a naturally spawned peeper wears.", "FLOW: subnautica_flow, four bones and its own glow map. LOSTRIVER: lostriver and mcnautica,",
+            "one bone. ZOLI: zoli2D, one bone, the brightest texture of the three.").defineEnum("natural_peeper_model", PeeperVariant.FLOW);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -172,6 +182,12 @@ public final class SubnauticaConfig
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
     }
 
+    /** Which model a naturally spawned peeper wears, while there is more than one to choose from. */
+    public static PeeperVariant naturalPeeperModel()
+    {
+        return naturalPeeperModel;
+    }
+
     /** The survival numbers in force, or the defaults while no world config is loaded. */
     public static SurvivalTuning survivalTuning()
     {
@@ -202,6 +218,7 @@ public final class SubnauticaConfig
         {
             disabledDimensions = Set.copyOf(DISABLED_DIMENSIONS.get());
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
+            naturalPeeperModel = NATURAL_PEEPER_MODEL.get();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());

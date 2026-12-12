@@ -72,5 +72,9 @@
   "block.subnautica.volcanic_rock": "Volcanic Rock",
   "block.subnautica.molten_rock": "Molten Rock",
   "entity.subnautica.peeper": "Peeper",
-  "item.subnautica.peeper_spawn_egg": "Peeper Spawn Egg"
+  "item.subnautica.flow_peeper_spawn_egg": "Peeper Spawn Egg (Flow)",
+  "item.subnautica.lostriver_peeper_spawn_egg": "Peeper Spawn Egg (Lost River)",
+  "item.subnautica.zoli_peeper_spawn_egg": "Peeper Spawn Egg (zoli2D)",
+  "tooltip.subnautica.model_from": "Model from %s",
+  "tooltip.subnautica.model_licence": "Licence: %s"
 }
