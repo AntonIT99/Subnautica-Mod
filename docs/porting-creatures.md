@@ -126,6 +126,15 @@ The cheaper check is a game test. `aHunterBitesWhatItIsAimingAt` sets the target
 the prey within reach, so it answers one question - does the melee goal land a blow - and it
 answers it in a second, every build, for good.
 
+### Two donors' models may be one model
+
+`se`'s stalker has exactly the dimensions of `subnautica_flow`'s, re-rigged from 18 bones to 116.
+Its ampeel has exactly the dimensions of flow's, re-rigged from 55 to 125. Twice is a habit, so
+check the extents before treating two models as independent work: equal length, height and width
+to the decimal is not a coincidence, and it tells you which donor to credit.
+
+Measuring the extents is also how a species' scales get set, so it costs nothing to look.
+
 ## Animations
 
 Two kinds, and only one of them converts.

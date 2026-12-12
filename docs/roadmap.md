@@ -1086,6 +1086,14 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The ampeel**, the first creature here that does not have to reach you: it discharges, and
+  everything living in the water within six blocks takes three points of lightning damage at
+  once. Both donors that implement it agree on six blocks; `mcnautica` deals three and `se`
+  eight plus slowness, weakness, nausea and knockback every four seconds, which on a creature
+  that also bites for five is a drowning rather than a predator. Four donor models, 60 health.
+  A game test holds the one piece of physics the donors bothered with: the discharge travels
+  through water and stops at the surface.
+
 - **The stalker**, the kelp forest's predator and the first creature here that is a real fight:
   four donor models, 50 health, four damage. Measured in the water - it closes on a diver and
   bites for four after about seven seconds. Its salvage-collecting and its dropped tooth are item

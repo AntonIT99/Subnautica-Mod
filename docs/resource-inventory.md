@@ -288,6 +288,18 @@ menu, network/packets, tooltip, util
   The scales bring four models drawn at six to ten blocks long to about four, which is the size
   `mcnautica` chose for its own copy and roughly Subnautica's four metres.
 
+
+  **The ampeel**, P8's fifth and the first with reach, came from four donors: `subnautica_flow`
+  and zoli2D's shipped geometry, `se` and `mcnautica` keep theirs in Java. `se`'s is flow's body
+  again, re-rigged from 55 bones to 125 - the second time that donor has done this.
+
+  | Variant | Model | Scaled by | Licence |
+  | --- | --- | --- | --- |
+  | `EMBER` | `se`, 125 bones, 236 cubes, recovered, own glow map | 0.76 | All Rights Reserved |
+  | `FLOW` | `subnautica_flow`, 55 bones, 512px skin, a bone named `electricity` | 0.76 | Academic Free License v3.0 |
+  | `ZOLI` | zoli2D's, 23 bones, eleven blocks long unscaled | 0.46 | All Rights Reserved |
+  | `MCNAUTICA` | `mcnautica`, 7 bones over 51 cubes, recovered | 1.10 | MIT |
+
   Half of them had no model file. Their donors keep models in Java, which is how most donor
   material is kept and why the geometry survey finds so little: Subnautica Ember has 143
   creatures and not one geometry file. `scripts/convert-java-model.py` recovers them, and the

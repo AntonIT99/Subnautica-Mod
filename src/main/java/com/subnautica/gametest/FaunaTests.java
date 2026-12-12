@@ -2,6 +2,7 @@ package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.entity.Ampeel;
 import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.Fauna;
@@ -200,6 +201,7 @@ public final class FaunaTests
         eachEggCarriesItsOwnModel(helper, ModItems.BLEEDER_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.CRASHFISH_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.STALKER_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.AMPEEL_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -229,6 +231,7 @@ public final class FaunaTests
         eachEggNamesItsDonor(helper, ModItems.BLEEDER_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.CRASHFISH_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.STALKER_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.AMPEEL_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -303,6 +306,34 @@ public final class FaunaTests
         float before = prey.getHealth();
         stalker.setTarget(prey);
         helper.succeedWhen(() -> helper.assertTrue(prey.isDeadOrDying() || prey.getHealth() < before, "the stalker never bit what it was aiming at"));
+    }
+
+    /**
+     * The ampeel's discharge reaches what its teeth cannot.
+     *
+     * <p>
+     * Two witnesses, both within reach: one in the water and one held above it. Only the wet one
+     * should be hurt, which is the single piece of physics the donors bothered with and the
+     * easiest thing to lose in a refactor.
+     */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void theDischargeTravelsThroughWaterOnly(GameTestHelper helper)
+    {
+        flood(helper);
+        helper.setBlock(new BlockPos(1, 2, 1), Blocks.AIR);
+
+        Ampeel ampeel = helper.spawn(ModEntities.AMPEEL.get(), WET);
+        Cod swimming = helper.spawn(EntityType.COD, new BlockPos(2, 1, 1));
+        Cod dry = helper.spawn(EntityType.COD, new BlockPos(1, 2, 1));
+        float wetBefore = swimming.getHealth();
+        float dryBefore = dry.getHealth();
+        ampeel.setTarget(swimming);
+
+        helper.succeedWhen(() ->
+        {
+            helper.assertTrue(swimming.isDeadOrDying() || swimming.getHealth() < wetBefore, "the discharge never reached the fish beside it");
+            helper.assertTrue(!dry.isDeadOrDying() && dry.getHealth() >= dryBefore, "the discharge reached something out of the water");
+        });
     }
 
     /** Looks in the translation arguments, which carry the donor and licence verbatim. */

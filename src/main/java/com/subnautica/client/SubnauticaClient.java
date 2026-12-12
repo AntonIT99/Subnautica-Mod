@@ -75,6 +75,7 @@ public class SubnauticaClient
         event.registerEntityRenderer(ModEntities.BLEEDER.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.CRASHFISH.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.STALKER.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.AMPEEL.get(), FaunaRenderer::new);
     }
 
     private void clientSetup(final FMLClientSetupEvent event)

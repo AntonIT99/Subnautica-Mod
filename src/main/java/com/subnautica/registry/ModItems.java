@@ -1,6 +1,7 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.Fauna;
@@ -126,6 +127,8 @@ public final class ModItems
     public static final Map<CrashfishVariant, DeferredItem<Item>> CRASHFISH_SPAWN_EGGS = registerVariantEggs("crashfish", ModEntities.CRASHFISH, CrashfishVariant.values(), CrashfishVariant.class);
 
     public static final Map<StalkerVariant, DeferredItem<Item>> STALKER_SPAWN_EGGS = registerVariantEggs("stalker", ModEntities.STALKER, StalkerVariant.values(), StalkerVariant.class);
+
+    public static final Map<AmpeelVariant, DeferredItem<Item>> AMPEEL_SPAWN_EGGS = registerVariantEggs("ampeel", ModEntities.AMPEEL, AmpeelVariant.values(), AmpeelVariant.class);
 
     /**
      * One spawn egg per donor model of a species whose model is still being chosen, so all of

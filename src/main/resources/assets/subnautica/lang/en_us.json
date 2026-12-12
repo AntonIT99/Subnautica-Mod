@@ -99,5 +99,10 @@
   "item.subnautica.flow_stalker_spawn_egg": "Flow Stalker Spawn Egg",
   "item.subnautica.lostriver_stalker_spawn_egg": "Lost River Stalker Spawn Egg",
   "item.subnautica.zoli_stalker_spawn_egg": "Zoli Stalker Spawn Egg",
-  "entity.subnautica.stalker": "Stalker"
+  "entity.subnautica.stalker": "Stalker",
+  "item.subnautica.ember_ampeel_spawn_egg": "Ember Ampeel Spawn Egg",
+  "item.subnautica.flow_ampeel_spawn_egg": "Flow Ampeel Spawn Egg",
+  "item.subnautica.zoli_ampeel_spawn_egg": "Zoli Ampeel Spawn Egg",
+  "item.subnautica.mcnautica_ampeel_spawn_egg": "Mcnautica Ampeel Spawn Egg",
+  "entity.subnautica.ampeel": "Ampeel"
 }

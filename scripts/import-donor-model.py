@@ -81,6 +81,27 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The ampeel, which electrocutes rather than bites. Two donors shipped geometry; se and
+    # mcnautica keep theirs in Java and only their textures come from here.
+    Import(target="ampeel_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="ampeel",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/ampeel.geo.json",
+           texture="assets/subnautica_flow/textures/entities/ampeel.png",
+           glow="assets/subnautica_flow/textures/entities/ampeelglow.png",
+           animation="assets/subnautica_flow/animations/ampeel.animation.json"),
+    Import(target="ampeel_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="ampeel",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newampeel.geo.json",
+           texture="assets/subnautica/textures/entities/newampeel.png",
+           animation="assets/subnautica/animations/newampeel.animation.json"),
+    Import(target="ampeel_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ampeel",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/ampeel.png",
+           glow="assets/se/textures/entities/ampeelglow.png"),
+    Import(target="ampeel_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="ampeel",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/ampeel.png"),
+
     # The stalker, the kelp forest's predator. Four donors shipped geometry and se keeps its in
     # Java. The snow stalker and the juveniles several donors also drew are other creatures and
     # other life stages; they are not variants of this one and are left for their own rows.

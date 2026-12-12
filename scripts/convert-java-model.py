@@ -85,6 +85,12 @@ CONVERSIONS = [
     Conversion("stalker_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelStalker.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/StalkerAnimation.java"),
+    Conversion("ampeel_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelAmpeel.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/AmpeelAnimation.java"),
+    Conversion("ampeel_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/AmpeelModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/AmpeelAnims.java"),
 ]
 
 def still_pose(target):

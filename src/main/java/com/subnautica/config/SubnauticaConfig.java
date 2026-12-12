@@ -1,5 +1,6 @@
 package com.subnautica.config;
 
+import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.PeeperVariant;
@@ -56,6 +57,7 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.EnumValue<BleederVariant> NATURAL_BLEEDER_MODEL;
     private static final ModConfigSpec.EnumValue<CrashfishVariant> NATURAL_CRASHFISH_MODEL;
     private static final ModConfigSpec.EnumValue<StalkerVariant> NATURAL_STALKER_MODEL;
+    private static final ModConfigSpec.EnumValue<AmpeelVariant> NATURAL_AMPEEL_MODEL;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
@@ -105,6 +107,7 @@ public final class SubnauticaConfig
     private static volatile BleederVariant naturalBleederModel = BleederVariant.EMBER;
     private static volatile CrashfishVariant naturalCrashfishModel = CrashfishVariant.EMBER;
     private static volatile StalkerVariant naturalStalkerModel = StalkerVariant.EMBER;
+    private static volatile AmpeelVariant naturalAmpeelModel = AmpeelVariant.EMBER;
 
     static
     {
@@ -149,6 +152,10 @@ public final class SubnauticaConfig
             .comment("Which model a naturally spawned stalker wears, while there is more than one to choose from.",
                 "Four are in the mod: EMBER, FLOW, LOSTRIVER, ZOLI. Each has its own spawn egg, which names", "its donor and is unaffected by this setting.")
             .defineEnum("natural_stalker_model", StalkerVariant.EMBER);
+        NATURAL_AMPEEL_MODEL = server
+            .comment("Which model a naturally spawned ampeel wears, while there is more than one to choose from.",
+                "Four are in the mod: EMBER, FLOW, ZOLI, MCNAUTICA. Each has its own spawn egg, which names", "its donor and is unaffected by this setting.")
+            .defineEnum("natural_ampeel_model", AmpeelVariant.EMBER);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -233,6 +240,12 @@ public final class SubnauticaConfig
         return naturalStalkerModel;
     }
 
+    /** Which model a naturally spawned ampeel wears. Spawn eggs ignore this; each carries its own. */
+    public static AmpeelVariant naturalAmpeelModel()
+    {
+        return naturalAmpeelModel;
+    }
+
     /** The survival numbers in force, or the defaults while no world config is loaded. */
     public static SurvivalTuning survivalTuning()
     {
@@ -267,6 +280,7 @@ public final class SubnauticaConfig
             naturalBleederModel = NATURAL_BLEEDER_MODEL.get();
             naturalCrashfishModel = NATURAL_CRASHFISH_MODEL.get();
             naturalStalkerModel = NATURAL_STALKER_MODEL.get();
+            naturalAmpeelModel = NATURAL_AMPEEL_MODEL.get();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());

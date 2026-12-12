@@ -1,6 +1,7 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.Ampeel;
 import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Fauna;
@@ -49,6 +50,10 @@ public final class ModEntities
     public static final Supplier<EntityType<Stalker>> STALKER = REGISTER.register("stalker",
         () -> EntityType.Builder.of(Stalker::new, MobCategory.MONSTER).sized(1.5F, 1.2F).clientTrackingRange(12).build("stalker"));
 
+    /** A long eel, and tracked furthest of all: its reach is six blocks beyond its body. */
+    public static final Supplier<EntityType<Ampeel>> AMPEEL = REGISTER.register("ampeel",
+        () -> EntityType.Builder.of(Ampeel::new, MobCategory.MONSTER).sized(1.2F, 1.0F).clientTrackingRange(14).build("ampeel"));
+
     private ModEntities()
     {}
 
@@ -58,6 +63,7 @@ public final class ModEntities
         event.put(BLEEDER.get(), Bleeder.attributes().build());
         event.put(CRASHFISH.get(), Crashfish.attributes().build());
         event.put(STALKER.get(), Stalker.attributes().build());
+        event.put(AMPEEL.get(), Ampeel.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -68,5 +74,6 @@ public final class ModEntities
         event.register(BLEEDER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(CRASHFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(STALKER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(AMPEEL.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }
