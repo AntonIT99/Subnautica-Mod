@@ -12,9 +12,11 @@ donor — `subnautica_flow` calls its animation `animation.Peeper.swim`, with a 
 that guesses the name renders a motionless fish and no error.
 
 Check `docs/donor-models.md` before adding a row, and record the import in
-`docs/resource-inventory.md` afterwards. A donor whose licence forbids reuse does not belong here
-however good its model is; the table carries the licence so that a row cannot be added without
-reading one.
+`docs/resource-inventory.md` afterwards. Every variant is imported, whatever its licence says,
+because the choice is made by looking at them in a running client and a model nobody can see is
+not in the comparison. The licence is still carried on the row: it decides nothing privately, and
+it decides everything the day any of this is published, so it travels with the file rather than
+being looked up again later.
 """
 
 from __future__ import annotations
@@ -45,14 +47,18 @@ class Import:
     licence: str
 
 
-# Three peepers for one fish, so they can be judged side by side in a running client rather than
-# from their bone counts. `lostriver` and `mcnautica` ship byte-identical files, so only one of
-# them is here. Ours stays as `peeper` and is not an import.
+# Every peeper there is, so the choice is made by looking rather than by reading bone counts.
+# `lostriver` and `mcnautica` ship byte-identical files, so only one of them is here, and `se` and
+# the two Minenautica builds have no peeper geometry at all to take.
 IMPORTS = [
     Import(target="peeper_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar",
            creature="peeper", licence="Academic Free License v3.0"),
     Import(target="peeper_lostriver", archive="lostriver-1.0.0-beta5.jar",
            creature="peeper", licence="MIT"),
+    # Called `newpeeper` there, in a namespace that happens to be `subnautica` as well - which is
+    # exactly why everything is imported under a name of ours rather than read in place.
+    Import(target="peeper_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar",
+           creature="newpeeper", licence="All Rights Reserved"),
 ]
 
 

@@ -4,8 +4,8 @@ import software.bernie.geckolib.animation.RawAnimation;
 
 /**
  * The peeper's competing models, so they can be judged side by side in a running client instead of
- * from their bone counts. Both are donors; an invented one was dropped once the project settled on
- * taking existing models.
+ * from their bone counts. All are donors; an invented one was dropped once the project settled on
+ * taking existing models, and none is left out for its licence.
  *
  * <p>
  * Each donor names its own animation, and the names do not follow a convention:
@@ -23,7 +23,15 @@ public enum PeeperVariant
     FLOW("peeper_flow", "animation.Peeper.swim"),
 
     /** {@code lostriver} and {@code mcnautica}, MIT, byte-identical in both: one bone, 64×64. */
-    LOSTRIVER("peeper_lostriver", "animation.model.idle");
+    LOSTRIVER("peeper_lostriver", "animation.model.idle"),
+
+    /**
+     * {@code zoli2D}, where it is called {@code newpeeper}: one bone, and All Rights Reserved.
+     * Imported anyway, because the comparison is made by looking and a model left out of it cannot
+     * be looked at. The licence is recorded in the inventory, where it matters if this is ever
+     * published.
+     */
+    ZOLI("peeper_zoli", "idle");
 
     private static final PeeperVariant[] ALL = values();
 

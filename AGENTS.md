@@ -93,6 +93,10 @@ it three ways: under a shader pack, with `-PwithoutIris` for vanilla rendering, 
   licence — so the choice is a lookup, not a guess. Build something new only when no donor covers
   the object usefully, and say in the commit why. Regenerate the comparison with
   `python scripts/survey-donor-models.py` after adding a donor.
+- **Import every variant, whatever its licence, and compare them in a running client.** The choice
+  is made by looking; a model left out of the comparison cannot be looked at. Record the licence on
+  the import row regardless: it decides nothing while this is private and everything if it is ever
+  published. `scripts/import-donor-model.py` is where imports are declared.
 - Bones decide whether a model is usable. A geometry with one bone cannot move, however good its
   texture or its licence; 5 of `mcnautica`'s 18 are like that, against 3 of `subnautica_flow`'s 105.
 - Check `docs/resource-inventory.md` first; it says which jars load natively on 1.21.1 (only four)

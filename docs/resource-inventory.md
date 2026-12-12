@@ -225,13 +225,17 @@ menu, network/packets, tooltip, util
   | --- | --- | --- | --- |
   | `peeper_flow` | `subnautica_flow` (author Pyro) | Academic Free License v3.0 | geometry, texture, glow map, animation |
   | `peeper_lostriver` | `lostriver` (also in `mcnautica`, identical) | MIT | geometry, texture, animation |
+  | `peeper_zoli` | `zoli2D`, where it is `newpeeper` | All Rights Reserved | geometry, texture, animation |
 
-  Both are in the mod to be compared against each other in a running client, not because two
-  peepers are wanted. When one wins, the other and its assets go.
+  All three are in the mod to be compared against each other in a running client, not because
+  three peepers are wanted. When one wins, the others and their assets go.
 
-  These two are the whole field, not a shortlist. Ten archives hold something named peeper; only
-  four hold geometry. `se` has none and is All Rights Reserved, both Minenautica builds have
-  textures only, and `zoli2D`'s one geometry is All Rights Reserved.
+  Licence is not a filter on what gets imported — the choice is made by looking, and a model left
+  out cannot be looked at — but it is recorded here on every row, because it decides nothing
+  privately and everything on the day any of this is published.
+
+  These three are the whole field. Ten archives hold something named peeper and only four hold
+  geometry: `se` has none, and both Minenautica builds have textures only.
 
 - **Licences, for the record** (irrelevant privately, decisive if this is ever published):
   MIT — `lostriver`, `mcnautica`, `CrashfishMod`, `nauticality`, `oxygen-critical`,
