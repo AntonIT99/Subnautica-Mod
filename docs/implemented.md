@@ -74,6 +74,8 @@ drew the creature and `subnautica_flow`'s where it did not.
 All but four variants animate. The donors that compute their animation instead of stating it
 are sampled into keyframes; the four that stand still - Below Zero's bleeder, CrashfishMod's
 crashfish and both of lostriver's - do so because their donors carry no movement in any form.
+They are meant to stay that way: a swim written here would be invention, and the decision was
+to leave them still rather than make one up.
 
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and
