@@ -226,8 +226,11 @@ def _read_old(text, name, source):
                     rotation[index] = value
                     bones[match.group(1)].rotation = tuple(rotation)
 
-    # A helper named setRotation(part, x, y, z) is near universal in the older models.
-    for match in re.finditer(r"(?:this\.)?setRotation(?:Angles)?\s*\(", text):
+    # A helper named setRotation(part, x, y, z) is near universal in the older models, and it is
+    # spelled three ways. The singular `setRotationAngle` is MCreator's, and missing it costs the
+    # whole model its rotations without any sign that something was dropped: every Below Zero
+    # entity uses it, and its bleeder came out as five detached boxes.
+    for match in re.finditer(r"(?:this\.)?setRotation(?:Angles?)?\s*\(", text):
         arguments, _ = _split_arguments(text, match.end() - 1)
         if len(arguments) == 4:
             variable = re.sub(r"^this\.", "", arguments[0].strip())

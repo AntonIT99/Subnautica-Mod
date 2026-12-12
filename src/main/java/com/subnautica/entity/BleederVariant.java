@@ -1,0 +1,97 @@
+package com.subnautica.entity;
+
+import java.util.Locale;
+
+import software.bernie.geckolib.animation.RawAnimation;
+
+/**
+ * The donors' bleeders, kept side by side until one is chosen, the way the peeper's were.
+ *
+ * <p>
+ * Four donors drew it and only {@code subnautica_flow} shipped a model file; the other three keep
+ * theirs in Java and were recovered by {@code scripts/convert-java-model.py}. Their animations
+ * came with them where they were keyframes, which is why these play different things: a donor
+ * names its own movements, and Below Zero's are trigonometry rather than keyframes, so it holds
+ * still.
+ */
+public enum BleederVariant implements FaunaVariant
+{
+    /** {@code subnautica_flow}: ten bones, three tentacles with grabs, its own glow map. */
+    FLOW("bleeder_flow", "bleeder_flow", "animation.Bleeder.idle", "subnautica_flow", "Academic Free License v3.0", 0x436371, 0xC26A65),
+
+    /** Subnautica Ember, recovered: ten bones, and the only one with a `sucking` animation. */
+    EMBER("bleeder_ember", "bleeder_ember", "animation.bleeder_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", 0x748F8B, 0x60A7D1),
+
+    /** {@code mcnautica}, recovered: three bones, the coarsest of the four. */
+    MCNAUTICA("bleeder_mcnautica", "bleeder_mcnautica", "animation.bleeder_mcnautica.move", "mcnautica", "MIT", 0xA78C81, 0xD0F0E0),
+
+    /** Below Zero, recovered: six bones, and still, because its donor animates procedurally. */
+    BELOWZERO("bleeder_belowzero", "bleeder_belowzero", "animation.bleeder_belowzero.swim", "Below Zero", "unrecorded", 0x7C9ABE, 0xFFFFFF);
+
+    private final String model;
+    private final String texture;
+    private final RawAnimation swim;
+    private final String donor;
+    private final String licence;
+    private final int eggBackground;
+    private final int eggHighlight;
+
+    BleederVariant(String model, String texture, String animation, String donor, String licence, int eggBackground, int eggHighlight)
+    {
+        this.model = model;
+        this.texture = texture;
+        this.swim = RawAnimation.begin().thenLoop(animation);
+        this.donor = donor;
+        this.licence = licence;
+        this.eggBackground = eggBackground;
+        this.eggHighlight = eggHighlight;
+    }
+
+    @Override
+    public String model()
+    {
+        return this.model;
+    }
+
+    @Override
+    public String texture()
+    {
+        return this.texture;
+    }
+
+    @Override
+    public RawAnimation swim()
+    {
+        return this.swim;
+    }
+
+    @Override
+    public String donor()
+    {
+        return this.donor;
+    }
+
+    @Override
+    public String licence()
+    {
+        return this.licence;
+    }
+
+    @Override
+    public int eggBackground()
+    {
+        return this.eggBackground;
+    }
+
+    @Override
+    public int eggHighlight()
+    {
+        return this.eggHighlight;
+    }
+
+    @Override
+    public String key()
+    {
+        return name().toLowerCase(Locale.ROOT);
+    }
+}

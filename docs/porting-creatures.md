@@ -75,6 +75,20 @@ Convert the same model from the source and from the compiled class and compare t
 should be byte-identical. That disagreement is what found the dropped `inflate`, after the source
 reader had looked correct for a day.
 
+### The fault that leaves no trace: a rotation helper spelled another way
+
+The older donors rarely assign `rotateAngleX` directly. They call a helper they generated
+themselves, and it is spelled three ways - `setRotation`, `setRotationAngles`, and MCreator's
+singular `setRotationAngle`. Miss one spelling and every rotation in the model is dropped. The
+conversion still succeeds, the bone count still matches the donor, and nothing warns: the model
+simply comes out as a heap of axis-aligned boxes. Below Zero's bleeder arrived as five detached
+blocks that way, and every entity in that donor uses the same helper.
+
+The tell is in the bone names. Blockbench calls a rotated cube's bone `cube_r1`, `cube_r2` and so
+on, so a model full of `cube_rN` bones with no rotation on any of them has lost them. Check for
+that before looking at the thing in the water - it is faster, and the eye forgives a lot at the
+size these creatures render.
+
 ## Animations
 
 Two kinds, and only one of them converts.

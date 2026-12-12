@@ -1,6 +1,7 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Peeper;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -23,12 +24,22 @@ public final class ModEntities
     public static final Supplier<EntityType<Peeper>> PEEPER = REGISTER.register("peeper",
         () -> EntityType.Builder.of(Peeper::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.4F).clientTrackingRange(4).build("peeper"));
 
+    /**
+     * A monster rather than water ambience, because the category decides the spawn cap a
+     * creature answers to and a hunter has to be rarer than its prey. Light is not part of it:
+     * {@link Fauna#canSpawn} replaces the vanilla rule outright, so bleeders come in the deep
+     * rather than only in the dark.
+     */
+    public static final Supplier<EntityType<Bleeder>> BLEEDER = REGISTER.register("bleeder",
+        () -> EntityType.Builder.of(Bleeder::new, MobCategory.MONSTER).sized(0.5F, 0.4F).clientTrackingRange(8).build("bleeder"));
+
     private ModEntities()
     {}
 
     public static void registerAttributes(EntityAttributeCreationEvent event)
     {
         event.put(PEEPER.get(), Peeper.attributes().build());
+        event.put(BLEEDER.get(), Bleeder.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -36,5 +47,6 @@ public final class ModEntities
         // REPLACE rather than AND: Fauna#canSpawn is the whole rule, feature switch included, and
         // a second opinion from a vanilla default would quietly reintroduce spawning we gated.
         event.register(PEEPER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BLEEDER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

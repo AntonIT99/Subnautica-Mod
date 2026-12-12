@@ -242,6 +242,21 @@ menu, network/packets, tooltip, util
   as keyframes, which convert. Below Zero and Minenautica animate procedurally inside
   `setRotationAngles`, which does not convert, so those two stand still.
 
+
+  **The bleeder**, P8's second creature, came from four donors. Only `subnautica_flow` shipped a
+  model file, with three animations and a glow map; `se`, `mcnautica` and Below Zero keep theirs
+  in Java and were recovered. `se`'s turns out to be the same model as `subnautica_flow`'s, bone
+  for bone, with different grab pivots - one of the two copied the other. `se` also has four
+  bleeder sounds, which nothing uses yet, and an Ember `sucking` animation for the latch that is
+  not built.
+
+  | Variant | Model | Texture | Licence |
+  | --- | --- | --- | --- |
+  | `FLOW` | `subnautica_flow`, 10 bones | the same | Academic Free License v3.0 |
+  | `EMBER` | `se`, 10 bones, recovered | the same | All Rights Reserved |
+  | `MCNAUTICA` | `mcnautica`, 3 bones, recovered | the same | MIT |
+  | `BELOWZERO` | Below Zero, 6 bones, recovered | the same | unrecorded |
+
   Half of them had no model file. Their donors keep models in Java, which is how most donor
   material is kept and why the geometry survey finds so little: Subnautica Ember has 143
   creatures and not one geometry file. `scripts/convert-java-model.py` recovers them, and the

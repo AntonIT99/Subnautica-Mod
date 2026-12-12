@@ -62,6 +62,18 @@ CONVERSIONS = [
     Conversion("peeper_minenautica", "Minenautica", "unrecorded",
                "minenautica-1.13.2/src/viperfish2000/minenautica/client/model/ModelPeeper.java", scale=0.5,
                note="animates procedurally in setRotationAngles, so it gets a still pose"),
+
+    # The bleeder. Three donors keep its model in Java; subnautica_flow ships a file instead and
+    # is imported rather than converted.
+    Conversion("bleeder_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelBleeder.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/BleederAnimation.java"),
+    Conversion("bleeder_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/BleederModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/BleederAnims.java"),
+    Conversion("bleeder_belowzero", "Below Zero", "unrecorded",
+               "below-zero-1.15.2/src/net/mcreator/subnautica/entity/BleederEntity.java",
+               note="animates procedurally, so it gets a still pose"),
 ]
 
 def still_pose(target):

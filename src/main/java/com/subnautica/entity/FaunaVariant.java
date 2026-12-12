@@ -1,0 +1,49 @@
+package com.subnautica.entity;
+
+import software.bernie.geckolib.animation.RawAnimation;
+
+/**
+ * One donor's version of a creature: a body, a skin and the animation that drives them.
+ *
+ * <p>
+ * Several donors modelled the same animals, and which of their models is best is decided by
+ * looking at them side by side in the water rather than by reading bone counts. Every species
+ * that is still being chosen has an enum of these, one spawn egg per constant, and a server
+ * setting naming the one that natural spawning uses. When a species' choice is made, its enum
+ * collapses to a single constant and the losing assets go.
+ *
+ * <p>
+ * Model and texture are named separately because they do not always come from the same donor:
+ * Below Zero's arctic peeper is its ordinary peeper's model with another skin on it. They are
+ * never mixed across donors, though - a texture is drawn against one model's UV layout and is
+ * nonsense on any other.
+ */
+public interface FaunaVariant
+{
+    /** The geometry and animation files, under {@code geo/entity} and {@code animations/entity}. */
+    String model();
+
+    /** The texture, under {@code textures/entity}. GeckoLib finds a glow map from this name too. */
+    String texture();
+
+    /** What this variant plays while it swims; donors name their animations as they please. */
+    RawAnimation swim();
+
+    /** The mod this came out of, named in the spawn egg's tooltip so a comparison is attributable. */
+    String donor();
+
+    /** Carried for the day any of this is published; it decides nothing while the project is private. */
+    String licence();
+
+    /** Measured from the texture's own mean, so the eggs sort the way the creatures do. */
+    int eggBackground();
+
+    /** The texture's brightest repeated colour. */
+    int eggHighlight();
+
+    /** The name this variant answers to in the config file and in its spawn egg's id. */
+    String key();
+
+    /** Enum constants supply this; it is what travels in the entity's synced data and its NBT. */
+    int ordinal();
+}

@@ -2,13 +2,17 @@ package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.entity.Bleeder;
+import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.Peeper;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.registry.ModEntities;
 import com.subnautica.registry.ModItems;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -24,7 +28,9 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.biome.Biome;
@@ -33,6 +39,7 @@ import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The fauna, checked where it swims rather than where it is declared.
@@ -186,13 +193,20 @@ public final class FaunaTests
     @GameTest(template = "empty")
     public static void eachEggCarriesItsOwnModel(GameTestHelper helper)
     {
-        for (PeeperVariant variant : PeeperVariant.values())
+        eachEggCarriesItsOwnModel(helper, ModItems.PEEPER_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.BLEEDER_SPAWN_EGGS);
+        helper.succeed();
+    }
+
+    private static void eachEggCarriesItsOwnModel(GameTestHelper helper, Map<? extends FaunaVariant, DeferredItem<Item>> eggs)
+    {
+        for (Map.Entry<? extends FaunaVariant, DeferredItem<Item>> egg : eggs.entrySet())
         {
-            CustomData data = ModItems.PEEPER_SPAWN_EGGS.get(variant).get().getDefaultInstance().get(DataComponents.ENTITY_DATA);
+            FaunaVariant variant = egg.getKey();
+            CustomData data = egg.getValue().get().getDefaultInstance().get(DataComponents.ENTITY_DATA);
             helper.assertTrue(data != null, "the " + variant.key() + " egg carries no entity data at all");
             helper.assertValueEqual(data.copyTag().getInt("Variant"), variant.ordinal(), "the model inside the " + variant.key() + " egg");
         }
-        helper.succeed();
     }
 
     /**
@@ -206,15 +220,62 @@ public final class FaunaTests
     @GameTest(template = "empty")
     public static void eachEggNamesItsDonor(GameTestHelper helper)
     {
-        for (PeeperVariant variant : PeeperVariant.values())
+        eachEggNamesItsDonor(helper, ModItems.PEEPER_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.BLEEDER_SPAWN_EGGS);
+        helper.succeed();
+    }
+
+    private static void eachEggNamesItsDonor(GameTestHelper helper, Map<? extends FaunaVariant, DeferredItem<Item>> eggs)
+    {
+        for (Map.Entry<? extends FaunaVariant, DeferredItem<Item>> egg : eggs.entrySet())
         {
+            FaunaVariant variant = egg.getKey();
+            ItemStack stack = egg.getValue().get().getDefaultInstance();
             List<Component> lines = new ArrayList<>();
-            ModItems.PEEPER_SPAWN_EGGS.get(variant).get().getDefaultInstance().getItem().appendHoverText(ModItems.PEEPER_SPAWN_EGGS.get(variant).get().getDefaultInstance(), Item.TooltipContext.EMPTY,
-                lines, TooltipFlag.NORMAL);
+            stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, lines, TooltipFlag.NORMAL);
 
             helper.assertTrue(mentions(lines, variant.donor()), "the " + variant.key() + " egg does not name its donor");
             helper.assertTrue(mentions(lines, variant.licence()), "the " + variant.key() + " egg does not name its licence");
         }
+    }
+
+    /**
+     * The bleeder hunts and the peeper does not, which is the whole difference between them.
+     *
+     * <p>
+     * Asserted on the attribute rather than by waiting for a bite, because a bite needs a player
+     * in the water and several seconds of pathfinding, and the thing worth protecting is that the
+     * species was built as a hunter at all.
+     */
+    @GameTest(template = "empty")
+    public static void theBleederIsArmedAndThePeeperIsNot(GameTestHelper helper)
+    {
+        flood(helper);
+        Bleeder bleeder = helper.spawn(ModEntities.BLEEDER.get(), WET);
+        helper.assertTrue(bleeder.getAttribute(Attributes.ATTACK_DAMAGE) != null && bleeder.getAttributeValue(Attributes.ATTACK_DAMAGE) > 0.0D, "a bleeder that cannot bite");
+
+        Peeper peeper = helper.spawn(ModEntities.PEEPER.get(), WET);
+        helper.assertTrue(peeper.getAttribute(Attributes.ATTACK_DAMAGE) == null, "a peeper that can bite");
+        helper.succeed();
+    }
+
+    /** The world's choice reaches the bleeder too, and its eggs still overrule it. */
+    @GameTest(template = "empty")
+    public static void theWorldPicksABleederModelToo(GameTestHelper helper)
+    {
+        flood(helper);
+        DifficultyInstance difficulty = new DifficultyInstance(Difficulty.NORMAL, 0L, 0L, 0.0F);
+
+        Bleeder natural = helper.spawn(ModEntities.BLEEDER.get(), WET);
+        natural.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.NATURAL, null);
+        helper.assertValueEqual(natural.variant(), SubnauticaConfig.naturalBleederModel(), "the model the world gave a naturally spawned bleeder");
+
+        Bleeder fromEgg = helper.spawn(ModEntities.BLEEDER.get(), WET);
+        CompoundTag asked = new CompoundTag();
+        asked.putInt("Variant", BleederVariant.MCNAUTICA.ordinal());
+        fromEgg.readAdditionalSaveData(asked);
+        fromEgg.finalizeSpawn(helper.getLevel(), difficulty, MobSpawnType.SPAWN_EGG, null);
+        helper.assertValueEqual(fromEgg.variant(), BleederVariant.MCNAUTICA, "the model an egg asked for");
         helper.succeed();
     }
 

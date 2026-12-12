@@ -1086,6 +1086,16 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The bleeder**, the first creature here that hunts the player: four donor models to choose
+  between, a spawn egg each, a server setting for natural spawns, and a home in the kelp forest
+  and the grand reef but never the safe shallows. It is a `MONSTER` for spawn-cap purposes, so a
+  hunter stays rarer than its prey.
+
+- **The variant machinery is no longer the peeper's.** `FaunaVariant`, the variant storage in
+  `Fauna`, one generic spawn-egg item, one generic model and one generic renderer now serve any
+  species with a comparison running. Adding the bleeder's four models cost an enum and two
+  overrides; the peeper's own class shrank from 150 lines to 54.
+
 - **The fauna foundation, and the peeper on top of it.** `com.subnautica.entity.Fauna` is the base
   every species sits on: smooth swimming control, water-bound navigation, a GeckoLib controller
   that plays the species' own swim animation, and `canSpawn`, which is the whole spawn rule in one
@@ -1175,7 +1185,12 @@ scavengers → ambush predators → leviathans.
   table waits for that rather than inventing an item here.
 - No sounds yet. `All Files.zip` has per-animal near and distant pairs, which is the ready-made
   scheme for the near/far box below.
-- Everything past the first passive fish: scavengers, ambush predators, leviathans.
+- Everything past the bleeder: the rest of the scavengers, ambush predators, leviathans.
+
+- The bleeder does not latch. In Subnautica it attaches and drains, and the donors model that -
+  `subnautica_flow` rides the player and applies Wither, `se` has a `sucking` animation for it.
+  It bites instead, and the latch is left for when riding and a drain of our own are worth
+  building properly.
 
 **Done when**
 

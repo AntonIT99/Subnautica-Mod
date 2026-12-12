@@ -1,0 +1,207 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bleeder_ember",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "bleeder",
+          "pivot": [0.0, 1.0, 0.0]
+        },
+        {
+          "name": "body",
+          "pivot": [0.0, 1.0, 0.0],
+          "parent": "bleeder",
+          "cubes": [
+            {
+              "origin": [-1.0, 0.0, -2.0],
+              "size": [2.0, 2.0, 3.0],
+              "uv": [0, 5],
+              "inflate": -0.1
+            },
+            {
+              "origin": [-0.6, 1.5, -1.8],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [0, 15],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, 1.5, -1.2],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [4, 15],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, 1.5, 0.0],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [0, 17],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, 1.2, 0.7],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [4, 17],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, 1.5, -0.6],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [8, 17],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, -0.2, 0.7],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [12, 17],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, -0.5, 0.0],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [16, 17],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, -0.5, -0.6],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [18, 4],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, -0.5, -1.2],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [18, 6],
+              "inflate": -0.3
+            },
+            {
+              "origin": [-0.6, -0.5, -1.8],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [18, 8],
+              "inflate": -0.3
+            }
+          ]
+        },
+        {
+          "name": "sack",
+          "pivot": [0.0, 1.0, 0.9],
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [-1.0, 0.0, 0.4],
+              "size": [2.0, 2.0, 2.0],
+              "uv": [10, 5],
+              "inflate": -0.4
+            }
+          ]
+        },
+        {
+          "name": "pump",
+          "pivot": [0.0, 1.0, 2.0],
+          "parent": "sack",
+          "cubes": [
+            {
+              "origin": [-1.0, 0.0, 1.8],
+              "size": [2.0, 2.0, 3.0],
+              "uv": [0, 10],
+              "inflate": -0.2
+            },
+            {
+              "origin": [-1.5, 0.5, 1.5],
+              "size": [3.0, 1.0, 4.0],
+              "uv": [0, 0],
+              "inflate": -0.3
+            }
+          ]
+        },
+        {
+          "name": "tentacle1",
+          "pivot": [0.6, 1.4, -1.6],
+          "parent": "body",
+          "rotation": [-17.4981, -22.5001, 0.0],
+          "cubes": [
+            {
+              "origin": [0.0294, 0.9743, -2.4683],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [18, 10],
+              "inflate": -0.1
+            }
+          ]
+        },
+        {
+          "name": "grab1",
+          "pivot": [0.5294, 1.4743, -2.2683],
+          "parent": "tentacle1",
+          "cubes": [
+            {
+              "origin": [0.0294, 0.9743, -4.9683],
+              "size": [1.0, 1.0, 3.0],
+              "uv": [10, 9],
+              "inflate": -0.3
+            }
+          ]
+        },
+        {
+          "name": "tentacle2",
+          "pivot": [-0.6, 1.4, -1.6],
+          "parent": "body",
+          "rotation": [-17.4981, 22.5001, 0.0],
+          "cubes": [
+            {
+              "origin": [-1.0294, 0.9743, -2.4683],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [18, 12],
+              "inflate": -0.1
+            }
+          ]
+        },
+        {
+          "name": "grab2",
+          "pivot": [-0.5294, 1.4743, -2.1684],
+          "parent": "tentacle2",
+          "cubes": [
+            {
+              "origin": [-1.0294, 0.9743, -4.9684],
+              "size": [1.0, 1.0, 3.0],
+              "uv": [10, 13],
+              "inflate": -0.3
+            }
+          ]
+        },
+        {
+          "name": "tentacle3",
+          "pivot": [-0.1, 0.3, -1.6],
+          "parent": "body",
+          "rotation": [20.002, 0.0, 0.0],
+          "cubes": [
+            {
+              "origin": [-0.5294, -0.1257, -2.4683],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [18, 14],
+              "inflate": -0.1
+            }
+          ]
+        },
+        {
+          "name": "grab3",
+          "pivot": [-0.0294, 0.3743, -2.0683],
+          "parent": "tentacle3",
+          "cubes": [
+            {
+              "origin": [-0.5294, -0.1257, -4.9683],
+              "size": [1.0, 1.0, 3.0],
+              "uv": [14, 0],
+              "inflate": -0.3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

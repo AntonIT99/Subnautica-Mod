@@ -80,6 +80,20 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The bleeder, P8's first creature that bites back. subnautica_flow ships a whole model;
+    # the other three keep theirs in Java and only their textures are taken here.
+    Import(target="bleeder_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar",
+           creature="bleeder", licence="Academic Free License v3.0"),
+    Import(target="bleeder_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="bleeder",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/bleeder.png"),
+    Import(target="bleeder_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="bleeder",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/bleeder.png"),
+    Import(target="bleeder_belowzero", archive="Below Zero.jar", creature="bleeder",
+           licence="unrecorded", texture_only=True,
+           texture="assets/subnautica/textures/bleeder.png"),
+
     Import(target="peeper_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="peeper",
            licence="All Rights Reserved", texture_only=True,
            texture="assets/se/textures/entities/peeper.png"),

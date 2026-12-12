@@ -83,6 +83,7 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
 ```toml
 [creatures]
     natural_peeper_model = "FLOW"
+    natural_bleeder_model = "FLOW"
 ```
 
 Temporary, and it says so in the file. The peeper has ten models in the mod at once, one from
@@ -100,6 +101,20 @@ every donor that drew one, and this picks the one natural spawning uses:
 | `BELOWZERO` | Below Zero, 32 cubes | the same |
 | `BELOWZERO_ARCTIC` | the same body, which is what its donor uses | Below Zero, arctic |
 | `MINENAUTICA` | Minenautica, 31 bones, drawn at half size | the same |
+
+### Which bleeder the world spawns
+
+The same arrangement for the bleeder, which has four:
+
+| Value | Body | Where it came from |
+| --- | --- | --- |
+| `FLOW` | `subnautica_flow`, ten bones, three tentacles, own glow map | a model file, imported |
+| `EMBER` | `se`, ten bones, and a `sucking` animation nothing uses yet | recovered from Java |
+| `MCNAUTICA` | `mcnautica`, three bones, the coarsest | recovered from Java |
+| `BELOWZERO` | Below Zero, six bones, holds still | recovered from Java |
+
+Below Zero's animates procedurally in its donor rather than from keyframes, so it does not move.
+
 
 Every one of them wears its own donor's model. Five were recovered from Java by
 `scripts/convert-java-model.py`, because their donors keep models in code rather than in files.

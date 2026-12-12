@@ -1,5 +1,6 @@
 package com.subnautica.config;
 
+import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
@@ -50,6 +51,7 @@ public final class SubnauticaConfig
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
     private static final ModConfigSpec.EnumValue<PeeperVariant> NATURAL_PEEPER_MODEL;
+    private static final ModConfigSpec.EnumValue<BleederVariant> NATURAL_BLEEDER_MODEL;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
@@ -96,6 +98,7 @@ public final class SubnauticaConfig
      */
     private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
     private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.FLOW;
+    private static volatile BleederVariant naturalBleederModel = BleederVariant.FLOW;
 
     static
     {
@@ -118,13 +121,20 @@ public final class SubnauticaConfig
         }
         server.pop();
 
-        server.comment("Creatures. While the peeper has competing models from three donor mods, this picks the",
-            "one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own. This setting goes once a model is chosen.").push("creatures");
+        server
+            .comment("Creatures. While a species still has competing models from several donor mods, these pick",
+                "the one natural spawning uses. Spawn eggs are unaffected: there is one egg per model and each", "spawns its own. A setting goes once that species' model is chosen.")
+            .push("creatures");
         NATURAL_PEEPER_MODEL = server
             .comment("Which model a naturally spawned peeper wears, while there is more than one to choose from.",
                 "Ten are in the mod, one from every donor that drew a peeper: FLOW, FLOW_ARCTIC, LOSTRIVER, ZOLI,",
                 "EMBER, EMBER_ARCTIC, AFTERZERO, BELOWZERO, BELOWZERO_ARCTIC, MINENAUTICA. Each has its own spawn", "egg, which names its donor and is unaffected by this setting.")
             .defineEnum("natural_peeper_model", PeeperVariant.FLOW);
+        NATURAL_BLEEDER_MODEL = server
+            .comment("Which model a naturally spawned bleeder wears, while there is more than one to choose from.",
+                "Four are in the mod: FLOW, EMBER, MCNAUTICA, BELOWZERO. Only subnautica_flow shipped a model",
+                "file; the other three were recovered from their donors' Java. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
+            .defineEnum("natural_bleeder_model", BleederVariant.FLOW);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -191,6 +201,12 @@ public final class SubnauticaConfig
         return naturalPeeperModel;
     }
 
+    /** Which model a naturally spawned bleeder wears. Spawn eggs ignore this; each carries its own. */
+    public static BleederVariant naturalBleederModel()
+    {
+        return naturalBleederModel;
+    }
+
     /** The survival numbers in force, or the defaults while no world config is loaded. */
     public static SurvivalTuning survivalTuning()
     {
@@ -222,6 +238,7 @@ public final class SubnauticaConfig
             disabledDimensions = Set.copyOf(DISABLED_DIMENSIONS.get());
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
             naturalPeeperModel = NATURAL_PEEPER_MODEL.get();
+            naturalBleederModel = NATURAL_BLEEDER_MODEL.get();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());

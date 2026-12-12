@@ -83,5 +83,10 @@
   "item.subnautica.afterzero_peeper_spawn_egg": "Arctic Peeper Spawn Egg (After Zero)",
   "item.subnautica.belowzero_peeper_spawn_egg": "Peeper Spawn Egg (Below Zero)",
   "item.subnautica.belowzero_arctic_peeper_spawn_egg": "Arctic Peeper Spawn Egg (Below Zero)",
-  "item.subnautica.minenautica_peeper_spawn_egg": "Peeper Spawn Egg (Minenautica)"
+  "item.subnautica.minenautica_peeper_spawn_egg": "Peeper Spawn Egg (Minenautica)",
+  "item.subnautica.flow_bleeder_spawn_egg": "Flow Bleeder Spawn Egg",
+  "item.subnautica.ember_bleeder_spawn_egg": "Ember Bleeder Spawn Egg",
+  "item.subnautica.mcnautica_bleeder_spawn_egg": "Mcnautica Bleeder Spawn Egg",
+  "item.subnautica.belowzero_bleeder_spawn_egg": "Below Zero Bleeder Spawn Egg",
+  "entity.subnautica.bleeder": "Bleeder"
 }

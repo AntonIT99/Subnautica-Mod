@@ -1,21 +1,26 @@
 package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.Fauna;
+import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.item.BatteryItem;
 import com.subnautica.item.DivingMaskItem;
+import com.subnautica.item.FaunaSpawnEggItem;
 import com.subnautica.item.OxygenTankItem;
-import com.subnautica.item.PeeperSpawnEggItem;
 import com.subnautica.item.ScannerItem;
 import com.subnautica.item.SeaglideItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 /**
  * Item registry: the materials a diver gathers, the equipment that keeps them alive, and the items
@@ -112,14 +117,21 @@ public final class ModItems
      * Registered from the variant list rather than written out, so retiring the comparison is a
      * matter of deleting variants.
      */
-    public static final Map<PeeperVariant, DeferredItem<Item>> PEEPER_SPAWN_EGGS = registerPeeperEggs();
+    public static final Map<PeeperVariant, DeferredItem<Item>> PEEPER_SPAWN_EGGS = registerVariantEggs("peeper", ModEntities.PEEPER, PeeperVariant.values(), PeeperVariant.class);
 
-    private static Map<PeeperVariant, DeferredItem<Item>> registerPeeperEggs()
+    public static final Map<BleederVariant, DeferredItem<Item>> BLEEDER_SPAWN_EGGS = registerVariantEggs("bleeder", ModEntities.BLEEDER, BleederVariant.values(), BleederVariant.class);
+
+    /**
+     * One spawn egg per donor model of a species whose model is still being chosen, so all of
+     * them can be put in the water at once and judged. Registered from the variant list rather
+     * than written out, so retiring a comparison is a matter of deleting variants.
+     */
+    private static <V extends Enum<V> & FaunaVariant> Map<V, DeferredItem<Item>> registerVariantEggs(String species, Supplier<? extends EntityType<? extends Fauna>> type, V[] variants, Class<V> kind)
     {
-        Map<PeeperVariant, DeferredItem<Item>> eggs = new EnumMap<>(PeeperVariant.class);
-        for (PeeperVariant variant : PeeperVariant.values())
+        Map<V, DeferredItem<Item>> eggs = new EnumMap<>(kind);
+        for (V variant : variants)
         {
-            eggs.put(variant, REGISTER.register(variant.key() + "_peeper_spawn_egg", () -> new PeeperSpawnEggItem(variant)));
+            eggs.put(variant, REGISTER.register(variant.key() + "_" + species + "_spawn_egg", () -> new FaunaSpawnEggItem(type, species, variant)));
         }
         return Map.copyOf(eggs);
     }

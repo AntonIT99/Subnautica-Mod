@@ -24,7 +24,7 @@ import software.bernie.geckolib.animation.RawAnimation;
  * All of this is a comparison, not a feature. One variant survives it, and the rest of this file
  * goes with the losers.
  */
-public enum PeeperVariant
+public enum PeeperVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: four bones, 128×128, its own glow map. */
     FLOW(Shared.FLOW_BODY, Shared.FLOW_BODY, Shared.SWIM, Shared.FLOW_DONOR, Shared.AFL, 0x2F4128, 0xFFDB00),
@@ -102,6 +102,7 @@ public enum PeeperVariant
     }
 
     /** The geometry and animation files this variant wears. */
+    @Override
     public String model()
     {
         return this.model;
@@ -111,39 +112,46 @@ public enum PeeperVariant
      * The texture, which is not always the model's own: a donor that shipped no geometry lends its
      * texture to one that did. GeckoLib finds the matching glow map from this name too.
      */
+    @Override
     public String texture()
     {
         return this.texture;
     }
 
+    @Override
     public RawAnimation swim()
     {
         return this.swim;
     }
 
     /** The mod this came out of, named in the spawn egg's tooltip so a comparison is attributable. */
+    @Override
     public String donor()
     {
         return this.donor;
     }
 
     /** Carried for the day any of this is published; it decides nothing while the project is private. */
+    @Override
     public String licence()
     {
         return this.licence;
     }
 
+    @Override
     public int eggBackground()
     {
         return this.eggBackground;
     }
 
+    @Override
     public int eggHighlight()
     {
         return this.eggHighlight;
     }
 
     /** The name this variant answers to in the config file and in its spawn egg's id. */
+    @Override
     public String key()
     {
         return name().toLowerCase(Locale.ROOT);

@@ -68,7 +68,11 @@ takes six seconds can look like a ten-minute hang. Redirect to a file and search
 
 `build` runs SonarLint as part of `check`, but `build.gradle` sets `ignoreFailures = true` for
 those tasks, so **no finding fails the build at any severity** — not even one printed as `ERROR:`.
-Read the output: `./gradlew build | grep -E "ERROR:|WARN:"`, or redirect to a file and search it.
+Read the output, and match the prefix SonarLint actually prints, which is `WARNING:` and not
+`WARN:`: `./gradlew build > build.log 2>&1; grep -E "^(ERROR|WARNING): \[" build.log`. Searching
+for `WARN:` finds nothing and looks like a clean run - 13 findings had accumulated behind that
+mistake before it was noticed.
+
 `build` does not check formatting either, so run `./gradlew spotlessApply` before you finish. Deprecation
 details, which matter because NeoForge replaces vanilla methods, come from
 `./gradlew compileJava --rerun-tasks -Pdeprecation`.

@@ -1,0 +1,513 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.bleeder_ember.idle": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": {
+              "vector": [7.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [7.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0.0": {
+              "vector": [0.0, 2.5, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 3.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 2.5, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "sack": {
+          "rotation": {
+            "0.0": {
+              "vector": [-10.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.375": {
+              "vector": [2.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-10.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "pump": {
+          "rotation": {
+            "0.0": {
+              "vector": [-15.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.625": {
+              "vector": [-7.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-15.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab1": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab2": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 0.3],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 0.3],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab3": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.bleeder_ember.swim": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": {
+              "vector": [7.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [-5.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [7.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0.0": {
+              "vector": [0.0, 2.5, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 2.3, -2.2],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 2.5, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "sack": {
+          "rotation": {
+            "0.0": {
+              "vector": [-10.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.2083": {
+              "vector": [20.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-10.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "pump": {
+          "rotation": {
+            "0.0": {
+              "vector": [-15.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.375": {
+              "vector": [27.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-15.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5833": {
+              "vector": [1.2, 1.2, 1.2],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab1": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            },
+            "0.4167": {
+              "vector": [1.0, 1.0, 0.5],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab2": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 0.3],
+              "lerp_mode": "catmullrom"
+            },
+            "0.2917": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 0.3],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab3": {
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            },
+            "0.625": {
+              "vector": [1.0, 1.0, 0.5],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 0.4],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.bleeder_ember.idleland": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "sack": {
+          "rotation": {
+            "0.0": {
+              "vector": [-17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.2917": {
+              "vector": [-2.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "pump": {
+          "rotation": {
+            "0.0": {
+              "vector": [17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5833": {
+              "vector": [35.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tentacle1": {
+          "rotation": {
+            "0.0": {
+              "vector": [45.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [46.725, -6.6026, -3.9554],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [45.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tentacle2": {
+          "rotation": {
+            "0.0": {
+              "vector": [47.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "vector": [50.9851, 10.6468, 7.4264],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [47.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tentacle3": {
+          "rotation": {
+            "0.0": {
+              "vector": [-10.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [-9.9626, -4.9239, -0.8704],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-10.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.bleeder_ember.sucking": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": {
+            "0.0": {
+              "vector": [0.0, 0.0, -5.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, -5.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "sack": {
+          "rotation": {
+            "0.0": {
+              "vector": [5.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [-15.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [5.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "pump": {
+          "rotation": {
+            "0.0": {
+              "vector": [17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6667": {
+              "vector": [-27.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.6667": {
+              "vector": [1.5, 1.5, 1.5],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 1.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tentacle1": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, -32.5, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, -32.5, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab1": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 35.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 35.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 4.1],
+              "lerp_mode": "catmullrom"
+            },
+            "0.375": {
+              "vector": [1.0, 1.0, 3.9],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 4.1],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tentacle2": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab2": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, -32.5, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, -32.5, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 3.8],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "vector": [1.0, 1.0, 3.5],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 3.8],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tentacle3": {
+          "rotation": {
+            "0.0": {
+              "vector": [22.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [22.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "grab3": {
+          "rotation": {
+            "0.0": {
+              "vector": [-17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [-17.5, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0.0": {
+              "vector": [0.0, -0.1, 0.6],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, -0.1, 0.6],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "scale": {
+            "0.0": {
+              "vector": [1.0, 1.0, 4.3],
+              "lerp_mode": "catmullrom"
+            },
+            "0.625": {
+              "vector": [1.0, 1.0, 3.9],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [1.0, 1.0, 4.3],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    }
+  }
+}
