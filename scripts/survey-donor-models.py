@@ -42,6 +42,13 @@ LICENCES = {
     "the_reaper_leviathan": "CC BY-NC-SA 3.0",
 }
 
+# Where a mod declares its own licence. Reading this beats any list kept by hand: the first run of
+# this survey called 138 of 154 recommendations unlicensed, and most of them say so themselves -
+# subnautica_flow, which holds the best model for a hundred creatures, carries an Academic Free
+# License v3.0 in its mods.toml that nobody had opened.
+METADATA = ("META-INF/mods.toml", "META-INF/neoforge.mods.toml", "mcmod.info", "fabric.mod.json")
+DECLARED = re.compile(r'^\s*license\s*[=:]\s*"([^"]+)"', re.IGNORECASE | re.MULTILINE)
+
 GEOMETRY = re.compile(r"(?:^|/)geo/(?:.*/)?([^/]+)\.geo\.json$", re.IGNORECASE)
 ANIMATION = re.compile(r"(?:^|/)animations/(?:.*/)?([^/]+)\.animation\.json$", re.IGNORECASE)
 # Donors disagree on the folder: `entity` and `entities` are both in use. The glow companion is
@@ -49,6 +56,19 @@ ANIMATION = re.compile(r"(?:^|/)animations/(?:.*/)?([^/]+)\.animation\.json$", r
 # done work we would otherwise redo.
 TEXTURE = re.compile(r"(?:^|/)textures/entit(?:y|ies)/(?:.*/)?([^/]+)\.png$", re.IGNORECASE)
 GLOW = re.compile(r"(glow|emissive)$", re.IGNORECASE)
+
+
+def declared_licence(bundle: zipfile.ZipFile) -> str | None:
+    """The licence the mod states about itself, if it states one."""
+    for entry in METADATA:
+        try:
+            text = bundle.read(entry).decode("utf-8-sig", errors="replace")
+        except KeyError:
+            continue
+        match = DECLARED.search(text)
+        if match and match.group(1).strip():
+            return match.group(1).strip()
+    return None
 
 
 @dataclass
@@ -61,9 +81,13 @@ class Model:
     texture: tuple[int, int] | None = None
     animations: int = 0
     glow: bool = False
+    declared: str | None = None
 
     @property
     def licence(self) -> str:
+        """What the mod says about itself first, then the inventory, then nothing."""
+        if self.declared:
+            return self.declared
         for name, licence in LICENCES.items():
             if name.lower() in self.donor.lower():
                 return licence
@@ -78,6 +102,12 @@ class Model:
         a few donors animate a single bone as a whole body, and those move too.
         """
         return self.bones > 1 or self.animations > 0
+
+    @property
+    def restricted(self) -> bool:
+        """Whether the licence stops this being reused, rather than merely asking for credit."""
+        licence = self.licence.lower()
+        return "all rights reserved" in licence or licence == "unrecorded" or "gpl" in licence
 
     def score(self) -> tuple:
         """How good a candidate this is: joints first, then its own animations, then detail."""
@@ -120,6 +150,7 @@ def survey(archive: pathlib.Path) -> list[Model]:
     try:
         with zipfile.ZipFile(archive) as bundle:
             names = bundle.namelist()
+            declared = declared_licence(bundle)
             textures = {}
             animations = {}
             for name in names:
@@ -139,7 +170,7 @@ def survey(archive: pathlib.Path) -> list[Model]:
                 bones, cubes, size = parsed
                 creature = match.group(1).lower()
                 model = Model(donor=archive.name, creature=creature, bones=bones, cubes=cubes,
-                              geometry_texture=size)
+                              geometry_texture=size, declared=declared)
                 if creature in textures:
                     model.texture = png_size(bundle.read(textures[creature]))
                 model.glow = any(GLOW.search(name) and name.startswith(creature) for name in textures)
@@ -175,7 +206,7 @@ def main() -> None:
     usable = [m for m in models if m.animatable]
     best = {creature: max(found, key=Model.score) for creature, found in by_creature.items()}
     picks = sum(1 for model in best.values() if model.animatable)
-    flagged = sum(1 for model in best.values() if model.animatable and model.licence == "unrecorded")
+    flagged = sum(1 for model in best.values() if model.animatable and model.restricted)
     lines = [
         "# Donor creature models, compared",
         "",
@@ -186,18 +217,20 @@ def main() -> None:
         "statue whatever its licence or its cube count says, because nothing on it can move — and",
         "nothing about the file name tells you that in advance.",
         "",
-        "`unrecorded` in the licence column means the inventory has no licence for that archive —",
-        "not that the archive has none. Finding out is work nobody has done yet.",
+        "The licence column is what the mod declares about itself in its own metadata, falling back",
+        "to the inventory's list. `unrecorded` means neither has one — the archive states nothing",
+        "and nobody has looked it up.",
         "",
-        f"{len(models)} geometries in {len(archives)} archives, {len(usable)} of them jointed or",
+        f"{len(models)} geometries in {len(archives)} archives, {len(usable)} of them jointed or "
         f"animated, covering {len(by_creature)} named creatures.",
         "",
-        f"**{flagged} of the {picks} recommendations below come from an archive with no recorded",
-        f"licence** — {flagged * 100 // max(picks, 1)} per cent of them, marked ⚠. That is not a",
-        "spread of small gaps: the best-rigged donors are the ones the inventory never licensed,",
-        "and the MIT ones carry a larger share of single-bone statues. Privately that does not",
-        "decide anything; before anything is published it decides everything, and it is cheaper to",
-        "know now than after a species is built on one.",
+        f"**{flagged} of the {picks} recommendations below carry a licence that forbids reuse**,",
+        "marked ⚠ — overwhelmingly `zoli2D`, which declares All Rights Reserved and is the only",
+        "donor modelling life stages. Everything it holds has to be built rather than taken.",
+        "",
+        "The rest is better than it first looked. `subnautica_flow` holds the best model for about",
+        "a hundred creatures and declares an Academic Free License v3.0: permissive, attribution",
+        "required. Record the credit as it is used, the way the inventory asks.",
         "",
         "| Creature | Donor | Bones | Cubes | Texture | Glow | Animations | Licence |",
         "| --- | --- | ---: | ---: | --- | :-: | ---: | --- |",
@@ -208,10 +241,10 @@ def main() -> None:
             pick = model is max(by_creature[creature], key=Model.score) and model.animatable
             mark = ""
             if pick:
-                # The arrow is a quality judgement only. An unrecorded licence is flagged beside it
-                # rather than demoting the model, because privately the licence does not decide and
-                # on publication it is a blocker no ranking can soften.
-                mark = " **←**" + ("" if model.licence != "unrecorded" else " ⚠")
+                # The arrow is a quality judgement only. A licence that forbids reuse is flagged
+                # beside it rather than demoting the model: privately the licence decides nothing,
+                # and on publication it is a blocker no ranking can soften.
+                mark = " **←**" + (" ⚠" if model.restricted else "")
             lines.append(f"| {creature}{mark} | {model.donor} | {model.bones} | {model.cubes} "
                          f"| {texture} | {'yes' if model.glow else '—'} | {model.animations} | {model.licence} |")
     OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8")

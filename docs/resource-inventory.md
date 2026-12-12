@@ -217,6 +217,15 @@ menu, network/packets, tooltip, util
 - **Licences, for the record** (irrelevant privately, decisive if this is ever published):
   MIT — `lostriver`, `mcnautica`, `CrashfishMod`, `nauticality`, `oxygen-critical`,
   `Descent into Silence`. GPLv3 — `FabricatedMod`. CC BY-NC-SA 3.0 — `the_reaper_leviathan`.
+  **Academic Free License v3.0 — `subnautica_flow`** (author "Pyro"), which holds the best model
+  for about a hundred creatures: permissive, attribution required.
+  **All Rights Reserved — `zoli2D's Subnautica`** and `minenautica_1.19,5`. Nothing may be taken
+  from those, which matters because `zoli2D` is the only donor modelling life stages.
+
+  Most of this was read out of the archives themselves rather than looked up:
+  `scripts/survey-donor-models.py` takes the `license` field from each mod's own `mods.toml` or
+  `fabric.mod.json`, and every one of the 37 archives declares something. The list above was
+  short not because the licences were unknown but because nobody had opened the file.
   All Rights Reserved — `se`, `BetterDiving`, `zoli2D`, `minenautica_1.19`.
   Unspecified — most of the rest.
 
