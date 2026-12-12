@@ -78,10 +78,20 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
         return new WaterBoundPathNavigation(this, level);
     }
 
+    /**
+     * What this creature plays while it swims. Derived from the registry name by default; a
+     * species whose model comes from elsewhere overrides it, because donors name their animations
+     * as they please.
+     */
+    protected RawAnimation swimAnimation()
+    {
+        return this.swim;
+    }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers)
     {
-        controllers.add(new AnimationController<>(this, "swim", BLEND_TICKS, state -> state.setAndContinue(this.swim)));
+        controllers.add(new AnimationController<>(this, "swim", BLEND_TICKS, state -> state.setAndContinue(swimAnimation())));
     }
 
     @Override

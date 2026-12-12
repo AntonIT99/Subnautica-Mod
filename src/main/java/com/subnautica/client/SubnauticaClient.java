@@ -5,7 +5,7 @@ import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.hud.OxygenVignetteLayer;
 import com.subnautica.client.render.UnderwaterRendering;
-import com.subnautica.client.render.entity.FaunaRenderer;
+import com.subnautica.client.render.entity.PeeperRenderer;
 import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.client.screen.FabricatorScreen;
 import com.subnautica.compat.IrisCompat;
@@ -71,7 +71,7 @@ public class SubnauticaClient
 
     private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
-        event.registerEntityRenderer(ModEntities.PEEPER.get(), context -> new FaunaRenderer<>(context, Subnautica.id("peeper")));
+        event.registerEntityRenderer(ModEntities.PEEPER.get(), PeeperRenderer::new);
     }
 
     private void clientSetup(final FMLClientSetupEvent event)

@@ -3,6 +3,7 @@ package com.subnautica.gametest;
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Peeper;
+import com.subnautica.entity.PeeperVariant;
 import com.subnautica.registry.ModEntities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -11,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.MobCategory;
@@ -109,6 +111,35 @@ public final class FaunaTests
         helper.assertTrue(spawnsPeepers(helper, "safe_shallows"), "the safe shallows ask for no peepers");
         helper.assertTrue(spawnsPeepers(helper, "kelp_forest"), "the kelp forest asks for no peepers");
         helper.assertFalse(spawnsPeepers(helper, "lava_zone"), "the lava zone asks for peepers, which do not live there");
+        helper.succeed();
+    }
+
+    /**
+     * The variant survives being written down and read back, and nonsense does not crash anything.
+     *
+     * <p>
+     * Both halves matter while three models are being compared: the id arrives from command NBT
+     * that a person typed, and it is the only thing deciding which model a fish wears.
+     */
+    @GameTest(template = "empty")
+    public static void aPeeperRemembersWhichModelItWears(GameTestHelper helper)
+    {
+        flood(helper);
+        Peeper peeper = helper.spawn(ModEntities.PEEPER.get(), WET);
+        helper.assertValueEqual(peeper.variant(), PeeperVariant.FLOW, "a peeper's model before anything set one");
+
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("Variant", PeeperVariant.LOSTRIVER.ordinal());
+        peeper.readAdditionalSaveData(tag);
+        helper.assertValueEqual(peeper.variant(), PeeperVariant.LOSTRIVER, "the model a peeper was told to wear");
+
+        CompoundTag written = new CompoundTag();
+        peeper.addAdditionalSaveData(written);
+        helper.assertValueEqual(written.getInt("Variant"), PeeperVariant.LOSTRIVER.ordinal(), "the model written back out");
+
+        tag.putInt("Variant", 99);
+        peeper.readAdditionalSaveData(tag);
+        helper.assertValueEqual(peeper.variant(), PeeperVariant.FLOW, "the model after being handed nonsense");
         helper.succeed();
     }
 

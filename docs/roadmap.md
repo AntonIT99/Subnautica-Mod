@@ -1097,17 +1097,32 @@ scavengers → ambush predators → leviathans.
   placement is registered with `Operation.REPLACE` rather than `AND`, because a vanilla default
   left in place would quietly reintroduce the spawning the switch exists to stop.
 
-- **The model is ours, and the donor is the reason why.** `mcnautica` ships an MIT peeper geometry
-  that was free to take, and it is useless: eighteen cubes in a single bone, so no tail and no
-  fins can move. `scripts/make-fauna-models.py` declares the creature once as jointed boxes and
-  derives both the geometry and the texture from that one declaration — box UV written twice is
-  box UV that drifts, and a model whose texture has slipped is invisible in a diff. Four bones,
-  a 32×32 texture, and a hand-written swim animation that wags the tail and beats the fins.
+- **The models are the donors', and there are two of them on purpose.** The first peeper here was
+  built from scratch, which was the wrong instinct: the project's rule is to take an existing model
+  and build only where no donor covers the object. That model is gone, and with it the generator
+  that made it — both are in the history if a creature ever genuinely has no donor.
 
-  One thing in it is deliberately unverified: the eye is centred along the flank rather than set
-  forward, because the fore-and-aft orientation of a box-UV side face is easy to get backwards and
-  a centred eye cannot be on the wrong end. Move it once a running client has shown which way the
-  fish faces.
+  `scripts/import-donor-model.py` takes a creature out of an archive and into our namespace, one
+  declared row per import, so provenance is code rather than memory. It prints the animation names
+  it finds, which matters more than it sounds: donors name them as they please, and a guessed name
+  renders a motionless fish with nothing in the log.
+
+  Two peepers are in the mod at once so they can be judged in a running client rather than from
+  their bone counts. `PeeperVariant` switches geometry, texture and animation per entity, set by
+  `/summon subnautica:peeper ~ ~ ~ {Variant:1}`. When one wins the other goes, and the variant
+  switch goes with it.
+
+  | Variant | Donor | Licence | What it is |
+  | --- | --- | --- | --- |
+  | `FLOW` (default) | `subnautica_flow` | Academic Free License v3.0 | four bones, 128×128, its own glow map, idle and swim |
+  | `LOSTRIVER` | `lostriver`, identical in `mcnautica` | MIT | one bone, 64×64, an idle that cannot move anything |
+
+- **Nobody else has a peeper to give.** Asked where the other donors were, the answer was worth
+  having: of ten archives holding anything named peeper, only four hold geometry. `se` — Subnautica
+  Ember, the largest trove — has none at all, only three entity textures behind eighteen compiled
+  MCreator classes, and declares All Rights Reserved over both. The two Minenautica builds have
+  textures and no geometry. `zoli2D` has a geometry and is All Rights Reserved. So the two imported
+  here are not a shortlist; they are the whole field.
 
 - **Five tests, and one of them taught me the platform.** The first version asserted
   `canBreatheUnderwater()` and failed: no vanilla fish returns true for it either. A `WaterAnimal`

@@ -1,5 +1,9 @@
 package com.subnautica.entity;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -8,6 +12,8 @@ import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+
+import software.bernie.geckolib.animation.RawAnimation;
 
 /**
  * The shallows' commonest fish, and the first creature of the phase: harmless, edible later, and
@@ -20,6 +26,12 @@ public class Peeper extends Fauna
     private static final double FLEE_SPEED = 1.6D;
     private static final double FLEE_SPEED_FAR = 1.2D;
 
+    /** Which model this one wears. Synced, because the renderer is the whole point of it. */
+    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(Peeper.class, EntityDataSerializers.INT);
+
+    /** The tag a summon command sets: {@code /summon subnautica:peeper ~ ~ ~ {Variant:1}}. */
+    private static final String VARIANT_TAG = "Variant";
+
     public Peeper(EntityType<? extends Peeper> type, Level level)
     {
         super(type, level);
@@ -28,6 +40,38 @@ public class Peeper extends Fauna
     public static AttributeSupplier.Builder attributes()
     {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 3.0D).add(Attributes.MOVEMENT_SPEED, 1.0D);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder)
+    {
+        super.defineSynchedData(builder);
+        builder.define(VARIANT, PeeperVariant.FLOW.ordinal());
+    }
+
+    public PeeperVariant variant()
+    {
+        return PeeperVariant.byId(this.entityData.get(VARIANT));
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag)
+    {
+        super.addAdditionalSaveData(tag);
+        tag.putInt(VARIANT_TAG, this.entityData.get(VARIANT));
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag)
+    {
+        super.readAdditionalSaveData(tag);
+        this.entityData.set(VARIANT, tag.getInt(VARIANT_TAG));
+    }
+
+    @Override
+    protected RawAnimation swimAnimation()
+    {
+        return variant().swim();
     }
 
     @Override

@@ -104,6 +104,10 @@ Crashfish Mod** — so it is a legitimate, attribution-friendly base.
   complete procedural-ocean worldgen in the inventory.
 - Package names map one-to-one onto the features we need: creature, vehicle, tech, lavazone, brine.
 - **Use for:** the architecture blueprint. Read this before designing our own package layout.
+- **Taken, for the peeper comparison (P8).** `peeper.geo.json`, its texture and its animation are
+  imported as `subnautica:peeper_lostriver` by `scripts/import-donor-model.py`, under MIT. The
+  same files ship in `lostriver` and are byte-identical there (md5 `aaff3199…` and `9fbc837d…`),
+  which fits this donor crediting Lost River; only one copy is imported.
 - **Checked, not used, for the peeper (P8).** Its `peeper.geo.json` is MIT and would have been
   free to take, but all eighteen cubes sit in one bone called `bone`: a rigid export with no
   tail, no fins and nothing an animation can turn. That is not this donor's habit — 13 of its 18
@@ -214,6 +218,21 @@ menu, network/packets, tooltip, util
 - **GeckoLib is effectively required** if we want the 195 geometries and 160 animations. It is
   wired as `compileOnly` plus `-PwithGeckolib` for now; promoting it to a hard dependency is a
   decision, not an accident.
+- **What has actually been taken.** Every import is a row in `scripts/import-donor-model.py`, so
+  this list and the code cannot drift apart. Re-run it to reproduce the files exactly.
+
+  | Ours | From | Licence | Files |
+  | --- | --- | --- | --- |
+  | `peeper_flow` | `subnautica_flow` (author Pyro) | Academic Free License v3.0 | geometry, texture, glow map, animation |
+  | `peeper_lostriver` | `lostriver` (also in `mcnautica`, identical) | MIT | geometry, texture, animation |
+
+  Both are in the mod to be compared against each other in a running client, not because two
+  peepers are wanted. When one wins, the other and its assets go.
+
+  These two are the whole field, not a shortlist. Ten archives hold something named peeper; only
+  four hold geometry. `se` has none and is All Rights Reserved, both Minenautica builds have
+  textures only, and `zoli2D`'s one geometry is All Rights Reserved.
+
 - **Licences, for the record** (irrelevant privately, decisive if this is ever published):
   MIT — `lostriver`, `mcnautica`, `CrashfishMod`, `nauticality`, `oxygen-critical`,
   `Descent into Silence`. GPLv3 — `FabricatedMod`. CC BY-NC-SA 3.0 — `the_reaper_leviathan`.
