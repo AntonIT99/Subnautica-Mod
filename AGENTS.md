@@ -92,6 +92,9 @@ it three ways: under a shader pack, with `-PwithoutIris` for vanilla rendering, 
 - Use `Subnautica.id(path)` instead of building a `ResourceLocation` by hand.
 - Registries are `DeferredRegister` holders in `com.subnautica.registry`, registered from the mod
   constructor.
+- Use the creature's in-game Subnautica name as its entity display name, such as `Peeper`. Name
+  each egg `Creature Spawn Egg (Origin Mod)`, using the actual creature variant's name and the
+  donor mod's readable name, as in `Arctic Peeper Spawn Egg (Subnautica Ember)`.
 - Comments explain **why**, not what. A comment that restates the code is noise.
 
 ## Reusing donor material

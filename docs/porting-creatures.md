@@ -256,6 +256,13 @@ result backwards.
 
 ## What a comparison costs
 
-Each variant has an enum constant, its own spawn egg and a row in the donor tables. Name the egg
-`Creature Spawn Egg (Origin Mod)` and include the licence in its tooltip. List the variants eligible
-for natural spawning in the server config so players can see several versions in the same world.
+Each variant has an enum constant, its own spawn egg and a row in the donor tables. Use the
+creature's in-game Subnautica name for the entity display name, such as `Peeper` or `Crashfish`.
+
+Name the item `Creature Spawn Egg (Origin Mod)`. Use the donor mod's readable name, as in
+`Peeper Spawn Egg (Minenautica)`. Use the variant's own creature name when it has one, as in
+`Arctic Peeper Spawn Egg (Subnautica Ember)` for a variant of the shared Peeper entity.
+Include the donor's licence in the tooltip.
+
+List the variants eligible for natural spawning in the server config so players can see several
+versions in the same world.
