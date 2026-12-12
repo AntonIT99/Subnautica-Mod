@@ -1112,31 +1112,44 @@ scavengers → ambush predators → leviathans.
   `/summon subnautica:peeper ~ ~ ~ {Variant:1}`. When one wins the other goes, and the variant
   switch goes with it.
 
-  | Variant | Donor | Licence | What it is |
-  | --- | --- | --- | --- |
-  | `FLOW` (default) | `subnautica_flow` | Academic Free License v3.0 | four bones, 128×128, its own glow map, idle and swim |
-  | `LOSTRIVER` | `lostriver`, identical in `mcnautica` | MIT | one bone, 64×64, an idle that cannot move anything |
+  Thirteen variants, listed with their bodies and licences in `docs/configuration.md` and
+  `docs/resource-inventory.md`. Four brought geometry (`subnautica_flow` and its arctic peeper,
+  `lostriver`, `zoli2D`); the other nine are a donor's texture worn by one of those bodies. One
+  spawn egg each, naming the donor and its licence in the tooltip, and `natural_peeper_model` in
+  the server config picks the one natural spawning uses.
 
-- **They render dark because they are dark, and that was checked three ways.** Asked why some
-  peepers came out nearly black, the obvious suspects were our water and our fog. Neither holds.
-  The same fish is equally dark at 2, 20 and 50 blocks down, so it is not depth. It is equally dark
-  standing on grass in the Overworld at noon, with the trees beside it lit normally, so it is not
-  the dimension and not P2. The UVs are inside the declared texture size in all three, so it is not
-  a mapping slip either — and the declared size being a quarter of the PNG in two of them is the
-  ordinary HD trick, not a fault.
+- **Every donor that drew a peeper has one worth looking at, model or no model.** The first pass
+  took only donors that shipped geometry and called four archives the whole field. That was the
+  wrong cut. Nine more donors drew a peeper and shipped the texture alone, because their models
+  are compiled Java rather than data: Subnautica Ember has 143 mobs and not one geometry file.
+  Separating body from texture in `PeeperVariant` brought all of them in, including
+  `subnautica_flow`'s arctic peeper, a second model sitting beside the one already taken.
 
-  It is the textures. Median luminance out of 255, over opaque pixels: `flow` 37 with 80 % of its
-  pixels below 60, `lostriver` 44 with 83 %, `zoli` 65 with 10 %. The donors drew dark fish. What
-  reads at all in dark water on the `flow` model is its glow map — the eye and the snout are
-  emissive and hold their brightness when nothing else does, which is the clearest argument for it
-  of anything measured here.
+  `mcnautica` is the single deliberate omission: its peeper is byte-identical to `lostriver`'s,
+  down to the md5 of both model and texture.
 
-- **Nobody else has a peeper to give.** Asked where the other donors were, the answer was worth
-  having: of ten archives holding anything named peeper, only four hold geometry. `se` — Subnautica
-  Ember, the largest trove — has none at all, only three entity textures behind eighteen compiled
-  MCreator classes, and declares All Rights Reserved over both. The two Minenautica builds have
-  textures and no geometry. `zoli2D` has a geometry and is All Rights Reserved. So the two imported
-  here are not a shortlist; they are the whole field.
+  The 4546B resource pack taught the importer something. Its `creatures/peeper.png` is a 1×1
+  transparent stub and the fish is drawn entirely in `peeper_e.png`, Optifine's emissive layer, so
+  the emissive file is the texture there. The importer can now take a texture without a model,
+  which is what made the other eight possible.
+
+- **They rendered dark because of our own renderer, and the first explanation here was wrong.**
+  Asked why some peepers came out nearly black, this file first said the donors drew dark
+  textures, with median luminances to back it. The measurement was real; the conclusion was not.
+  Putting all thirteen on white concrete in Overworld noon settled it: a vanilla cod and an armour
+  stand in the same frame are lit correctly while every peeper is black, bar the four whose glow
+  pixels show through. Taking `AutoGlowingGeoLayer` off the renderer makes all thirteen render in
+  full colour in that same frame.
+
+  So GeckoLib 4.9.6's automatic glowing layer blanks the base texture of every model it is added
+  to, with or without a mask — `lostriver` has none and was black too. The masks are not at fault
+  either: they are 1 % to 9 % opaque, which is what a glow mask should be. The layer is gone, the
+  four emissive maps stay imported and unused, and the cause belongs upstream rather than in a
+  workaround written blind.
+
+  What the brightness measurement is still good for: the donors do differ, `flow` at median 37 of
+  255 against `zoli` at 65, which matters when choosing between them for deep water. It was never
+  why they were black.
 
 - **Five tests, and one of them taught me the platform.** The first version asserted
   `canBreatheUnderwater()` and failed: no vanilla fish returns true for it either. A `WaterAnimal`
