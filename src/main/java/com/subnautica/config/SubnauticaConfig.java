@@ -2,6 +2,7 @@ package com.subnautica.config;
 
 import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
@@ -64,6 +65,7 @@ public final class SubnauticaConfig
     private static final NaturalModels<StalkerVariant> NATURAL_STALKER_MODELS;
     private static final NaturalModels<AmpeelVariant> NATURAL_AMPEEL_MODELS;
     private static final NaturalModels<MesmerVariant> NATURAL_MESMER_MODELS;
+    private static final NaturalModels<CrabsnakeVariant> NATURAL_CRABSNAKE_MODELS;
     private static final List<NaturalModels<?>> NATURAL_MODELS;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
@@ -141,7 +143,10 @@ public final class SubnauticaConfig
         NATURAL_STALKER_MODELS = new NaturalModels<>(server, "stalker", StalkerVariant.EMBER);
         NATURAL_AMPEEL_MODELS = new NaturalModels<>(server, "ampeel", AmpeelVariant.EMBER);
         NATURAL_MESMER_MODELS = new NaturalModels<>(server, "mesmer", MesmerVariant.EMBER);
-        NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS, NATURAL_MESMER_MODELS);
+        // Flow rather than Ember: se drew a crabsnake, but only as a head and a tail apart.
+        NATURAL_CRABSNAKE_MODELS = new NaturalModels<>(server, "crabsnake", CrabsnakeVariant.FLOW);
+        NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS, NATURAL_MESMER_MODELS,
+            NATURAL_CRABSNAKE_MODELS);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -232,6 +237,11 @@ public final class SubnauticaConfig
     public static List<MesmerVariant> naturalMesmerModels()
     {
         return NATURAL_MESMER_MODELS.enabled;
+    }
+
+    public static List<CrabsnakeVariant> naturalCrabsnakeModels()
+    {
+        return NATURAL_CRABSNAKE_MODELS.enabled;
     }
 
     /** The survival numbers in force, or the defaults while no world config is loaded. */

@@ -1086,6 +1086,29 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The crabsnake**, the first ambush predator and the first danger that is a *place*. It takes
+  where it spawned as a den, never wanders, lunges 25 ticks at 0.12 when a target appears, drops
+  anything that gets more than 40 blocks from the den, and breaks off for 300 ticks once it has
+  taken 30 damage in one fight - so the way past one is to hurt it, not to kill it. All of that
+  is `mcnautica`'s design, the only hand-written crabsnake among the donors; the numbers are
+  scaled to this ladder, since its roster puts the crabsnake at 300 health and the sand shark at
+  250. 100 health, 8 damage, armour 4.
+
+  Two game tests, and unlike the mesmer's lure they need no player: a den is a position and morale
+  is arithmetic. The first caught a real fault - steering the move control straight at the den
+  moved the animal so little that it sat where it was dropped, because `Fauna` swims with a small
+  in-water factor. It paths home through the navigation now.
+
+  Checked in the client against a living diver: it notices one who arrives after it has settled,
+  it does not follow past 65 blocks, and it is back at its den afterwards. The target goal asks
+  for no line of sight, as the bleeder's has not since it was built - requiring one left a
+  crabsnake that ignored a diver hanging eight blocks off its den.
+
+  **Three donor models, not four.** `se` splits the animal into a head entity and a tail entity,
+  and the head alone recovers as 8 bones, 6 cubes and no animation; a head is not a crabsnake,
+  and joining it to the tail would mean inventing where they meet. The natural default therefore
+  falls to `subnautica_flow`, which is what the rule says to do when Ember has not drawn one.
+
 - **The mesmer**, the first that does not come to you at all. It takes hold of a diver's gaze
   at sixteen blocks and pulls, about a fifth of a block each tick, with nausea, until it is close
   enough to bite for four; then it lets go for half a minute. **Looking away for fifteen ticks

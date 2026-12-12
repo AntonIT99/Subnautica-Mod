@@ -81,6 +81,27 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The crabsnake, which keeps a den. zoli2D's shipped three bodies and we take the one its
+    # animation names; its baby is a life stage the mod has no notion of yet.
+    #
+    # se is absent on purpose. It splits the animal into a head entity and a tail entity, and
+    # the head alone recovers as 8 bones, 6 cubes and no animation whatsoever - a disembodied
+    # head is not a crabsnake, and joining it to the tail would mean inventing where the two
+    # meet, which the donor decides with logic we are not taking.
+    Import(target="crabsnake_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="crabsnake",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/crabsnake.geo.json",
+           texture="assets/subnautica_flow/textures/entities/crabsnake.png",
+           animation="assets/subnautica_flow/animations/crabsnake.animation.json"),
+    Import(target="crabsnake_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="crabsnake",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/crabsnakenew2.geo.json",
+           texture="assets/subnautica/textures/entities/crabsnakenew2.png",
+           animation="assets/subnautica/animations/crabsnakenew2.animation.json"),
+    Import(target="crabsnake_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="crabsnake",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/crabsnake.png"),
+
     # The mesmer. Two donors shipped geometry; se and mcnautica keep theirs in Java.
     Import(target="mesmer_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="mesmer",
            licence="Academic Free License v3.0",

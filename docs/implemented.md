@@ -71,7 +71,7 @@ scanned, and a voice director that queues spoken lines. Scan entries are data-dr
 
 ## Creatures
 
-Six species, **32 donor models between them**, each with its own `Creature Spawn Egg (Origin Mod)`
+Seven species, **35 donor models between them**, each with its own `Creature Spawn Egg (Origin Mod)`
 in the Subnautica and vanilla Spawn Eggs creative tabs. Natural spawns choose independently from
 the species' configured variant list, so several donor variants can share one group. Each list
 defaults to Subnautica Ember.
@@ -83,6 +83,7 @@ defaults to Subnautica Ember.
 | Crashfish | 5 | 3 | Detonates on contact for 2 blast, harming what is in it and leaving the floor intact. Tethered to where it spawned. |
 | Stalker | 5 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
 | Ampeel | 4 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
+| Crabsnake | 8 | 100 | Armour 4. Keeps the spot it was born in as a den, never wanders, and lunges when something comes close. Loses interest past 40 blocks from the den, and breaks off for 15 seconds after taking 30 damage in one fight. |
 | Mesmer | 4 | 60 | Does not chase. Takes hold of a diver's gaze at sixteen blocks and pulls them in, with nausea, until it can bite. Looking away for fifteen ticks breaks the hold, and the screen clouding over is what tells you there is a hold to break. |
 
 All but four variants animate. The donors that compute their animation instead of stating it

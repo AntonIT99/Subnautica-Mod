@@ -65,7 +65,7 @@ JEI.
 
 ## What lives down there
 
-Six species so far, in the order you will wish you had met them:
+Seven species so far, in the order you will wish you had met them:
 
 | | |
 | --- | --- |
@@ -74,6 +74,7 @@ Six species so far, in the order you will wish you had met them:
 | **Crashfish** | Detonates on contact. Stays near where it lives, so you can swim around it. |
 | **Stalker** | Hunts you and bites for 4. Fifty health; not a fight you pick lightly. |
 | **Ampeel** | Bites for 5, and every four seconds discharges through the water — everything living within six blocks takes 3. Backing away does not help; leaving the water does. |
+| **Crabsnake** | Big, armoured, and tied to one place. It will not follow you home — swim forty blocks from where it lives and it forgets you. Hurt it enough and it breaks off on its own, so you rarely have to kill one. |
 | **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |
 
 Hunters live in the kelp forest and the grand reef. The safe shallows are safe.

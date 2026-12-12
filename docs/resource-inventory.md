@@ -334,6 +334,21 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   time: Minenautica has **nothing at all** for the bleeder, the crashfish or the ampeel, so that
   donor is now fully accounted for across P8's five species.
 
+  **The crabsnake**, P8's seventh, is the first species here that could not use all four donors.
+  `se` keeps it as two entities - `Modelcrabsnakehead` and `Modelcrabsnaketail` - and the head
+  alone recovers as 8 bones, 6 cubes and no animation at all. It is left out rather than shipped
+  as a disembodied head or stitched to its own tail at a joint we would have to invent.
+
+  | Variant | Model | Scaled by | Licence |
+  | --- | --- | --- | --- |
+  | `FLOW` | `subnautica_flow`, 24 bones: eight tail segments with paired flaps, head, two fangs | 0.58 | Academic Free License v3.0 |
+  | `ZOLI` | zoli2D's, 8 bones and the longest as drawn at 224 units | 0.36 | All Rights Reserved |
+  | `MCNAUTICA` | `mcnautica`, 11 bones, recovered, move/idle/attack sampled | 0.90 | MIT |
+
+  zoli2D's also ships `crabsnakenew.geo.json` and a **baby**, `crabsnakenew2baby`, which is the
+  life-stage material the inventory notes for this donor. Neither is imported: the mod has no
+  notion of life stages yet, and the body its animation names is the one taken.
+
   **The mesmer**, P8's sixth, came from the same four donors as the ampeel, in the same split:
   `subnautica_flow` and zoli2D's shipped geometry, `se` and `mcnautica` keep theirs in Java.
   `se`'s is flow's body a **third** time - identical extents, re-rigged from 21 bones to 79 -

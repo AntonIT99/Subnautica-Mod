@@ -114,5 +114,9 @@
   "item.subnautica.mcnautica_mesmer_spawn_egg": "Mcnautica Mesmer Spawn Egg",
   "entity.subnautica.mesmer": "Mesmer",
   "message.subnautica.mesmer": "Your eyes will not leave it.",
-  "effect.subnautica.hypnosis": "Hypnosis"
+  "effect.subnautica.hypnosis": "Hypnosis",
+  "item.subnautica.flow_crabsnake_spawn_egg": "Flow Crabsnake Spawn Egg",
+  "item.subnautica.zoli_crabsnake_spawn_egg": "Zoli Crabsnake Spawn Egg",
+  "item.subnautica.mcnautica_crabsnake_spawn_egg": "Mcnautica Crabsnake Spawn Egg",
+  "entity.subnautica.crabsnake": "Crabsnake"
 }

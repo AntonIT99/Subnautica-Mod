@@ -176,6 +176,36 @@ its own constant body rather than adding a parameter every other variant would p
 Remember that the third argument of an old renderer's `super(...)` is the shadow radius, not a
 scale.
 
+### Check the diver is alive before believing anything a probe says
+
+A dead player in the bridged client reads exactly like a harmless creature. Mobs do not target a
+corpse, so every behaviour probe comes back negative, and the position readings keep working
+because teleports still move the body. The crabsnake was declared broken twice on this: it had
+killed the diver in an earlier step, and eleven probes after that - including a bleeder and a
+stalker run as controls, which "failed" too - were measuring nothing at all.
+
+Two habits make it cheap to avoid:
+
+- Read `health` at the start of every probe and stop outright if it is zero. A control that fails
+  is not reassurance that the subject is innocent; it is a sign the harness is broken.
+- Give the diver `resistance 4` for any test of a predator, and a fresh world if one does die.
+  There is no respawn through the bridge: the death screen needs a button nobody can press.
+
+The same applies to the game mode. A creative diver is not a target either, which produces the
+identical silent negative.
+
+### A predator that does nothing is usually asking for a line of sight
+
+`new NearestAttackableTargetGoal<>(this, Player.class, true)` reads like "hunts players", and the
+third argument is `mustSee`. Underwater, with a big hitbox and an animal that lives low against
+the floor, that sight check fails often enough that the creature simply never acquires anyone:
+the crabsnake watched a diver hang eight blocks off its den for a hundred ticks and did not
+move, and nothing in the log said why. The bleeder has carried `false, false` and a comment about
+the murk since it was built; the four-argument form is the one to reach for.
+
+It costs little here, because what makes these creatures fair is elsewhere - the crabsnake's
+leash, the mesmer's look-away - and not in whether they can see through a rock.
+
 ### An extent is not a size: bone rotations move the cubes
 
 `bounds` adds up cube corners where the cubes are *stated*, which is the right check on a

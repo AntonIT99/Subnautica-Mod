@@ -3,6 +3,7 @@ package com.subnautica.registry;
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Ampeel;
 import com.subnautica.entity.Bleeder;
+import com.subnautica.entity.Crabsnake;
 import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Mesmer;
@@ -59,6 +60,19 @@ public final class ModEntities
     public static final Supplier<EntityType<Mesmer>> MESMER = REGISTER.register("mesmer",
         () -> EntityType.Builder.of(Mesmer::new, MobCategory.MONSTER).sized(1.0F, 0.9F).clientTrackingRange(16).build("mesmer"));
 
+    /**
+     * Long, armoured and rooted to its den.
+     *
+     * <p>
+     * A shade larger than the stalker, which is the right order, and nothing like the length of
+     * the drawn animal: all the donors draw a serpent eleven times longer than it is thick, and
+     * an entity gets one box. Covering the whole body would put two blocks of invisible wall
+     * around a tail four tenths of a block thick. {@code se}'s answer was to split the creature
+     * into a head entity and a tail entity, which is a larger change than this is worth.
+     */
+    public static final Supplier<EntityType<Crabsnake>> CRABSNAKE = REGISTER.register("crabsnake",
+        () -> EntityType.Builder.of(Crabsnake::new, MobCategory.MONSTER).sized(1.6F, 1.3F).clientTrackingRange(12).build("crabsnake"));
+
     private ModEntities()
     {}
 
@@ -70,6 +84,7 @@ public final class ModEntities
         event.put(STALKER.get(), Stalker.attributes().build());
         event.put(AMPEEL.get(), Ampeel.attributes().build());
         event.put(MESMER.get(), Mesmer.attributes().build());
+        event.put(CRABSNAKE.get(), Crabsnake.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -82,5 +97,6 @@ public final class ModEntities
         event.register(STALKER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(AMPEEL.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(MESMER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(CRABSNAKE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

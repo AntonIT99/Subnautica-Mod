@@ -3,6 +3,7 @@ package com.subnautica.registry;
 import com.subnautica.Subnautica;
 import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
@@ -129,6 +130,8 @@ public final class ModItems
     public static final Map<CrashfishVariant, DeferredItem<Item>> CRASHFISH_SPAWN_EGGS = registerVariantEggs("crashfish", ModEntities.CRASHFISH, CrashfishVariant.values(), CrashfishVariant.class);
 
     public static final Map<StalkerVariant, DeferredItem<Item>> STALKER_SPAWN_EGGS = registerVariantEggs("stalker", ModEntities.STALKER, StalkerVariant.values(), StalkerVariant.class);
+
+    public static final Map<CrabsnakeVariant, DeferredItem<Item>> CRABSNAKE_SPAWN_EGGS = registerVariantEggs("crabsnake", ModEntities.CRABSNAKE, CrabsnakeVariant.values(), CrabsnakeVariant.class);
 
     public static final Map<MesmerVariant, DeferredItem<Item>> MESMER_SPAWN_EGGS = registerVariantEggs("mesmer", ModEntities.MESMER, MesmerVariant.values(), MesmerVariant.class);
 
