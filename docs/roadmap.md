@@ -1092,6 +1092,12 @@ scavengers → ambush predators → leviathans.
   world. Measured in the water: it swims eight blocks to a diver in about six seconds and takes
   twelve of twenty hearts' worth of health, and the concrete floor under it is untouched.
 
+- **The crashfish has no coral tube to hide in, and the material for one exists.** The 4546B
+  pack carries `textures/flora/coraltubes.png`, an item model and a WorldEdit schematic. A tube
+  block would give the ambush its hiding place, let `animation.Crashfish.exp` play as a wind-up,
+  and let the fish move to the shallows where Subnautica puts it. See the pack's entry in
+  `docs/resource-inventory.md`.
+
 - **Natural spawns default to Subnautica Ember's model**, and to `subnautica_flow`'s where Ember
   drew none. Every other donor's model stays in the mod with its own spawn egg; only natural
   spawning follows the setting.

@@ -327,22 +327,82 @@ quantities; that one carries the names.
 5. **`All Files.zip`** — extract the PDA/HUD/vignette art; it fills our biggest art gap.
 6. **`SubnauticaAfterZero.zip`** — keep as the Distant Horizons regression world.
 
-## The 4546B resource pack's creatures are not creature models
+## What the 4546B pack is worth, folder by folder
 
-`All Files.zip` holds a 4546B map pack with 65 files under `models/creatures/` covering 54
-animals - a wider roster than any mod donor. They are not usable as entity geometry, and the
-reason is worth writing down so nobody imports them twice:
+`All Files.zip` is a Subnautica map for vanilla Minecraft with its resource pack: 4,305 pack
+files and 309 project files. It was surveyed once, properly, because the answer is different for
+every folder and guessing wrong wastes a day either way. Licence unrecorded.
 
-- **They are vanilla item models, not entity models.** Each is `{textures, elements, display}`,
-  the format of `models/item/*.json`, and the pack drives them through 416 CIT property files.
-  The creatures in that map are items on display, not entities.
-- **Not one has a bone.** All 65 are a flat list of elements with no groups and no hierarchy.
-  Nothing in them can be animated, which by this project's own rule makes them unusable as
-  creatures however good they look.
-- **Each pulls up to ten textures**, 4.5 on average, one per face group. Bedrock geometry allows
-  one texture per model, so converting even a static one means atlasing those images and
-  recomputing 11,214 face UVs.
+### The creatures are not creature models
 
-What the pack is worth is its other two folders: **249 creature textures** and **183 creature
-sounds, 78 of them distant versions** - the ready-made near/far scheme P8's done-when list asks
-for, covering crashfish (including `crashfish_boom`), reaper, stalker, bleeder and the rest.
+65 files under `models/creatures/` cover 54 animals, a wider roster than any mod donor, and none
+of them is usable as entity geometry:
+
+- **They are vanilla item models**, `{textures, elements, display}`, driven through 735 CIT
+  property files. The creatures in that map are items on display, not entities.
+- **Not one has a bone.** All 65 are a flat element list with no groups. Nothing in them can be
+  animated, which by this project's own rule makes them unusable as creatures.
+- **Each pulls up to ten textures**, 4.5 on average, one per face group, where Bedrock geometry
+  allows one. Converting even a static one means atlasing those and recomputing 11,214 face UVs.
+
+### The blocks and items mostly are usable
+
+The same format that disqualifies the creatures is the right one for blocks and items, and the
+budget turns out to be fine for most of them - which is the opposite of what the creature folder
+suggests:
+
+| Folder | Files | At a vanilla budget (1-8 elements) | Workable (9-50) | Heavy (51-500) | Props (500+) |
+| --- | --- | --- | --- | --- | --- |
+| `models/block` | 218 | 103 | 83 | 21 | 11 |
+| `models/item` | 234 | 186 | 22 | 6 | 20 |
+
+So 186 of 218 block models and 208 of 234 item models are usable as they stand. The heavy tail is
+map scenery - `nuclearreactor` and `watermachine` at 7,156 elements, `gravsphere` at 9,938,
+`exosuit` at 8,981 - built to be looked at once in a hand-made world, not placed. Note that the
+pack hijacks vanilla blocks as stand-ins, so `orange_glazed_terracotta` is a 9,499-element prop
+rather than a block.
+
+Names are Subnautica throughout: `acid_mushroom`, `alien_beacon`, `alien_container`,
+`alien_gate`, `aurora_panel`, `aurora_power_cell`, `alien_gateway`.
+
+### The flora is the best of it
+
+**196 files, 185 textures, and 68 of them are emissive twins** - `optifine/emissive.properties`
+says `suffix.emissive=_e` outright, so `bloodgrass` and `bloodgrass_e` are a plant and its glow.
+Glowing flora is most of what a Subnautica reef looks like at depth. The names are the real
+roster: acid mushroom, bloodgrass, blood kelp a/b/c, blue palm, brain coral, bulbo leaf, cave
+bush, coral a-e, coral plate, **coral tubes**, cradle, crag field seaplant, creepvine a/b/c.
+
+`coraltubes` matters beyond flora: it is where a crashfish hides, and P8 recorded the ambush as
+unbuildable for want of one. The material is here - `textures/flora/coraltubes.png`,
+`models/item/coraltubes.json` and a WorldEdit schematic.
+
+### The PDA and HUD are artwork, not models
+
+114 PDA models and 305 HUD models have **exactly one element each** - a flat quad showing a
+texture, which is how Optifine draws a 2D overlay. The models are worth nothing and the art
+behind them is worth a great deal: **225 PDA textures, 113 of them 1024x1024**, plus the HUD
+stripes and 21 vignette textures. That is the interface P11 has to draw and P4's fabricator
+screens have to look like.
+
+### Base pieces as schematics
+
+`Project Files/` carries the map's server, and with it **43 WorldEdit schematics** of Subnautica
+base parts: moonpool, multipurpose room, observatory, corridor, glass corridor, scanner room,
+fabricator, bioreactor, thermal reactor, nuclear reactor, mobile vehicle bay, escape platform,
+communications relay, and furniture down to the vending machine and the coffee machine. A
+schematic is a block palette with positions and converts to a structure template. There are also
+120 region files - the map itself.
+
+### Sounds
+
+**183 creature sounds, 78 of them distant versions**, and another 161 under `custom`, `vehicles`,
+`entity`, `ai`, `liquid` and `ambient`. The near/far pairs are the ready-made attenuation scheme
+P8's done-when list asks for, covering crashfish (including `crashfish_boom`), reaper, stalker
+and bleeder.
+
+### What cannot come across
+
+The 735 CIT and 554 CTM property files are Optifine's, and nothing reads them here. They are
+still worth keeping as documentation: they record which textures belong to one connected set and
+which item a texture stands in for.
