@@ -75,10 +75,11 @@ IMPORTS = [
     Import(target="peeper_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar",
            creature="newpeeper", licence="All Rights Reserved"),
 
-    # Textures from donors that drew a peeper but shipped no geometry for it: their models are
-    # compiled Java. Each is worn by the best-jointed model we have. A texture drawn against another
-    # model's UV layout will not line up, and that is the point of looking at them rather than
-    # arguing about them.
+    # Textures from donors that keep their models in Java rather than in files. Each one's own
+    # model is recovered by `convert-java-model.py`, so these textures sit on the body they were
+    # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
+    # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
+    # belongs to a model that is not in the pack.
     Import(target="peeper_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="peeper",
            licence="All Rights Reserved", texture_only=True,
            texture="assets/se/textures/entities/peeper.png"),
@@ -89,15 +90,10 @@ IMPORTS = [
     Import(target="peeper_afterzero", archive="subanuticaafterzero.jar", creature="arcticpeeper",
            licence="Not specified", texture_only=True,
            texture="assets/subanuticaafterzero/textures/entities/arcticpeeper.png"),
-    Import(target="peeper_minenautica13", archive="1.13.2 minenautica 2.0.0 pre1.jar", creature="peeper",
+    # The 1.7.10 build ships the same model with its pivots moved, so only this one is taken.
+    Import(target="peeper_minenautica", archive="1.13.2 minenautica 2.0.0 pre1.jar", creature="peeper",
            licence="unrecorded", texture_only=True,
            texture="assets/minenautica/textures/entity/fish/peeper.png"),
-    Import(target="peeper_minenautica12", archive="Minenautica v1.2.0.jar", creature="peeper",
-           licence="unrecorded", texture_only=True,
-           texture="assets/minenautica/textures/entity/peeper.png"),
-    Import(target="peeper_zoli_old", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="peeper",
-           licence="All Rights Reserved", texture_only=True,
-           texture="assets/subnautica/textures/entities/peeper.png"),
     Import(target="peeper_belowzero", archive="Below Zero.jar", creature="peeper",
            licence="unrecorded", texture_only=True,
            texture="assets/subnautica/textures/peepernormal.png"),
@@ -105,12 +101,6 @@ IMPORTS = [
            licence="unrecorded", texture_only=True,
            texture="assets/subnautica/textures/peeperarctic.png",
            glow="assets/subnautica/textures/peeperarcticglow.png"),
-    # The 4546B resource pack draws the fish entirely in its Optifine emissive layer: the base
-    # texture is a 1x1 transparent stub and `peeper_e.png` carries the art. So the emissive file is
-    # the texture here, and there is no separate glow map to take.
-    Import(target="peeper_pack4546b", archive="All Files.zip", creature="peeper",
-           licence="unrecorded", texture_only=True,
-           texture="4546B Resource Pack/assets/minecraft/textures/creatures/peeper_e.png"),
 ]
 
 

@@ -9,16 +9,16 @@ import software.bernie.geckolib.animation.RawAnimation;
  * swimming rather than by reading bone counts.
  *
  * <p>
- * Model and texture are separate on purpose. Four donors shipped geometry; nine more drew a peeper
- * and shipped only the texture, because their models are compiled Java rather than data. Those
- * textures wear the best-jointed body we have. A texture drawn against another model's UV layout
- * will not line up, and seeing which ones do is the point.
+ * Model and texture are separate because they do not always come from the same place: Below Zero's
+ * arctic peeper is its ordinary peeper's model to the cube, with another skin on it. What they are
+ * never separate for is convenience - a texture is drawn against one model's UV layout and looks
+ * like nonsense on any other, which is why the donors that keep their models in Java had those
+ * models recovered by {@code scripts/convert-java-model.py} rather than borrowing a body.
  *
  * <p>
  * The two egg colours are the texture's own mean and its brightest repeated colour, measured from
- * the file, so the eggs in a creative tab sort themselves the way the fish do in the water.
- * Licences are carried here because the winner's has to be findable without working out again
- * which donor it came from; none of them kept a model out.
+ * the file. Licences are carried here because the winner's has to be findable without working out
+ * again which donor it came from; none of them kept a model out.
  *
  * <p>
  * All of this is a comparison, not a feature. One variant survives it, and the rest of this file
@@ -26,7 +26,7 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public enum PeeperVariant
 {
-    /** {@code subnautica_flow}: four bones, 128×128, its own glow map. The reference body. */
+    /** {@code subnautica_flow}: four bones, 128×128, its own glow map. */
     FLOW(Shared.FLOW_BODY, Shared.FLOW_BODY, Shared.SWIM, Shared.FLOW_DONOR, Shared.AFL, 0x2F4128, 0xFFDB00),
 
     /** The same donor's Below Zero arctic peeper, a separate model rather than a recolour. */
@@ -36,37 +36,25 @@ public enum PeeperVariant
     LOSTRIVER("peeper_lostriver", "peeper_lostriver", "animation.model.idle", "lostriver", "MIT", 0x28395D, 0xC5AE45),
 
     /** {@code zoli2D}, where it is called {@code newpeeper}: one bone, 32×32. */
-    ZOLI(Shared.ZOLI_BODY, Shared.ZOLI_BODY, "idle", Shared.ZOLI_DONOR, Shared.RESERVED, 0x506186, 0xF8DD72),
+    ZOLI("peeper_zoli", "peeper_zoli", "idle", "zoli2D's Subnautica", Shared.RESERVED, 0x506186, 0xF8DD72),
 
-    /** The older texture the same donor still ships beside it, on the same body. */
-    ZOLI_OLD(Shared.ZOLI_BODY, "peeper_zoli_old", "idle", Shared.ZOLI_DONOR, Shared.RESERVED, 0x516257, 0xF8DD72),
+    /** Subnautica Ember, recovered from its Java model: 14 bones, the best-jointed of the field. */
+    EMBER("peeper_ember", "peeper_ember", "animation.peeper_ember.swim", Shared.EMBER_DONOR, Shared.RESERVED, 0x263925, 0xF9E989),
 
-    /** Subnautica Ember's texture. It has 143 mobs and not one geometry; all of it is compiled. */
-    EMBER(Shared.FLOW_BODY, "peeper_ember", Shared.SWIM, Shared.EMBER_DONOR, Shared.RESERVED, 0x263925, 0xF9E989),
-
-    /** Ember's arctic peeper, which brought a glow map with it. */
-    EMBER_ARCTIC(Shared.ARCTIC_BODY, "peeper_ember_arctic", Shared.SWIM_ARCTIC, Shared.EMBER_DONOR, Shared.RESERVED, 0xAEBAC5, 0xEAEF66),
+    /** Ember's arctic peeper, 15 bones, with a glow map it brought along. */
+    EMBER_ARCTIC("peeper_ember_arctic", "peeper_ember_arctic", "animation.peeper_ember_arctic.swim", Shared.EMBER_DONOR, Shared.RESERVED, 0xAEBAC5, 0xEAEF66),
 
     /** {@code subanuticaafterzero}, whose licence field says "Not specified" in as many words. */
-    AFTERZERO(Shared.ARCTIC_BODY, "peeper_afterzero", Shared.SWIM_ARCTIC, "subanuticaafterzero", "Not specified", 0xCDE3F7, 0xD0E6FB),
+    AFTERZERO("peeper_afterzero", "peeper_afterzero", "animation.peeper_afterzero.swim", "subanuticaafterzero", "Not specified", 0xCDE3F7, 0xD0E6FB),
 
-    /** Minenautica 1.12-era. */
-    MINENAUTICA12(Shared.FLOW_BODY, "peeper_minenautica12", Shared.SWIM, "Minenautica v1.2.0", Shared.UNRECORDED, 0x2C5263, 0xFFF248),
+    /** The Below Zero asset dump. */
+    BELOWZERO(Shared.BELOW_ZERO_BODY, Shared.BELOW_ZERO_BODY, Shared.SWIM_BELOW_ZERO, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, 0x4C6848, 0xECF8FD),
 
-    /** Minenautica 1.13-era, close enough to the other that the difference is the interesting part. */
-    MINENAUTICA13(Shared.FLOW_BODY, "peeper_minenautica13", Shared.SWIM, "1.13.2 minenautica", Shared.UNRECORDED, 0x2B4F61, 0xFFF248),
+    /** Its arctic peeper, which is the same model to the cube, so it wears the same body. */
+    BELOWZERO_ARCTIC(Shared.BELOW_ZERO_BODY, "peeper_belowzero_arctic", Shared.SWIM_BELOW_ZERO, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, 0xB2B0A7, 0xECF8FD),
 
-    /** The Below Zero asset dump, at 256×256 the largest texture of the set. */
-    BELOWZERO(Shared.FLOW_BODY, "peeper_belowzero", Shared.SWIM, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, 0x4C6848, 0xECF8FD),
-
-    /** Its arctic peeper, with a glow map. */
-    BELOWZERO_ARCTIC(Shared.ARCTIC_BODY, "peeper_belowzero_arctic", Shared.SWIM_ARCTIC, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, 0xB2B0A7, 0xECF8FD),
-
-    /**
-     * The 4546B resource pack. Its ordinary texture is a 1×1 transparent stub and the fish is drawn
-     * entirely in the Optifine emissive layer, so what is imported here is that emissive file.
-     */
-    PACK4546B(Shared.FLOW_BODY, "peeper_pack4546b", Shared.SWIM, "4546B Resource Pack", Shared.UNRECORDED, 0x33583E, 0x528C64);
+    /** Minenautica, 31 bones. Its 1.7.10 build is the same fish with the pivots moved. */
+    MINENAUTICA("peeper_minenautica", "peeper_minenautica", "animation.peeper_minenautica.swim", "Minenautica", Shared.UNRECORDED, 0x2B4F61, 0xFFF248);
 
     private static final PeeperVariant[] ALL = values();
 
@@ -79,13 +67,13 @@ public enum PeeperVariant
     {
         private static final String FLOW_BODY = "peeper_flow";
         private static final String ARCTIC_BODY = "peeper_flow_arctic";
-        private static final String ZOLI_BODY = "peeper_zoli";
         private static final String SWIM = "animation.Peeper.swim";
         private static final String SWIM_ARCTIC = "animation.ArcticPeeper.swim";
         private static final String FLOW_DONOR = "subnautica_flow";
-        private static final String ZOLI_DONOR = "zoli2D's Subnautica";
         private static final String EMBER_DONOR = "se (Subnautica Ember)";
-        private static final String BELOW_ZERO_DONOR = "Below Zero.zip";
+        private static final String BELOW_ZERO_BODY = "peeper_belowzero";
+        private static final String BELOW_ZERO_DONOR = "Below Zero";
+        private static final String SWIM_BELOW_ZERO = "animation.peeper_belowzero.swim";
         private static final String AFL = "Academic Free License v3.0";
         private static final String RESERVED = "All Rights Reserved";
         private static final String UNRECORDED = "unrecorded";
