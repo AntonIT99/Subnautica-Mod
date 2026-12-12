@@ -1117,6 +1117,20 @@ scavengers → ambush predators → leviathans.
   | `FLOW` (default) | `subnautica_flow` | Academic Free License v3.0 | four bones, 128×128, its own glow map, idle and swim |
   | `LOSTRIVER` | `lostriver`, identical in `mcnautica` | MIT | one bone, 64×64, an idle that cannot move anything |
 
+- **They render dark because they are dark, and that was checked three ways.** Asked why some
+  peepers came out nearly black, the obvious suspects were our water and our fog. Neither holds.
+  The same fish is equally dark at 2, 20 and 50 blocks down, so it is not depth. It is equally dark
+  standing on grass in the Overworld at noon, with the trees beside it lit normally, so it is not
+  the dimension and not P2. The UVs are inside the declared texture size in all three, so it is not
+  a mapping slip either — and the declared size being a quarter of the PNG in two of them is the
+  ordinary HD trick, not a fault.
+
+  It is the textures. Median luminance out of 255, over opaque pixels: `flow` 37 with 80 % of its
+  pixels below 60, `lostriver` 44 with 83 %, `zoli` 65 with 10 %. The donors drew dark fish. What
+  reads at all in dark water on the `flow` model is its glow map — the eye and the snout are
+  emissive and hold their brightness when nothing else does, which is the clearest argument for it
+  of anything measured here.
+
 - **Nobody else has a peeper to give.** Asked where the other donors were, the answer was worth
   having: of ten archives holding anything named peeper, only four hold geometry. `se` — Subnautica
   Ember, the largest trove — has none at all, only three entity textures behind eighteen compiled
