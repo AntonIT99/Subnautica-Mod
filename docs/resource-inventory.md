@@ -219,8 +219,11 @@ menu, network/packets, tooltip, util
   `Descent into Silence`. GPLv3 — `FabricatedMod`. CC BY-NC-SA 3.0 — `the_reaper_leviathan`.
   **Academic Free License v3.0 — `subnautica_flow`** (author "Pyro"), which holds the best model
   for about a hundred creatures: permissive, attribution required.
-  **All Rights Reserved — `zoli2D's Subnautica`** and `minenautica_1.19,5`. Nothing may be taken
-  from those, which matters because `zoli2D` is the only donor modelling life stages.
+  **All Rights Reserved — `zoli2D's Subnautica`, `se` (Subnautica Ember) and `minenautica_1.19,5`.**
+  Nothing may be taken from those, which matters twice over: `zoli2D` is the only donor modelling
+  life stages, and `se` is the largest asset trove in the inventory. `beyond_the_ocean`, which
+  holds the most entity textures of any donor at 309, declares "Not specified", which is a
+  declared non-answer and has to be settled with its author before anything is taken.
 
   Most of this was read out of the archives themselves rather than looked up:
   `scripts/survey-donor-models.py` takes the `license` field from each mod's own `mods.toml` or
@@ -241,7 +244,12 @@ quantities; that one carries the names.
    MIT-licensed, modern-platform donors, and `mcnautica`'s package layout is a ready blueprint.
 2. **`beyond_the_ocean`** — harvest, do not read. It is on our exact platform, so its worldgen
    and registry JSON transfers with namespace edits alone.
-3. **`se`** — mine for sounds and biomes; settle the 1 GB cutscene question before committing.
+3. **`se`** — **blocked, not a source.** Subnautica Ember declares All Rights Reserved in its own
+   `mods.toml` (author `Pyro_Os`), so its 270 entity textures, 218 sounds and 52 biomes cannot be
+   taken however convenient they are. It also has no geometry data at all: its 143 mobs are 231
+   compiled MCreator model classes, which AGENTS.md already treats as a behaviour reference. The
+   1 GB cutscene question answers itself — 3 100 of its PNGs are video frames for the Aurora and
+   Neptune sequences, and none of it is ours to use.
 4. **`BetterDiving` source** — port the oxygen capability to NeoForge data attachments.
 5. **`All Files.zip`** — extract the PDA/HUD/vignette art; it fills our biggest art gap.
 6. **`SubnauticaAfterZero.zip`** — keep as the Distant Horizons regression world.

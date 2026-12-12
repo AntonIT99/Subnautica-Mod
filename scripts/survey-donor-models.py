@@ -56,6 +56,10 @@ ANIMATION = re.compile(r"(?:^|/)animations/(?:.*/)?([^/]+)\.animation\.json$", r
 # done work we would otherwise redo.
 TEXTURE = re.compile(r"(?:^|/)textures/entit(?:y|ies)/(?:.*/)?([^/]+)\.png$", re.IGNORECASE)
 GLOW = re.compile(r"(glow|emissive)$", re.IGNORECASE)
+SOUND = re.compile(r"\.ogg$", re.IGNORECASE)
+# MCreator builds its entity models as Java classes rather than data files. A donor full of those
+# has models, just not ones that can be copied: they are a behaviour reference, as AGENTS.md says.
+COMPILED_MODEL = re.compile(r"/client/model/.*\.class$", re.IGNORECASE)
 
 
 def declared_licence(bundle: zipfile.ZipFile) -> str | None:
@@ -69,6 +73,30 @@ def declared_licence(bundle: zipfile.ZipFile) -> str | None:
         if match and match.group(1).strip():
             return match.group(1).strip()
     return None
+
+
+@dataclass
+class Archive:
+    """What one donor turned out to hold. Listed even when it holds nothing, so none can vanish."""
+
+    name: str
+    geometries: int = 0
+    textures: int = 0
+    sounds: int = 0
+    compiled: int = 0
+    licence: str = "unrecorded"
+    error: str = ""
+
+    def note(self) -> str:
+        if self.error:
+            return f"unreadable: {self.error}"
+        if self.geometries:
+            return ""
+        if self.compiled:
+            return f"no geometry data; {self.compiled} compiled model classes, a behaviour reference only"
+        if self.textures or self.sounds:
+            return "textures and sounds only"
+        return "nothing this survey looks for"
 
 
 @dataclass
@@ -107,7 +135,10 @@ class Model:
     def restricted(self) -> bool:
         """Whether the licence stops this being reused, rather than merely asking for credit."""
         licence = self.licence.lower()
-        return "all rights reserved" in licence or licence == "unrecorded" or "gpl" in licence
+        # "Not specified" is a declared non-answer, which is the same position as declaring
+        # nothing: it has to be settled with the author before anything is taken.
+        return ("all rights reserved" in licence or "gpl" in licence
+                or licence in ("unrecorded", "not specified"))
 
     def score(self) -> tuple:
         """How good a candidate this is: joints first, then its own animations, then detail."""
@@ -145,12 +176,18 @@ def read_geometry(payload: bytes) -> tuple[int, int, tuple[int, int]] | None:
     return len(bones), cubes, size
 
 
-def survey(archive: pathlib.Path) -> list[Model]:
+def survey(archive: pathlib.Path) -> tuple[list[Model], Archive]:
     models: list[Model] = []
+    summary = Archive(name=archive.name)
     try:
         with zipfile.ZipFile(archive) as bundle:
             names = bundle.namelist()
             declared = declared_licence(bundle)
+            summary.licence = declared or next(
+                (licence for key, licence in LICENCES.items() if key.lower() in archive.name.lower()),
+                "unrecorded")
+            summary.sounds = sum(1 for name in names if SOUND.search(name))
+            summary.compiled = sum(1 for name in names if COMPILED_MODEL.search(name))
             textures = {}
             animations = {}
             for name in names:
@@ -181,9 +218,13 @@ def survey(archive: pathlib.Path) -> list[Model]:
                     except (UnicodeDecodeError, json.JSONDecodeError):
                         model.animations = 0
                 models.append(model)
-    except (zipfile.BadZipFile, OSError):
-        return []
-    return models
+            summary.textures = len(textures)
+            summary.geometries = len(models)
+    except (zipfile.BadZipFile, OSError) as error:
+        # Reported rather than swallowed: the first version of this script returned an empty list
+        # here, and a 1.1 GB donor would have disappeared from the comparison without a word.
+        summary.error = type(error).__name__
+    return models, summary
 
 
 def main() -> None:
@@ -196,8 +237,11 @@ def main() -> None:
             seen.add(path.name)
             archives.append(path)
     models: list[Model] = []
+    summaries: list[Archive] = []
     for archive in archives:
-        models.extend(survey(archive))
+        found, summary = survey(archive)
+        models.extend(found)
+        summaries.append(summary)
 
     by_creature: dict[str, list[Model]] = defaultdict(list)
     for model in models:
@@ -231,6 +275,23 @@ def main() -> None:
         "The rest is better than it first looked. `subnautica_flow` holds the best model for about",
         "a hundred creatures and declares an Academic Free License v3.0: permissive, attribution",
         "required. Record the credit as it is used, the way the inventory asks.",
+        "",
+        "## Every archive, and what it holds",
+        "",
+        "Listed in full, including the ones with no geometry at all. A donor that yields nothing to",
+        "this survey has not necessarily nothing to give — `se` holds 272 entity textures and 218",
+        "sounds behind 231 compiled model classes — and a donor that silently vanishes from a",
+        "comparison is how a decision gets made on half the evidence.",
+        "",
+        "| Donor | Geometries | Entity textures | Sounds | Licence | Note |",
+        "| --- | ---: | ---: | ---: | --- | --- |",
+    ]
+    for summary in sorted(summaries, key=lambda a: (-a.geometries, -a.textures, a.name)):
+        lines.append(f"| {summary.name} | {summary.geometries} | {summary.textures} | {summary.sounds} "
+                     f"| {summary.licence} | {summary.note()} |")
+    lines += [
+        "",
+        "## Every creature, best model first",
         "",
         "| Creature | Donor | Bones | Cubes | Texture | Glow | Animations | Licence |",
         "| --- | --- | ---: | ---: | --- | :-: | ---: | --- |",

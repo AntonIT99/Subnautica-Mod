@@ -21,6 +21,55 @@ The rest is better than it first looked. `subnautica_flow` holds the best model 
 a hundred creatures and declares an Academic Free License v3.0: permissive, attribution
 required. Record the credit as it is used, the way the inventory asks.
 
+## Every archive, and what it holds
+
+Listed in full, including the ones with no geometry at all. A donor that yields nothing to
+this survey has not necessarily nothing to give — `se` holds 272 entity textures and 218
+sounds behind 231 compiled model classes — and a donor that silently vanishes from a
+comparison is how a decision gets made on half the evidence.
+
+| Donor | Geometries | Entity textures | Sounds | Licence | Note |
+| --- | ---: | ---: | ---: | --- | --- |
+| subnautica_flow-1.3.0-forge-1.20.1.jar | 105 | 168 | 74 | Academic Free License v3.0 |  |
+| zoli2D's Subnautica 0.5.1 - 1.16.5.jar | 37 | 86 | 13 | All Rights Reserved |  |
+| mcnautica-1.0.0-neoforge-26.3.jar | 18 | 63 | 0 | MIT License |  |
+| lostriver-1.0.0-beta5.jar | 14 | 9 | 11 | MIT |  |
+| Descent into Silence-1.0.0.jar | 4 | 3 | 5 | MIT |  |
+| minenautica_1.19,5.jar | 1 | 7 | 1 | All Rights Reserved |  |
+| fabricated-1.0.jar | 1 | 0 | 4 | GNU GPLv3 |  |
+| beyond_the_ocean-1.2.1-neoforge-1.21.1.jar | 0 | 309 | 28 | Not specified | no geometry data; 174 compiled model classes, a behaviour reference only |
+| se-1.3.2-neoforge-1.21.8.jar | 0 | 270 | 218 | All Rights Reserved | no geometry data; 231 compiled model classes, a behaviour reference only |
+| subnautica.zip | 0 | 236 | 0 | unrecorded | textures and sounds only |
+| subanuticaafterzero.jar | 0 | 46 | 343 | Not specified | no geometry data; 50 compiled model classes, a behaviour reference only |
+| Minenautica v1.2.0.jar | 0 | 29 | 4 | unrecorded | textures and sounds only |
+| subnauticraft-1.0.2-forge-1.20.1.jar | 0 | 29 | 14 | Not specified | no geometry data; 32 compiled model classes, a behaviour reference only |
+| seamoths-1.5.5-forge-1.20.1.jar | 0 | 20 | 1 | Not specified | no geometry data; 1 compiled model classes, a behaviour reference only |
+| 1.13.2 minenautica 2.0.0 pre1.jar | 0 | 15 | 13 | unrecorded | no geometry data; 12 compiled model classes, a behaviour reference only |
+| All Files.zip | 0 | 14 | 377 | unrecorded | textures and sounds only |
+| nauticality-0.1.2.jar | 0 | 5 | 0 | MIT | no geometry data; 1 compiled model classes, a behaviour reference only |
+| BetterDiving-1.16.5-1.3.5.jar | 0 | 1 | 3 | All rights reserved | no geometry data; 4 compiled model classes, a behaviour reference only |
+| CrashfishMod.jar | 0 | 1 | 0 | MIT License | no geometry data; 2 compiled model classes, a behaviour reference only |
+| the_reaper_leviathan-1.0.0-neoforge-1.21.4.jar | 0 | 1 | 6 | Creative Commons Attribution-NonCommercial 3.0 | no geometry data; 5 compiled model classes, a behaviour reference only |
+| Beautiful prot. 4.zip | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| Below Zero.jar | 0 | 0 | 72 | unrecorded | textures and sounds only |
+| NauticaShader.zip | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| SubCraftica_2.5_1.12.2.jar | 0 | 0 | 38 | unrecorded | textures and sounds only |
+| Subnautica Background Music v1.4.zip | 0 | 0 | 51 | unrecorded | textures and sounds only |
+| SubnauticaAfterZero.zip | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| Subnautica_AI_v2.0.zip | 0 | 0 | 41 | unrecorded | textures and sounds only |
+| below_zero_dimension_map_template.zip | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| gradle-wrapper.jar | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| midnightlib-0.2.4.jar | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| midnightlib-1.10.0+1.21.1-fabric.jar | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| mixinextras-forge-0.5.0.jar | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| oxygen-critical-2.0+mc1.21.1.jar | 0 | 0 | 0 | MIT | nothing this survey looks for |
+| subnautica_dimension_map_template.zip | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| subnautica_internal_modules-0.3.0-neoforge-1.21.1.jar | 0 | 0 | 0 | Not specified | nothing this survey looks for |
+| subnauticauiandmore-1.0-1.20.4.jar | 0 | 0 | 0 | unrecorded | nothing this survey looks for |
+| the_world_tree-Beta 1-forge-1.20.1.jar | 0 | 0 | 0 | Not specified | nothing this survey looks for |
+
+## Every creature, best model first
+
 | Creature | Donor | Bones | Cubes | Texture | Glow | Animations | Licence |
 | --- | --- | ---: | ---: | --- | :-: | ---: | --- |
 | abyss_worm **←** | Descent into Silence-1.0.0.jar | 56 | 116 | 256×256 | — | 3 | MIT |
