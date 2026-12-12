@@ -254,6 +254,13 @@ failure is quiet: a creature drawn larger than what you can hit looks like bad a
 fills four of them. Shrink it with `setSize(0.25F)` and say so in a comment; the behaviour being
 tested - a den, a discharge radius, a change of heart - is the same at any size.
 
+### Put the probe's diver in survival before expecting to be attacked
+
+No mob targets a player in creative, so every predator reads as broken. The sand shark's ambush
+was measured three times against a creative diver and reported dead each time, at ten, five and
+three blocks. Say `gamemode survival` in the probe itself and print the mode back, rather than
+assuming the mode the world was set up in survived the setup.
+
 ### Park the probe's diver outside the creature's follow range
 
 The sand shark would not bury in the client however long it was left, while the game tests said it

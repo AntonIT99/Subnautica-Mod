@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -183,6 +184,20 @@ public class Sandshark extends Fauna implements Burrower
             return;
         }
         this.idleTicks = target == null ? this.idleTicks + 1 : 0;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount)
+    {
+        boolean hit = super.hurt(source, amount);
+        // Cover that survives being shot is not cover. Without this a diver with a bow could
+        // stand off at ten blocks - inside its follow range, outside the six it strikes from -
+        // and empty a quiver into an animal that would never come out.
+        if (hit && isBuried() && !level().isClientSide())
+        {
+            burstOut();
+        }
+        return hit;
     }
 
     /** Settles into the seabed: the sand closes over it and it stops being a thing you can see. */

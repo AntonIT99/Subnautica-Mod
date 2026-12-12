@@ -101,6 +101,20 @@ public final class SandsharkTests
         });
     }
 
+    /** Being hit brings it out wherever the blow came from, or cover would beat a bow. */
+    @GameTest(template = "basin", timeoutTicks = 480)
+    public static void beingHitBringsItOut(GameTestHelper helper)
+    {
+        Sandshark shark = overFloorOf(helper, Blocks.SAND.defaultBlockState());
+        helper.runAtTickTime(SETTLED, () ->
+        {
+            helper.assertTrue(shark.isBuried(), "it never buried, so there is nothing to shoot at");
+            shark.hurt(shark.damageSources().generic(), 1.0F);
+            helper.assertFalse(shark.isBuried(), "it was hit and stayed in the sand");
+            helper.succeed();
+        });
+    }
+
     /** Something at the far end of its range does not, or the hiding would be decoration. */
     @GameTest(template = "basin", timeoutTicks = 480)
     public static void itStaysDownForSomethingFarOff(GameTestHelper helper)
