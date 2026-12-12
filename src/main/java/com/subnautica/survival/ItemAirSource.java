@@ -25,7 +25,7 @@ public record ItemAirSource(ItemStack stack, OxygenTankItem tank) implements Air
     @Override
     public int drain(int ticks)
     {
-        int taken = Math.min(charge(), Math.max(0, ticks));
+        int taken = Math.clamp(ticks, 0, charge());
         if (taken > 0)
         {
             OxygenTankItem.setCharge(stack, charge() - taken);
@@ -36,7 +36,7 @@ public record ItemAirSource(ItemStack stack, OxygenTankItem tank) implements Air
     @Override
     public int refill(int ticks)
     {
-        int added = Math.min(space(), Math.max(0, ticks));
+        int added = Math.clamp(ticks, 0, space());
         if (added > 0)
         {
             OxygenTankItem.setCharge(stack, charge() + added);

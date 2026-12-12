@@ -31,6 +31,16 @@ tasks.withType(SonarLint).configureEach {
     ignoreFailures = true
 }
 
+sonarLint {
+    rules {
+        // java:S110 counts inherited classes and stops at five. Every creature in this mod sits
+        // on Minecraft's own chain - WaterAnimal, PathfinderMob, Mob, LivingEntity, Entity - and
+        // is already over the limit before a line of ours is written. The rule can only be
+        // obeyed by not extending vanilla, so it is off here rather than annotated per species.
+        disable 'java:S110'
+    }
+}
+
 // Code style with Spotless. Formatting is checked on demand (spotlessCheck), not by build/check.
 spotless {
     encoding 'UTF-8'

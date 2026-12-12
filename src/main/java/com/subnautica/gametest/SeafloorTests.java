@@ -71,7 +71,11 @@ public final class SeafloorTests
             {
                 return SHALLOWS;
             }
-            return depth < REEF.from ? KELP : depth < LAVA.from ? REEF : LAVA;
+            if (depth < REEF.from)
+            {
+                return KELP;
+            }
+            return depth < LAVA.from ? REEF : LAVA;
         }
     }
 

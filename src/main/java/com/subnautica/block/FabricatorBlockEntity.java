@@ -57,7 +57,12 @@ public class FabricatorBlockEntity extends BaseContainerBlockEntity
         @Override
         public int get(int index)
         {
-            return index == DATA_PROGRESS ? progress : total;
+            return switch (index)
+            {
+                case DATA_PROGRESS -> progress;
+                case DATA_TOTAL -> total;
+                default -> 0;
+            };
         }
 
         @Override
@@ -67,7 +72,7 @@ public class FabricatorBlockEntity extends BaseContainerBlockEntity
             {
                 progress = value;
             }
-            else
+            else if (index == DATA_TOTAL)
             {
                 total = value;
             }
@@ -90,7 +95,14 @@ public class FabricatorBlockEntity extends BaseContainerBlockEntity
         return progressData;
     }
 
-    /** Runs one tick of fabrication. Server-side only; the client is told the result. */
+    /**
+     * Runs one tick of fabrication. Server-side only; the client is told the result.
+     *
+     * <p>
+     * {@code state} is unused and stays: this is vanilla's {@code BlockEntityTicker} shape, and a
+     * method reference to it only matches with the parameter there.
+     */
+    @SuppressWarnings("java:S1172")
     public static void serverTick(Level level, BlockPos position, BlockState state, FabricatorBlockEntity machine)
     {
         Optional<RecipeHolder<FabricatingRecipe>> found = machine.matchingRecipe(level);

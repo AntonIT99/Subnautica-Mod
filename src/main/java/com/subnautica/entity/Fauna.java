@@ -72,6 +72,7 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
      * Whether this mod's fauna may appear here. Natural spawns answer to the dimension's feature
      * settings; a spawn egg, a command or a spawner does not, because someone asked for those.
      */
+    @SuppressWarnings("java:S1172") // type and random are unused; the shape is NeoForge's SpawnPredicate.
     public static boolean canSpawn(EntityType<? extends Fauna> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random)
     {
         if (reason == MobSpawnType.NATURAL && !FeatureSettings.isEnabled(Feature.NATURAL_SPAWNS, level.getLevel()))

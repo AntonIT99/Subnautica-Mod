@@ -77,7 +77,11 @@ public class SubnauticaClient
 
     private void clientSetup(final FMLClientSetupEvent event)
     {
-        Subnautica.LOGGER.info("Subnautica client setup complete; detected rendering stack: {}", OptionalMods.describeRenderingStack());
+        if (Subnautica.LOGGER.isInfoEnabled())
+        {
+            // Asked inside the guard because describing the stack walks the loaded mod list.
+            Subnautica.LOGGER.info("Subnautica client setup complete; detected rendering stack: {}", OptionalMods.describeRenderingStack());
+        }
         // The presence check comes first: IrisCompat resolves Iris classes, so it must never be
         // entered when Iris is absent. Whether a pack is actually in use is not asked here — at
         // setup time Iris has not built a pipeline yet and would answer "no" however the game is

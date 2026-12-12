@@ -120,14 +120,14 @@ public final class VoiceWatcher
         ScanProgress progress = Knowledge.of(player);
 
         return new VoiceDirector.Moment(breath, (int) Depths.below(player.level(), player.getEyeY()), tuning.safeDepth() + DivingGear.bonusFor(player), tank.map(AirSource::charge).orElse(0),
-            completed(player, progress), progress.blueprints().size());
+            completed(player), progress.blueprints().size());
     }
 
     /**
      * Completed entries, counted rather than listed: the voice only needs to know the number went
      * up, and asking which one went up would mean a second source of truth about what is known.
      */
-    private static int completed(LocalPlayer player, ScanProgress progress)
+    private static int completed(LocalPlayer player)
     {
         return (int) ScanEntries.entries(player.level()).holders().filter(entry -> Knowledge.knows(player, entry)).count();
     }

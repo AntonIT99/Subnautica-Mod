@@ -66,7 +66,7 @@ public abstract class PoweredItem extends Item
     /** Takes up to {@code units} out and returns what was actually there. */
     public int drain(ItemStack stack, int units)
     {
-        int taken = Math.min(charge(stack), Math.max(0, units));
+        int taken = Math.clamp(units, 0, charge(stack));
         if (taken > 0)
         {
             setCharge(stack, charge(stack) - taken);
@@ -74,10 +74,19 @@ public abstract class PoweredItem extends Item
         return taken;
     }
 
-    /** Puts up to {@code units} in and returns what fitted. */
+    /**
+     * Puts up to {@code units} in and returns what fitted.
+     *
+     * <p>
+     * The room left is floored at zero rather than passed to {@code clamp} as it comes. Nothing
+     * stops a stack from carrying a charge above this item's capacity - a command can write the
+     * component, and an item whose capacity is lowered later would leave one behind - and
+     * {@code Math.clamp} throws when its upper bound is below its lower one. The same guard is
+     * in {@code AirSource.space()} for the same reason.
+     */
     public int recharge(ItemStack stack, int units)
     {
-        int added = Math.min(capacity - charge(stack), Math.max(0, units));
+        int added = Math.clamp(units, 0, Math.max(0, capacity - charge(stack)));
         if (added > 0)
         {
             setCharge(stack, charge(stack) + added);
