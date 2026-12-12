@@ -21,6 +21,12 @@
         "weight": 10,
         "minCount": 1,
         "maxCount": 3
+      },
+      {
+        "type": "subnautica:crashfish",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "creature": [],

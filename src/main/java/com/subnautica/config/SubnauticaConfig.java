@@ -1,6 +1,7 @@
 package com.subnautica.config;
 
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
@@ -52,6 +53,7 @@ public final class SubnauticaConfig
 
     private static final ModConfigSpec.EnumValue<PeeperVariant> NATURAL_PEEPER_MODEL;
     private static final ModConfigSpec.EnumValue<BleederVariant> NATURAL_BLEEDER_MODEL;
+    private static final ModConfigSpec.EnumValue<CrashfishVariant> NATURAL_CRASHFISH_MODEL;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
@@ -99,6 +101,7 @@ public final class SubnauticaConfig
     private static volatile SurvivalTuning survivalTuning = SurvivalTuning.DEFAULTS;
     private static volatile PeeperVariant naturalPeeperModel = PeeperVariant.FLOW;
     private static volatile BleederVariant naturalBleederModel = BleederVariant.FLOW;
+    private static volatile CrashfishVariant naturalCrashfishModel = CrashfishVariant.FLOW;
 
     static
     {
@@ -135,6 +138,10 @@ public final class SubnauticaConfig
                 "Four are in the mod: FLOW, EMBER, MCNAUTICA, BELOWZERO. Only subnautica_flow shipped a model",
                 "file; the other three were recovered from their donors' Java. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
             .defineEnum("natural_bleeder_model", BleederVariant.FLOW);
+        NATURAL_CRASHFISH_MODEL = server
+            .comment("Which model a naturally spawned crashfish wears, while there is more than one to choose from.",
+                "Five are in the mod: FLOW, ZOLI, CRASHFISHMOD, MCNAUTICA, EMBER. Each has its own spawn egg,", "which names its donor and is unaffected by this setting.")
+            .defineEnum("natural_crashfish_model", CrashfishVariant.FLOW);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -207,6 +214,12 @@ public final class SubnauticaConfig
         return naturalBleederModel;
     }
 
+    /** Which model a naturally spawned crashfish wears. Spawn eggs ignore this; each carries its own. */
+    public static CrashfishVariant naturalCrashfishModel()
+    {
+        return naturalCrashfishModel;
+    }
+
     /** The survival numbers in force, or the defaults while no world config is loaded. */
     public static SurvivalTuning survivalTuning()
     {
@@ -239,6 +252,7 @@ public final class SubnauticaConfig
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
             naturalPeeperModel = NATURAL_PEEPER_MODEL.get();
             naturalBleederModel = NATURAL_BLEEDER_MODEL.get();
+            naturalCrashfishModel = NATURAL_CRASHFISH_MODEL.get();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
                 DEPTH_PENALTY_INTERVAL.getAsInt(), TANK_REFILL_PER_TICK.getAsInt(), TANK_TRANSFER_CHUNK.getAsInt(), DROWNING_DAMAGE_PER_SECOND.get().floatValue(), PRESSURE_SAFE_DEPTH.getAsInt(),
                 PRESSURE_DAMAGE_PER_SECOND.get().floatValue());

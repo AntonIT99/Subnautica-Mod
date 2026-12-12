@@ -80,6 +80,27 @@ IMPORTS = [
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
     # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
     # belongs to a model that is not in the pack.
+    # The crashfish, the first that lurks and then detonates. Three donors shipped geometry;
+    # two more keep theirs in Java and only their textures come from here. Below Zero drew no
+    # crashfish texture at all, so its model is left out - a body with nothing to wear.
+    Import(target="crashfish_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar",
+           creature="crashfish", licence="Academic Free License v3.0"),
+    Import(target="crashfish_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="crashfish",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newcrashfish.geo.json",
+           texture="assets/subnautica/textures/entities/newcrashfish.png",
+           animation="assets/subnautica/animations/newcrashfish.animation.json"),
+    Import(target="crashfish_crashfishmod", archive="CrashfishMod.jar", creature="crashfish",
+           licence="unrecorded",
+           geo="assets/crashfishmod/models/custom/model.geo.json",
+           texture="assets/crashfishmod/textures/entities/crashfish.png"),
+    Import(target="crashfish_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="crashfish",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entities/crashfish.png"),
+    Import(target="crashfish_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="crashfish",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/crashfish.png"),
+
     # The bleeder, P8's first creature that bites back. subnautica_flow ships a whole model;
     # the other three keep theirs in Java and only their textures are taken here.
     Import(target="bleeder_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar",
@@ -170,6 +191,16 @@ def take(entry: Import) -> None:
             (ASSETS / f"animations/entity/{entry.target}.animation.json").write_bytes(payload)
             animations = list((json.loads(payload.decode("utf-8-sig")).get("animations") or {}).keys())
             wrote.append("animation")
+        elif geo:
+            # A model with no animation file still has one asked for: GeckoLib derives the path
+            # from the model's name and fails the render when it is missing. A donor that animates
+            # in code rather than in data gets a still loop here, the same as a converted one does,
+            # so the creature appears rather than vanishing with a stack trace.
+            still = {"format_version": "1.8.0",
+                     "animations": {f"animation.{entry.target}.swim": {"loop": True, "animation_length": 1.0}}}
+            (ASSETS / f"animations/entity/{entry.target}.animation.json").write_text(
+                json.dumps(still, indent=2) + "\n", encoding="utf-8")
+            wrote.append("a still pose, since the donor shipped no animation")
 
     print(f"{entry.target}  <- {entry.archive}  [{entry.licence}]")
     print(f"    took: {', '.join(wrote)}")

@@ -2,6 +2,7 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Bleeder;
+import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Peeper;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -33,6 +34,13 @@ public final class ModEntities
     public static final Supplier<EntityType<Bleeder>> BLEEDER = REGISTER.register("bleeder",
         () -> EntityType.Builder.of(Bleeder::new, MobCategory.MONSTER).sized(0.5F, 0.4F).clientTrackingRange(8).build("bleeder"));
 
+    /**
+     * A monster for the same reason the bleeder is one, and tracked further out than either:
+     * a creature that detonates has to be drawn before it is on top of the diver.
+     */
+    public static final Supplier<EntityType<Crashfish>> CRASHFISH = REGISTER.register("crashfish",
+        () -> EntityType.Builder.of(Crashfish::new, MobCategory.MONSTER).sized(0.7F, 0.6F).clientTrackingRange(10).build("crashfish"));
+
     private ModEntities()
     {}
 
@@ -40,6 +48,7 @@ public final class ModEntities
     {
         event.put(PEEPER.get(), Peeper.attributes().build());
         event.put(BLEEDER.get(), Bleeder.attributes().build());
+        event.put(CRASHFISH.get(), Crashfish.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -48,5 +57,6 @@ public final class ModEntities
         // a second opinion from a vanilla default would quietly reintroduce spawning we gated.
         event.register(PEEPER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(BLEEDER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(CRASHFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

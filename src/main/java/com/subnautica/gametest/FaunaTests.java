@@ -195,6 +195,7 @@ public final class FaunaTests
     {
         eachEggCarriesItsOwnModel(helper, ModItems.PEEPER_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.BLEEDER_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.CRASHFISH_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -222,6 +223,7 @@ public final class FaunaTests
     {
         eachEggNamesItsDonor(helper, ModItems.PEEPER_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.BLEEDER_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.CRASHFISH_SPAWN_EGGS);
         helper.succeed();
     }
 

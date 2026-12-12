@@ -74,6 +74,14 @@ CONVERSIONS = [
     Conversion("bleeder_belowzero", "Below Zero", "unrecorded",
                "below-zero-1.15.2/src/net/mcreator/subnautica/entity/BleederEntity.java",
                note="animates procedurally, so it gets a still pose"),
+
+    # The crashfish. Two donors keep its model in Java; three shipped files and are imported.
+    Conversion("crashfish_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcreator/mcnautica/client/model/Modelcrashfish.java",
+               note="animates procedurally, so it gets a still pose"),
+    Conversion("crashfish_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelCrashfish.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/CrashfishAnimation.java"),
 ]
 
 def still_pose(target):

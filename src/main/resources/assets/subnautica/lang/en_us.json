@@ -88,5 +88,11 @@
   "item.subnautica.ember_bleeder_spawn_egg": "Ember Bleeder Spawn Egg",
   "item.subnautica.mcnautica_bleeder_spawn_egg": "Mcnautica Bleeder Spawn Egg",
   "item.subnautica.belowzero_bleeder_spawn_egg": "Below Zero Bleeder Spawn Egg",
-  "entity.subnautica.bleeder": "Bleeder"
+  "entity.subnautica.bleeder": "Bleeder",
+  "item.subnautica.flow_crashfish_spawn_egg": "Flow Crashfish Spawn Egg",
+  "item.subnautica.zoli_crashfish_spawn_egg": "Zoli Crashfish Spawn Egg",
+  "item.subnautica.crashfishmod_crashfish_spawn_egg": "CrashfishMod Crashfish Spawn Egg",
+  "item.subnautica.mcnautica_crashfish_spawn_egg": "Mcnautica Crashfish Spawn Egg",
+  "item.subnautica.ember_crashfish_spawn_egg": "Ember Crashfish Spawn Egg",
+  "entity.subnautica.crashfish": "Crashfish"
 }

@@ -2,6 +2,7 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.PeeperVariant;
@@ -120,6 +121,8 @@ public final class ModItems
     public static final Map<PeeperVariant, DeferredItem<Item>> PEEPER_SPAWN_EGGS = registerVariantEggs("peeper", ModEntities.PEEPER, PeeperVariant.values(), PeeperVariant.class);
 
     public static final Map<BleederVariant, DeferredItem<Item>> BLEEDER_SPAWN_EGGS = registerVariantEggs("bleeder", ModEntities.BLEEDER, BleederVariant.values(), BleederVariant.class);
+
+    public static final Map<CrashfishVariant, DeferredItem<Item>> CRASHFISH_SPAWN_EGGS = registerVariantEggs("crashfish", ModEntities.CRASHFISH, CrashfishVariant.values(), CrashfishVariant.class);
 
     /**
      * One spawn egg per donor model of a species whose model is still being chosen, so all of
