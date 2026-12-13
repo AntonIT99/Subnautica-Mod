@@ -98,6 +98,10 @@ it three ways: under a shader pack, with `-PwithoutIris` for vanilla rendering, 
 - Use the creature's in-game Subnautica name as its entity display name, such as `Peeper`. Name
   each egg `Creature Spawn Egg (Origin Mod)`, using the actual creature variant's name and the
   donor mod's readable name, as in `Arctic Peeper Spawn Egg (Subnautica Ember)`.
+- Give equipment its in-game display name, spelled as the game spells it: from Subnautica, else
+  Below Zero, else Subnautica 2, so `Standard O₂ Tank` and not `Oxygen Tank`. Only a piece no game
+  has gets a name of ours, and `docs/equipment.md` says which ones those are. Registry ids stay as
+  they are; renaming one breaks every saved world that holds the item.
 - Comments explain **why**, not what. A comment that restates the code is noise.
 
 ## Reusing donor material

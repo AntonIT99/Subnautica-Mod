@@ -71,7 +71,7 @@ blocked and on what, and where each icon came from.
 
 | Line | Pieces |
 | --- | --- |
-| Air | Oxygen Tank, High Capacity, Ultra High Capacity, Lightweight High Capacity. The big two cost movement speed; the Lightweight tier buys that back with materials. |
+| Air | Standard O₂ Tank, High Capacity, Ultra High Capacity, Lightweight High Capacity. The big two cost movement speed; the Lightweight tier buys that back with materials. |
 | Head | Diving Mask (+20 blocks of safe depth), Rebreather (+40). |
 | Body | Reinforced Dive Suit: three armour points and +10 blocks, worn on the legs. |
 | Feet | Fins, Ultra Glide Fins, Swim Charge Fins — speed as a water-movement attribute, so vanilla's own travel code applies it. Swim Charge feeds the tool in hand while you swim. |

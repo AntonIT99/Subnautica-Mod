@@ -61,7 +61,7 @@ Legend: **done** — in the mod with behaviour and art · **art only** — would
 | Ultra High Capacity Tank | done | chest | 135 s of air, slows the swimmer more |
 | Lightweight High Capacity Tank | done | chest | 90 s of air and no drag — the tier that costs materials instead of speed |
 | Rebreather | done | head | safe depth +40 blocks |
-| Diving Mask | done | head | safe depth +20 blocks. `BetterDiving`'s rung, kept because the ladder needs a first step |
+| Diving Mask | done | head | safe depth +20 blocks. `BetterDiving`'s rung, kept because the ladder needs a first step. The one name in this table that is ours: no game has the piece. Subnautica 2's published equipment list has no mask; translated item databases hint at a `scuba-mask` id, so revisit when an English name is confirmed |
 | Fins | done | feet | +20 % swim speed |
 | Ultra Glide Fins | done | feet | +45 % swim speed |
 | Swim Charge Fins | done | feet | +20 % swim speed, and charges the tool in your hand while you swim |
