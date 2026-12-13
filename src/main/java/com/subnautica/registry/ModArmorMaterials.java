@@ -42,6 +42,19 @@ public final class ModArmorMaterials
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> REINFORCED_DIVE_SUIT = REGISTER.register("reinforced_dive_suit", () -> new ArmorMaterial(Map.of(ArmorItem.Type.LEGGINGS, 3), 9,
         ModSounds.GEAR_EQUIP, () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(Subnautica.id("reinforced_dive_suit"))), 1.0F, 0.0F));
 
+    /**
+     * What a rebreather and a pair of fins are made of: nothing that stops a bite. They are armour
+     * to Minecraft only because vanilla's armour layer is the one place a worn model is drawn - see
+     * {@link com.subnautica.item.WornGearItem}.
+     *
+     * <p>
+     * No texture layers: GeckoLib draws these pieces in place of vanilla's armour, so a layer would
+     * name a texture nothing reads. If GeckoLib's hook ever stopped applying, no layers means
+     * vanilla draws nothing rather than a missing-texture checkerboard.
+     */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> DIVING_GEAR = REGISTER.register("diving_gear",
+        () -> new ArmorMaterial(Map.of(), 0, ModSounds.GEAR_EQUIP, () -> Ingredient.EMPTY, List.of(), 0.0F, 0.0F));
+
     private ModArmorMaterials()
     {}
 }

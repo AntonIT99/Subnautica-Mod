@@ -31,7 +31,7 @@ So the mod adds the slots vanilla is missing and leaves the rest alone:
 
 | Slot | Holds | Why there |
 | --- | --- | --- |
-| Head | Diving Mask, Rebreather | vanilla renders it and applies its attributes for nothing |
+| Head | Diving Mask, Rebreather | vanilla's head and armour layers draw it, and its attributes apply for nothing |
 | Chest | free | the tank used to squat here; a chestplate or a future suit tier can have it |
 | Legs | Reinforced Dive Suit | the donor's worn texture is a leggings layer, so this is where it is correct |
 | Feet | Fins | the speed is a vanilla attribute, and attributes only apply in vanilla slots |
@@ -137,6 +137,19 @@ The gaps, chosen by looking at every candidate side by side rather than by readi
 `scripts/import-donor-item-textures.py` is where this table lives as code: one row per texture,
 source archive and path included, so the provenance is in the repository rather than in a memory.
 Re-running it reproduces every icon the mod ships.
+
+**Worn models** are a separate question from icons, because mcnautica's worn textures for the
+rebreather and the fins are fully transparent — it hides them on the diver rather than drawing
+them. So what is seen on the body comes from wherever a donor actually modelled it:
+
+| Worn piece | From | How it is drawn |
+| --- | --- | --- |
+| Reinforced Dive Suit | `mcnautica` (MIT) | a texture on vanilla's leggings model |
+| Rebreather | `lostriver` (MIT) | GeckoLib model on the armour bones, via `WornGearItem` |
+| Fins, all three tiers | `lostriver` (MIT) | ditto; Lost River drew one pair, so the tiers differ only in the icon |
+| Diving Mask | `diving-texture-pack` (loupieur) | an item model shown from the `head` display context, the pack's own method |
+
+The same script declares these, in its `WORN` and `MODELS` tables.
 
 **What was deliberately not used.** `All Files.zip` carries the real game's icons at 64×64 and they
 are the best-looking art in the folder by a distance. They are also Unknown Worlds' own files, not

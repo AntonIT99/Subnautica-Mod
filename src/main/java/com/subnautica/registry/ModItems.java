@@ -26,6 +26,7 @@ import com.subnautica.item.FirstAidKitItem;
 import com.subnautica.item.FlashlightItem;
 import com.subnautica.item.KnifeItem;
 import com.subnautica.item.OxygenTankItem;
+import com.subnautica.item.RebreatherItem;
 import com.subnautica.item.ScannerItem;
 import com.subnautica.item.SeaglideItem;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -106,7 +107,7 @@ public final class ModItems
      * and a rebreather 60, which is the ladder the BetterDiving donor settled on.
      */
     public static final DeferredItem<DivingMaskItem> DIVING_MASK = REGISTER.registerItem("diving_mask", properties -> new DivingMaskItem(properties, 20));
-    public static final DeferredItem<DivingMaskItem> REBREATHER = REGISTER.registerItem("rebreather", properties -> new DivingMaskItem(properties, 40));
+    public static final DeferredItem<RebreatherItem> REBREATHER = REGISTER.registerItem("rebreather", properties -> new RebreatherItem(properties, 40));
 
     /**
      * Charge in a box, and twice as much of it. The numbers are ticks of a tool running flat out,

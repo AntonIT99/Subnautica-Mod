@@ -25,7 +25,8 @@ import sys
 import zipfile
 
 RESOURCES = pathlib.Path(__file__).resolve().parent.parent.parent / "Resources"
-TEXTURES = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/assets/subnautica/textures"
+ASSETS = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/assets/subnautica"
+TEXTURES = ASSETS / "textures"
 
 MCNAUTICA = "Mods/mcnautica-1.0.0-neoforge-26.3.jar"
 AFTERZERO = "Mods/subanuticaafterzero.jar"
@@ -33,6 +34,7 @@ SE = "Mods/se-1.3.2-neoforge-1.21.8.jar"
 MINENAUTICA = "Mods no longer maintained/Minenautica v1.2.0.jar"
 ZOLI = "Mods no longer maintained/zoli2D's Subnautica 0.5.1 - 1.16.5.jar"
 LOUPIEUR = "Resource Packs and Maps/diving-texture-pack-1-21-4-by-loupieur.zip"
+LOST_RIVER = "Mods/lostriver-1.0.0-beta5.jar"
 
 # ours, archive, path inside it, licence as the inventory records it
 ITEMS = [
@@ -64,9 +66,35 @@ ITEMS = [
 
 # Worn gear the player model shows. Vanilla draws leggings from the *inner* layer, which
 # ArmorMaterial.Layer resolves to `_layer_2`; mcnautica ships its leggings texture at the 64x32
-# that layer wants, which is why the suit is the one piece of our gear that is visible on a diver.
+# that layer wants, so the suit is drawn by vanilla's own armour model.
 ARMOUR = [
     ("reinforced_dive_suit_layer_2", MCNAUTICA, "assets/mcnautica/textures/entity/equipment/humanoid_leggings/reinforced_dive_suit.png", "MIT"),
+]
+
+# Gear that is not shaped like armour, and so cannot be a texture on vanilla's armour model: a
+# rebreather is a mouthpiece and hoses, fins stick out past the toes. mcnautica's worn texture for
+# both is fully transparent - it hides them rather than drawing them - so these come from Lost
+# River, which models them in GeckoLib on the bones `GeoArmorRenderer` expects. One pair of fins is
+# worn for all three tiers because Lost River drew one. GeckoLib finds them under
+# `textures/item/armor`, the folder `DefaultedItemGeoModel` derives from `armor/<name>`.
+WORN = [
+    ("rebreather", LOST_RIVER, "assets/lostriver/textures/item/armor/rebreather.png", "MIT"),
+    ("fins", LOST_RIVER, "assets/lostriver/textures/item/armor/fins.png", "MIT"),
+]
+
+# The models those textures are drawn on, and the Diving Mask's, which is a different kind of
+# thing: BetterDiving's pack models the mask as an ordinary item model and shows it from the head
+# display context, so vanilla's head layer draws it the way it draws a carved pumpkin. Its UVs are
+# laid out against `diving_mask_model.png`, so the texture comes from the same pack - an icon's
+# texture on that model would be noise. JSON is rewritten only to move the donor's namespace to ours.
+#
+# ours (path under assets/subnautica), archive, path inside it, licence, namespace references to remap
+MODELS = [
+    ("geo/item/armor/rebreather.geo.json", LOST_RIVER, "assets/lostriver/geo/item/armor/rebreather.geo.json", "MIT", {}),
+    ("geo/item/armor/fins.geo.json", LOST_RIVER, "assets/lostriver/geo/item/armor/fins.geo.json", "MIT", {}),
+    ("textures/item/diving_mask_worn.png", LOUPIEUR, "assets/diving/textures/item/diving_mask_model.png", "unrecorded", {}),
+    ("models/item/diving_mask_worn.json", LOUPIEUR, "assets/diving/models/item/diving_mask_model.json", "unrecorded",
+     {"diving:item/diving_mask_model": "subnautica:item/diving_mask_worn"}),
 ]
 
 # HUD art, kept apart because it is drawn by a layer rather than held in a hand. Empty until
@@ -106,6 +134,36 @@ def copy(rows: list[tuple[str, str, str, str]], target: pathlib.Path, check_only
     return report
 
 
+def copy_models(rows: list[tuple[str, str, str, str, dict[str, str]]], check_only: bool) -> list[str]:
+    report = []
+    for name, archive, inside, licence, remap in rows:
+        path = RESOURCES / archive
+        if not path.exists():
+            raise SystemExit(f"missing donor archive: {path}")
+        with zipfile.ZipFile(path) as donor:
+            try:
+                data = donor.read(inside)
+            except KeyError as missing:
+                raise SystemExit(f"{archive} has no {inside}") from missing
+        if remap:
+            text = data.decode("utf-8-sig")
+            for theirs, ours in remap.items():
+                if theirs not in text:
+                    raise SystemExit(f"{inside} no longer mentions {theirs}; the remap would silently do nothing")
+                text = text.replace(theirs, ours)
+            data = text.encode("utf-8")
+        destination = ASSETS / name
+        if check_only:
+            if not destination.exists() or destination.read_bytes() != data:
+                report.append(f"STALE {name}")
+                continue
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+        report.append(f"{name:36s} {'':7} {licence:<12s} {archive}")
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report icons that differ from their donor instead of writing them")
@@ -114,14 +172,16 @@ def main() -> None:
     lines = []
     lines += copy(ITEMS, TEXTURES / "item", arguments.check)
     lines += copy(ARMOUR, TEXTURES / "models/armor", arguments.check)
+    lines += copy(WORN, TEXTURES / "item/armor", arguments.check)
     lines += copy(GUI, TEXTURES / "gui", arguments.check)
+    lines += copy_models(MODELS, arguments.check)
     stale = [line for line in lines if line.startswith("STALE")]
     for line in lines:
         print(line)
     if stale:
-        print(f"\n{len(stale)} icon(s) differ from their donor; run without --check", file=sys.stderr)
+        print(f"\n{len(stale)} file(s) differ from their donor; run without --check", file=sys.stderr)
         raise SystemExit(1)
-    print(f"\n{len(lines)} textures from {len({row[1] for row in ITEMS + ARMOUR + GUI})} donors")
+    print(f"\n{len(lines)} files from {len({row[1] for row in ITEMS + ARMOUR + WORN + GUI + MODELS})} donors")
 
 
 if __name__ == "__main__":

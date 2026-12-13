@@ -91,6 +91,13 @@ suit on the legs, fins on the feet — because that is where the worn textures a
 work for free. A menu of its own rather than slots pushed into the inventory screen, so there is
 no mixin on anything shared.
 
+**What the wearer looks like.** The suit is a texture on vanilla's leggings model. The rebreather
+and the fins are 3D GeckoLib models from Lost River, drawn by GeckoLib's own armour-layer hook
+through `WornGearItem` — they are armour to Minecraft, with zero points, only because the head
+layer draws anything else in the head slot as a flat icon. The Diving Mask is the other way round:
+a plain item whose model swaps in BetterDiving's 3D mask for the `head` display context, so the
+head layer draws it like a carved pumpkin. All of it shows on players, mobs and armour stands.
+
 The slots are an immutable attachment synced to their owner, so the HUD can draw the tank's charge
 and the compass without asking the server per frame. Gear drops on death unless the world keeps
 inventories. A tank worn the old way, in the chest slot, still works: the gear slot is asked

@@ -13,9 +13,11 @@ import java.util.List;
  * A mask worn on the head that pushes the safe depth down.
  *
  * <p>
- * One class for the whole line: the mask and the rebreather differ by a number, not by
- * behaviour, and a second class per tier would be two places to fix the same bug. The tiers are
- * registered with their own bonuses in {@link com.subnautica.registry.ModItems}.
+ * Deliberately a plain item and not armour. Vanilla's head layer draws a plain item in the head
+ * slot from its model's {@code head} display context, the way it draws a carved pumpkin, and
+ * {@code models/item/diving_mask.json} swaps in BetterDiving's 3D mask for exactly that context.
+ * As armour it would be skipped by the head layer and drawn by nothing. {@link RebreatherItem}
+ * says why the rebreather, which does the same thing, is the other way round.
  */
 public class DivingMaskItem extends Item implements DivingGear
 {

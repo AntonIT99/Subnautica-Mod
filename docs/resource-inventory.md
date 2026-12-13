@@ -65,6 +65,10 @@ Hand-written Kotlin (`su.sonoma.lostriver`, 95 classes), MIT licensed.
 - 67 item models, 58 item textures, 27 recipes, 25 loot tables, 101 lang keys.
 - MIT means attribution-only reuse. **This is the reference implementation to read first** for
   how Lost River biomes, GeckoLib creatures and custom noise settings fit together on 1.21.1.
+- Its worn rebreather and fins (`geo/item/armor/`, `textures/item/armor/`) are imported by
+  `scripts/import-donor-item-textures.py` as the models a diver wears. It also models the standard
+  and high-capacity tanks on the back; those are not imported, because the tank lives in the gear
+  screen and nothing draws gear-screen items on the body yet.
 
 ### `subnautica_internal_modules-0.3.0-neoforge-1.21.1.jar` — 0.5 MB
 MCreator, 161 classes. 33 recipes, 19 item models, 10 loot tables, 5 screen textures,

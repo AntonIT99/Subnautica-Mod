@@ -1,6 +1,14 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "subnautica:item/diving_mask"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "subnautica:item/diving_mask"
+    }
+  },
+  "perspectives": {
+    "head": {
+      "parent": "subnautica:item/diving_mask_worn"
+    }
   }
 }

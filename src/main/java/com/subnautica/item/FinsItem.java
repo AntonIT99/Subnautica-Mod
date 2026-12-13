@@ -4,11 +4,9 @@ import com.subnautica.Subnautica;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -31,25 +29,24 @@ import java.util.List;
  * The numbers here are chosen against that halving, not against the raw value, so Ultra Glide Fins
  * are worth roughly a third more speed in open water rather than the 45 % the attribute says.
  */
-public class FinsItem extends Item
+public class FinsItem extends WornGearItem
 {
     /** One id per tier, because two modifiers sharing an id silently replace each other. */
     private final double efficiency;
     private final boolean chargesTools;
 
+    /**
+     * All three tiers wear the same model, because the one donor that models fins on a foot drew
+     * one pair. The icons still tell them apart.
+     */
     public FinsItem(Properties properties, String id, double efficiency, boolean chargesTools)
     {
-        super(properties.stacksTo(1).attributes(ItemAttributeModifiers.builder()
-            .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(Subnautica.id("fins_" + id), efficiency, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET).build()));
+        super(Type.BOOTS,
+            properties.attributes(ItemAttributeModifiers.builder()
+                .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(Subnautica.id("fins_" + id), efficiency, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.FEET).build()),
+            "fins");
         this.efficiency = efficiency;
         this.chargesTools = chargesTools;
-    }
-
-    /** Worn on the feet, which is also where a player tries to put them first. */
-    @Override
-    public EquipmentSlot getEquipmentSlot(ItemStack stack)
-    {
-        return EquipmentSlot.FEET;
     }
 
     /**
