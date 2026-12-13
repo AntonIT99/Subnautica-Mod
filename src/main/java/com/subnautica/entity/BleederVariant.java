@@ -26,7 +26,14 @@ public enum BleederVariant implements FaunaVariant
     MCNAUTICA("bleeder_mcnautica", "bleeder_mcnautica", "animation.bleeder_mcnautica.move", "mcnautica", "MIT", new Egg(0xA78C81, 0xD0F0E0), new Body(0.19F, 0.25F, 0.2F)),
 
     /** Below Zero, recovered: six bones, and still, because its donor animates procedurally. */
-    BELOWZERO("bleeder_belowzero", "bleeder_belowzero", "animation.bleeder_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x7C9ABE, 0xFFFFFF), new Body(0.17F, 0.25F, 0.2F));
+    BELOWZERO("bleeder_belowzero", "bleeder_belowzero", "animation.bleeder_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x7C9ABE, 0xFFFFFF), new Body(0.17F, 0.25F, 0.2F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("bleeder_4546b", "bleeder_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x8B6960, 0x91A5A1), new Body(1.0F, 0.25F, 0.2F));
 
     private final String model;
     private final String texture;

@@ -30,7 +30,14 @@ public enum MesmerVariant implements FaunaVariant
     ZOLI("mesmer_zoli", "mesmer_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7697D7, 0xC7FFF8), new Body(1.714F, 1.5F, 1.18F)),
 
     /** {@code mcnautica}, recovered: a body and four radial wings. */
-    MCNAUTICA("mesmer_mcnautica", "mesmer_mcnautica", "animation.mesmer_mcnautica.move", "mcnautica", "MIT", new Egg(0xA1C3C7, 0xE4F4EA), new Body(1.095F, 1.5F, 0.2F));
+    MCNAUTICA("mesmer_mcnautica", "mesmer_mcnautica", "animation.mesmer_mcnautica.move", "mcnautica", "MIT", new Egg(0xA1C3C7, 0xE4F4EA), new Body(1.095F, 1.5F, 0.2F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("mesmer_4546b", "mesmer_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x51566E, 0xFBF0F9), new Body(1.0F, 1.5F, 1.61F));
 
     private final String model;
     private final String texture;

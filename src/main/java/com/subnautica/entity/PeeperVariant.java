@@ -57,7 +57,7 @@ public enum PeeperVariant implements FaunaVariant
      * a body, a tail and two fins so it can swim, with an animation of ours since it never had one.
      * Last, because the variant travels as its ordinal and saved peepers must keep theirs.
      */
-    PACK_4546B("peeper_4546b", "peeper_4546b", "animation.peeper_4546b.swim", "4546B Resource Pack", Shared.UNRECORDED, new Egg(0x32573E, 0xF5F3A7), new Body(0.5F, 0.5F, 0.42F));
+    PACK_4546B("peeper_4546b", "peeper_4546b", "animation.peeper_4546b.swim", Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x32573E, 0xF5F3A7), new Body(0.5F, 0.5F, 0.42F));
 
     private static final PeeperVariant[] ALL = values();
 

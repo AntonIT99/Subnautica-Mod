@@ -8,6 +8,7 @@ import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.hud.OxygenVignetteLayer;
 import com.subnautica.client.render.UnderwaterRendering;
 import com.subnautica.client.render.WornGearRendering;
+import com.subnautica.client.render.entity.DressBook;
 import com.subnautica.client.render.entity.FaunaRenderer;
 import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.client.screen.DiveGearScreen;
@@ -29,6 +30,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -55,6 +58,9 @@ public class SubnauticaClient
         modEventBus.addListener(this::clientSetup);
         modEventBus.addListener(RegisterGuiLayersEvent.class, SubnauticaClient::registerGuiLayers);
         modEventBus.addListener(EntityRenderersEvent.RegisterRenderers.class, SubnauticaClient::registerEntityRenderers);
+        // The 4546B pack's creatures: its item models, and the dresses that say who wears them.
+        modEventBus.addListener(ModelEvent.RegisterAdditional.class, DressBook::registerModels);
+        modEventBus.addListener(RegisterClientReloadListenersEvent.class, DressBook::registerReloadListener);
         modEventBus.addListener(RegisterMenuScreensEvent.class, event ->
         {
             event.register(ModMenus.FABRICATOR.get(), FabricatorScreen::new);

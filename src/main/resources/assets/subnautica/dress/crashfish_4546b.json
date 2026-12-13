@@ -1,0 +1,10 @@
+{
+  "host": "zombie",
+  "length": 0.7,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/crashfish"
+    }
+  ]
+}

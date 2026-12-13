@@ -29,7 +29,14 @@ public enum AmpeelVariant implements FaunaVariant
     ZOLI("ampeel_zoli", "ampeel_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x828169, 0xF3F3F3), new Body(1.375F, 4.0F, 1.4F)),
 
     /** {@code mcnautica}, recovered: 7 bones over 51 cubes, the coarsest rig of the four. */
-    MCNAUTICA("ampeel_mcnautica", "ampeel_mcnautica", "animation.ampeel_mcnautica.move", "mcnautica", "MIT", new Egg(0x879879, 0xFFFFFF), new Body(3.288F, 4.0F, 2.88F));
+    MCNAUTICA("ampeel_mcnautica", "ampeel_mcnautica", "animation.ampeel_mcnautica.move", "mcnautica", "MIT", new Egg(0x879879, 0xFFFFFF), new Body(3.288F, 4.0F, 2.88F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("ampeel_4546b", "ampeel_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x716F3E, 0xF7F6F0), new Body(1.0F, 4.0F, 4.0F));
 
     private final String model;
     private final String texture;

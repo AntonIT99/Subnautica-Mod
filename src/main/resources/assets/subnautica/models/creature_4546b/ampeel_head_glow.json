@@ -1,0 +1,36 @@
+{
+  "textures": {
+    "4": "subnautica:creature_4546b/ampeel_head_e",
+    "particle": "subnautica:creature_4546b/ampeel_head_e"
+  },
+  "elements": [
+    {
+      "from": [1, 24.9, 4.6],
+      "to": [9, 32, 12.6],
+      "rotation": {
+        "origin": [-16, 7.9, 8.6],
+        "axis": "z",
+        "angle": -45
+      },
+      "faces": {
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#4",
+          "rotation": 270
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [60, 91, -45],
+      "translation": [-4.856, -12.49, 54.952],
+      "scale": [3.1999, 3.2347, 3.2347]
+    },
+    "head": {
+      "rotation": [0, 90, 0],
+      "translation": [0, -7.652, -14.6],
+      "scale": [4, 4, 4]
+    }
+  }
+}

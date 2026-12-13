@@ -1,0 +1,10 @@
+{
+  "host": "skeleton",
+  "length": 0.6,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/hoverfish"
+    }
+  ]
+}

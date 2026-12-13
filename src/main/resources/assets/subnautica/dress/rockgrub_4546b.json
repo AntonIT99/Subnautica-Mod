@@ -1,0 +1,11 @@
+{
+  "host": "zombie",
+  "length": 0.2,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/rockgrub",
+      "glow": "subnautica:creature_4546b/rockgrub_glow"
+    }
+  ]
+}

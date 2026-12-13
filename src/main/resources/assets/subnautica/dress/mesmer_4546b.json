@@ -1,0 +1,11 @@
+{
+  "host": "zombie",
+  "length": 1.5,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/mesmer",
+      "glow": "subnautica:creature_4546b/mesmer_glow"
+    }
+  ]
+}

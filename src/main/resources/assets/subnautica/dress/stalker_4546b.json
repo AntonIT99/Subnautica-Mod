@@ -1,0 +1,15 @@
+{
+  "host": "zombie",
+  "length": 4.0,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/stalker_body"
+    },
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/stalker_head",
+      "glow": "subnautica:creature_4546b/stalker_head_glow"
+    }
+  ]
+}

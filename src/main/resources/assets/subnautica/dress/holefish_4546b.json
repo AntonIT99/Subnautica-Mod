@@ -1,0 +1,10 @@
+{
+  "host": "skeleton",
+  "length": 0.8,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/holefish"
+    }
+  ]
+}

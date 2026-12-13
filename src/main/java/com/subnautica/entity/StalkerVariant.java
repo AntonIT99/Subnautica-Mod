@@ -44,7 +44,14 @@ public enum StalkerVariant implements FaunaVariant
         {
             return -0.95F;
         }
-    };
+    },
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("stalker_4546b", "stalker_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x757C8B, 0xF0F5B8), new Body(1.0F, 4.0F, 1.27F));
 
     private final String model;
     private final String texture;

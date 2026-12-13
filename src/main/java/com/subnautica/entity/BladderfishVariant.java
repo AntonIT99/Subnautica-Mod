@@ -25,7 +25,14 @@ public enum BladderfishVariant implements FaunaVariant
 
     /** Minenautica's, 34 bones on a 256x32 skin, also still. */
     MINENAUTICA("bladderfish_minenautica", "bladderfish_minenautica", "animation.bladderfish_minenautica.swim", "Minenautica", "Not specified", new Egg(0x8E6999, 0xFCFCFC),
-        new Body(0.286F, 0.5F, 0.48F));
+        new Body(0.286F, 0.5F, 0.48F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("bladderfish_4546b", "bladderfish_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x8A6EA5, 0xBFA4EA), new Body(1.0F, 0.5F, 0.48F));
 
     private final String model;
     private final String texture;

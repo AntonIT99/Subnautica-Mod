@@ -23,7 +23,14 @@ public enum HoverfishVariant implements FaunaVariant
     ZOLI("hoverfish_zoli", "hoverfish_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xC4D464, 0xF7F7E0), new Body(0.533F, 0.6F, 0.2F)),
 
     /** {@code mcnautica}, recovered from Java. */
-    MCNAUTICA("hoverfish_mcnautica", "hoverfish_mcnautica", "animation.hoverfish_mcnautica.move", "mcnautica", "MIT", new Egg(0xA69141, 0xF8D860), new Body(0.666F, 0.6F, 0.2F));
+    MCNAUTICA("hoverfish_mcnautica", "hoverfish_mcnautica", "animation.hoverfish_mcnautica.move", "mcnautica", "MIT", new Egg(0xA69141, 0xF8D860), new Body(0.666F, 0.6F, 0.2F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("hoverfish_4546b", "hoverfish_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x637347, 0xDAD02F), new Body(1.0F, 0.6F, 0.2F));
 
     private final String model;
     private final String texture;

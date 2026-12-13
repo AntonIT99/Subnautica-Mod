@@ -20,7 +20,14 @@ public enum RockgrubVariant implements FaunaVariant
     FLOW("rockgrub_flow", "rockgrub_flow", "animation.Rockgrub.idle", "subnautica_flow", "Academic Free License v3.0", new Egg(0x35F886, 0x3FFB9F), new Body(0.093F, 0.2F, 0.2F)),
 
     /** {@code mcnautica}, recovered, with a crawl and an idle. */
-    MCNAUTICA("rockgrub_mcnautica", "rockgrub_mcnautica", "animation.rockgrub_mcnautica.move", "mcnautica", "MIT", new Egg(0x73E582, 0xD8FFE0), new Body(0.22F, 0.2F, 0.2F));
+    MCNAUTICA("rockgrub_mcnautica", "rockgrub_mcnautica", "animation.rockgrub_mcnautica.move", "mcnautica", "MIT", new Egg(0x73E582, 0xD8FFE0), new Body(0.22F, 0.2F, 0.2F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("rockgrub_4546b", "rockgrub_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x55C455, 0x6FCF6F), new Body(1.0F, 0.2F, 0.2F));
 
     private final String model;
     private final String texture;

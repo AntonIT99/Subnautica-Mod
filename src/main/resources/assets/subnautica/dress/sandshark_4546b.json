@@ -1,0 +1,15 @@
+{
+  "host": "zombie",
+  "length": 7.7,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/sandshark_body"
+    },
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/sandshark_head",
+      "glow": "subnautica:creature_4546b/sandshark_head_glow"
+    }
+  ]
+}

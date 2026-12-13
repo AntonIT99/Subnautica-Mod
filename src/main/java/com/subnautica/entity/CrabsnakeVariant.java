@@ -24,7 +24,14 @@ public enum CrabsnakeVariant implements FaunaVariant
     ZOLI("crabsnake_zoli", "crabsnake_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xE169DB, 0xFFF899), new Body(1.786F, 4.0F, 1.79F)),
 
     /** {@code mcnautica}, recovered, with its move, idle and attack sampled into keyframes. */
-    MCNAUTICA("crabsnake_mcnautica", "crabsnake_mcnautica", "animation.crabsnake_mcnautica.move", "mcnautica", "MIT", new Egg(0xCA96BC, 0xE4EEFA), new Body(4.477F, 4.0F, 4.0F));
+    MCNAUTICA("crabsnake_mcnautica", "crabsnake_mcnautica", "animation.crabsnake_mcnautica.move", "mcnautica", "MIT", new Egg(0xCA96BC, 0xE4EEFA), new Body(4.477F, 4.0F, 4.0F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("crabsnake_4546b", "crabsnake_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0xAB8C91, 0xC8EDED), new Body(1.0F, 4.0F, 2.63F));
 
     private final String model;
     private final String texture;

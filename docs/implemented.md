@@ -122,12 +122,12 @@ defaults to Subnautica Ember.
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
 | Peeper | 11 | 6 | Flees. The passive baseline. |
-| Bleeder | 4 | 4 | Bites for 2. Scavenger; the latch is not built. |
-| Crashfish | 5 | 3 | Detonates on contact for 2 blast, harming what is in it and leaving the floor intact. Tethered to where it spawned. |
-| Stalker | 5 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
-| Ampeel | 4 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
-| Crabsnake | 8 | 100 | Armour 4. Keeps the spot it was born in as a den, never wanders, and lunges when something comes close. Loses interest past 40 blocks from the den, and breaks off for 15 seconds after taking 30 damage in one fight. |
-| Mesmer | 4 | 60 | Does not chase. Takes hold of a diver's gaze at sixteen blocks and pulls them in, with nausea, until it can bite. Looking away for fifteen ticks breaks the hold, and the screen clouding over is what tells you there is a hold to break. |
+| Bleeder | 5 | 4 | Bites for 2. Scavenger; the latch is not built. |
+| Crashfish | 6 | 3 | Detonates on contact for 2 blast, harming what is in it and leaving the floor intact. Tethered to where it spawned. |
+| Stalker | 6 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
+| Ampeel | 5 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
+| Crabsnake | 9 | 100 | Armour 4. Keeps the spot it was born in as a den, never wanders, and lunges when something comes close. Loses interest past 40 blocks from the den, and breaks off for 15 seconds after taking 30 damage in one fight. |
+| Mesmer | 5 | 60 | Does not chase. Takes hold of a diver's gaze at sixteen blocks and pulls them in, with nausea, until it can bite. Looking away for fifteen ticks breaks the hold, and the screen clouding over is what tells you there is a hold to break. |
 
 All but four variants animate. The donors that compute their animation instead of stating it
 are sampled into keyframes; the four that stand still - Below Zero's bleeder, CrashfishMod's
@@ -147,8 +147,29 @@ and `HostRig` turns that bone as vanilla's humanoid model turns a head: yaw by h
 is turned from the body, pitch by where it looks. A fish's look control points its head along
 its course, so the peeper noses up and down as it climbs and dives and leads its turns slightly.
 It turns about its own middle, not about the skeleton's neck a block above it, which on the map
-swung the fish along an arc. Only the head slot exists so far; the hands, for creatures the map
-held rather than wore, belong beside it in the same class.
+swung the fish along an arc.
+
+The other twelve 4546B creatures of species the mod already compares - bladderfish, boomerang,
+holefish, hoverfish, eyeye, stalker, ampeel, sand shark, crabsnake, mesmer, bleeder, rockgrub and
+crashfish, less the peeper - are not converted at all. They are drawn the way the map's client
+drew them, by `DressedRenderer`: the pack's own item models, loaded as standalone models, worn and
+held by a vanilla zombie or skeleton model that is posed and never shown. The helmet goes through
+`CustomHeadLayer`'s transform and a held part through `ItemInHandLayer`'s, the item renderer
+applies each model's display transform, and the body is posed by vanilla's `setupAnim` and
+`animateZombieArms`. So the parts sit against each other as on the map and move as they did - a
+held part swings with the arm on a bite, a worn one turns with the head, about its own middle as
+for the peeper - and they move no other way: no swim is written for them. Which body and which
+slots each creature has is in a dress file per variant under `assets/subnautica/dress`, read off
+the map's MythicMobs files by `import-donor-model.py`.
+
+Two things differ from the map on purpose. Flat cards get their picture on the back as well,
+mirrored, where the map left them transparent; and the whole creature is fitted to its species'
+length and set on the middle of its hitbox, measured once from the models at rest, rather than
+sized and placed by hand for one disguise. The pack's full-brightness `_e` textures stay that way
+on solid creatures - an eyeye glows entirely, a stalker only in its eyes - and a card's picture,
+which the pack drew only in that layer, is lit like everything else, as the peeper's is. The
+mesmer and the crashfish sit sideways to their heading, because the map held them in a hand their
+models were never posed for; that is how they looked there, and it is left alone.
 
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and

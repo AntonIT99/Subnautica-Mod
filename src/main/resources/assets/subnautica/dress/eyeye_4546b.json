@@ -1,0 +1,10 @@
+{
+  "host": "skeleton",
+  "length": 0.4,
+  "parts": [
+    {
+      "slot": "head",
+      "glow": "subnautica:creature_4546b/eyeye_glow"
+    }
+  ]
+}

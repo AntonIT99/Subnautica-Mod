@@ -32,7 +32,14 @@ public enum CrashfishVariant implements FaunaVariant
     MCNAUTICA("crashfish_mcnautica", "crashfish_mcnautica", "animation.crashfish_mcnautica.swim", "mcnautica", "MIT", new Egg(0xE56B57, 0xFAFAFA), new Body(0.933F, 0.7F, 0.63F)),
 
     /** Subnautica Ember, recovered: ninety-two bones, by far the most detailed of the five. */
-    EMBER("crashfish_ember", "crashfish_ember", "animation.crashfish_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0xA66553, 0xFEECB8), new Body(0.389F, 0.7F, 0.54F));
+    EMBER("crashfish_ember", "crashfish_ember", "animation.crashfish_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0xA66553, 0xFEECB8), new Body(0.389F, 0.7F, 0.54F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("crashfish_4546b", "crashfish_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x9E4B3A, 0xFFFFFF), new Body(1.0F, 0.7F, 0.74F));
 
     private final String model;
     private final String texture;

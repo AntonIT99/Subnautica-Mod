@@ -1,0 +1,29 @@
+{
+  "textures": {
+    "1": "subnautica:creature_4546b/bladderfish_e",
+    "particle": "subnautica:creature_4546b/bladderfish_e"
+  },
+  "elements": [
+    {
+      "from": [8, 0, 0],
+      "to": [8.001, 16, 16],
+      "faces": {
+        "west": {
+          "uv": [16, 0, 0, 16],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "display": {
+    "head": {
+      "translation": [0, -34.08, 0],
+      "scale": [1.5565, 1.5565, 1.626],
+      "rotation": [0, 180, 0]
+    }
+  }
+}

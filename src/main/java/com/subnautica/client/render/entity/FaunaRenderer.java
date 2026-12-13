@@ -5,6 +5,7 @@ import com.subnautica.entity.Burrower;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -28,9 +29,33 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     /** How much of a buried creature's height goes under the seabed. */
     private static final float BURIED_DEPTH = 0.8F;
 
+    private final DressedRenderer dressed;
+
     public FaunaRenderer(EntityRendererProvider.Context context)
     {
         super(context, new FaunaModel<>());
+        this.dressed = new DressedRenderer(context);
+    }
+
+    /**
+     * Hands a variant the 4546B map dressed to {@link DressedRenderer}, which draws the pack's item
+     * models on a humanoid's pose; everything else is GeckoLib's.
+     */
+    @Override
+    public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight)
+    {
+        FaunaVariant variant = entity.variant();
+        Dress dress = variant != null ? DressBook.forModel(variant.model()) : null;
+        if (dress == null)
+        {
+            super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            return;
+        }
+        this.dressed.render(entity, dress, partialTick, poseStack, bufferSource, packedLight);
+        if (shouldShowName(entity))
+        {
+            renderNameTag(entity, entity.getDisplayName(), poseStack, bufferSource, packedLight, partialTick);
+        }
     }
 
     /**

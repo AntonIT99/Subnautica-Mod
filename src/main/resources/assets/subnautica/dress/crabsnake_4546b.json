@@ -1,0 +1,10 @@
+{
+  "host": "zombie",
+  "length": 25.0,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/crabsnake"
+    }
+  ]
+}

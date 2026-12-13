@@ -177,7 +177,7 @@ menu, network/packets, tooltip, util
 
 | Archive | Size | Contents |
 | --- | --- | --- |
-| `All Files.zip` | 211 MB | **Correction: an OptiFine pack for Minecraft 1.12.2** — its `How To Install.txt` says so, the `.json` models are CEM and the `.properties` files CIT, so none of that technique runs on 1.21.1; the PNGs and OGGs are unaffected. The "Project Files" folder is a complete Spigot server, not pack data. Per-creature the pack ships a texture **and** separate near and distant sounds, and **the 24 real PDA voice lines live here**, under `sounds/ai/` (`aurora`, `hull_failure`, `distress`, `sunbeam`, `selfscan1`–3, …). **The 4546B Resource Pack** (4 393 files). 492 block textures, 249 creature textures, **225 PDA textures with 114 PDA models**, 305 HUD models, 185 flora textures, 151 item textures, 126 + 63 "hb" files, 21 vignette textures with 20 models, **377 ogg sounds**, 45 mcmeta animations. Ships OptiFine/shaderpack installers and `options.txt`. **The richest single source of PDA, HUD and vignette art — exactly the UI layer no mod in §2–4 provides well.** |
+| `All Files.zip` | 211 MB | **Correction: an OptiFine pack for Minecraft 1.12.2** — its `How To Install.txt` says so, the `.properties` files are CIT and CTM, which nothing reads on 1.21.1, but the `.json` models are vanilla block and item models, not CEM - there is not one `.jem` in the pack - and they load as they are; the PNGs and OGGs are unaffected. The "Project Files" folder is a complete Spigot server, not pack data. Per-creature the pack ships a texture **and** separate near and distant sounds, and **the 24 real PDA voice lines live here**, under `sounds/ai/` (`aurora`, `hull_failure`, `distress`, `sunbeam`, `selfscan1`–3, …). **The 4546B Resource Pack** (4 393 files). 492 block textures, 249 creature textures, **225 PDA textures with 114 PDA models**, 305 HUD models, 185 flora textures, 151 item textures, 126 + 63 "hb" files, 21 vignette textures with 20 models, **377 ogg sounds**, 45 mcmeta animations. Ships OptiFine/shaderpack installers and `options.txt`. **The richest single source of PDA, HUD and vignette art — exactly the UI layer no mod in §2–4 provides well.** |
 | `subnautica.zip` | 6.8 MB | A 2018 full-game retexture: 539 block, 303 entity, 260 item, 226 font, 57 GUI textures, and **3 988 translation keys** — every vanilla string rewritten in Subnautica language (1 206 blocks, 442 items, 405 subtitles, 354 commands). **Use as the naming and tone reference for all our text.** |
 | `Subnautica Background Music v1.4.zip` | 260 MB | **51 ogg music tracks** + a `now_playing` namespace. The complete soundtrack layer. |
 | `Subnautica_AI_v2.0.zip` | 4.8 MB | **Correction: not PDA voice.** The 41 ogg files are `ambient/cave/cave1`–`cave19`, 18 `ambient/nether/*` mood sounds, `entity/player/hurt/drown2` and `ui/toast/in` — vanilla ambience replacements. The 34 GUI textures and 233 `mco.*` keys hang off the Realms menu. **Use the 19 cave sounds as underwater ambience; the real PDA voice is in `All Files.zip`.** |
@@ -484,11 +484,15 @@ every folder and guessing wrong wastes a day either way. Licence unrecorded.
 
 ### The creatures are items worn by disguised mobs
 
-65 files under `models/creatures/` cover 54 animals, a wider roster than any mod donor, and none
-of them is usable as entity geometry:
+65 files under `models/creatures/` cover 54 animals, a wider roster than any mod donor. None of
+them is entity geometry, and none is converted into any: the thirteen the mod uses so far are drawn
+as items on a posed humanoid, the way the map drew them - see `DressedRenderer` and the peeper below.
 
-- **They are vanilla item models**, `{textures, elements, display}`, driven through 735 CIT
-  property files. The creatures in that map are items on display, not entities.
+- **They are vanilla item models**, `{textures, elements, display}`, and no CIT is involved: each
+  creature is an unbreakable diamond pickaxe with its own damage value, and
+  `models/item/diamond_pickaxe.json` picks the model by vanilla's damage overrides. The CIT files
+  serve the databank, fabricator, lockers and HUD, not the creatures. The creatures in that map
+  are items on display, not entities.
 - **Not one has a bone, but most come in parts.** All 65 are a flat element list with no groups.
   The motion in the map's showcase is not in the files: `Project Files/plugins/MythicMobs`
   spawns a Guardian for its swimming AI, LibsDisguises shows it as a zombie, skeleton, giant or
@@ -499,10 +503,13 @@ of them is usable as entity geometry:
 - **The small fish are flat pictures.** Peeper, bladderfish, boomerang, holefish, hoopfish,
   spinefish, oculus and magmarang are one zero-thickness quad each. The peeper has been cut into
   four bones by `scripts/cut-sprite-model.py` as a proof of concept, and swims in the mod beside
-  the other peepers. Its wearer's head turn is mirrored too, by `HostRig`, so the motion the map
+  the other peepers. The bladderfish, boomerang and holefish are drawn as the cards they are,
+  through `DressedRenderer`, with the picture mirrored onto the back. Its wearer's head turn is mirrored too, by `HostRig`, so the motion the map
   had is kept and the swim is added to it.
 - **Each pulls up to ten textures**, 4.5 on average, one per face group, where Bedrock geometry
-  allows one. Converting even a static one means atlasing those and recomputing 11,214 face UVs.
+  allows one. Converting even a static one means atlasing those and recomputing 11,214 face UVs,
+  which is why they are not converted: as item models they take their textures from the block
+  atlas, where `assets/minecraft/atlases/blocks.json` adds the `creature_4546b` folder.
 
 ### The blocks and items mostly are usable
 

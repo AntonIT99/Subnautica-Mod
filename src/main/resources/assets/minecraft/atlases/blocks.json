@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "creature_4546b",
+      "prefix": "creature_4546b/"
+    }
+  ]
+}

@@ -29,7 +29,14 @@ public enum EyeyeVariant implements FaunaVariant
     BELOWZERO("eyeye_belowzero", "eyeye_belowzero", "animation.eyeye_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x238558, 0xC1EBCE), new Body(0.914F, 0.4F, 0.4F)),
 
     /** zoli2D's, recovered from Java: one bone, which only ever turned its head. */
-    ZOLI("eyeye_zoli", "eyeye_zoli", "animation.eyeye_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x416C71, 0xFFF899), new Body(0.64F, 0.4F, 0.28F));
+    ZOLI("eyeye_zoli", "eyeye_zoli", "animation.eyeye_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x416C71, 0xFFF899), new Body(0.64F, 0.4F, 0.28F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("eyeye_4546b", "eyeye_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x6D8757, 0xEDEB92), new Body(1.0F, 0.4F, 0.38F));
 
     private final String model;
     private final String texture;

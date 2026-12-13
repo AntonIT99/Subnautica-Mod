@@ -20,10 +20,11 @@ import software.bernie.geckolib.model.data.EntityModelData;
  * slot it was worn in, and this turns that bone as vanilla turns the matching part of a humanoid.
  *
  * <p>
- * Only the head is here, because only the peeper has come across. The hands go beside it when the
- * first creature held in a hand does, with {@code HumanoidModel.setupAnim}'s swing as the
- * reference. The bone names are prefixed so that a donor model's own {@code head} bone is never
- * mistaken for a worn one: every other creature passes through here untouched.
+ * This is the GeckoLib half, for the peeper alone, whose picture was cut into bones of its own.
+ * The pack's other creatures keep their item models and are posed on a real humanoid model by
+ * {@link DressedRenderer}, hands included. The bone names are prefixed so that a donor model's own
+ * {@code head} bone is never mistaken for a worn one: every other creature passes through here
+ * untouched.
  */
 final class HostRig
 {

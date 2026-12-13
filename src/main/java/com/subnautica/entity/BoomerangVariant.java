@@ -33,7 +33,14 @@ public enum BoomerangVariant implements FaunaVariant
     BELOWZERO("boomerang_belowzero", "boomerang_belowzero", "animation.boomerang_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x588143, 0xFFFFFF), new Body(0.593F, 0.5F, 0.59F)),
 
     /** zoli2D's, recovered from Java: one bone, which only ever turned its head. */
-    ZOLI("boomerang_zoli", "boomerang_zoli", "animation.boomerang_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x246B92, 0xFFFFFF), new Body(0.615F, 0.5F, 0.77F));
+    ZOLI("boomerang_zoli", "boomerang_zoli", "animation.boomerang_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x246B92, 0xFFFFFF), new Body(0.615F, 0.5F, 0.77F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("boomerang_4546b", "boomerang_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x5D8A62, 0xB5FFFD), new Body(1.0F, 0.5F, 0.48F));
 
     private final String model;
     private final String texture;

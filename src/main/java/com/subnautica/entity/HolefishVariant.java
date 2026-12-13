@@ -25,7 +25,14 @@ public enum HolefishVariant implements FaunaVariant
     BELOWZERO("holefish_belowzero", "holefish_belowzero", "animation.holefish_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x493631, 0x91B11E), new Body(0.658F, 0.8F, 0.78F)),
 
     /** zoli2D's, recovered from Java: one bone, which only ever turned its head. */
-    ZOLI("holefish_zoli", "holefish_zoli", "animation.holefish_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7F6762, 0xF8DD72), new Body(1.067F, 0.8F, 0.53F));
+    ZOLI("holefish_zoli", "holefish_zoli", "animation.holefish_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7F6762, 0xF8DD72), new Body(1.067F, 0.8F, 0.53F)),
+
+    /**
+     * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
+     * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
+     * name is never looked up. Last, because the variant travels as its ordinal.
+     */
+    PACK_4546B("holefish_4546b", "holefish_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x5C3F51, 0x7D37AB), new Body(1.0F, 0.8F, 0.77F));
 
     private final String model;
     private final String texture;

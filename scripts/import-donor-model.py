@@ -570,11 +570,182 @@ def describe_geometry(payload: bytes) -> str:
     return f"{len(bones)} bones: {', '.join(bones)}"
 
 
+@dataclass(frozen=True)
+class Worn:
+    """A 4546B creature, taken the way the map drew it: item models on an invisible humanoid.
+
+    The map has no entity models. Its creatures are diamond pickaxes, one damage value each, whose
+    models the pack swaps by vanilla's damage overrides, and MythicMobs puts them on a zombie or a
+    skeleton that LibsDisguises shows in a guardian's place. The pack blanks the host's own skin.
+    Every row here comes off a creature's `Equipment:` line in `MythicMobs/Mobs` - `:4` is the
+    helmet, `:0` the main hand, `:5` the off hand - and the client draws the parts through the
+    same head and hand layers, on the same body pose, as the map's client did.
+
+    `length` is how long the drawn animal is made, in blocks: the length the species is drawn at
+    by the other donors' variants, so that a comparison compares models rather than scales.
+    """
+
+    target: str
+    host: str
+    length: float
+    parts: tuple[tuple[str, str], ...]
+
+
+WORN_ARCHIVE = "All Files.zip"
+WORN_PACK = "4546B Resource Pack/assets/minecraft/"
+WORN_LICENCE = "unrecorded"
+
+WORN_IMPORTS = [
+    Worn("bladderfish_4546b", "skeleton", 0.5, (("head", "bladderfish"),)),
+    Worn("boomerang_4546b", "skeleton", 0.5, (("head", "boomerang"),)),
+    Worn("holefish_4546b", "skeleton", 0.8, (("head", "holefish"),)),
+    Worn("hoverfish_4546b", "skeleton", 0.6, (("head", "hoverfish"),)),
+    Worn("eyeye_4546b", "skeleton", 0.4, (("head", "eyeye"),)),
+    Worn("stalker_4546b", "zombie", 4.0, (("head", "stalker_body"), ("mainhand", "stalker_head"))),
+    Worn("ampeel_4546b", "zombie", 15.0, (("mainhand", "ampeel_body"), ("head", "ampeel_head"))),
+    # Its length is subnautica_flow's model as drawn, measured off the geometry: nothing states one.
+    Worn("sandshark_4546b", "zombie", 7.7, (("mainhand", "sandshark_body"), ("head", "sandshark_head"))),
+    Worn("crabsnake_4546b", "zombie", 25.0, (("head", "crabsnake"),)),
+    # Held in the hand on the map, though its model only says how to sit on a head; in the hand it
+    # takes no transform at all, which is how the map drew it too.
+    Worn("mesmer_4546b", "zombie", 1.5, (("mainhand", "mesmer"),)),
+    Worn("bleeder_4546b", "zombie", 0.25, (("mainhand", "bleeder"),)),
+    Worn("rockgrub_4546b", "zombie", 0.2, (("mainhand", "rockgrub"),)),
+    Worn("crashfish_4546b", "zombie", 0.7, (("mainhand", "crashfish"),)),
+]
+
+# Which face of a zero-thickness element looks out the other way, and which texture axis turns
+# over when it does: seen from behind, a picture is the same picture mirrored, so the copy on the
+# back face has its UVs swapped along the axis that runs across the view.
+OPPOSITE_FACE = {"east": ("west", "u"), "west": ("east", "u"), "north": ("south", "u"),
+                 "south": ("north", "u"), "up": ("down", "v"), "down": ("up", "v")}
+FLAT = 0.01
+
+
+def is_blank(payload: bytes) -> bool:
+    """Whether a texture draws nothing: the pack's stand-in where the art is all in the `_e` twin."""
+    import io
+
+    from PIL import Image
+
+    image = Image.open(io.BytesIO(payload)).convert("RGBA")
+    return image.getchannel("A").getbbox() is None
+
+
+def is_card(elements: list[dict]) -> bool:
+    """A creature drawn as pictures on planes, every element flat along one axis."""
+    return all(any(abs(e["to"][i] - e["from"][i]) < FLAT for i in range(3)) for e in elements)
+
+
+def worn_textures(bundle: zipfile.ZipFile, model: dict, card: bool) -> tuple[dict, dict]:
+    """Decide, per texture key, what is drawn lit by the world and what is drawn at full light.
+
+    The pack draws a texture's `_e` twin at full brightness on top of it, Optifine's emissive
+    layer, and blanks the base where the whole part glows. That is kept for solid creatures. A
+    card is the exception: it was drawn entirely in the emissive layer, and the peeper settled
+    that such a picture is drawn lit like everything else, so its twin becomes its base.
+    """
+    names = set(bundle.namelist())
+    base: dict[str, str | None] = {}
+    glow: dict[str, str | None] = {}
+    for key, path in model["textures"].items():
+        if "invisible" in path:
+            base[key] = glow[key] = None
+            continue
+        twin = f"{path}_e" if f"{WORN_PACK}textures/{path}_e.png" in names else None
+        blank = is_blank(bundle.read(f"{WORN_PACK}textures/{path}.png"))
+        if card:
+            base[key], glow[key] = (twin if blank else path), None
+        else:
+            base[key], glow[key] = (None if blank else path), twin
+    return base, glow
+
+
+def mirror_backs(elements: list[dict], base: dict) -> None:
+    """Give a flat element's empty back face the picture on its front, mirrored.
+
+    The map left the back of every card transparent, so a fish seen from its other side was not
+    there at all. A face whose texture is set but drawn nothing is treated as missing.
+    """
+    for element in elements:
+        for axis, (low, high) in enumerate((("west", "east"), ("down", "up"), ("north", "south"))):
+            if abs(element["to"][axis] - element["from"][axis]) >= FLAT:
+                continue
+            faces = element["faces"]
+            for front, back in ((low, high), (high, low)):
+                shown = faces.get(front)
+                hidden = faces.get(back)
+                if not shown or "rotation" in shown or base.get(shown["texture"][1:]) is None:
+                    continue
+                if hidden and base.get(hidden["texture"][1:]) is not None:
+                    continue
+                u1, v1, u2, v2 = shown["uv"]
+                flipped = [u2, v1, u1, v2] if OPPOSITE_FACE[front][1] == "u" else [u1, v2, u2, v1]
+                faces[back] = {"uv": flipped, "texture": shown["texture"]}
+
+
+def worn_model(model: dict, textures: dict, prefix: str) -> dict | None:
+    """The model with only the faces that draw something in this pass, textures in our namespace."""
+    elements = []
+    for element in model["elements"]:
+        faces = {side: dict(face) for side, face in element["faces"].items() if textures.get(face["texture"][1:])}
+        if faces:
+            kept = {key: value for key, value in element.items() if key in ("from", "to", "rotation", "shade")}
+            kept["faces"] = faces
+            elements.append(kept)
+    if not elements:
+        return None
+    used = sorted({face["texture"][1:] for element in elements for face in element["faces"].values()})
+    remapped = {key: f"subnautica:{prefix}/{pathlib.PurePosixPath(textures[key]).name}" for key in used}
+    remapped["particle"] = remapped[used[0]]
+    return {"textures": remapped, "elements": elements, "display": model.get("display", {})}
+
+
+def take_worn(entry: Worn) -> None:
+    folder = "creature_4546b"
+    with zipfile.ZipFile(archive_path(WORN_ARCHIVE)) as bundle:
+        (ASSETS / f"models/{folder}").mkdir(parents=True, exist_ok=True)
+        (ASSETS / f"textures/{folder}").mkdir(parents=True, exist_ok=True)
+        (ASSETS / "dress").mkdir(parents=True, exist_ok=True)
+        parts = []
+        notes = []
+        for slot, name in entry.parts:
+            model = json.loads(bundle.read(f"{WORN_PACK}models/creatures/{name}.json").decode("utf-8-sig"))
+            card = is_card(model["elements"])
+            base, glow = worn_textures(bundle, model, card)
+            if card:
+                mirror_backs(model["elements"], base)
+            part = {"slot": slot}
+            for suffix, textures in (("", base), ("_glow", glow)):
+                written = worn_model(model, textures, folder)
+                if written is None:
+                    continue
+                (ASSETS / f"models/{folder}/{name}{suffix}.json").write_text(json.dumps(written, indent=2) + "\n", encoding="utf-8")
+                for texture in {path for path in textures.values() if path}:
+                    stem = pathlib.PurePosixPath(texture).name
+                    (ASSETS / f"textures/{folder}/{stem}.png").write_bytes(bundle.read(f"{WORN_PACK}textures/{texture}.png"))
+                    meta = f"{WORN_PACK}textures/{texture}.png.mcmeta"
+                    if meta in bundle.namelist():
+                        (ASSETS / f"textures/{folder}/{stem}.png.mcmeta").write_bytes(bundle.read(meta))
+                # A part may have no lit pass at all: the eyeye glows entirely, as the map drew it.
+                part["glow" if suffix else "model"] = f"subnautica:{folder}/{name}{suffix}"
+            parts.append(part)
+            notes.append(f"{name} in the {slot} slot ({len(model['elements'])} elements"
+                         f"{', a card' if card else ''}{', glowing parts' if 'glow' in part else ''})")
+        dress = {"host": entry.host, "length": entry.length, "parts": parts}
+        (ASSETS / f"dress/{entry.target}.json").write_text(json.dumps(dress, indent=2) + "\n", encoding="utf-8")
+    print(f"{entry.target}  <- {WORN_ARCHIVE}, on a {entry.host}  [{WORN_LICENCE}]")
+    for note in notes:
+        print(f"    {note}")
+
+
 def main() -> None:
     for entry in BLOCK_IMPORTS:
         take_block(entry)
     for entry in IMPORTS:
         take(entry)
+    for entry in WORN_IMPORTS:
+        take_worn(entry)
 
 
 if __name__ == "__main__":
