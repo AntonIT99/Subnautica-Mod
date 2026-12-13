@@ -50,7 +50,14 @@ public enum PeeperVariant implements FaunaVariant
     BELOWZERO_ARCTIC(Shared.BELOW_ZERO_BODY, "peeper_belowzero_arctic", Shared.SWIM_BELOW_ZERO, Shared.BELOW_ZERO_DONOR, Shared.UNRECORDED, new Egg(0xB2B0A7, 0xECF8FD), new Body(0.615F, 0.5F, 0.42F)),
 
     /** Minenautica, 31 bones. Its 1.7.10 build is the same fish with the pivots moved. */
-    MINENAUTICA("peeper_minenautica", "peeper_minenautica", "animation.peeper_minenautica.swim", "Minenautica", Shared.UNRECORDED, new Egg(0x2B4F61, 0xFFF248), new Body(0.235F, 0.5F, 0.44F));
+    MINENAUTICA("peeper_minenautica", "peeper_minenautica", "animation.peeper_minenautica.swim", "Minenautica", Shared.UNRECORDED, new Egg(0x2B4F61, 0xFFF248), new Body(0.235F, 0.5F, 0.44F)),
+
+    /**
+     * The 4546B resource pack's: one flat picture, cut by {@code scripts/cut-sprite-model.py} into
+     * a body, a tail and two fins so it can swim, with an animation of ours since it never had one.
+     * Last, because the variant travels as its ordinal and saved peepers must keep theirs.
+     */
+    PACK_4546B("peeper_4546b", "peeper_4546b", "animation.peeper_4546b.swim", "4546B Resource Pack", Shared.UNRECORDED, new Egg(0x32573E, 0xF5F3A7), new Body(0.5F, 0.5F, 0.42F));
 
     private static final PeeperVariant[] ALL = values();
 

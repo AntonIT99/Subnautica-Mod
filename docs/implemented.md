@@ -121,7 +121,7 @@ defaults to Subnautica Ember.
 
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
-| Peeper | 10 | 6 | Flees. The passive baseline. |
+| Peeper | 11 | 6 | Flees. The passive baseline. |
 | Bleeder | 4 | 4 | Bites for 2. Scavenger; the latch is not built. |
 | Crashfish | 5 | 3 | Detonates on contact for 2 blast, harming what is in it and leaving the floor intact. Tethered to where it spawned. |
 | Stalker | 5 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
@@ -134,6 +134,13 @@ are sampled into keyframes; the four that stand still - Below Zero's bleeder, Cr
 crashfish and both of lostriver's - do so because their donors carry no movement in any form.
 They are meant to stay that way: a swim written here would be invention, and the decision was
 to leave them still rather than make one up.
+
+The one exception is the 4546B resource pack's peeper, a proof of concept asked for on purpose.
+That pack draws its small fish as a single flat picture, and its map makes them look alive by
+hanging the picture on a disguised skeleton's head. `scripts/cut-sprite-model.py` cuts the
+picture into a body, a tail and two fins along the lines where they meet, and the swim it plays
+is ours: a tail beat, a scull of the fins and a bob. Side-on it reads as a fish; from above it is
+a line, which is what a card is.
 
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and

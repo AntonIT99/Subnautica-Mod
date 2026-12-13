@@ -268,9 +268,10 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   | `peeper_belowzero` | `Below Zero` | unrecorded | recovered, 32 cubes | shipped |
   | `peeper_belowzero_arctic` | `Below Zero`, arctic | unrecorded | the same model, as its donor does | shipped, glow map |
   | `peeper_minenautica` | `1.13.2 minenautica` | unrecorded | recovered, 31 bones, scale 0.5 | shipped |
+  | `peeper_4546b` | `All Files.zip`, the 4546B resource pack | unrecorded | a flat picture cut into 4 bones by `cut-sprite-model.py`; the swim is ours | shipped, from `peeper_e.png` |
 
-  Ten peepers are in the mod to be compared against each other in a running client, not because
-  ten peepers are wanted. When one wins, the other nine and their assets go.
+  Eleven peepers are in the mod to be compared against each other in a running client, not because
+  eleven peepers are wanted. When one wins, the other ten and their assets go.
 
   Three of the recovered models brought their animations too - Ember's peeper and arctic peeper
   with `idle`, `idleland` and `swim`, After Zero with one - because those donors state animations
@@ -419,8 +420,9 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
 
   Three deliberate omissions. `mcnautica`'s peeper is byte-identical to `lostriver`'s, down to
   the md5 of model and texture. Minenautica's 1.7.10 build is the same fish with its pivots
-  moved. And two textures - zoli2D's older peeper and the 4546B resource pack's - have no model
-  anywhere, so there is nothing to show them on.
+  moved. And zoli2D's older peeper texture has no model anywhere, so there is nothing to show it
+  on. The 4546B resource pack's peeper was in that list too, until its picture was cut into a
+  model of its own - see below.
 
   Licence is not a filter on what gets imported - the choice is made by looking, and a model left
   out cannot be looked at - but it is recorded here on every row, because it decides nothing
@@ -480,15 +482,24 @@ quantities; that one carries the names.
 files and 309 project files. It was surveyed once, properly, because the answer is different for
 every folder and guessing wrong wastes a day either way. Licence unrecorded.
 
-### The creatures are not creature models
+### The creatures are items worn by disguised mobs
 
 65 files under `models/creatures/` cover 54 animals, a wider roster than any mod donor, and none
 of them is usable as entity geometry:
 
 - **They are vanilla item models**, `{textures, elements, display}`, driven through 735 CIT
   property files. The creatures in that map are items on display, not entities.
-- **Not one has a bone.** All 65 are a flat element list with no groups. Nothing in them can be
-  animated, which by this project's own rule makes them unusable as creatures.
+- **Not one has a bone, but most come in parts.** All 65 are a flat element list with no groups.
+  The motion in the map's showcase is not in the files: `Project Files/plugins/MythicMobs`
+  spawns a Guardian for its swimming AI, LibsDisguises shows it as a zombie, skeleton, giant or
+  player, and the creature is the items that mob wears and holds. The reaper is a giant holding
+  `reaper_head` in its main hand and `reaper_body` in its off hand; a peeper is a skeleton
+  wearing `peeper` as a helmet. What moves is the vanilla arm swing and head turn, so the
+  `_head`/`_body`/`_legs` split amounts to a two- or three-bone rig, rigid within each part.
+- **The small fish are flat pictures.** Peeper, bladderfish, boomerang, holefish, hoopfish,
+  spinefish, oculus and magmarang are one zero-thickness quad each. The peeper has been cut into
+  four bones by `scripts/cut-sprite-model.py` as a proof of concept, and swims in the mod beside
+  the other peepers.
 - **Each pulls up to ten textures**, 4.5 on average, one per face group, where Bedrock geometry
   allows one. Converting even a static one means atlasing those and recomputing 11,214 face UVs.
 

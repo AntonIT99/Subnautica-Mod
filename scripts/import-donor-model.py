@@ -79,8 +79,7 @@ IMPORTS = [
     # Textures from donors that keep their models in Java rather than in files. Each one's own
     # model is recovered by `convert-java-model.py`, so these textures sit on the body they were
     # drawn against. Two further textures were dropped for having no model anywhere: zoli2D's
-    # older peeper, whose model the mod no longer ships, and the 4546B resource pack's, which
-    # belongs to a model that is not in the pack.
+    # older peeper, whose model the mod no longer ships. The 4546B resource pack's is further down.
     # The quiet half of the reef. Seven predators and one prey fish is not an ecosystem, so these
     # four go in together: they share a base and differ in what they do about a diver.
     Import(target="bladderfish_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="bladderfish",
@@ -402,6 +401,13 @@ IMPORTS = [
            licence="unrecorded", texture_only=True,
            texture="assets/subnautica/textures/peeperarctic.png",
            glow="assets/subnautica/textures/peeperarcticglow.png"),
+    # The 4546B pack's peeper, which its map draws as one flat picture on a skeleton's head. It
+    # was left out while that meant a model with no bones; `cut-sprite-model.py` now cuts the
+    # picture into a body, a tail and two fins. The pack made it Optifine-emissive, so the
+    # plain `peeper.png` is a 1x1 transparent stub and the art is all in `peeper_e.png`.
+    Import(target="peeper_4546b", archive="All Files.zip", creature="peeper",
+           licence="unrecorded", texture_only=True,
+           texture="4546B Resource Pack/assets/minecraft/textures/creatures/peeper_e.png"),
 ]
 
 
