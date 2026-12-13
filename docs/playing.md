@@ -22,7 +22,8 @@ You build a gateway.
    is filled with water.
 
 Step through. The same gateway brings you back, and if you arrive somewhere without one, a
-gateway is built around you so you are never stranded.
+gateway is built around you so you are never stranded. After that the two are a pair: crossing
+again takes you to the gateway you came out of, not to a new one.
 
 ## Staying alive
 

@@ -29,8 +29,12 @@ Sea level is tracked per dimension rather than assumed, so depth means the same 
 A **Precursor Gateway**: a nether-style frame of a craftable block, lit by pouring a bucket of
 water into it rather than by fire. It is the mod's only vanilla crafting recipe - eight copper
 ingots around an amethyst shard - because everything else is made at the fabricator, which needs
-the ocean the gateway opens. Travel works both ways; arriving where no gateway stands builds
-one, so nobody is stranded. Both textures come from `mcnautica` (MIT), the opening animated over
+the ocean the gateway opens. The bucket is spent on lighting and pours nothing; any rectangle from
+two by three up to twenty-one each way fills completely, and flowing water cannot wash the
+opening out. Travel works both ways; arriving where no gateway stands builds one, so nobody is
+stranded. Arriving within 128 blocks of a gateway, at any height, sends the traveller to that one
+instead. The gateways are indexed as points of interest, as nether portals are, so a pair built
+by one crossing is reused on every crossing after it. Both textures come from `mcnautica` (MIT), the opening animated over
 32 frames.
 
 The first time a player enters, a `visited_ocean` flag is set on them, surviving death. Nothing

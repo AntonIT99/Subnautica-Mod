@@ -120,6 +120,46 @@ public final class GatewayTests
         helper.succeed();
     }
 
+    /**
+     * Water running past a lit gateway leaves it whole. Vanilla lets water into any block an
+     * entity can walk through, which is what used to eat holes in a large opening.
+     */
+    @GameTest(template = "basin")
+    public static void waterDoesNotWashItOut(GameTestHelper helper)
+    {
+        frame(helper, 2, 3, null);
+        GatewayShape.at(helper.getLevel(), helper.absolutePos(CORNER)).orElseThrow().light(helper.getLevel());
+        helper.setBlock(CORNER.offset(0, 2, -1), Blocks.WATER);
+        helper.runAfterDelay(30, () ->
+        {
+            for (int x = 0; x < 2; x++)
+            {
+                for (int y = 0; y < 3; y++)
+                {
+                    helper.assertBlockPresent(ModBlocks.PRECURSOR_GATEWAY.get(), CORNER.offset(x, y, 0));
+                }
+            }
+            helper.succeed();
+        });
+    }
+
+    /**
+     * A gateway far above or below the arrival point is still found. The two ends of a pair stand
+     * at ground height and at sea level, and a search that missed the other end built a new
+     * gateway on every crossing.
+     */
+    @GameTest(template = "basin")
+    public static void aGatewayFarBelowIsFound(GameTestHelper helper)
+    {
+        frame(helper, 2, 3, null);
+        GatewayShape.at(helper.getLevel(), helper.absolutePos(CORNER)).orElseThrow().light(helper.getLevel());
+        BlockPos above = helper.absolutePos(CORNER).above(100);
+        Optional<BlockPos> found = PrecursorGatewayBlock.findGateway(helper.getLevel(), above);
+        helper.assertTrue(found.isPresent(), "a lit gateway a hundred blocks down was not found");
+        helper.assertTrue(found.get().equals(helper.absolutePos(CORNER)), "the arrival is not the bottom of the gateway: " + found.get());
+        helper.succeed();
+    }
+
     /** An opening narrower than the rule allows is not a gateway either. */
     @GameTest(template = "basin")
     public static void aSingleColumnIsTooNarrow(GameTestHelper helper)

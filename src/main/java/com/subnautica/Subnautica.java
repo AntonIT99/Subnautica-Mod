@@ -19,6 +19,7 @@ import com.subnautica.registry.ModEntities;
 import com.subnautica.registry.ModFeatures;
 import com.subnautica.registry.ModItems;
 import com.subnautica.registry.ModMenus;
+import com.subnautica.registry.ModPoiTypes;
 import com.subnautica.registry.ModRecipes;
 import com.subnautica.registry.ModSounds;
 import com.subnautica.survival.SurvivalTicker;
@@ -48,6 +49,7 @@ public class Subnautica
     {
         ModDataComponents.REGISTER.register(modEventBus);
         ModBlocks.REGISTER.register(modEventBus);
+        ModPoiTypes.REGISTER.register(modEventBus);
         ModFeatures.REGISTER.register(modEventBus);
         ModBlockEntities.REGISTER.register(modEventBus);
         ModMenus.REGISTER.register(modEventBus);
