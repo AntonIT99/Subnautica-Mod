@@ -140,7 +140,15 @@ That pack draws its small fish as a single flat picture, and its map makes them 
 hanging the picture on a disguised skeleton's head. `scripts/cut-sprite-model.py` cuts the
 picture into a body, a tail and two fins along the lines where they meet, and the swim it plays
 is ours: a tail beat, a scull of the fins and a bob. Side-on it reads as a fish; from above it is
-a line, which is what a card is.
+a line, which is what a card is. It stays a card on purpose, as the map had it.
+
+On top of that it moves the way its wearer moved. The whole fish hangs from a `host_head` bone,
+and `HostRig` turns that bone as vanilla's humanoid model turns a head: yaw by how far the head
+is turned from the body, pitch by where it looks. A fish's look control points its head along
+its course, so the peeper noses up and down as it climbs and dives and leads its turns slightly.
+It turns about its own middle, not about the skeleton's neck a block above it, which on the map
+swung the fish along an arc. Only the head slot exists so far; the hands, for creatures the map
+held rather than wore, belong beside it in the same class.
 
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and

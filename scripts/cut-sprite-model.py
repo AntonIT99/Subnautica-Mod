@@ -14,6 +14,13 @@ those lines into one quad per part, each its own bone, and the parts are hinged 
 The animation is ours, since the donor never had one, and lives beside the geometry under
 `animations/entity`.
 
+What the map's host did is kept as well. A sprite that names the slot it was worn in gets one
+more bone around the whole fish, named for that part of the host - `host_head` for a helmet - and
+`HostRig` turns it the way the host's body part turned. That bone pivots on the centre of the
+fish rather than on the host's neck: on the map the neck sat a block above the picture, so every
+nod swung the fish along an arc, which was an accident of the disguise and not a motion worth
+keeping.
+
 The texture is imported unchanged by `import-donor-model.py`; this reads it from the mod's assets
 and writes only the geometry. Every cut is a row in SPRITES, so the geometry can be redone and
 its provenance is a line of code. A cut that misses an opaque pixel, or takes one twice, fails
@@ -33,6 +40,11 @@ ASSETS = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/as
 # Below this a pixel is anti-aliasing haze rather than part of the animal, and leaving it out of
 # every piece costs nothing visible.
 OPAQUE = 16
+
+# The bone each equipment slot becomes, by the slot's name in the map's MythicMobs files. The names
+# must match `HostRig` in the client, and are prefixed so that no donor's own `head` bone is ever
+# mistaken for one and turned.
+HOST_BONES = {"helmet": "host_head"}
 
 
 @dataclass(frozen=True)
@@ -61,6 +73,9 @@ class Sprite:
     length with the head toward -Z, which is the way GeckoLib models face. `pixels_per_unit` sets
     the size: 8 lays a 128-pixel picture out over 16 model units, one block, which is the size the
     pack's own item model gives it before the map scales it on the skeleton.
+
+    `worn` is the equipment slot the map put it in, as a key of HOST_BONES, read off the
+    creature's `Equipment:` line in `MythicMobs/Mobs` - `peeper:4` is the helmet.
     """
 
     target: str
@@ -68,6 +83,7 @@ class Sprite:
     licence: str
     pieces: list[Piece] = field(default_factory=list)
     pixels_per_unit: float = 8.0
+    worn: str | None = None
     note: str = ""
 
 
@@ -82,6 +98,7 @@ SPRITES = [
                Piece("fin_top", 20, 6, 58, 36, hinge=(38, 36), parent="body"),
                Piece("fin_bottom", 20, 88, 58, 118, hinge=(38, 88), parent="body"),
            ],
+           worn="helmet",
            note="the art is the pack's emissive layer; its plain texture is a 1x1 transparent stub"),
 ]
 
@@ -120,7 +137,8 @@ def geometry(sprite: Sprite, width: int, height: int) -> dict:
     scale = sprite.pixels_per_unit
     # The lowest opaque row sits on the model's floor, so the fish is not drawn hovering above
     # its own hitbox.
-    floor = max(y for _, y in opaque_pixels(Image.open(ASSETS / f"textures/entity/{sprite.target}.png").convert("RGBA"))) + 1
+    opaque = opaque_pixels(Image.open(ASSETS / f"textures/entity/{sprite.target}.png").convert("RGBA"))
+    floor = max(y for _, y in opaque) + 1
 
     def z(u: float) -> float:
         return round(u / scale - width / scale / 2, 4)
@@ -129,6 +147,12 @@ def geometry(sprite: Sprite, width: int, height: int) -> dict:
         return round((floor - v) / scale, 4)
 
     bones = []
+    host = HOST_BONES[sprite.worn] if sprite.worn else None
+    if host:
+        # The middle of the drawn animal, not of the canvas, so the fish turns in place.
+        middle_u = (min(u for u, _ in opaque) + max(u for u, _ in opaque) + 1) / 2
+        middle_v = (min(v for _, v in opaque) + max(v for _, v in opaque) + 1) / 2
+        bones.append({"name": host, "pivot": [0, y(middle_v), z(middle_u)]})
     for piece in sprite.pieces:
         bone = {
             "name": piece.name,
@@ -139,8 +163,8 @@ def geometry(sprite: Sprite, width: int, height: int) -> dict:
                 "uv": {"west": {"uv": [piece.left, piece.top], "uv_size": [piece.right - piece.left, piece.bottom - piece.top]}},
             }],
         }
-        if piece.parent:
-            bone["parent"] = piece.parent
+        if piece.parent or host:
+            bone["parent"] = piece.parent or host
         bones.append(bone)
 
     return {
@@ -170,6 +194,8 @@ def cut(sprite: Sprite) -> None:
     out.write_text(json.dumps(geometry(sprite, width, height), indent=2) + "\n", encoding="utf-8")
     print(f"{sprite.target}  <- {sprite.donor}  [{sprite.licence}]")
     print(f"    {len(sprite.pieces)} bones: " + ", ".join(f"{name} ({count} px)" for name, count in counts.items()))
+    if sprite.worn:
+        print(f"    worn in the {sprite.worn} slot, so all of it hangs from {HOST_BONES[sprite.worn]}")
     if sprite.note:
         print(f"    {sprite.note}")
 

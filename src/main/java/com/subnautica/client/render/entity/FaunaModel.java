@@ -7,6 +7,7 @@ import com.subnautica.entity.FaunaVariant;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
+import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
 
 /**
@@ -47,5 +48,13 @@ public class FaunaModel<T extends Fauna> extends GeoModel<T>
     public ResourceLocation getAnimationResource(T creature)
     {
         return Subnautica.id("animations/entity/" + assetName(creature) + ".animation.json");
+    }
+
+    /** After the keyframes, so a worn part turns with its wearer on top of its own swim. */
+    @Override
+    public void setCustomAnimations(T creature, long instanceId, AnimationState<T> state)
+    {
+        super.setCustomAnimations(creature, instanceId, state);
+        HostRig.pose(this, state);
     }
 }

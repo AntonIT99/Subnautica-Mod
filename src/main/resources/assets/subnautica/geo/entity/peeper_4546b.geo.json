@@ -12,6 +12,10 @@
       },
       "bones": [
         {
+          "name": "host_head",
+          "pivot": [0, 6.75, 0.0]
+        },
+        {
           "name": "body",
           "pivot": [0, 6.75, -2.75],
           "cubes": [
@@ -25,7 +29,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "host_head"
         },
         {
           "name": "tail",

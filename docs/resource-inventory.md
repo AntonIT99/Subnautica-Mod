@@ -499,7 +499,8 @@ of them is usable as entity geometry:
 - **The small fish are flat pictures.** Peeper, bladderfish, boomerang, holefish, hoopfish,
   spinefish, oculus and magmarang are one zero-thickness quad each. The peeper has been cut into
   four bones by `scripts/cut-sprite-model.py` as a proof of concept, and swims in the mod beside
-  the other peepers.
+  the other peepers. Its wearer's head turn is mirrored too, by `HostRig`, so the motion the map
+  had is kept and the swim is added to it.
 - **Each pulls up to ten textures**, 4.5 on average, one per face group, where Bedrock geometry
   allows one. Converting even a static one means atlasing those and recomputing 11,214 face UVs.
 
