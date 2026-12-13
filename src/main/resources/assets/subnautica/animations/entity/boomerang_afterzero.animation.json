@@ -1,0 +1,85 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.boomerang_afterzero.swimming": {
+      "animation_length": 1.0,
+      "loop": true,
+      "bones": {
+        "Body": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [-3.483, 24.7716, -8.2651],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [-3.483, -24.7716, 8.2651],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "vector": [-8.0, -2.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.5": {
+              "vector": [0.0, 0.0, -3.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.75": {
+              "vector": [8.0, -2.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tail": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.1667": {
+              "vector": [0.0, 25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.375": {
+              "vector": [0.0, -25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.625": {
+              "vector": [0.0, 25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.8333": {
+              "vector": [0.0, -25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "vector": [0.0, 25.0, 0.0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    }
+  }
+}

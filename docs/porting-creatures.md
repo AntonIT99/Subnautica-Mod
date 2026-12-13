@@ -204,7 +204,14 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 | Bleeder | 0.25 m | Stalker | 4 m |
 | Peeper | 0.5 m | Ampeel | 15 m |
 | Crashfish | 0.7 m | Crabsnake | 25 m |
-| Mesmer | 1.5 m | | |
+| Mesmer | 1.5 m | Eyeye | 0.4 m * |
+| Boomerang | 0.5 m * | Reginald | 0.6 m * |
+| Holefish | 0.8 m * | | |
+
+\* The table and the species' own pages give no length for these four, so they are estimates
+set against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
+size, the reginald a hoverfish's, the holefish as long as the cuddlefish. Correct them if a
+source turns up; one number per species changes and the variants' rows are recomputed from it.
 
 For the ones still to come it also gives Sandshark 4.5 m, Warper 5 m, Boneshark 7 m and Crabsquid
 15 m. The page is community-written and some figures look generous beside the game, but it is

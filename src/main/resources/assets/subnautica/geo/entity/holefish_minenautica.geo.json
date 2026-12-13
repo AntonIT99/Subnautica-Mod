@@ -1,0 +1,164 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.holefish_minenautica",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "Shape1h",
+          "pivot": [0.0, 9.0, -1.0],
+          "cubes": [
+            {
+              "origin": [0.0, 8.0, -1.0],
+              "size": [1.0, 1.0, 2.0],
+              "uv": [0, 20]
+            }
+          ]
+        },
+        {
+          "name": "Shape1b",
+          "pivot": [0.5, 6.0, 4.0],
+          "parent": "Shape1a",
+          "cubes": [
+            {
+              "origin": [0.0, 5.0, 4.0],
+              "size": [1.0, 1.0, 2.0],
+              "uv": [6, 0]
+            }
+          ]
+        },
+        {
+          "name": "Shape1e",
+          "pivot": [0.5, 5.0, 4.0],
+          "parent": "Shape1d",
+          "cubes": [
+            {
+              "origin": [0.5, 2.0, 5.0],
+              "size": [0.0, 5.0, 2.0],
+              "uv": [13, 8]
+            }
+          ]
+        },
+        {
+          "name": "Shape1j",
+          "pivot": [0.5, 3.0, 2.0],
+          "cubes": [
+            {
+              "origin": [0.0, 2.0, -2.0],
+              "size": [1.0, 1.0, 5.0],
+              "uv": [0, 8]
+            }
+          ]
+        },
+        {
+          "name": "Shape1f",
+          "pivot": [0.0, 8.0, -2.0],
+          "cubes": [
+            {
+              "origin": [0.0, 6.0, -2.0],
+              "size": [1.0, 2.0, 4.0],
+              "uv": [0, 23]
+            }
+          ]
+        },
+        {
+          "name": "Shape1g",
+          "pivot": [0.0, 7.0, 2.0],
+          "cubes": [
+            {
+              "origin": [0.0, 6.0, 2.0],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [0, 16]
+            }
+          ]
+        },
+        {
+          "name": "Shape1l",
+          "pivot": [0.5, 3.0, 2.0],
+          "cubes": [
+            {
+              "origin": [0.0, 0.0, 0.0],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [0, 3]
+            }
+          ]
+        },
+        {
+          "name": "Shape1c",
+          "pivot": [0.5, 5.0, 4.0],
+          "parent": "Shape1b",
+          "cubes": [
+            {
+              "origin": [0.0, 3.0, 4.0],
+              "size": [1.0, 1.0, 2.0],
+              "uv": [12, 0]
+            }
+          ]
+        },
+        {
+          "name": "Shape2m",
+          "pivot": [0.0, 6.0, -3.0],
+          "cubes": [
+            {
+              "origin": [0.0, 3.0, -3.0],
+              "size": [1.0, 3.0, 1.0],
+              "uv": [28, 28]
+            }
+          ]
+        },
+        {
+          "name": "Shape1a",
+          "pivot": [0.0, 6.0, -2.0],
+          "cubes": [
+            {
+              "origin": [0.0, 3.0, -2.0],
+              "size": [1.0, 3.0, 6.0],
+              "uv": [18, 0]
+            }
+          ]
+        },
+        {
+          "name": "Shape1i",
+          "pivot": [0.0, 10.0, 0.0],
+          "cubes": [
+            {
+              "origin": [0.0, 9.0, 0.0],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [0, 18]
+            }
+          ]
+        },
+        {
+          "name": "Shape1k",
+          "pivot": [0.5, 3.0, 2.0],
+          "cubes": [
+            {
+              "origin": [0.0, 1.0, -1.0],
+              "size": [1.0, 1.0, 2.0],
+              "uv": [0, 5]
+            }
+          ]
+        },
+        {
+          "name": "Shape1d",
+          "pivot": [0.5, 5.0, 4.0],
+          "parent": "Shape1c",
+          "cubes": [
+            {
+              "origin": [0.0, 4.0, 5.0],
+              "size": [1.0, 1.0, 1.0],
+              "uv": [14, 3]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

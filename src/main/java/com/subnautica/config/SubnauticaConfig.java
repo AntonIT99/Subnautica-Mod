@@ -3,12 +3,16 @@ package com.subnautica.config;
 import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.BoomerangVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
+import com.subnautica.entity.EyeyeVariant;
+import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.ReginaldVariant;
 import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.StalkerVariant;
@@ -21,6 +25,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
@@ -64,6 +69,17 @@ public final class SubnauticaConfig
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
+    /**
+     * Every species' natural-model setting, so a config load reaches all of them.
+     *
+     * <p>
+     * Each {@link NaturalModels} adds itself as it is built. This used to be a list written out by
+     * hand, and five species added after it was written were never on it: their settings were
+     * accepted, saved and ignored, and every one of them spawned its default model whatever the
+     * file said. Filled once during class initialisation and only read after that.
+     */
+    private static final List<NaturalModels<?>> NATURAL_MODELS = new ArrayList<>();
+
     private static final NaturalModels<PeeperVariant> NATURAL_PEEPER_MODELS;
     private static final NaturalModels<BleederVariant> NATURAL_BLEEDER_MODELS;
     private static final NaturalModels<CrashfishVariant> NATURAL_CRASHFISH_MODELS;
@@ -76,8 +92,11 @@ public final class SubnauticaConfig
     private static final NaturalModels<HoverfishVariant> NATURAL_HOVERFISH_MODELS;
     private static final NaturalModels<RockgrubVariant> NATURAL_ROCKGRUB_MODELS;
     private static final NaturalModels<CuddlefishVariant> NATURAL_CUDDLEFISH_MODELS;
+    private static final NaturalModels<BoomerangVariant> NATURAL_BOOMERANG_MODELS;
+    private static final NaturalModels<HolefishVariant> NATURAL_HOLEFISH_MODELS;
+    private static final NaturalModels<ReginaldVariant> NATURAL_REGINALD_MODELS;
+    private static final NaturalModels<EyeyeVariant> NATURAL_EYEYE_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
-    private static final List<NaturalModels<?>> NATURAL_MODELS;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
     private static final ModConfigSpec.IntValue RESPIRATION_BONUS_TICKS;
@@ -164,12 +183,16 @@ public final class SubnauticaConfig
         NATURAL_HOVERFISH_MODELS = new NaturalModels<>(server, "hoverfish", HoverfishVariant.EMBER);
         NATURAL_ROCKGRUB_MODELS = new NaturalModels<>(server, "rockgrub", RockgrubVariant.EMBER);
         NATURAL_CUDDLEFISH_MODELS = new NaturalModels<>(server, "cuddlefish", CuddlefishVariant.EMBER);
+        NATURAL_BOOMERANG_MODELS = new NaturalModels<>(server, "boomerang", BoomerangVariant.EMBER);
+        NATURAL_HOLEFISH_MODELS = new NaturalModels<>(server, "holefish", HolefishVariant.EMBER);
+        NATURAL_REGINALD_MODELS = new NaturalModels<>(server, "reginald", ReginaldVariant.EMBER);
+        // Ember's eyeye holds still - se drew it no animation - but the default stays Ember's, as
+        // for every species Ember drew; flow's swims, and is one line of the server config away.
+        NATURAL_EYEYE_MODELS = new NaturalModels<>(server, "eyeye", EyeyeVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
                 "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
             .defineInRange("natural_size_variation", 0.15D, 0.0D, 0.5D);
-        NATURAL_MODELS = List.of(NATURAL_PEEPER_MODELS, NATURAL_BLEEDER_MODELS, NATURAL_CRASHFISH_MODELS, NATURAL_STALKER_MODELS, NATURAL_AMPEEL_MODELS, NATURAL_MESMER_MODELS,
-            NATURAL_CRABSNAKE_MODELS);
         server.pop();
 
         server.comment("The survival loop: how long a breath lasts, how depth costs air, and what", "running out of it does. These only apply where the matching feature is on.",
@@ -292,6 +315,26 @@ public final class SubnauticaConfig
         return NATURAL_CUDDLEFISH_MODELS.enabled;
     }
 
+    public static List<BoomerangVariant> naturalBoomerangModels()
+    {
+        return NATURAL_BOOMERANG_MODELS.enabled;
+    }
+
+    public static List<HolefishVariant> naturalHolefishModels()
+    {
+        return NATURAL_HOLEFISH_MODELS.enabled;
+    }
+
+    public static List<ReginaldVariant> naturalReginaldModels()
+    {
+        return NATURAL_REGINALD_MODELS.enabled;
+    }
+
+    public static List<EyeyeVariant> naturalEyeyeModels()
+    {
+        return NATURAL_EYEYE_MODELS.enabled;
+    }
+
     /**
      * How much individuals of one species differ in size, as a fraction either way.
      *
@@ -385,6 +428,7 @@ public final class SubnauticaConfig
             this.choices = Arrays.stream(models).collect(Collectors.toUnmodifiableMap(Enum::name, Function.identity()));
             this.setting = builder.comment("Natural " + species + " variants. Allowed values: " + Arrays.toString(models), "A single quoted value from an existing config still works.")
                 .define("natural_" + species + "_model", List.of(defaultModel.name()), this::isValid);
+            NATURAL_MODELS.add(this);
         }
 
         private boolean isValid(Object value)

@@ -1117,6 +1117,33 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The rest of the small fish**: boomerang, holefish, reginald and eyeye, so every common small
+  fish of the shallows and the reef is now in. Twenty-four donor models, seven of them
+  boomerangs. Each species does one thing of its own rather than wearing another set of flee
+  numbers:
+
+  - The **boomerang shoals**. `ShoalGoal` follows the fish with the lowest entity id in range,
+    which every member works out the same way; following the nearest neighbour instead splits a
+    shoal into pairs chasing each other. Vanilla's `FollowFlockLeaderGoal` does the same job but
+    is typed to `AbstractSchoolingFish`, which `Fauna` cannot be.
+  - The **eyeye watches** a diver within eight blocks and lets them within three before leaving.
+  - The **reginald** is the fastest thing that flees; the **holefish** the biggest and slowest.
+
+  A game test drops three boomerangs in three corners of a pool and checks they end up within
+  four blocks of their leader. It was run once with the goal switched off as a control and failed
+  at 6.7 blocks, so it is measuring the shoal and not the size of the pool. The eyeye's watching
+  cannot be game-tested - a mock player never joins the level - and has **not yet been checked in
+  a client**: the bridge was down for this work. Nor have the twenty-four models been looked at
+  side by side, which `docs/porting-creatures.md` says is not optional.
+
+  Two things found on the way. zoli2D's models are in its renderers as inner classes, and convert
+  like any other Java model: one bone each, still, because the only motion they compute is the
+  head turning to look. And `SubnauticaConfig`'s hand-written list of settings to reload had
+  stopped at the crabsnake, so the five species after it ignored their `natural_*_model` line.
+  Each setting now adds itself to that list.
+
+  The wiki gives no length for these four. Theirs are estimates, flagged in the size table.
+
 - **Four quiet species at once**: bladderfish, hoverfish, rockgrub and cuddlefish. Built together
   because the reef had seven predators and one prey fish, and the lava zone had nothing at all -
   P8's "species in every band" box cannot close on predators alone.

@@ -344,6 +344,14 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   the recovered ones; zoli2D's adds a hoverfish and a cuddlefish. Two bladderfish donors, After
   Zero's and Minenautica's, ship a model with no animation at all, so theirs hold a still pose.
 
+  **The small fish** - boomerang, holefish, reginald, eyeye - take twenty-four models from eight
+  donors, the widest spread of any batch: `subnautica_flow` ships geometry for all four and
+  `lostriver` for the boomerang; `se`, `mcnautica`, Minenautica's 1.13.2 build, Below Zero, After
+  Zero and zoli2D keep theirs in Java. `mcnautica`'s boomerang is byte-identical to `lostriver`'s
+  and is not taken twice. zoli2D's are its first models recovered from Java rather than imported
+  from files, and like Below Zero's boomerang they are single still bones. `se` has no animation
+  for its eyeye, and Below Zero binds `eyeye2.png` rather than `eyeye.png`.
+
   **The sand shark**, P8's eighth, has three models from five donors. `subnautica_flow` is the
   only one shipping geometry, and it comes with a `hide` pose; `se` and `mcnautica` keep theirs in
   Java and recover at 60 and 5 bones. zoli2D's and Below Zero have a sand shark entity, a spawn

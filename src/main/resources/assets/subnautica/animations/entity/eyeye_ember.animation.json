@@ -1,0 +1,9 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.eyeye_ember.swim": {
+      "loop": true,
+      "animation_length": 1.0
+    }
+  }
+}

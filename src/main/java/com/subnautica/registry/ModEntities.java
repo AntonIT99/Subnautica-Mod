@@ -4,13 +4,17 @@ import com.subnautica.Subnautica;
 import com.subnautica.entity.Ampeel;
 import com.subnautica.entity.Bladderfish;
 import com.subnautica.entity.Bleeder;
+import com.subnautica.entity.Boomerang;
 import com.subnautica.entity.Crabsnake;
 import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Cuddlefish;
+import com.subnautica.entity.Eyeye;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.Holefish;
 import com.subnautica.entity.Hoverfish;
 import com.subnautica.entity.Mesmer;
 import com.subnautica.entity.Peeper;
+import com.subnautica.entity.Reginald;
 import com.subnautica.entity.Rockgrub;
 import com.subnautica.entity.Sandshark;
 import com.subnautica.entity.Stalker;
@@ -94,6 +98,21 @@ public final class ModEntities
     public static final Supplier<EntityType<Cuddlefish>> CUDDLEFISH = REGISTER.register("cuddlefish",
         () -> EntityType.Builder.of(Cuddlefish::new, MobCategory.WATER_AMBIENT).sized(0.47F, 0.8F).clientTrackingRange(4).build("cuddlefish"));
 
+    /** Taller than it is long: the body is a crescent stood on end. */
+    public static final Supplier<EntityType<Boomerang>> BOOMERANG = REGISTER.register("boomerang",
+        () -> EntityType.Builder.of(Boomerang::new, MobCategory.WATER_AMBIENT).sized(0.5F, 0.69F).clientTrackingRange(4).build("boomerang"));
+
+    /** The largest of the small fish, and the longest box among them. */
+    public static final Supplier<EntityType<Holefish>> HOLEFISH = REGISTER.register("holefish",
+        () -> EntityType.Builder.of(Holefish::new, MobCategory.WATER_AMBIENT).sized(0.8F, 0.49F).clientTrackingRange(4).build("holefish"));
+
+    public static final Supplier<EntityType<Reginald>> REGINALD = REGISTER.register("reginald",
+        () -> EntityType.Builder.of(Reginald::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.48F).clientTrackingRange(4).build("reginald"));
+
+    /** Ember draws it with fins that stand higher than the eye is long. */
+    public static final Supplier<EntityType<Eyeye>> EYEYE = REGISTER.register("eyeye",
+        () -> EntityType.Builder.of(Eyeye::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.51F).clientTrackingRange(4).build("eyeye"));
+
     /**
      * The sand shark, four and a half metres and flat: a wide-finned body that lies in the seabed.
      *
@@ -122,6 +141,10 @@ public final class ModEntities
         event.put(HOVERFISH.get(), Hoverfish.attributes().build());
         event.put(ROCKGRUB.get(), Rockgrub.attributes().build());
         event.put(CUDDLEFISH.get(), Cuddlefish.attributes().build());
+        event.put(BOOMERANG.get(), Boomerang.attributes().build());
+        event.put(HOLEFISH.get(), Holefish.attributes().build());
+        event.put(REGINALD.get(), Reginald.attributes().build());
+        event.put(EYEYE.get(), Eyeye.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -140,5 +163,9 @@ public final class ModEntities
         event.register(HOVERFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ROCKGRUB.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(CUDDLEFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BOOMERANG.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(HOLEFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(REGINALD.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(EYEYE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

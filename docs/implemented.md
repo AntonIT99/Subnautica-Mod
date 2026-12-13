@@ -161,6 +161,27 @@ would have been one species wearing four skins.
 Fifteen donor models between them, and the cuddlefish is the first species measured down its
 vertical axis - it is drawn hanging, so its length is its height.
 
+## The small fish
+
+Four more, and with them every common small fish of Subnautica's shallows and reef is in. Each
+does one thing the others do not:
+
+- **Boomerang** (0.5 m) - swims in shoals. `ShoalGoal` keeps it with its own kind: every fish
+  in range follows the one with the lowest entity id, which they all work out alike, so a shoal
+  holds together instead of splitting into pairs chasing each other. A diver scatters it and it
+  regathers. The first creature that pays attention to another of its species.
+- **Holefish** (0.8 m) - the largest and sturdiest, six health, unhurried: long crossings and a
+  slow retreat.
+- **Reginald** (0.6 m) - the quick one of the reef. It notices a diver at seven blocks and leaves
+  faster than anything else that flees.
+- **Eyeye** (0.4 m) - watches you. Within eight blocks it keeps its eye on the nearest diver, and
+  only leaves when they are within three.
+
+Twenty-four donor models between them, seven boomerangs alone - every donor that drew a fish drew
+one. The first models taken from zoli2D's Java rather than its files are here too: single bones
+inside its renderers. The wiki gives no length for any of the four, so theirs are estimates set
+against the fish already in (see `docs/porting-creatures.md`).
+
 ## The sand shark
 
 The first creature that is not there until it is. Left alone over ground it could dig - sand,

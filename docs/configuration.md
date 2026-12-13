@@ -92,11 +92,28 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_hoverfish_model = ["EMBER"]
     natural_rockgrub_model = ["EMBER"]
     natural_cuddlefish_model = ["EMBER"]
+    natural_boomerang_model = ["EMBER"]
+    natural_holefish_model = ["EMBER"]
+    natural_reginald_model = ["EMBER"]
+    natural_eyeye_model = ["EMBER"]
     natural_size_variation = 0.15
 ```
 
 Each naturally spawned creature independently picks a variant with equal probability from its
 species' list, so one group can contain several versions. Every current species defaults to
+`["EMBER"]` except the crabsnake, which defaults to `["FLOW"]` because Ember drew it only as a
+separate head and tail. An existing single value such as `natural_peeper_model = "FLOW"` still
+works. Names are case-insensitive, and duplicate entries count once. Use at least one valid entry
+per species. NeoForge restores the default for an empty list or a list containing an unknown
+name.
+
+Ember's eyeye holds still - `se` drew it no animation - so `natural_eyeye_model = ["FLOW"]` is the
+line to change for one that swims.
+
+Until the small fish went in, five of these settings were saved and never read: the sand shark,
+bladderfish, hoverfish, rockgrub and cuddlefish always spawned their default model whatever the
+file said. They are read now, so a server that set one of them will see it take effect.
+
 `natural_size_variation` is how much individuals of one species differ in size, as a fraction
 either way. At the default 0.15 a creature is drawn anywhere from 15 percent under to 15 percent
 over its species' size, with most near the middle and the extremes rare, and its hitbox follows
@@ -106,10 +123,6 @@ affects the next thing to hatch, not what is already swimming.
 
 Species sizes themselves are not configurable. They come from the Subnautica wiki's size table -
 one block to the metre - and `docs/porting-creatures.md` has the list and the arithmetic.
-
-`["EMBER"]`. An existing single value such as `natural_peeper_model = "FLOW"` still works. Names
-are case-insensitive, and duplicate entries count once. Use at least one valid entry per species.
-NeoForge restores the default for an empty list or a list containing an unknown name.
 
 The dimension's `natural_spawns` switch still controls whether the lists apply. Each spawn egg
 always uses the variant named on the item, such as **Peeper Spawn Egg (Minenautica)**.
@@ -147,6 +160,17 @@ Below Zero's animates procedurally in its donor rather than from keyframes, so i
 | Crashfish | `FLOW`, `ZOLI`, `CRASHFISHMOD`, `MCNAUTICA`, `EMBER` |
 | Stalker | `EMBER`, `FLOW`, `LOSTRIVER`, `ZOLI`, `MINENAUTICA` |
 | Ampeel | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA` |
+| Mesmer | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA` |
+| Crabsnake | `FLOW`, `ZOLI`, `MCNAUTICA` |
+| Sandshark | `EMBER`, `FLOW`, `MCNAUTICA` |
+| Bladderfish | `EMBER`, `FLOW`, `AFTERZERO`, `MINENAUTICA` |
+| Hoverfish | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA` |
+| Rockgrub | `EMBER`, `FLOW`, `MCNAUTICA` |
+| Cuddlefish | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA` |
+| Boomerang | `EMBER`, `FLOW`, `LOSTRIVER`, `AFTERZERO`, `MINENAUTICA`, `BELOWZERO`, `ZOLI` |
+| Holefish | `EMBER`, `FLOW`, `MCNAUTICA`, `MINENAUTICA`, `BELOWZERO`, `ZOLI` |
+| Reginald | `EMBER`, `FLOW`, `MCNAUTICA`, `MINENAUTICA`, `ZOLI` |
+| Eyeye | `EMBER`, `FLOW`, `MCNAUTICA`, `MINENAUTICA`, `BELOWZERO`, `ZOLI` |
 
 ### The survival numbers
 

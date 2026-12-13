@@ -4,14 +4,18 @@ import com.subnautica.Subnautica;
 import com.subnautica.entity.AmpeelVariant;
 import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.BoomerangVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
+import com.subnautica.entity.EyeyeVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
+import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.ReginaldVariant;
 import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.StalkerVariant;
@@ -227,6 +231,14 @@ public final class ModItems
 
     public static final Map<CuddlefishVariant, DeferredItem<Item>> CUDDLEFISH_SPAWN_EGGS = registerVariantEggs("cuddlefish", ModEntities.CUDDLEFISH, CuddlefishVariant.values(),
         CuddlefishVariant.class);
+
+    public static final Map<BoomerangVariant, DeferredItem<Item>> BOOMERANG_SPAWN_EGGS = registerVariantEggs("boomerang", ModEntities.BOOMERANG, BoomerangVariant.values(), BoomerangVariant.class);
+
+    public static final Map<HolefishVariant, DeferredItem<Item>> HOLEFISH_SPAWN_EGGS = registerVariantEggs("holefish", ModEntities.HOLEFISH, HolefishVariant.values(), HolefishVariant.class);
+
+    public static final Map<ReginaldVariant, DeferredItem<Item>> REGINALD_SPAWN_EGGS = registerVariantEggs("reginald", ModEntities.REGINALD, ReginaldVariant.values(), ReginaldVariant.class);
+
+    public static final Map<EyeyeVariant, DeferredItem<Item>> EYEYE_SPAWN_EGGS = registerVariantEggs("eyeye", ModEntities.EYEYE, EyeyeVariant.values(), EyeyeVariant.class);
 
     public static final Map<MesmerVariant, DeferredItem<Item>> MESMER_SPAWN_EGGS = registerVariantEggs("mesmer", ModEntities.MESMER, MesmerVariant.values(), MesmerVariant.class);
 

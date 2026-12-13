@@ -1,6 +1,7 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.Boomerang;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Rockgrub;
 import com.subnautica.registry.ModEntities;
@@ -19,14 +20,15 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * The four quiet species the shallows got at once.
+ * The quiet species: the four the shallows got at once, and the four small fish after them.
  *
  * <p>
- * Only one of them has behaviour a test can see. The cuddlefish's whole character is that it
- * swims over to a diver, and a game test has no diver to be swum to - the mock player never joins
- * the level, which cost the mesmer's lure its test too. That one is checked in a running client
- * instead. What is testable is the rockgrub keeping to the floor, and that fifteen hand-entered
- * {@code Body} rows did not put an absurd box on anything.
+ * Few of them have behaviour a test can see. The cuddlefish's whole character is that it swims
+ * over to a diver and the eyeye's that it watches one, and a game test has no diver - the mock
+ * player never joins the level, which cost the mesmer's lure its test too. Those are checked in a
+ * running client instead. What is testable is the rockgrub keeping to the floor, a boomerang
+ * shoal gathering, and that thirty-nine hand-entered {@code Body} rows did not put an absurd box
+ * on anything.
  */
 @GameTestHolder(Subnautica.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -72,19 +74,49 @@ public final class QuietFishTests
     }
 
     /**
-     * Every one of the four spawns with a variant and a box a creature could plausibly fill.
+     * Three boomerangs dropped in three corners of the pool end up together.
      *
      * <p>
-     * Fifteen {@code Body} rows were measured and typed in by hand. A transposed pair of numbers
+     * Needs no player, which is why it is the one piece of the four new fish a test can hold: a
+     * shoal is fish attending to fish. The leader is the lowest entity id, so the assertion is
+     * that the others have come to it rather than that the three met somewhere in between.
+     */
+    @GameTest(template = "basin", timeoutTicks = 300)
+    public static void aBoomerangShoalGathers(GameTestHelper helper)
+    {
+        floodOverStone(helper);
+        List<Boomerang> shoal = List.of(helper.spawn(ModEntities.BOOMERANG.get(), new BlockPos(1, 5, 1)), helper.spawn(ModEntities.BOOMERANG.get(), new BlockPos(7, 5, 7)),
+            helper.spawn(ModEntities.BOOMERANG.get(), new BlockPos(1, 5, 7)));
+        helper.runAtTickTime(240L, () ->
+        {
+            Boomerang leader = shoal.stream().min((a, b) -> Integer.compare(a.getId(), b.getId())).orElseThrow();
+            for (Boomerang fish : shoal)
+            {
+                helper.assertTrue(fish.isAlive(), "a boomerang died in the pool");
+                double apart = fish.distanceTo(leader);
+                // Two blocks of spacing either side of the leader, and room for the leader to
+                // have wandered off since they last caught up.
+                helper.assertTrue(apart <= 4.0D, "a boomerang is " + apart + " blocks from the one it should be following");
+            }
+            helper.succeed();
+        });
+    }
+
+    /**
+     * Every quiet fish spawns with a variant and a box a creature could plausibly fill.
+     *
+     * <p>
+     * Thirty-nine {@code Body} rows were measured and typed in by hand. A transposed pair of numbers
      * would not fail anything - it would just put a two-block box on a twenty-centimetre grub, or
      * a box too small to click on a fish - so the bounds are checked rather than the values.
      */
     @GameTest(template = "empty")
-    public static void allFourGetASaneBox(GameTestHelper helper)
+    public static void everyQuietFishGetsASaneBox(GameTestHelper helper)
     {
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.WATER);
         ServerLevel level = helper.getLevel();
-        List<Supplier<? extends EntityType<? extends Fauna>>> kinds = List.of(ModEntities.BLADDERFISH, ModEntities.HOVERFISH, ModEntities.ROCKGRUB, ModEntities.CUDDLEFISH);
+        List<Supplier<? extends EntityType<? extends Fauna>>> kinds = List.of(ModEntities.BLADDERFISH, ModEntities.HOVERFISH, ModEntities.ROCKGRUB, ModEntities.CUDDLEFISH, ModEntities.BOOMERANG,
+            ModEntities.HOLEFISH, ModEntities.REGINALD, ModEntities.EYEYE);
         for (Supplier<? extends EntityType<? extends Fauna>> kind : kinds)
         {
             Fauna fish = helper.spawn(kind.get(), new BlockPos(1, 1, 1));

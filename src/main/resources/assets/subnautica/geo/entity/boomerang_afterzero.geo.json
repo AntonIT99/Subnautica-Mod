@@ -1,0 +1,55 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.boomerang_afterzero",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "Body",
+          "pivot": [0.0, 0.0, 0.0],
+          "cubes": [
+            {
+              "origin": [-0.5, 8.0, -12.0],
+              "size": [1.0, 8.0, 2.0],
+              "uv": [0, 26]
+            },
+            {
+              "origin": [-0.5, 0.0, -12.0],
+              "size": [1.0, 7.0, 2.0],
+              "uv": [6, 26]
+            },
+            {
+              "origin": [-0.5, 5.0, -2.0],
+              "size": [1.0, 6.0, 3.0],
+              "uv": [20, 24]
+            },
+            {
+              "origin": [-0.5, 0.0, -10.0],
+              "size": [1.0, 16.0, 8.0],
+              "uv": [20, 0]
+            }
+          ]
+        },
+        {
+          "name": "tail",
+          "pivot": [0.0, 0.0, 0.0],
+          "parent": "Body",
+          "cubes": [
+            {
+              "origin": [0.0, 0.0, -2.0],
+              "size": [0.0, 16.0, 10.0],
+              "uv": [0, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
