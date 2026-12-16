@@ -60,8 +60,8 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P4 | Fabricator and crafting progression | in progress | P3 | M |
 | P5 | Equipment tiers and tools | done | P1, P4 | M |
 | P6 | PDA, scanner and databank | done | P5 | L |
-| P7 | Ocean worldgen and biomes | in progress | P1, P2, P3 | XL |
-| P8 | Creatures | not started | P7 | XL |
+| P7 | Ocean worldgen and biomes | done | P1, P2, P3 | XL |
+| P8 | Creatures | in progress | P7 | XL |
 | P9 | Vehicles | not started | P4, P5, P7 | L |
 | P10 | Base building and power | not started | P3, P4 | L |
 | P11 | Structures: lifepod, wrecks, Aurora | not started | P7, P10 | L |
@@ -747,7 +747,7 @@ from "ran and saw the change". Both the fix and that pair of counters are kept.
 
 ## P7 — Ocean worldgen and biomes
 
-**Status:** done, with two boxes carried elsewhere · **Blocked by:** P1, P2, P3 · **Size:** XL
+**Status:** done, with the LOD box carried upstream · **Blocked by:** P1, P2, P3 · **Size:** XL
 
 **Goal.** The first campaign's dedicated ocean dimension, with biomes by depth from Safe Shallows
 down to the Lava Zone.
@@ -1025,24 +1025,36 @@ Built before P2 it would be rebuilt after it.
   `DhApiBlockStateWrapperCreatedEvent` with `EDhApiBlockMaterial`, which says what a *block* is
   made of, not where a water column begins or ends.
 
-  So this is upstream work or a rendering-pass concern, not a P7 task, and `OptionalMods` keeps
-  the id without any code behind it for now. Anyone picking it up should start by confirming or
-  killing the sea-level suspicion inside Distant Horizons itself, since our end has been ruled out.
+  So this is upstream work or a rendering-pass concern, not a P7 task.
+
+  **The sea-level suspicion is dead** (checked against the 3.4.1 jar, 2026-12-16). The only
+  place Distant Horizons reads a sea level is `DhRoughSurfaceGenerator`, and it asks
+  `ChunkGenerator#getSeaLevel()`, which is our noise settings' 1 024, not `Level#getSeaLevel()`.
+  That generator is not even used here: `chunkGeneratorMode = "FEATURES"` builds LODs from real
+  chunks. So the water is in the LOD data; what is wrong is how it is drawn from beneath.
+  The 7.3.0 API does give handles, just not the one first looked for: `IDhApiGraphicsConfig`
+  exposes `overdrawPreventionRadius()` (the striping is LOD drawn behind real blocks, `-1.0`
+  auto by default), `transparency()`, `caveCullingEnabled()` and the whole `fog()` group, all
+  overridable at runtime. `compat.DistantHorizonsCompat` now uses them: while P2's underwater
+  fog is drawing, it holds Distant Horizons' far fog fully opaque in the world fog colour (which
+  P2 has already made the water's) and its overdraw prevention at the whole vanilla render
+  distance; leaving the water clears the overrides, which hands back the player's own values.
+  That hides the tear rather than fixing it, which is the most a mod can do from outside.
+  **Built and compiled, not yet seen:** re-run `scripts/lod-check.py` with `-PwithDistantHorizons`
+  before ticking the box. Watch for holes past the loaded chunks from the overdraw radius.
 
 **Still to do in this phase**
 
-- Entering is by command. Nothing yet gives a player a way in, which is the first half of the first
-  box below; P11's structures are where that belongs. Everything else in that box — own generator
-  and height, a config switch, an untouched Overworld, separate opt-ins for plants and deposits —
-  is done and checked.
-- The two boxes still open both belong somewhere else: the way in to P11, the level-of-detail tear
-  upstream. Nothing in P7 itself is waiting on anyone, so whether P7 counts as finished and P8 may
-  start is a decision about those two, not about more work here.
+- Entering is by the Precursor Gateway: a craftable frame lit with a bucket of water, two-way,
+  building its counterpart on arrival (`PrecursorGatewayBlock`, `GatewayTests`). That closes the
+  first box below; P11 no longer owes the way in.
+- The one box still open is the level-of-detail tear, which sits upstream in Distant Horizons.
+  Nothing in P7 itself is waiting on anyone, so P7 is done.
 
 
 **Done when**
 
-- [ ] Players choose when to enter the ocean dimension. It has its own generator and height and
+- [x] Players choose when to enter the ocean dimension. It has its own generator and height and
       can be disabled in config. The Overworld keeps its terrain and height under every setting,
       and mod plants and resource deposits appear there only when their respective Overworld
       options are enabled.

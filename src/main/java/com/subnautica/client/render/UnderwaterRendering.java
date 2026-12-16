@@ -198,6 +198,16 @@ public final class UnderwaterRendering
         return OptionalDouble.of(Depths.below(level, camera.getPosition().y));
     }
 
+    /**
+     * Whether our underwater fog is drawing this frame. Distant Horizons draws its far terrain in a
+     * pass of its own, so its integration needs the same answer our fog events act on, or the two
+     * fogs would disagree about where the water starts.
+     */
+    public static boolean isFogActive(Camera camera)
+    {
+        return SubnauticaConfig.FOG.getAsBoolean() && underwaterDepth(camera).isPresent();
+    }
+
     private static boolean appliesIn(ClientLevel level)
     {
         return FeatureSettings.isModDimension(level.dimension()) || SubnauticaConfig.APPLY_OUTSIDE_MOD_DIMENSIONS.getAsBoolean();

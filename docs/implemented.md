@@ -388,6 +388,12 @@ progression gates. `docs/configuration.md` owns the defaults.
 Sodium, Iris, Distant Horizons and JEI are each checked for presence before anything touches
 them. The jar loads on a dedicated server; client-only code sits behind `Dist.CLIENT`.
 
+Below the surface of our ocean, Distant Horizons' far terrain shows sky through its water and
+stripes the near sea floor. While the underwater fog is drawing, `DistantHorizonsCompat` holds
+Distant Horizons' far fog opaque in the water colour and keeps its LODs out of the vanilla render
+distance, through the API's overrides, so the player's own settings come back the moment they
+surface or leave. It follows the client `fog` setting. Compiled, not yet checked in a client.
+
 ## Tooling
 
 | Tool | Purpose |

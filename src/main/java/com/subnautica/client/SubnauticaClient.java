@@ -13,6 +13,7 @@ import com.subnautica.client.render.entity.FaunaRenderer;
 import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.client.screen.DiveGearScreen;
 import com.subnautica.client.screen.FabricatorScreen;
+import com.subnautica.compat.DistantHorizonsCompat;
 import com.subnautica.compat.IrisCompat;
 import com.subnautica.compat.OptionalMods;
 import com.subnautica.config.Feature;
@@ -77,6 +78,11 @@ public class SubnauticaClient
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, SubnauticaClient::openDatabankIfAsked);
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, SubnauticaClient::openDiveGearIfAsked);
         UnderwaterRendering.register(NeoForge.EVENT_BUS);
+        // Behind the presence check because DistantHorizonsCompat resolves Distant Horizons classes.
+        if (OptionalMods.isLoaded(OptionalMods.DISTANT_HORIZONS))
+        {
+            DistantHorizonsCompat.register(NeoForge.EVENT_BUS);
+        }
         WornGearRendering.register();
         VoiceWatcher.register(NeoForge.EVENT_BUS);
         // Our own development bridge, when a run asked for it. The literal mod id is deliberate:
