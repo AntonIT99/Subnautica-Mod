@@ -28,7 +28,9 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 public record FloraConfiguration(BlockStateProvider plant, IntProvider height, int attempts, int spread) implements FeatureConfiguration
 {
     public static final Codec<FloraConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(BlockStateProvider.CODEC.fieldOf("plant").forGetter(FloraConfiguration::plant),
-        IntProvider.codec(1, 12).optionalFieldOf("height", ConstantInt.of(1)).forGetter(FloraConfiguration::height),
+        // A creepvine stands thirty metres in the Kelp Forest; the old cap of twelve was written for
+        // a frond in a forest a few blocks deep.
+        IntProvider.codec(1, 48).optionalFieldOf("height", ConstantInt.of(1)).forGetter(FloraConfiguration::height),
         ExtraCodecs.POSITIVE_INT.optionalFieldOf("attempts", 24).forGetter(FloraConfiguration::attempts), ExtraCodecs.POSITIVE_INT.optionalFieldOf("spread", 7).forGetter(FloraConfiguration::spread))
         .apply(instance, FloraConfiguration::new));
 }

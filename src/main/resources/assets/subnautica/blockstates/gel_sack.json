@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/gel_sack"
+      },
+      {
+        "model": "subnautica:block/flora/gel_sack",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/gel_sack",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/gel_sack",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/redwort"
+      },
+      {
+        "model": "subnautica:block/flora/redwort",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/redwort",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/redwort",
+        "y": 270
+      }
+    ]
+  }
+}

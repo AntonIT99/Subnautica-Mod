@@ -51,6 +51,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -194,10 +195,11 @@ public final class ModItems
      */
     public static final DeferredItem<BlockItem> FLARE = REGISTER.registerItem("flare", properties -> new BlockItem(ModBlocks.LIT_FLARE.get(), properties.stacksTo(16)));
 
-    /** The flora, so a diver can carry a frond home and plant it where they like. */
-    public static final DeferredItem<BlockItem> RIBBON_WEED = REGISTER.registerSimpleBlockItem(ModBlocks.RIBBON_WEED);
-    public static final DeferredItem<BlockItem> KELP_FROND = REGISTER.registerSimpleBlockItem(ModBlocks.KELP_FROND);
-    public static final DeferredItem<BlockItem> GLOW_BULB = REGISTER.registerSimpleBlockItem(ModBlocks.GLOW_BULB);
+    /**
+     * The flora, so a diver can carry a plant home and set it down where they like. One item per
+     * plant in {@link ModBlocks#FLORA}, in the order they were registered.
+     */
+    public static final List<DeferredItem<BlockItem>> FLORA = ModBlocks.FLORA.stream().map(REGISTER::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> VOLCANIC_ROCK = REGISTER.registerSimpleBlockItem(ModBlocks.VOLCANIC_ROCK);
     public static final DeferredItem<BlockItem> MOLTEN_ROCK = REGISTER.registerSimpleBlockItem(ModBlocks.MOLTEN_ROCK);
 

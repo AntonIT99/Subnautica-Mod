@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/purple_pinecone"
+      },
+      {
+        "model": "subnautica:block/flora/purple_pinecone",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/purple_pinecone",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/purple_pinecone",
+        "y": 270
+      }
+    ]
+  }
+}

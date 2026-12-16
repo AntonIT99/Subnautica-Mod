@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/fern_palm"
+      },
+      {
+        "model": "subnautica:block/flora/fern_palm",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/fern_palm",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/fern_palm",
+        "y": 270
+      }
+    ]
+  }
+}

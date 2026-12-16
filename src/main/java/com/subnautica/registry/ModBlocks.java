@@ -2,10 +2,12 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.block.FabricatorBlock;
+import com.subnautica.block.LandPlantBlock;
 import com.subnautica.block.LitFlareBlock;
 import com.subnautica.block.OutcropBlock;
 import com.subnautica.block.PrecursorGatewayBlock;
 import com.subnautica.block.SeaPlantBlock;
+import com.subnautica.block.TallSeaPlantBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -14,6 +16,9 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Block registry. The three outcrops are the whole of P3's placed content: what a diver finds on
@@ -55,20 +60,57 @@ public final class ModBlocks
         () -> new FabricatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
     /**
-     * The flora. Heights here are the block's own shape, not how tall a growth gets — that is the
-     * feature's business, and a kelp bed is several of these stacked.
+     * The flora, every plant the Crater grows, in the order the creative tab lists them. Models,
+     * names and the feature that plants each come from {@code scripts/import-donor-flora.py}; what
+     * is decided here is what kind of block each is and how much light it gives, which is what
+     * lets a diver see anything below the reef, where P2 makes the water dark on purpose.
      */
-    public static final DeferredBlock<SeaPlantBlock> RIBBON_WEED = REGISTER.register("ribbon_weed",
-        () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY), 14.0));
-    public static final DeferredBlock<SeaPlantBlock> KELP_FROND = REGISTER.register("kelp_frond",
-        () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY), 16.0));
+    public static final List<DeferredBlock<? extends Block>> FLORA = new ArrayList<>();
 
-    /**
-     * The one that earns its keep in the deep. P2 makes the water dark with depth on purpose, so
-     * below the reef the only thing to see by is what grows there.
-     */
-    public static final DeferredBlock<SeaPlantBlock> GLOW_BULB = REGISTER.register("glow_bulb",
-        () -> new SeaPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY).lightLevel(state -> 11), 12.0));
+    // Three ids from before the plants had their game names: Writing Weed, Creepvine, Bulb Bush.
+    // A saved world stores blocks by id, so the ids stay.
+    public static final DeferredBlock<SeaPlantBlock> RIBBON_WEED = sea("ribbon_weed", MapColor.COLOR_GREEN, 4);
+    public static final DeferredBlock<TallSeaPlantBlock> KELP_FROND = tall("kelp_frond", MapColor.PLANT, 0);
+    public static final DeferredBlock<SeaPlantBlock> GLOW_BULB = sea("glow_bulb", MapColor.COLOR_CYAN, 11);
+
+    public static final DeferredBlock<SeaPlantBlock> ACID_MUSHROOM = sea("acid_mushroom", MapColor.COLOR_LIGHT_GREEN, 5);
+    public static final DeferredBlock<SeaPlantBlock> BLOOD_GRASS = sea("blood_grass", MapColor.COLOR_RED, 0);
+    public static final DeferredBlock<TallSeaPlantBlock> BLOODVINE = tall("bloodvine", MapColor.COLOR_RED, 7);
+    public static final DeferredBlock<SeaPlantBlock> BLUE_PALM = sea("blue_palm", MapColor.COLOR_BLUE, 4);
+    public static final DeferredBlock<SeaPlantBlock> BRAIN_CORAL = sea("brain_coral", MapColor.COLOR_PINK, 4);
+    public static final DeferredBlock<SeaPlantBlock> CAVE_BUSH = sea("cave_bush", MapColor.COLOR_PURPLE, 4);
+    public static final DeferredBlock<SeaPlantBlock> CORAL_SHELL_PLATE = sea("coral_shell_plate", MapColor.COLOR_BROWN, 3);
+    public static final DeferredBlock<SeaPlantBlock> TABLE_CORAL = sea("table_coral", MapColor.SAND, 0);
+    public static final DeferredBlock<SeaPlantBlock> DEEP_SHROOM = sea("deep_shroom", MapColor.COLOR_CYAN, 6);
+    public static final DeferredBlock<SeaPlantBlock> EYE_STALK = sea("eye_stalk", MapColor.COLOR_YELLOW, 4);
+    public static final DeferredBlock<SeaPlantBlock> FURLED_PAPYRUS = sea("furled_papyrus", MapColor.COLOR_RED, 4);
+    public static final DeferredBlock<SeaPlantBlock> GABES_FEATHER = sea("gabes_feather", MapColor.COLOR_BLUE, 6);
+    public static final DeferredBlock<SeaPlantBlock> GEL_SACK = sea("gel_sack", MapColor.COLOR_LIGHT_BLUE, 4);
+    public static final DeferredBlock<SeaPlantBlock> GHOST_WEED = sea("ghost_weed", MapColor.COLOR_LIGHT_GREEN, 6);
+    public static final DeferredBlock<SeaPlantBlock> JELLYSHROOM = sea("jellyshroom", MapColor.COLOR_MAGENTA, 10);
+    public static final DeferredBlock<SeaPlantBlock> PYGMY_FAN = sea("pygmy_fan", MapColor.COLOR_GREEN, 3);
+    public static final DeferredBlock<SeaPlantBlock> PURPLE_PINECONE = sea("purple_pinecone", MapColor.COLOR_PURPLE, 4);
+    public static final DeferredBlock<SeaPlantBlock> REDWORT = sea("redwort", MapColor.COLOR_RED, 3);
+    public static final DeferredBlock<SeaPlantBlock> REGRESS_SHELL = sea("regress_shell", MapColor.COLOR_PINK, 3);
+    public static final DeferredBlock<SeaPlantBlock> ROUGE_CRADLE = sea("rouge_cradle", MapColor.COLOR_ORANGE, 3);
+    public static final DeferredBlock<SeaPlantBlock> SEA_CROWN = sea("sea_crown", MapColor.COLOR_LIGHT_BLUE, 4);
+    public static final DeferredBlock<SeaPlantBlock> SPOTTED_DOCKLEAF = sea("spotted_dockleaf", MapColor.COLOR_LIGHT_BLUE, 4);
+    public static final DeferredBlock<SeaPlantBlock> SPOTTED_REEDS = sea("spotted_reeds", MapColor.COLOR_YELLOW, 3);
+    public static final DeferredBlock<SeaPlantBlock> SULFUR_PLANT = sea("sulfur_plant", MapColor.COLOR_YELLOW, 0);
+    public static final DeferredBlock<SeaPlantBlock> TREE_LEECH = sea("tree_leech", MapColor.COLOR_MAGENTA, 4);
+    public static final DeferredBlock<SeaPlantBlock> VEINED_NETTLE = sea("veined_nettle", MapColor.COLOR_PURPLE, 3);
+    public static final DeferredBlock<SeaPlantBlock> VIOLET_BEAU = sea("violet_beau", MapColor.COLOR_MAGENTA, 3);
+    public static final DeferredBlock<SeaPlantBlock> GRUB_BASKET = sea("grub_basket", MapColor.COLOR_ORANGE, 5);
+
+    public static final DeferredBlock<LandPlantBlock> SPECKLED_RATTLER = land("speckled_rattler", MapColor.COLOR_PURPLE, 4);
+    public static final DeferredBlock<LandPlantBlock> VOXEL_SHRUB = land("voxel_shrub", MapColor.COLOR_RED, 3);
+    public static final DeferredBlock<LandPlantBlock> MING_PLANT = land("ming_plant", MapColor.COLOR_GRAY, 4);
+    public static final DeferredBlock<LandPlantBlock> FERN_PALM = land("fern_palm", MapColor.PLANT, 3);
+    public static final DeferredBlock<LandPlantBlock> JAFFA_CUP = land("jaffa_cup", MapColor.COLOR_ORANGE, 4);
+    public static final DeferredBlock<LandPlantBlock> LANTERN_TREE = land("lantern_tree", MapColor.PLANT, 6);
+    public static final DeferredBlock<LandPlantBlock> MARBLEMELON_PLANT = land("marblemelon_plant", MapColor.PLANT, 0);
+    public static final DeferredBlock<LandPlantBlock> BULBO_TREE = land("bulbo_tree", MapColor.COLOR_GREEN, 3);
+    public static final DeferredBlock<LandPlantBlock> PINK_CAP = land("pink_cap", MapColor.COLOR_PINK, 5);
 
     /**
      * The lava zone's floor and the rock its vents are built of. A surface rule in the ocean's
@@ -97,4 +139,30 @@ public final class ModBlocks
 
     private ModBlocks()
     {}
+
+    private static BlockBehaviour.Properties plant(MapColor color, int light)
+    {
+        return BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY).lightLevel(state -> light);
+    }
+
+    private static DeferredBlock<SeaPlantBlock> sea(String id, MapColor color, int light)
+    {
+        return flora(REGISTER.register(id, () -> new SeaPlantBlock(plant(color, light), 14.0)));
+    }
+
+    private static DeferredBlock<TallSeaPlantBlock> tall(String id, MapColor color, int light)
+    {
+        return flora(REGISTER.register(id, () -> new TallSeaPlantBlock(plant(color, light))));
+    }
+
+    private static DeferredBlock<LandPlantBlock> land(String id, MapColor color, int light)
+    {
+        return flora(REGISTER.register(id, () -> new LandPlantBlock(plant(color, light).sound(SoundType.GRASS))));
+    }
+
+    private static <T extends Block> DeferredBlock<T> flora(DeferredBlock<T> block)
+    {
+        FLORA.add(block);
+        return block;
+    }
 }

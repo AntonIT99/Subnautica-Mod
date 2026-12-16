@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/spotted_dockleaf"
+      },
+      {
+        "model": "subnautica:block/flora/spotted_dockleaf",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/spotted_dockleaf",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/spotted_dockleaf",
+        "y": 270
+      }
+    ]
+  }
+}

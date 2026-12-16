@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/tree_leech"
+      },
+      {
+        "model": "subnautica:block/flora/tree_leech",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/tree_leech",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/tree_leech",
+        "y": 270
+      }
+    ]
+  }
+}

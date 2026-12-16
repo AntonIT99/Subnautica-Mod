@@ -1,0 +1,13 @@
+{
+  "type": "subnautica:seafloor_flora",
+  "config": {
+    "plant": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "subnautica:pygmy_fan"
+      }
+    },
+    "attempts": 16,
+    "spread": 6
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/pygmy_fan"
+      },
+      {
+        "model": "subnautica:block/flora/pygmy_fan",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/pygmy_fan",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/pygmy_fan",
+        "y": 270
+      }
+    ]
+  }
+}

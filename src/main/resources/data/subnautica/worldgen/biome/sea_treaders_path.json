@@ -1,0 +1,73 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 2055282,
+    "water_fog_color": 1459286,
+    "fog_color": 1459286,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:peeper",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "subnautica:boomerang",
+        "weight": 8,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "subnautica:reginald",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "subnautica:eyeye",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/sandstone_outcrop_seabed_2",
+      "subnautica:crater/cave_bush_seabed_1",
+      "subnautica:crater/deep_shroom_seabed_1",
+      "subnautica:crater/gabes_feather_seabed_1",
+      "subnautica:crater/violet_beau_seabed_1"
+    ],
+    []
+  ]
+}

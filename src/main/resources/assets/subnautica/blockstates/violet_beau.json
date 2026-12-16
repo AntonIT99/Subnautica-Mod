@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/violet_beau"
+      },
+      {
+        "model": "subnautica:block/flora/violet_beau",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/violet_beau",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/violet_beau",
+        "y": 270
+      }
+    ]
+  }
+}

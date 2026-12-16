@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/gabes_feather"
+      },
+      {
+        "model": "subnautica:block/flora/gabes_feather",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/gabes_feather",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/gabes_feather",
+        "y": 270
+      }
+    ]
+  }
+}

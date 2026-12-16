@@ -1,7 +1,55 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/kelp_frond"
-    }
+    "part=bottom": [
+      {
+        "model": "subnautica:block/flora/kelp_frond_bottom"
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_bottom",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_bottom",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_bottom",
+        "y": 270
+      }
+    ],
+    "part=middle": [
+      {
+        "model": "subnautica:block/flora/kelp_frond_middle"
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_middle",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_middle",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_middle",
+        "y": 270
+      }
+    ],
+    "part=top": [
+      {
+        "model": "subnautica:block/flora/kelp_frond_top"
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_top",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_top",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/kelp_frond_top",
+        "y": 270
+      }
+    ]
   }
 }

@@ -43,18 +43,35 @@ reads it yet beyond the trigger; P12's story opening hangs on it.
 ## World
 
 One dimension, `subnautica:ocean`, with its own dimension type and generator. The sea sits at
-y 63, where the Overworld's does and where shader packs expect one, with 1 024 blocks of water under
-it and the world's floor at -1024. `OceanChunkGenerator` is vanilla's noise generator except that
-open space below y -54 is water rather than lava. Four biomes, chosen by depth alone:
+y 63, where the Overworld's does and where shader packs expect one, with 1 583 blocks of water and
+rock under it and the world's floor at -1520. `OceanChunkGenerator` is vanilla's noise generator
+except that open space below y -54 is water rather than lava.
 
-| Biome | Holds |
+**The ocean is the Crater**, traced from the wiki's biome and elevation maps
+(`scripts/crater/`, built by `scripts/make-crater-map.py`): the biome is right at 139 of the 141
+coordinates the wiki lists, and the seabed is within 24 m of their depth at the median. A density
+function of our own (`CraterDensity`) draws the traced floor with a relief per biome, and a biome
+source of our own reads the same map. The map is the same in every world and repeats every 4 096
+blocks; a block's x is the game's x and its z the game's negative z. The caves are laid out at the
+wiki's coordinates and depths (`CraterCaves`). 21 biomes:
+
+| Where | Biomes |
 | --- | --- |
-| `safe_shallows` | Flora and outcrops, deliberately no hunters. |
-| `kelp_forest` | Bleeder, crashfish, stalker. |
-| `grand_reef` | Bleeder, crashfish, stalker, ampeel, and the boneshark and crabsquid among others. |
-| `lava_zone` | Volcanic and molten rock, lava vents. Lava larvae and lava lizards. |
+| Open water | Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef, Blood Kelp Zone, Dunes, Mountains, Underwater Islands, Bulb Zone, Crash Zone, Crag Field, Sea Treader's Path, Crater Edge (the abyss past the rim, to 1 200 m) |
+| Caves | Jellyshroom Cave (135-305 m), Lost River (525-1 065 m), Inactive Lava Zone (`lava_zone`, 960-1 390 m), Lava Lakes (1 280-1 470 m) |
+| Above the sea | Mountain Island, Floating Island |
 
-Three world features: outcrop patches, seafloor flora and lava vents. **The Overworld is
+Each biome has the wiki's fauna and flora, its own water and fog colours, and the P3 outcrops; the
+two lava zones are floored with volcanic rock and have lava vents. All of it is written by
+`scripts/make-crater-biomes.py`, one row per biome.
+
+**Flora**: 40 plants. 39 come from the 4546B resource pack's models (`scripts/import-donor-flora.py`),
+among them the Creepvine and Bloodvine, which grow as segmented stacks up to 30 blocks
+(`TallSeaPlantBlock`), and nine land plants on the islands (`LandPlantBlock`, `LandFloraFeature`);
+the Bulb Bush is our own drawing. Glowing parts are lit at full brightness. The plants the mod
+still lacks are listed under P7 in `docs/roadmap.md`.
+
+World features: outcrop patches, seafloor and land flora, and lava vents. **The Overworld is
 untouched by default** - every automatic rule is asked of `FeatureSettings`, never of the config
 directly, and each has a per-dimension off switch.
 

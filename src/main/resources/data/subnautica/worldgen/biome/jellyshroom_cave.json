@@ -1,0 +1,70 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 2760284,
+    "water_fog_color": 1708608,
+    "fog_color": 1708608,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:crabsnake",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:biter",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:eyeye",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/sandstone_outcrop_jellyshroom_cave_2",
+      "subnautica:crater/jellyshroom_jellyshroom_cave_3",
+      "subnautica:crater/cave_bush_jellyshroom_cave_3",
+      "subnautica:crater/redwort_jellyshroom_cave_1",
+      "subnautica:crater/rouge_cradle_jellyshroom_cave_1",
+      "subnautica:crater/violet_beau_jellyshroom_cave_1",
+      "subnautica:crater/furled_papyrus_jellyshroom_cave_1"
+    ],
+    []
+  ]
+}

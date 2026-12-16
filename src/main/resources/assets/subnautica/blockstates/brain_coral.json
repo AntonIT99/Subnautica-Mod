@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/brain_coral"
+      },
+      {
+        "model": "subnautica:block/flora/brain_coral",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/brain_coral",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/brain_coral",
+        "y": 270
+      }
+    ]
+  }
+}

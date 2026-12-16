@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/spotted_reeds"
+      },
+      {
+        "model": "subnautica:block/flora/spotted_reeds",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/spotted_reeds",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/spotted_reeds",
+        "y": 270
+      }
+    ]
+  }
+}

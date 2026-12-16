@@ -212,38 +212,10 @@ def rock(colours: tuple, seed: int) -> list[list[tuple]]:
     return pixels
 
 
-# The flora, drawn rather than mapped. Blades are too fiddly to count out by hand in a character
-# grid, and a map would give every patch the same silhouette: these are grown from a seed, so each
-# plant has its own lean while staying the same species.
-PLANT_COLOURS = {
-    "ribbon_weed": ((0x1C, 0x55, 0x43), (0x2E, 0x87, 0x5D), (0x58, 0xBC, 0x88)),
-    "kelp_frond": ((0x19, 0x3E, 0x20), (0x2B, 0x66, 0x30), (0x50, 0x97, 0x41)),
-}
-
+# The Bulb Bush, still drawn here: the 4546B pack's model of it has lost its texture, so it is
+# the one plant no donor supplies. The rest of the flora is imported by import-donor-flora.py.
 GLOW_STALK = ((0x12, 0x36, 0x42), (0x20, 0x58, 0x62))
 GLOW_HEAD = ((0x3A, 0xC8, 0xD4), (0xEA, 0xFF, 0xFF))
-
-
-def blades(colours: tuple, seed: int, count: int, shortest: int, tallest: int, thickness: int) -> list[list[tuple]]:
-    """Grows a tuft of leaves from the bottom edge, each leaning on its own phase."""
-    dark, mid, light = colours
-    shades = (dark, mid, light)
-    pixels = [[TRANSPARENT] * 16 for _ in range(16)]
-    rng = random.Random(seed)
-    for _ in range(count):
-        root = rng.randrange(1, 15)
-        height = rng.randint(shortest, tallest)
-        phase = rng.random() * math.tau
-        lean = rng.uniform(0.25, 0.45)
-        for step in range(height):
-            row = 15 - step
-            # The sway grows with height, so a blade is anchored at the floor and loose at the tip.
-            sway = int(round(math.sin(step * lean + phase) * (0.4 + step * 0.22)))
-            for offset in range(thickness):
-                column = root + sway + offset
-                if 0 <= column < 16:
-                    pixels[row][column] = shades[min(offset, 2)] + (0xFF,)
-    return pixels
 
 
 def glow_bulb() -> list[list[tuple]]:
@@ -434,11 +406,9 @@ def main() -> None:
     for seed, (name, colours) in enumerate(ROCKS.items()):
         (blocks / f"{name}.png").write_bytes(png(rock(colours, seed)))
         written += 1
-    (blocks / "ribbon_weed.png").write_bytes(png(blades(PLANT_COLOURS["ribbon_weed"], 11, 7, 6, 14, 2)))
-    (blocks / "kelp_frond.png").write_bytes(png(blades(PLANT_COLOURS["kelp_frond"], 23, 4, 11, 16, 3)))
     (blocks / "glow_bulb.png").write_bytes(png(glow_bulb()))
     (blocks / "molten_rock.png").write_bytes(png(molten()))
-    written += 4
+    written += 2
     print(f"wrote {written} textures under {textures}")
 
 

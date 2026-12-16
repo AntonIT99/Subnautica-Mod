@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/deep_shroom"
+      },
+      {
+        "model": "subnautica:block/flora/deep_shroom",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/deep_shroom",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/deep_shroom",
+        "y": 270
+      }
+    ]
+  }
+}

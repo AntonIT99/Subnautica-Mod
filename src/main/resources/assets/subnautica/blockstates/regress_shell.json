@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/regress_shell"
+      },
+      {
+        "model": "subnautica:block/flora/regress_shell",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/regress_shell",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/regress_shell",
+        "y": 270
+      }
+    ]
+  }
+}

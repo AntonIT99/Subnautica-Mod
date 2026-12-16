@@ -1,0 +1,81 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1858950,
+    "water_fog_color": 1329256,
+    "fog_color": 1329256,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:ampeel",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:mesmer",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "subnautica:boneshark",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:peeper",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 5
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/sandstone_outcrop_seabed_2",
+      "subnautica:crater/acid_mushroom_seabed_3",
+      "subnautica:crater/pygmy_fan_seabed_3",
+      "subnautica:crater/blue_palm_seabed_1",
+      "subnautica:crater/brain_coral_seabed_1",
+      "subnautica:crater/gel_sack_seabed_1",
+      "subnautica:crater/purple_pinecone_seabed_1",
+      "subnautica:crater/table_coral_seabed_1",
+      "subnautica:crater/tree_leech_seabed_1",
+      "subnautica:crater/veined_nettle_seabed_1",
+      "subnautica:crater/ribbon_weed_seabed_1",
+      "subnautica:crater/spotted_reeds_seabed_1"
+    ],
+    []
+  ]
+}

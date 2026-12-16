@@ -5,7 +5,7 @@ things it gives you. Numbers are the defaults; a server can change all of them.
 
 ## What this is
 
-A survival ocean. The mod adds its own dimension — a sea a thousand blocks deep — where your
+A survival ocean. The mod adds its own dimension — the Crater, a sea a kilometre and a half deep — where your
 breath is limited, depth costs air, and the things living down there are not all harmless. Your
 Overworld is left exactly as it was: nothing generates there, nothing spawns there, and nothing
 changes until you choose to go.
@@ -24,6 +24,17 @@ You build a gateway.
 Step through. The same gateway brings you back, and if you arrive somewhere without one, a
 gateway is built around you so you are never stranded. After that the two are a pair: crossing
 again takes you to the gateway you came out of, not to a new one.
+
+## Finding your way
+
+The Crater is laid out as in Subnautica, at the same depths, so a map of the game is a map of
+this. A gateway comes out at the same x and z as the one you built, so where you arrive depends
+on where you stood. The Safe Shallows are around x 0, z 0, with the Kelp Forest and the Grassy
+Plateaus near them, the Grand Reef and the Blood Kelp further out and much deeper, and past the
+rim the floor falls away into nothing you want to swim over. The coordinates match the game's, except that
+north is the other way: the game's z is your -z. The Lost River and the two lava zones are under
+the seabed, reached through the openings the game has - the Blood Kelp's trenches, the Deep
+Grand Reef, the Mountains. The same map repeats every 4 096 blocks.
 
 ## Staying alive
 
@@ -118,7 +129,7 @@ Eighteen species so far, in the order you will wish you had met them:
 | **Ampeel** | Bites for 5, and every four seconds discharges through the water — everything living within six blocks takes 3. Backing away does not help; leaving the water does. |
 | **Bladderfish** | Slow, round and incurious. It lets you get close, which is just as well — it is what you will be drinking. |
 | **Hoverfish** | Hangs in the water rather than swimming about, and leaves in short darts. |
-| **Rockgrub** | Barely bigger than your hand and entirely uninterested in you. Stays near the floor, including in the lava zone, where nothing else lives yet. |
+| **Rockgrub** | Barely bigger than your hand and entirely uninterested in you. Stays near the floor. |
 | **Cuddlefish** | Comes to you. The only thing in the water that does, and it wants nothing. |
 | **Boomerang** | Comes in shoals. Scatter one and it gathers again behind you. |
 | **Holefish** | Big, slow and easy to follow. |
@@ -129,14 +140,14 @@ Eighteen species so far, in the order you will wish you had met them:
 | **Biter** | Small, and seldom alone. Notice one and the rest of the pack is already coming, from as far as twenty blocks. Each bites and swims off before it comes round again, so the bites come in turns; hit one and it leaves for a good while. |
 | **Blighter** | The biter's cousin in deeper water, and a loner: slower, armoured and short-sighted. It only notices you within about eight blocks, so it is something you swim into rather than something that comes for you. It bites and leaves the way a biter does. |
 | **Cave Crawler** | Walks the floor in small groups and climbs the walls, and lives on land as happily as underwater. It leaps at you from a few blocks away, at where you are rather than where you are going, so keep moving. Its bite throws you back hard. Fire does not hurt it. |
-| **Blood Crawler** | The cave crawler's long-legged relative, taller than you and much quicker on its feet. It does not leap; it runs you down across the seabed and up anything in the way. Found in twos and threes on the floor of the grand reef. |
-| **Lava Larva** | Harmless to you. It drifts around the lava zone, keeps its distance and flees when hit. In the game it latches onto vehicles and drains their power; there are no vehicles yet. |
+| **Blood Crawler** | The cave crawler's long-legged relative, taller than you and much quicker on its feet. It does not leap; it runs you down across the seabed and up anything in the way. Found in twos and threes on the floor of the Blood Kelp Zone. |
+| **Lava Larva** | Harmless to you. It drifts around the Inactive Lava Zone, keeps its distance and flees when hit. In the game it latches onto vehicles and drains their power; there are no vehicles yet. |
 | **Lava Lizard** | Wears a crust of hardened lava as armour, and while it has it, spits lava at you from up to sixteen blocks before it comes in to bite. **Hit it with your own hand** - a knife will do - and the crust breaks: no armour, no spit, until it gets back to lava or a vent. Fire does not hurt it. |
 | **Boneshark** | Armoured, fast, and it charges: once it has seen you it screeches and rams you from as far as twenty blocks, faster than you can swim. Swim in circles to break its line of sight and it loses you. It also chases small fish and sometimes butts another boneshark. |
 | **Crabsquid** | Huge, and it hates light. It attacks anything that comes within ten blocks, and from much further if you carry a lit flashlight. **Shine your flashlight at it and it answers with an electromagnetic pulse**: every battery and powered tool you carry drops to empty for ten seconds, then comes back. Your flashlight goes dark with it. |
 | **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |
 
-Hunters live in the kelp forest and the grand reef. The safe shallows are safe.
+Each lives where it does in the game. The Safe Shallows have nothing worse than a crashfish.
 
 ## If you only want the creatures
 

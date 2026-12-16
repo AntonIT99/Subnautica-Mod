@@ -1,0 +1,246 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "subnautica:block/flora/wwb",
+    "0_e": "subnautica:block/flora/wwb_e",
+    "1": "subnautica:block/flora/wwa",
+    "1_e": "subnautica:block/flora/wwa_e",
+    "2": "subnautica:block/flora/wwc",
+    "2_e": "subnautica:block/flora/wwc_e",
+    "particle": "subnautica:block/flora/wwb"
+  },
+  "elements": [
+    {
+      "name": "Cube",
+      "from": [4.0, 0.0, 1.0],
+      "to": [4.0, 16.0, 17.0],
+      "rotation": {
+        "origin": [8.0, 8.0, 8.0],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#0",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "down": {
+          "texture": "#0",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        }
+      }
+    },
+    {
+      "name": "Cube",
+      "from": [3.99, -0.01, 0.99],
+      "to": [4.01, 16.01, 17.01],
+      "rotation": {
+        "origin": [8.0, 8.0, 8.0],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#0_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "east": {
+          "texture": "#0_e",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "south": {
+          "texture": "#0_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "west": {
+          "texture": "#0_e",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "up": {
+          "texture": "#0_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "down": {
+          "texture": "#0_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "name": "Cube",
+      "from": [8.0, 0.0, 1.0],
+      "to": [8.0, 16.0, 17.0],
+      "rotation": {
+        "origin": [8.0, 8.0, 8.0],
+        "axis": "y",
+        "angle": 45.0
+      },
+      "faces": {
+        "north": {
+          "texture": "#1",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "east": {
+          "texture": "#1",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "south": {
+          "texture": "#1",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "west": {
+          "texture": "#1",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "up": {
+          "texture": "#1",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "down": {
+          "texture": "#1",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        }
+      }
+    },
+    {
+      "name": "Cube",
+      "from": [7.99, -0.01, 0.99],
+      "to": [8.01, 16.01, 17.01],
+      "rotation": {
+        "origin": [8.0, 8.0, 8.0],
+        "axis": "y",
+        "angle": 45.0
+      },
+      "faces": {
+        "north": {
+          "texture": "#1_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "east": {
+          "texture": "#1_e",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "south": {
+          "texture": "#1_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "west": {
+          "texture": "#1_e",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "up": {
+          "texture": "#1_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "down": {
+          "texture": "#1_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "name": "Cube",
+      "from": [13.0, 0.0, 0.0],
+      "to": [13.0, 16.0, 16.0],
+      "rotation": {
+        "origin": [8.0, 8.0, 8.0],
+        "axis": "y",
+        "angle": -45.0
+      },
+      "faces": {
+        "north": {
+          "texture": "#2",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "east": {
+          "texture": "#2",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "south": {
+          "texture": "#2",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "west": {
+          "texture": "#2",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "up": {
+          "texture": "#2",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "down": {
+          "texture": "#2",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        }
+      }
+    },
+    {
+      "name": "Cube",
+      "from": [12.99, -0.01, -0.01],
+      "to": [13.01, 16.01, 16.01],
+      "rotation": {
+        "origin": [8.0, 8.0, 8.0],
+        "axis": "y",
+        "angle": -45.0
+      },
+      "faces": {
+        "north": {
+          "texture": "#2_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "east": {
+          "texture": "#2_e",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "south": {
+          "texture": "#2_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "west": {
+          "texture": "#2_e",
+          "uv": [0.0, 0.0, 16.0, 16.0]
+        },
+        "up": {
+          "texture": "#2_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        },
+        "down": {
+          "texture": "#2_e",
+          "uv": [0.0, 0.0, 0.0, 16.0]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

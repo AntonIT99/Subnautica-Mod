@@ -1,0 +1,125 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "subnautica:block/flora/ghostweed_e",
+    "particle": "subnautica:block/flora/ghostweed_e"
+  },
+  "elements": [
+    {
+      "from": [8, 0, -7],
+      "to": [8.0019, 30.4, 23.4],
+      "faces": {
+        "down": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [8, 0, -7],
+      "to": [8.0019, 30.4, 23.4],
+      "rotation": {
+        "origin": [8, 15.2, 8.2],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "down": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    },
+    {
+      "from": [8, 0, -7],
+      "to": [8.0019, 30.4, 23.4],
+      "rotation": {
+        "origin": [8, 15.2, 8.2],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "down": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [0, 0, 0, 16],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

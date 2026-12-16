@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/veined_nettle"
+      },
+      {
+        "model": "subnautica:block/flora/veined_nettle",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/veined_nettle",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/veined_nettle",
+        "y": 270
+      }
+    ]
+  }
+}

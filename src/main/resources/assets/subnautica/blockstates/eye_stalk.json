@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/eye_stalk"
+      },
+      {
+        "model": "subnautica:block/flora/eye_stalk",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/eye_stalk",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/eye_stalk",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/coral_shell_plate"
+      },
+      {
+        "model": "subnautica:block/flora/coral_shell_plate",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/coral_shell_plate",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/coral_shell_plate",
+        "y": 270
+      }
+    ]
+  }
+}

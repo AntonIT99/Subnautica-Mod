@@ -1,5 +1,6 @@
 package com.subnautica.world.feature;
 
+import com.subnautica.block.TallSeaPlantBlock;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 
@@ -73,10 +74,20 @@ public class SeafloorFloraFeature extends net.minecraft.world.level.levelgen.fea
             {
                 break;
             }
-            BlockState plant = config.plant().getState(random, cursor);
-            level.setBlock(cursor, plant, 2);
             placed++;
             cursor = cursor.above();
+        }
+        // Counted first and placed second, because a segmented plant needs to know which of its
+        // blocks is the crown, and that depends on where the water ran out.
+        for (int segment = 0; segment < placed; segment++)
+        {
+            BlockPos at = floor.above(segment);
+            BlockState plant = config.plant().getState(random, at);
+            if (plant.getBlock() instanceof TallSeaPlantBlock tall)
+            {
+                plant = tall.segment(segment > 0, segment < placed - 1);
+            }
+            level.setBlock(at, plant, 2);
         }
         return placed > 0;
     }

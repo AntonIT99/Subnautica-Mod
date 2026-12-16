@@ -1,0 +1,78 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1789542,
+    "water_fog_color": 1194056,
+    "fog_color": 1194056,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:biter",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:peeper",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "subnautica:boomerang",
+        "weight": 8,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "subnautica:reginald",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/sandstone_outcrop_seabed_1",
+      "subnautica:crater/shale_outcrop_seabed_2",
+      "subnautica:crater/brain_coral_seabed_1",
+      "subnautica:crater/cave_bush_seabed_1",
+      "subnautica:crater/gel_sack_seabed_1",
+      "subnautica:crater/ghost_weed_seabed_1",
+      "subnautica:crater/violet_beau_seabed_1",
+      "subnautica:crater/spotted_reeds_seabed_1",
+      "subnautica:crater/glow_bulb_seabed_1"
+    ],
+    []
+  ]
+}

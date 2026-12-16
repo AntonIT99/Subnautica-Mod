@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/voxel_shrub"
+      },
+      {
+        "model": "subnautica:block/flora/voxel_shrub",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/voxel_shrub",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/voxel_shrub",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.block.TallSeaPlantBlock;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.registry.ModBlocks;
@@ -113,17 +114,27 @@ public final class FloraTests
         int grown = SeafloorFloraFeature.grow(helper.getLevel(), RandomSource.create(5), helper.absolutePos(new BlockPos(1, 1, 1)), kelp);
 
         helper.assertTrue(grown > 0, "a flooded floor grew no kelp");
-        boolean stacked = false;
+        BlockPos stacked = null;
         for (int x = 0; x < 3; x++)
         {
             for (int z = 0; z < 3; z++)
             {
                 boolean onTheBed = x != STRUCTURE.getX() || z != STRUCTURE.getZ();
-                stacked = stacked
-                    || onTheBed && helper.getBlockState(new BlockPos(x, 1, z)).is(ModBlocks.KELP_FROND.get()) && helper.getBlockState(new BlockPos(x, 2, z)).is(ModBlocks.KELP_FROND.get());
+                if (onTheBed && helper.getBlockState(new BlockPos(x, 1, z)).is(ModBlocks.KELP_FROND.get()) && helper.getBlockState(new BlockPos(x, 2, z)).is(ModBlocks.KELP_FROND.get()))
+                {
+                    stacked = new BlockPos(x, 1, z);
+                }
             }
         }
-        helper.assertTrue(stacked, "no frond was more than one segment tall");
+        if (stacked == null)
+        {
+            helper.fail("no frond was more than one segment tall");
+            return;
+        }
+        // Cut short by the surface, the growth still ends in a crown: its foot and its top are
+        // drawn differently, and a stack of feet is what a creepvine looks like without this.
+        helper.assertValueEqual(helper.getBlockState(stacked).getValue(TallSeaPlantBlock.PART), TallSeaPlantBlock.Part.BOTTOM, "the foot of a creepvine");
+        helper.assertValueEqual(helper.getBlockState(stacked.above()).getValue(TallSeaPlantBlock.PART), TallSeaPlantBlock.Part.TOP, "the crown of a creepvine cut short");
         helper.assertBlockPresent(Blocks.AIR, new BlockPos(1, 3, 1));
         helper.succeed();
     }
@@ -141,7 +152,7 @@ public final class FloraTests
     {
         BlockState bulb = ModBlocks.GLOW_BULB.get().defaultBlockState();
         helper.assertTrue(bulb.getLightEmission() > 0, "the glow bulb gives off no light, so the reef is dark and empty");
-        helper.assertValueEqual(ModBlocks.RIBBON_WEED.get().defaultBlockState().getLightEmission(), 0, "light from ribbon weed");
+        helper.assertValueEqual(ModBlocks.BLOOD_GRASS.get().defaultBlockState().getLightEmission(), 0, "light from blood grass, which the game does not light");
         helper.succeed();
     }
 
@@ -184,13 +195,13 @@ public final class FloraTests
         flood(helper, 2);
 
         ConfiguredFeature<?, ?> configured = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
-            .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, Subnautica.id("kelp_bed")));
+            .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, Subnautica.id("flora/kelp_frond")));
 
-        helper.assertTrue(configured.config() instanceof FloraConfiguration, "kelp_bed did not parse into a flora configuration");
+        helper.assertTrue(configured.config() instanceof FloraConfiguration, "the creepvine did not parse into a flora configuration");
         FloraConfiguration kelp = (FloraConfiguration) configured.config();
-        helper.assertTrue(kelp.plant().getState(RandomSource.create(1), BlockPos.ZERO).is(ModBlocks.KELP_FROND.get()), "kelp_bed grows something other than kelp");
-        helper.assertTrue(kelp.height().getMaxValue() > 1, "kelp_bed grows fronds one segment tall, which is weed with a longer name");
-        helper.assertTrue(kelp.attempts() > 0, "kelp_bed tries to place nothing");
+        helper.assertTrue(kelp.plant().getState(RandomSource.create(1), BlockPos.ZERO).is(ModBlocks.KELP_FROND.get()), "the creepvine feature grows something other than creepvine");
+        helper.assertTrue(kelp.height().getMaxValue() > 1, "the creepvine feature grows it one segment tall, which is weed with a longer name");
+        helper.assertTrue(kelp.attempts() > 0, "the creepvine feature tries to place nothing");
 
         helper.assertTrue(SeafloorFloraFeature.grow(helper.getLevel(), RandomSource.create(9), helper.absolutePos(new BlockPos(1, 1, 1)), kelp) > 0,
             "the configured kelp bed grew nothing on a seabed");

@@ -1,8 +1,8 @@
-"""Dives from the sea surface to the lava zone and records what it costs.
+"""Dives from the sea surface to the Inactive Lava Zone and records what it costs.
 
 The roadmap asks for a spark profile of a descent that stays inside budget. A descent is the
-worst case this dimension has: it crosses every biome, drops through a kilometre of water and
-asks for new chunks the whole way, with Distant Horizons rebuilding its level of detail behind it.
+worst case this dimension has: it drops more than a kilometre, through the seabed and into the
+caves under it, and asks for new chunks the whole way, with Distant Horizons rebuilding its level of detail behind it.
 
 Frame rate comes from the bridge, which publishes the client's own counter, so the numbers here
 are read rather than photographed. spark runs alongside and is stopped into a local file - never
@@ -31,8 +31,11 @@ SEA_LEVEL = 63
 # The dive itself: where it starts and ends, how far each step falls and how long a step lasts.
 # Fourteen blocks a second is far faster than a diver swims, which is the point - it asks for
 # chunks faster than play ever will, so a descent that holds up here holds up in a game.
+# The column is one the wiki puts inside the Inactive Lava Zone, in game coordinates (z north, so
+# ours is its negative); the dive ends in the chamber, short of its floor.
+GAME_X, GAME_Z = -250, -80
 START_DEPTH = 4
-END_DEPTH = 844
+END_DEPTH = 1250
 STEP = 14
 STEP_SECONDS = 1.0
 # Long enough that a cold client has finished what a cold client does. At twenty seconds the
@@ -78,10 +81,10 @@ def check(ok: bool, what: str, measured: object = "") -> None:
 
 
 def dive() -> list[tuple[int, int, str]]:
-    """Falls from the surface to the lava zone, reading the frame rate on the way down."""
+    """Falls from the surface to the Inactive Lava Zone, reading the frame rate on the way down."""
     readings = []
     for depth in range(START_DEPTH, END_DEPTH + 1, STEP):
-        command(f"execute in {OCEAN} run tp @s 0 {SEA_LEVEL - depth} 0")
+        command(f"execute in {OCEAN} run tp @s {GAME_X} {SEA_LEVEL - depth} {-GAME_Z}")
         time.sleep(STEP_SECONDS)
         state, fps = sample()
         readings.append((depth, fps, state.get("biome", "unknown")))
@@ -107,7 +110,7 @@ def main() -> int:
         time.sleep(2)
 
     command("gamemode spectator")
-    command(f"execute in {OCEAN} run tp @s 0 {SEA_LEVEL - START_DEPTH} 0")
+    command(f"execute in {OCEAN} run tp @s {GAME_X} {SEA_LEVEL - START_DEPTH} {-GAME_Z}")
     # Warm up before measuring anything: the first seconds in a fresh dimension are chunk upload
     # and shader compilation, which is a different thing from a descent.
     time.sleep(WARMUP_SECONDS)
@@ -143,8 +146,10 @@ def main() -> int:
     print()
     check(min(rates) >= FLOOR_FPS, f"never drops under {FLOOR_FPS} fps", min(rates))
     check(statistics.mean(rates) >= MEAN_FPS, f"averages at least {MEAN_FPS} fps", round(statistics.mean(rates)))
-    check(deepest[2] == "subnautica:lava_zone", "the dive ends in the lava zone", deepest[2])
-    check(len(biomes) == 4, "it crosses all four biomes", len(biomes))
+    check(deepest[2] == "subnautica:lava_zone", "the dive ends in the Inactive Lava Zone", deepest[2])
+    # The seabed's biome above and the cave's below, at the least: a dive that only ever reads one
+    # has not left the open water.
+    check(len(biomes) >= 2, "it passes from the seabed into the caves", len(biomes))
 
     failed = [c for c in checks if not c[0]]
     print(f"{len(checks) - len(failed)} von {len(checks)} Prüfungen bestanden")

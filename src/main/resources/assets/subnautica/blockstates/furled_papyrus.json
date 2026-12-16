@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/furled_papyrus"
+      },
+      {
+        "model": "subnautica:block/flora/furled_papyrus",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/furled_papyrus",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/furled_papyrus",
+        "y": 270
+      }
+    ]
+  }
+}

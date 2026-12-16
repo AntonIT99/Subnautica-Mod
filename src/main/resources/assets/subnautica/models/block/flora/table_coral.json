@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "subnautica:block/flora/big_coral_plate",
+    "particle": "subnautica:block/flora/big_coral_plate"
+  },
+  "elements": [
+    {
+      "from": [-8, 0, -8],
+      "to": [24, 0.001, 24],
+      "faces": {
+        "down": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#0"
+        },
+        "north": {
+          "uv": [0, 0, 16, 0],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [0, 0, 16, 0],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [0, 0, 16, 0],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [0, 0, 16, 0],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

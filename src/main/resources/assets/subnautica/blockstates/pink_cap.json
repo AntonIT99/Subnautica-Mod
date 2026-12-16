@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/pink_cap"
+      },
+      {
+        "model": "subnautica:block/flora/pink_cap",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/pink_cap",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/pink_cap",
+        "y": 270
+      }
+    ]
+  }
+}

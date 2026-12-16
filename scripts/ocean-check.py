@@ -24,23 +24,24 @@ OCEAN = "subnautica:ocean"
 # the level rather than trusting it.
 SEA_LEVEL = 63
 
-# The ladder as the data lays it out, with a sample depth inside each band. Depths, not heights:
-# which height that is depends on where the sea is.
-LADDER = [(10, "subnautica:safe_shallows"), (120, "subnautica:kelp_forest"), (350, "subnautica:grand_reef"), (800, "subnautica:lava_zone")]
+# Places in the Crater, as the wiki gives them: the game's x and z (z north, so ours is its
+# negative), a depth in open water there, and the biome. The ocean used to be a ladder of depth
+# bands under one column; its biomes are places now, so each check goes to its own.
+PLACES = [
+    (65, -85, 5, "subnautica:safe_shallows"),
+    (-110, 450, 30, "subnautica:kelp_forest"),
+    (-650, -1100, 200, "subnautica:grand_reef"),
+    (85, -356, 250, "subnautica:jellyshroom_cave"),
+    (200, -222, 1400, "subnautica:lava_lakes"),
+]
+# Shots where there is something to see: the shallows' light and the reef's gloom.
+SHOTS = {5, 200}
 
-# The lava zone's floor is laid by a surface rule rather than by a feature, so it is true of the
-# terrain itself and can be read off the block under the player.
+# The Inactive Lava Zone's floor is laid by a surface rule rather than by a feature, so it is true
+# of the terrain itself and can be read off the block under the player. The point is one the wiki
+# lists inside the chamber, in game coordinates; the floor under it is found from there.
 LAVA_FLOORS = ("subnautica:volcanic_rock", "subnautica:molten_rock")
-# Where to start looking for a seabed that reaches the lava band, and how far down that is. The
-# probe sits just under the sea surface and reads the first solid block beneath it.
-PROBES = [(0, 0), (2600, -1800), (-2600, -2600), (1500, 3400), (-4100, 900), (3700, 3700)]
-SURFACE_PROBE = 4
-LAVA_BAND = 520
-# The deep is in basins a thousand blocks and more across, so a scatter of probes misses them more
-# often than not: twelve, spread over eight thousand blocks, once found nothing below 471 in an
-# ocean whose floor reaches 812. This walks downhill from the deepest probe instead.
-RING = ((900, 0), (-900, 0), (0, 900), (0, -900), (900, 900), (-900, -900), (900, -900), (-900, 900))
-ROUNDS = 4
+LAVA_ZONE = (-250, -80, 1250)
 
 checks: list[tuple[bool, str, str]] = []
 
@@ -122,61 +123,27 @@ def wait_for_player(attempts: int = 60) -> bool:
     return False
 
 
-def seabed(x: int, z: int) -> int | None:
-    """How deep the first solid block under a column is, read from just under the surface."""
-    command(f"execute in {OCEAN} run tp @s {x} {SEA_LEVEL - SURFACE_PROBE} {z}")
-    here = arrive(OCEAN, SEA_LEVEL - SURFACE_PROBE, column=(x, z))
-    floor_y = here.get("floorY")
-    return None if floor_y is None else SEA_LEVEL - floor_y
+def lava_zone() -> None:
+    """Stands on the Inactive Lava Zone's floor and reads what it is made of.
 
-
-def stand_on(x: int, z: int, depth: int) -> None:
-    """Puts the player on a seabed and reads back what the generator laid there."""
-    command(f"execute in {OCEAN} run tp @s {x} {SEA_LEVEL - depth + 3} {z}")
-    standing = arrive(OCEAN, SEA_LEVEL - depth + 3, column=(x, z))
-    check(standing.get("biome") == "subnautica:lava_zone", f"the seabed at {x},{z} is in the lava zone", f"{depth} down")
+    The places above prove which biome a point is in; this proves what the ground there is made
+    of, which is the part a player sees. It stands the player on the floor rather than reading from
+    wherever the teleport left them: a reading taken from inside the rock reports the stone under
+    the surface and looks like a surface rule that never ran.
+    """
+    game_x, game_z, depth = LAVA_ZONE
+    x, z = game_x, -game_z
+    command(f"execute in {OCEAN} run tp @s {x} {SEA_LEVEL - depth} {z}")
+    inside = arrive(OCEAN, SEA_LEVEL - depth, column=(x, z))
+    floor_y = inside.get("floorY")
+    if floor_y is None:
+        check(False, "the Inactive Lava Zone has a floor under it", f"nothing under {x},{SEA_LEVEL - depth},{z}")
+        return
+    command(f"execute in {OCEAN} run tp @s {x} {floor_y + 3} {z}")
+    standing = arrive(OCEAN, floor_y + 3, column=(x, z))
+    check(standing.get("biome") == "subnautica:lava_zone", f"the floor at {x},{z} is in the Inactive Lava Zone", f"{SEA_LEVEL - floor_y} down")
     check(standing.get("floor") in LAVA_FLOORS, "and it is burnt rock rather than sand", standing.get("floor"))
     print(f"  [shot] {shot('lava-zone.png')}")
-
-
-def lava_zone() -> None:
-    """Finds a seabed deep enough to be the lava zone's own and reads what it is made of.
-
-    The ladder check above proves which biome a depth is in; this one proves what the ground there
-    is actually made of, which is the part a player sees. It stands the player on the floor rather
-    than reading from wherever the teleport left them: a reading taken from inside the rock reports
-    the stone under the surface and looks like a surface rule that never ran.
-
-    About a quarter of the ocean's floor lies in this band, but it lies there in basins rather than
-    evenly, so the search walks downhill from the deepest of a few scattered probes instead of
-    hoping one of them lands in a deep spot.
-    """
-    deepest, where = -1, PROBES[0]
-    for x, z in PROBES:
-        depth = seabed(x, z)
-        if depth is None:
-            continue
-        if depth >= LAVA_BAND:
-            stand_on(x, z, depth)
-            return
-        if depth > deepest:
-            deepest, where = depth, (x, z)
-
-    for _ in range(ROUNDS):
-        moved = False
-        for dx, dz in RING:
-            x, z = where[0] + dx, where[1] + dz
-            depth = seabed(x, z)
-            if depth is None:
-                continue
-            if depth >= LAVA_BAND:
-                stand_on(x, z, depth)
-                return
-            if depth > deepest:
-                deepest, where, moved = depth, (x, z), True
-        if not moved:
-            break
-    check(False, "a seabed that reaches the lava zone", f"deepest found {deepest} at {where}")
 
 
 def main() -> int:
@@ -199,17 +166,18 @@ def main() -> int:
     # between the teleport and the reading.
     command("gamemode spectator")
 
-    for depth, expected in LADDER:
-        height = SEA_LEVEL - depth
-        command(f"execute in {OCEAN} run tp @s 0 {height} 0")
-        here = arrive(OCEAN, height)
-        check(here.get("dimension") == OCEAN, f"{depth} down: in the ocean", here.get("dimension"))
-        check(here.get("biome") == expected, f"{depth} down: {expected.split(':')[1]}", here.get("biome"))
-        check(water(here).get("seaLevel") == SEA_LEVEL, f"{depth} down: sea level is the generator's, not 63", water(here).get("seaLevel"))
+    for game_x, game_z, depth, expected in PLACES:
+        x, z, height = game_x, -game_z, SEA_LEVEL - depth
+        name = expected.split(":")[1]
+        command(f"execute in {OCEAN} run tp @s {x} {height} {z}")
+        here = arrive(OCEAN, height, column=(x, z))
+        check(here.get("dimension") == OCEAN, f"{name}: in the ocean", here.get("dimension"))
+        check(here.get("biome") == expected, f"{depth} down at {game_x},{game_z}: {name}", here.get("biome"))
+        check(water(here).get("seaLevel") == SEA_LEVEL, f"{name}: sea level is the generator's", water(here).get("seaLevel"))
         measured = water(here).get("eyeDepth", -999)
-        check(abs(measured - depth) < 3, f"{depth} down: depth reads as {depth}", round(measured, 1))
-        if depth in (10, 350):
-            print(f"  [shot] {shot(f'ocean-{depth}.png')}")
+        check(abs(measured - depth) < 3, f"{name}: depth reads as {depth}", round(measured, 1))
+        if depth in SHOTS:
+            print(f"  [shot] {shot(f'ocean-{name}.png')}")
 
     lava_zone()
 

@@ -5,8 +5,8 @@
   "effects": {
     "water_color": 2060166,
     "water_fog_color": 1527392,
-    "fog_color": 5149608,
-    "sky_color": 6269124,
+    "fog_color": 1527392,
+    "sky_color": 5934256,
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
@@ -20,13 +20,7 @@
         "type": "subnautica:bleeder",
         "weight": 6,
         "minCount": 1,
-        "maxCount": 2
-      },
-      {
-        "type": "subnautica:crashfish",
-        "weight": 8,
-        "minCount": 1,
-        "maxCount": 2
+        "maxCount": 3
       },
       {
         "type": "subnautica:stalker",
@@ -35,16 +29,16 @@
         "maxCount": 2
       },
       {
-        "type": "subnautica:mesmer",
-        "weight": 5,
+        "type": "subnautica:crashfish",
+        "weight": 4,
         "minCount": 1,
-        "maxCount": 1
+        "maxCount": 2
       },
       {
-        "type": "subnautica:biter",
-        "weight": 6,
-        "minCount": 2,
-        "maxCount": 3
+        "type": "subnautica:mesmer",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "creature": [],
@@ -57,25 +51,19 @@
         "type": "subnautica:peeper",
         "weight": 10,
         "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "subnautica:bladderfish",
-        "weight": 6,
-        "minCount": 1,
-        "maxCount": 3
+        "maxCount": 5
       },
       {
         "type": "subnautica:hoverfish",
         "weight": 5,
         "minCount": 1,
-        "maxCount": 2
+        "maxCount": 3
       },
       {
         "type": "subnautica:boomerang",
         "weight": 6,
         "minCount": 3,
-        "maxCount": 5
+        "maxCount": 6
       },
       {
         "type": "subnautica:eyeye",
@@ -99,10 +87,10 @@
     [],
     [],
     [
-      "subnautica:limestone_outcrop_patch",
-      "subnautica:sandstone_outcrop_patch",
-      "subnautica:kelp_bed",
-      "subnautica:ribbon_weed_patch"
+      "subnautica:crater/limestone_outcrop_seabed_2",
+      "subnautica:crater/sandstone_outcrop_seabed_1",
+      "subnautica:crater/kelp_frond_seabed_6",
+      "subnautica:crater/brain_coral_seabed_1"
     ],
     []
   ]

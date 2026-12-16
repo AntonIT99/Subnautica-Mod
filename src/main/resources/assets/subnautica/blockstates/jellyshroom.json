@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/jellyshroom"
+      },
+      {
+        "model": "subnautica:block/flora/jellyshroom",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/jellyshroom",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/jellyshroom",
+        "y": 270
+      }
+    ]
+  }
+}

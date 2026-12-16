@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "subnautica:block/kelp_frond"
-  }
+  "parent": "subnautica:block/flora/kelp_frond_bottom"
 }

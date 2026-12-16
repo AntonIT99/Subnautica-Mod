@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "part=bottom": [
+      {
+        "model": "subnautica:block/flora/bloodvine_bottom"
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_bottom",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_bottom",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_bottom",
+        "y": 270
+      }
+    ],
+    "part=middle": [
+      {
+        "model": "subnautica:block/flora/bloodvine_middle"
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_middle",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_middle",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_middle",
+        "y": 270
+      }
+    ],
+    "part=top": [
+      {
+        "model": "subnautica:block/flora/bloodvine_top"
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_top",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_top",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/bloodvine_top",
+        "y": 270
+      }
+    ]
+  }
+}

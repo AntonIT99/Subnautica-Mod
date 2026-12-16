@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/sea_crown"
+      },
+      {
+        "model": "subnautica:block/flora/sea_crown",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/sea_crown",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/sea_crown",
+        "y": 270
+      }
+    ]
+  }
+}

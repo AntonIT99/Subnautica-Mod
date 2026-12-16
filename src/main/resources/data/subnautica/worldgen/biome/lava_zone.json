@@ -5,8 +5,8 @@
   "effects": {
     "water_color": 3806216,
     "water_fog_color": 1705988,
-    "fog_color": 4856328,
-    "sky_color": 1575430,
+    "fog_color": 1705988,
+    "sky_color": 5934256,
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
@@ -35,14 +35,7 @@
         "maxCount": 4
       }
     ],
-    "water_ambient": [
-      {
-        "type": "subnautica:rockgrub",
-        "weight": 6,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
+    "water_ambient": [],
     "misc": []
   },
   "spawn_costs": {},
@@ -57,11 +50,11 @@
     [],
     [],
     [
-      "subnautica:lava_vent"
+      "subnautica:crater/lava_vent_lava_zone_4"
     ],
     [
-      "subnautica:shale_outcrop_patch",
-      "subnautica:glow_bulb_patch"
+      "subnautica:crater/shale_outcrop_lava_zone_2",
+      "subnautica:crater/deep_shroom_lava_zone_1"
     ],
     []
   ]

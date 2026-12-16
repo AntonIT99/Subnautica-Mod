@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/speckled_rattler"
+      },
+      {
+        "model": "subnautica:block/flora/speckled_rattler",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/speckled_rattler",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/speckled_rattler",
+        "y": 270
+      }
+    ]
+  }
+}

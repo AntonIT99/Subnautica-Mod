@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/grub_basket"
+      },
+      {
+        "model": "subnautica:block/flora/grub_basket",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/grub_basket",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/grub_basket",
+        "y": 270
+      }
+    ]
+  }
+}
