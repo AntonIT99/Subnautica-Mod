@@ -11,17 +11,18 @@ import net.minecraft.world.level.Level;
  * The quick, sharp-eyed pack hunter of the plateaus.
  *
  * <p>
- * Everything it does is {@link PackHunter}'s; what is its own is how far it sees and how fast it
- * gets there. {@code mcnautica} gives it twenty blocks of sight against the blighter's eight, and
- * the most speed of the two, which is the difference a diver feels: biters arrive from a long way
- * off and all at once.
+ * It bites and leaves as every {@link Skirmisher} does, and it is the one that does so in company:
+ * the game calls it a pack hunter that usually comes in twos and threes, so a pack shares its
+ * quarry and a diver noticed by one is set upon by all of them. It notices from twenty blocks, the
+ * game's figure and {@code mcnautica}'s alike, and it is the faster of the two, which is the
+ * difference a diver feels: biters arrive from a long way off and all at once.
  *
  * <p>
- * Ten health, as three of the four donors that state one agree. Two damage rather than the three
- * {@code subnautica_flow} and {@code mcnautica} give it, because a pack bites several times where
- * the bleeder bites once, and two of the donors do settle on two.
+ * Ten health, as the game and most donors have it. Two damage: the game's bite takes seven of a
+ * diver's hundred, which is a point and a half of Minecraft's twenty, and two of the donors settle
+ * on two as well.
  */
-public class Biter extends PackHunter
+public class Biter extends Skirmisher
 {
     public Biter(EntityType<? extends Biter> type, Level level)
     {
@@ -37,6 +38,12 @@ public class Biter extends PackHunter
     protected double sightRange()
     {
         return 20.0D;
+    }
+
+    @Override
+    protected boolean huntsInPacks()
+    {
+        return true;
     }
 
     @Override

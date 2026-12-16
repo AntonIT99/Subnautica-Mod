@@ -207,6 +207,17 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
 | `VentGardenWorld Download.zip` | VentGarden 2:1 Scale | **1.21.1** | 96 / 3 646 | 176 × 176 | The Below Zero Vent Garden at 2:1, in light blue stained glass, mushroom stem, warped hyphae, waxed copper and prismarine. **The only new world on our exact version — it loads as-is and exports with `/structure save`.** |
 | `subnautica-2.zip` | Subnautica 2 | 1.21.10 | 135 / 6 026 | 304 × 272 | Despite the name, **not Subnautica 2 content**: a base-building catalogue using 2 652 signs, 1 298 banners and 707 shelves as wall panelling, with glyphs (⬛ ■ ● ▼) instead of text. Only five real labels, among them "Half Round Room w/ Hatch" and "Nook". Room shapes and colour choices are the takeaway; the sign trick is useless to a mod. |
 
+### The wiki — `Wiki/`
+
+Not a donor but the reference every donor is checked against: the Subnautica Fandom wiki's own
+database dump (`subnautica_pages_current.xml.7z`, 11.2 MB packed, 158 MB of XML, dated
+2026-04-03), split by `scripts/import-fandom-dump.py` into **1 237 articles, 476 templates, 289
+categories** as one `.wiki` file each, plus 1 415 redirects in `redirects.tsv`. Nine pages in ten
+in the dump are talk, user and discussion pages and are dropped. Subnautica and Below Zero are
+covered throughout (202 article titles name Below Zero); **Subnautica 2 is not**: one article and
+13 mentions, since the dump predates most of its pages, so read it live. Text is CC BY-SA, as the
+wiki states. `AGENTS.md` says how to use it.
+
 ## 7. Coverage against the three games
 
 | Feature | Have it | From |
@@ -353,7 +364,7 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   from files, and like Below Zero's boomerang they are single still bones. `se` has no animation
   for its eyeye, and Below Zero binds `eyeye2.png` rather than `eyeye.png`.
 
-  **The biter and the blighter**, the pack hunters, take six donors each and only five bodies
+  **The biter and the blighter** take six donors each and only five bodies
   between them, because **every donor drew one body for the two**: `subnautica_flow`'s blighter
   loads `geo/biter.geo.json`, `se`'s blighter renderer bakes `ModelBiter`, `mcnautica`'s
   `BlighterModel` is `BiterModel` to the box (and its two animation classes the same file renamed),

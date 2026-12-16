@@ -231,31 +231,36 @@ Armoured rather than healthy: 70 health behind 6 armour, against the crabsnake's
 Two of the three donors drew a buried pose - `subnautica_flow` calls it `hide`, `se` `idlesand` -
 and the variant plays its own.
 
-## The pack hunters
+## The biter and the blighter
 
-The **biter** and the **blighter**, the first creatures that are dangerous because there are
-several of them. They share `PackHunter`, which does three things:
+Two small hunters that bite and leave. They share `Skirmisher`, which does two things:
 
-- **A pack hunts together.** Members keep company through `ShoalGoal`, as the boomerang does,
-  and when one takes a target every idle member within twelve blocks takes it too - passed on
-  through the pack, so a straggling one joins in without any one fish reaching all of it. A
-  biter pack and a blighter pack do not join each other's hunts.
 - **It bites and leaves.** After every bite it swims clear for two seconds before coming round
-  again, so the bites of a pack come in turns. The 4546B map's biter flees after nine bites in
-  ten; this is that, made certain.
-- **It does not stay to be hurt.** Anything that hurts one sends it off for eight seconds,
-  `mcnautica`'s figure, so a diver who fights back scatters the fish they hit.
+  again. The game itself lets either bite at most once every two seconds.
+- **It does not stay to be hurt.** Anything that hurts one sends it off for eight seconds, the
+  game's own flee time and `mcnautica`'s too, so a diver who fights back scatters the fish they
+  hit.
 
-The two differ in numbers only, and the ones that matter are how far they see: twenty blocks
-for the biter, eight for the blighter (both `mcnautica`'s), so biters come for you and a
-blighter pack is something you swim into. The blighter is also slower and carries `se`'s three
-armour. Both have ten health and bite for two.
+The **biter** hunts in packs of two or three, as the game has it. Members keep company through
+`ShoalGoal`, as the boomerang does, and when one takes a target every idle member within twelve
+blocks takes it too - passed on through the pack, so a straggling one joins in without any one
+fish reaching all of it. The break after each bite is what keeps that fair: a pack's bites come
+in turns. It notices a diver from twenty blocks, the game's figure.
+
+The **blighter** hunts alone. The game calls it more solitary and less aggressive than the biter,
+so it neither keeps company nor shares its quarry; it was first built as a biter pack in another
+skin and corrected once the game's own description could be read. It notices a diver only within
+eight blocks (`mcnautica`'s figure for the game's shorter range), is slower, and carries `se`'s
+three armour, so it is something you swim into rather than something that comes for you.
+
+Both have ten health and bite for two: the game's seven of a diver's hundred is a point and a
+half of Minecraft's twenty.
 
 Every donor drew the blighter on its own biter's body, so the two species share five geometries
 and differ in skin; the 4546B pack, which dressed both, is the exception. Biters spawn in packs
-of two to four in the kelp forest and blighters in the grand reef: the bands at the depth of
-the Grassy Plateaus and the Blood Kelp, which is where the 4546B map's spawn tables put them and
-which the mod does not have as biomes of their own.
+of two to three in the kelp forest and blighters singly in the grand reef: the bands at the
+depth of the Grassy Plateaus and the Blood Kelp, which is where the game and the 4546B map put
+them and which the mod does not have as biomes of their own.
 
 ## Size
 
@@ -316,7 +321,7 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 83 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 84 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

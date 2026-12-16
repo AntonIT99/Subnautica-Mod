@@ -36,6 +36,25 @@ comes before every biome and creature phase. Do not reorder it to reach somethin
 Read the inventory before reaching for any donor asset: it records, per archive, what is actually
 inside and whether it ports.
 
+## The wiki is the reference for the games
+
+Check a creature's, item's or biome's behaviour, figures and habitat against
+`subnautica.fandom.com` before building it, and correct a donor by it. Donors misremember: the
+blighter was first built as a pack hunter from the donors' shared model, and the wiki says it hunts
+alone.
+
+- **Look in the local copy first.** `../Resources/Wiki/articles/<Title>.wiki` holds every
+  article's wikitext, infobox figures included, with `templates/`, `categories/` and
+  `redirects.tsv` beside it, so `grep -l` across `articles/` finds every page on a subject.
+  `python scripts/import-fandom-dump.py` rebuilds it from the wiki's own database dump, which S3
+  serves without the block below.
+- **Read the live article in the in-app browser** (`preview_start` with its URL, then
+  `get_page_text`) for anything newer than the copy. The dump is regenerated only when a wiki
+  administrator asks, and `Special:Statistics` shows its date: 2026-04-03 when this was written,
+  before most of Subnautica 2 was documented, so that game is nearly absent from the copy. Fandom
+  answers every scripted fetch with HTTP 402 - `WebFetch`, `curl`, `api.php` and `?action=raw`
+  alike - so the browser is the only live route.
+
 ## Non-negotiables
 
 1. **Optional mods are accessed only behind a presence check.** Use

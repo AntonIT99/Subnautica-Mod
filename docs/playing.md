@@ -126,8 +126,8 @@ Eighteen species so far, in the order you will wish you had met them:
 | **Eyeye** | Watches you. Lets you closer than any other fish, and keeps its eye on you the whole time. |
 | **Sand Shark** | You will not see this one first. Over sand, gravel or clay it lies buried with only its back showing, and comes up through the floor when you are within about six blocks. Over stone it has nowhere to hide, so rocky ground is honest ground. |
 | **Crabsnake** | Big, armoured, and tied to one place. It will not follow you home — swim forty blocks from where it lives and it forgets you. Hurt it enough and it breaks off on its own, so you rarely have to kill one. |
-| **Biter** | Small, and never alone. Notice one and the rest of the pack is already coming, from as far as twenty blocks. Each bites and swims off before it comes round again, so the bites come in turns; hit one and it leaves for a good while. |
-| **Blighter** | The biter's cousin in deeper water: slower, armoured, and short-sighted. It only notices you within about eight blocks, so a pack is something you swim into rather than something that comes for you. |
+| **Biter** | Small, and seldom alone. Notice one and the rest of the pack is already coming, from as far as twenty blocks. Each bites and swims off before it comes round again, so the bites come in turns; hit one and it leaves for a good while. |
+| **Blighter** | The biter's cousin in deeper water, and a loner: slower, armoured and short-sighted. It only notices you within about eight blocks, so it is something you swim into rather than something that comes for you. It bites and leaves the way a biter does. |
 | **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |
 
 Hunters live in the kelp forest and the grand reef. The safe shallows are safe.

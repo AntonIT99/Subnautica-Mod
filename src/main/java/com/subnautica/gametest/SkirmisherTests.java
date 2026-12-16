@@ -4,7 +4,7 @@ import com.subnautica.Subnautica;
 import com.subnautica.entity.Biter;
 import com.subnautica.entity.Blighter;
 import com.subnautica.entity.Fauna;
-import com.subnautica.entity.PackHunter;
+import com.subnautica.entity.Skirmisher;
 import com.subnautica.registry.ModEntities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * The biter and the blighter: what a pack does that a single hunter does not.
+ * The biter and the blighter: a hunter that bites and leaves, and a biter pack that hunts as one.
  *
  * <p>
  * None of these needs a player, which is what makes them testable at all - a target can be handed
@@ -31,9 +31,9 @@ import java.util.function.Supplier;
  */
 @GameTestHolder(Subnautica.MOD_ID)
 @PrefixGameTestTemplate(false)
-public final class PackHunterTests
+public final class SkirmisherTests
 {
-    private PackHunterTests()
+    private SkirmisherTests()
     {}
 
     private static void flood(GameTestHelper helper)
@@ -73,6 +73,28 @@ public final class PackHunterTests
         helper.assertTrue(second.getTarget() == prey, "the second biter did not join the hunt");
         helper.assertTrue(third.getTarget() == prey, "the third biter did not join the hunt");
         helper.assertTrue(stranger.getTarget() == null, "a blighter joined a biter pack's hunt");
+        helper.succeed();
+    }
+
+    /**
+     * A blighter hunts alone: a second one beside it is not handed its quarry.
+     *
+     * <p>
+     * It was first built as a pack hunter like the biter, which is what the donors' shared model
+     * suggested and what the game says it is not. This holds the correction.
+     */
+    @GameTest(template = "basin")
+    public static void aBlighterHuntsAlone(GameTestHelper helper)
+    {
+        flood(helper);
+        Blighter first = helper.spawn(ModEntities.BLIGHTER.get(), new BlockPos(2, 4, 2));
+        Blighter second = helper.spawn(ModEntities.BLIGHTER.get(), new BlockPos(4, 4, 2));
+        Cod prey = helper.spawn(EntityType.COD, new BlockPos(4, 4, 4));
+
+        first.setTarget(prey);
+
+        helper.assertTrue(first.getTarget() == prey, "the blighter would not take a target at all");
+        helper.assertTrue(second.getTarget() == null, "a blighter passed its quarry on as if it hunted in packs");
         helper.succeed();
     }
 
@@ -133,14 +155,14 @@ public final class PackHunterTests
         });
     }
 
-    /** Every variant's box is one a metre-long fish could fill, and every one spawns. */
+    /** Both species spawn with a variant and a box a metre-long fish could fill. */
     @GameTest(template = "empty")
-    public static void everyPackHunterGetsASaneBox(GameTestHelper helper)
+    public static void everySkirmisherGetsASaneBox(GameTestHelper helper)
     {
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.WATER);
         ServerLevel level = helper.getLevel();
-        List<Supplier<? extends EntityType<? extends PackHunter>>> kinds = List.of(ModEntities.BITER, ModEntities.BLIGHTER);
-        for (Supplier<? extends EntityType<? extends PackHunter>> kind : kinds)
+        List<Supplier<? extends EntityType<? extends Skirmisher>>> kinds = List.of(ModEntities.BITER, ModEntities.BLIGHTER);
+        for (Supplier<? extends EntityType<? extends Skirmisher>> kind : kinds)
         {
             Fauna fish = helper.spawn(kind.get(), new BlockPos(1, 1, 1));
             fish.finalizeSpawn(level, level.getCurrentDifficultyAt(fish.blockPosition()), MobSpawnType.NATURAL, null);

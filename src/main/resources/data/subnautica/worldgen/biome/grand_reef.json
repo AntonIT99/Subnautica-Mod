@@ -61,8 +61,8 @@
       {
         "type": "subnautica:blighter",
         "weight": 5,
-        "minCount": 2,
-        "maxCount": 4
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],
