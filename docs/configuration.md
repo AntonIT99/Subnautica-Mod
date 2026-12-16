@@ -96,6 +96,8 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_holefish_model = ["EMBER"]
     natural_reginald_model = ["EMBER"]
     natural_eyeye_model = ["EMBER"]
+    natural_biter_model = ["EMBER"]
+    natural_blighter_model = ["EMBER"]
     natural_size_variation = 0.15
 ```
 
@@ -155,6 +157,9 @@ Below Zero's animates procedurally in its donor rather than from keyframes, so i
 
 #### Other species
 
+Every donor drew the blighter on its own biter's body, so each blighter value but `PACK_4546B` is
+the biter of the same name in that donor's blighter skin.
+
 | Species | Values |
 | --- | --- |
 | Crashfish | `FLOW`, `ZOLI`, `CRASHFISHMOD`, `MCNAUTICA`, `EMBER` |
@@ -171,6 +176,8 @@ Below Zero's animates procedurally in its donor rather than from keyframes, so i
 | Holefish | `EMBER`, `FLOW`, `MCNAUTICA`, `MINENAUTICA`, `BELOWZERO`, `ZOLI` |
 | Reginald | `EMBER`, `FLOW`, `MCNAUTICA`, `MINENAUTICA`, `ZOLI` |
 | Eyeye | `EMBER`, `FLOW`, `MCNAUTICA`, `MINENAUTICA`, `BELOWZERO`, `ZOLI` |
+| Biter | `EMBER`, `FLOW`, `MCNAUTICA`, `BELOWZERO`, `ZOLI`, `PACK_4546B` |
+| Blighter | `EMBER`, `FLOW`, `MCNAUTICA`, `BELOWZERO`, `ZOLI`, `PACK_4546B` |
 
 ### The survival numbers
 

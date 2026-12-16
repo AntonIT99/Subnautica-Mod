@@ -34,6 +34,13 @@ A texture is drawn against one model's UV layout and is nonsense on any other. T
 a shortcut for the nine peepers whose donors shipped no model file, and all nine looked wrong.
 Recovering the real model is the only honest option; if that is impossible, drop the variant.
 
+The other direction is fine: one donor's second skin on the same donor's body. Some species are
+drawn that way by every donor that has them - the blighter is the biter's model with another
+texture in all five, and the donors say so in their own code (a blighter renderer that bakes the
+biter's model, a class named `ModelBiterBlighter`). Check the renderer before converting a
+species twice; for those two it saved four conversions that would each have produced the same
+boxes.
+
 ## Recovering a model from Java
 
 `scripts/javamodel` reads a donor's entity model and writes the geometry GeckoLib loads. The
@@ -206,11 +213,14 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 | Crashfish | 0.7 m | Crabsnake | 25 m |
 | Mesmer | 1.5 m | Eyeye | 0.4 m * |
 | Boomerang | 0.5 m * | Reginald | 0.6 m * |
-| Holefish | 0.8 m * | | |
+| Holefish | 0.8 m * | Biter | 1.0 m * |
+| Blighter | 1.0 m * | | |
 
-\* The table and the species' own pages give no length for these four, so they are estimates
-set against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
-size, the reginald a hoverfish's, the holefish as long as the cuddlefish. Correct them if a
+\* The table and the species' own pages give no length for these, so they are estimates set
+against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
+size, the reginald a hoverfish's, the holefish as long as the cuddlefish, and the biter and
+blighter a metre - longer than the holefish, shorter than the mesmer, and in the middle of where
+the five donors draw them (0.6 to 1.6 blocks). The wiki could not be read when they went in. Correct them if a
 source turns up; one number per species changes and the variants' rows are recomputed from it.
 
 For the ones still to come it also gives Sandshark 4.5 m, Warper 5 m, Boneshark 7 m and Crabsquid

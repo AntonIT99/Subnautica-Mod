@@ -353,6 +353,28 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
   from files, and like Below Zero's boomerang they are single still bones. `se` has no animation
   for its eyeye, and Below Zero binds `eyeye2.png` rather than `eyeye.png`.
 
+  **The biter and the blighter**, the pack hunters, take six donors each and only five bodies
+  between them, because **every donor drew one body for the two**: `subnautica_flow`'s blighter
+  loads `geo/biter.geo.json`, `se`'s blighter renderer bakes `ModelBiter`, `mcnautica`'s
+  `BlighterModel` is `BiterModel` to the box (and its two animation classes the same file renamed),
+  Below Zero calls its class `ModelBiterBlighter`, and zoli2D's blighter renderer holds the same
+  `Modelbiter`. So five biter geometries are taken - `subnautica_flow`'s as a file, the other four
+  recovered from Java - and each blighter variant wears its own donor's biter body in its own
+  donor's blighter skin. The 4546B pack is the exception, with separate `biter` and `blighter`
+  item models, both worn on a zombie's head. `se` ships two blighter textures and its renderer
+  draws `blighter2.png`; that is the one taken. The 4546B pack also carries near and distant
+  sounds for both (`biter_a`-`c`, `blighter_a`-`d` and their `_distant` twins), which nothing uses
+  yet, and its MythicMobs spawn tables put the biter in Grassy Plateaus and Mountains and the
+  blighter in Blood Kelp.
+
+  | Biter body | Bones | Animation | Licence |
+  | --- | --- | --- | --- |
+  | `biter_flow` | 6, with jaw and antenna | idle, swim, attack | Academic Free License v3.0 |
+  | `biter_ember` | 6 | idle, swim, idleland | All Rights Reserved |
+  | `biter_mcnautica` | 5, with a lure | move, idle, attack | MIT |
+  | `biter_belowzero` | 13 | swim, sampled from its trigonometry | unrecorded |
+  | `biter_zoli` | 1 | none: a still pose | All Rights Reserved |
+
   **The sand shark**, P8's eighth, has three models from five donors. `subnautica_flow` is the
   only one shipping geometry, and it comes with a `hide` pose; `se` and `mcnautica` keep theirs in
   Java and recover at 60 and 5 bones. zoli2D's and Below Zero have a sand shark entity, a spawn

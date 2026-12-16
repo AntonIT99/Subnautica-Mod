@@ -380,6 +380,46 @@ IMPORTS = [
            licence="unrecorded", texture_only=True,
            texture="assets/subnautica/textures/bleeder.png"),
 
+    # The biter and the blighter, the two that hunt in packs. Every donor that drew them drew
+    # one body and two skins: flow's blighter loads geo/biter.geo.json, se's blighter renderer
+    # bakes ModelBiter, mcnautica's two model classes are the same boxes, and Below Zero names
+    # its class ModelBiterBlighter outright. So each blighter texture here goes on its own
+    # donor's biter body, which is the body it was drawn against - not a texture borrowed across
+    # donors. Only subnautica_flow ships geometry; the rest keep it in Java.
+    Import(target="biter_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="biter",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/biter.geo.json",
+           texture="assets/subnautica_flow/textures/entities/biter.png",
+           animation="assets/subnautica_flow/animations/biter.animation.json"),
+    Import(target="blighter_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="blighter",
+           licence="Academic Free License v3.0", texture_only=True,
+           texture="assets/subnautica_flow/textures/entities/blighter.png"),
+    Import(target="biter_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="biter",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/biter.png"),
+    # se's renderer draws blighter2.png; the blighter.png beside it is referenced by nothing.
+    Import(target="blighter_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="blighter",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/blighter2.png"),
+    Import(target="biter_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="biter",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/biter.png"),
+    Import(target="blighter_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="blighter",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/blighter.png"),
+    Import(target="biter_belowzero", archive="Below Zero.jar", creature="biter",
+           licence="unrecorded", texture_only=True,
+           texture="assets/subnautica/textures/biterblighter.png"),
+    Import(target="blighter_belowzero", archive="Below Zero.jar", creature="blighter",
+           licence="unrecorded", texture_only=True,
+           texture="assets/subnautica/textures/blighter.png"),
+    Import(target="biter_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="biter",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/subnautica/textures/entities/biter.png"),
+    Import(target="blighter_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="blighter",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/subnautica/textures/entities/blighter.png"),
+
     Import(target="peeper_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="peeper",
            licence="All Rights Reserved", texture_only=True,
            texture="assets/se/textures/entities/peeper.png"),
@@ -612,6 +652,8 @@ WORN_IMPORTS = [
     Worn("bleeder_4546b", "zombie", 0.25, (("mainhand", "bleeder"),)),
     Worn("rockgrub_4546b", "zombie", 0.2, (("mainhand", "rockgrub"),)),
     Worn("crashfish_4546b", "zombie", 0.7, (("mainhand", "crashfish"),)),
+    Worn("biter_4546b", "zombie", 1.0, (("head", "biter"),)),
+    Worn("blighter_4546b", "zombie", 1.0, (("head", "blighter"),)),
 ]
 
 # Which face of a zero-thickness element looks out the other way, and which texture axis turns

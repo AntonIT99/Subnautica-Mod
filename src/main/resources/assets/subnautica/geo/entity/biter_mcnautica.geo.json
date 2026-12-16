@@ -1,0 +1,112 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.biter_mcnautica",
+        "texture_width": 64,
+        "texture_height": 32,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [0.0, 5.0, 0.0],
+          "cubes": [
+            {
+              "origin": [-3.5, 2.0, -7.0],
+              "size": [7.0, 6.0, 7.0],
+              "uv": [18, 0]
+            },
+            {
+              "origin": [-3.0, 0.5, -6.0],
+              "size": [6.0, 2.0, 6.0],
+              "uv": [40, 14]
+            },
+            {
+              "origin": [-3.0, 2.0, 0.0],
+              "size": [6.0, 5.0, 4.0],
+              "uv": [0, 14]
+            },
+            {
+              "origin": [-0.5, 7.0, -1.0],
+              "size": [1.0, 2.0, 2.0],
+              "uv": [52, 23]
+            },
+            {
+              "origin": [-0.5, 7.0, 1.5],
+              "size": [1.0, 3.0, 2.0],
+              "uv": [38, 23]
+            },
+            {
+              "origin": [-0.5, 7.0, 4.0],
+              "size": [1.0, 2.0, 2.0],
+              "uv": [58, 23]
+            }
+          ]
+        },
+        {
+          "name": "jaw",
+          "pivot": [0.0, 2.5, -4.0],
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [-3.0, 0.5, -8.0],
+              "size": [6.0, 2.0, 4.0],
+              "uv": [14, 23]
+            }
+          ]
+        },
+        {
+          "name": "lure",
+          "pivot": [0.0, 8.0, -5.0],
+          "parent": "body",
+          "rotation": [24.9981, 0.0, 0.0],
+          "cubes": [
+            {
+              "origin": [-0.5, 8.0, -5.5],
+              "size": [1.0, 5.0, 1.0],
+              "uv": [34, 23]
+            },
+            {
+              "origin": [-1.0, 12.5, -6.0],
+              "size": [2.0, 2.0, 2.0],
+              "uv": [44, 23]
+            }
+          ]
+        },
+        {
+          "name": "tail1",
+          "pivot": [0.0, 5.0, 3.0],
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [-2.5, 2.5, 3.0],
+              "size": [5.0, 4.0, 5.0],
+              "uv": [20, 14]
+            }
+          ]
+        },
+        {
+          "name": "tail2",
+          "pivot": [0.0, 5.0, 8.0],
+          "parent": "tail1",
+          "cubes": [
+            {
+              "origin": [-1.5, 3.0, 8.0],
+              "size": [3.0, 3.0, 4.0],
+              "uv": [0, 23]
+            },
+            {
+              "origin": [-0.5, 1.5, 10.0],
+              "size": [1.0, 6.0, 8.0],
+              "uv": [0, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

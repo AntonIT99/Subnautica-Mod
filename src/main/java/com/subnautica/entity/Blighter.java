@@ -1,0 +1,49 @@
+package com.subnautica.entity;
+
+import com.subnautica.config.SubnauticaConfig;
+
+import net.minecraft.Util;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.level.Level;
+
+/**
+ * The biter's deep-water cousin: the same body, slower, armoured and short-sighted.
+ *
+ * <p>
+ * Every donor that drew one drew it on the biter's model, and it hunts the same way, so the whole
+ * of what separates them is numbers. {@code mcnautica} lets it notice a diver at eight blocks to the
+ * biter's twenty, which suits an animal of dark water: a blighter pack is something you blunder
+ * into rather than something that comes for you. {@code se} gives it three armour where its biter
+ * has none, and that is taken too, so the one you do meet takes longer to drive off.
+ */
+public class Blighter extends PackHunter
+{
+    public Blighter(EntityType<? extends Blighter> type, Level level)
+    {
+        super(type, level);
+    }
+
+    public static AttributeSupplier.Builder attributes()
+    {
+        return hunterAttributes(10.0D, 0.9D, 2.0D, 3.0D);
+    }
+
+    @Override
+    protected double sightRange()
+    {
+        return 8.0D;
+    }
+
+    @Override
+    protected FaunaVariant[] variants()
+    {
+        return BlighterVariant.values();
+    }
+
+    @Override
+    protected FaunaVariant naturalVariant()
+    {
+        return Util.getRandom(SubnauticaConfig.naturalBlighterModels(), this.random);
+    }
+}

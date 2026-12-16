@@ -2,8 +2,10 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Ampeel;
+import com.subnautica.entity.Biter;
 import com.subnautica.entity.Bladderfish;
 import com.subnautica.entity.Bleeder;
+import com.subnautica.entity.Blighter;
 import com.subnautica.entity.Boomerang;
 import com.subnautica.entity.Crabsnake;
 import com.subnautica.entity.Crashfish;
@@ -124,6 +126,18 @@ public final class ModEntities
     public static final Supplier<EntityType<Sandshark>> SANDSHARK = REGISTER.register("sandshark",
         () -> EntityType.Builder.of(Sandshark::new, MobCategory.MONSTER).sized(4.0F, 1.48F).clientTrackingRange(12).build("sandshark"));
 
+    /**
+     * A pack hunter, so a monster for the cap it answers to, and tracked as far as the stalker: a
+     * pack is noticed from twenty blocks and has to be drawn before it arrives. The box is Ember's
+     * metre-long fish, its footprint as wide as the animal is long, as the size rule has it.
+     */
+    public static final Supplier<EntityType<Biter>> BITER = REGISTER.register("biter",
+        () -> EntityType.Builder.of(Biter::new, MobCategory.MONSTER).sized(1.0F, 0.46F).clientTrackingRange(12).build("biter"));
+
+    /** The biter's body in another skin, and tracked less far: it sees eight blocks, not twenty. */
+    public static final Supplier<EntityType<Blighter>> BLIGHTER = REGISTER.register("blighter",
+        () -> EntityType.Builder.of(Blighter::new, MobCategory.MONSTER).sized(1.0F, 0.46F).clientTrackingRange(8).build("blighter"));
+
     private ModEntities()
     {}
 
@@ -145,6 +159,8 @@ public final class ModEntities
         event.put(HOLEFISH.get(), Holefish.attributes().build());
         event.put(REGINALD.get(), Reginald.attributes().build());
         event.put(EYEYE.get(), Eyeye.attributes().build());
+        event.put(BITER.get(), Biter.attributes().build());
+        event.put(BLIGHTER.get(), Blighter.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -167,5 +183,7 @@ public final class ModEntities
         event.register(HOLEFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(REGINALD.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(EYEYE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BITER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BLIGHTER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

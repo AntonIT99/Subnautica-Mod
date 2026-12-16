@@ -231,6 +231,32 @@ Armoured rather than healthy: 70 health behind 6 armour, against the crabsnake's
 Two of the three donors drew a buried pose - `subnautica_flow` calls it `hide`, `se` `idlesand` -
 and the variant plays its own.
 
+## The pack hunters
+
+The **biter** and the **blighter**, the first creatures that are dangerous because there are
+several of them. They share `PackHunter`, which does three things:
+
+- **A pack hunts together.** Members keep company through `ShoalGoal`, as the boomerang does,
+  and when one takes a target every idle member within twelve blocks takes it too - passed on
+  through the pack, so a straggling one joins in without any one fish reaching all of it. A
+  biter pack and a blighter pack do not join each other's hunts.
+- **It bites and leaves.** After every bite it swims clear for two seconds before coming round
+  again, so the bites of a pack come in turns. The 4546B map's biter flees after nine bites in
+  ten; this is that, made certain.
+- **It does not stay to be hurt.** Anything that hurts one sends it off for eight seconds,
+  `mcnautica`'s figure, so a diver who fights back scatters the fish they hit.
+
+The two differ in numbers only, and the ones that matter are how far they see: twenty blocks
+for the biter, eight for the blighter (both `mcnautica`'s), so biters come for you and a
+blighter pack is something you swim into. The blighter is also slower and carries `se`'s three
+armour. Both have ten health and bite for two.
+
+Every donor drew the blighter on its own biter's body, so the two species share five geometries
+and differ in skin; the 4546B pack, which dressed both, is the exception. Biters spawn in packs
+of two to four in the kelp forest and blighters in the grand reef: the bands at the depth of
+the Grassy Plateaus and the Blood Kelp, which is where the 4546B map's spawn tables put them and
+which the mod does not have as biomes of their own.
+
 ## Size
 
 Every creature is scaled to its species' length from the Subnautica wiki's size table, one block
@@ -290,7 +316,7 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 73 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 83 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

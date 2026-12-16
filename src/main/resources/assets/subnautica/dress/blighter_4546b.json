@@ -1,0 +1,11 @@
+{
+  "host": "zombie",
+  "length": 1.0,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/blighter",
+      "glow": "subnautica:creature_4546b/blighter_glow"
+    }
+  ]
+}

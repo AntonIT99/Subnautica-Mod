@@ -1117,6 +1117,40 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The pack hunters**: the biter and the blighter, the first creatures whose danger is their
+  number. `PackHunter` holds what they share. A pack keeps together through `ShoalGoal`; when one
+  member takes a target, every idle member within twelve blocks takes it too, handed on through
+  the pack in `setTarget`; after each bite the hunter swims clear for 40 ticks, and anything
+  that hurts it sends it off for 160. The hit-and-run is the 4546B map's - its biter flees after
+  nine bites in ten - and the wound retreat is `mcnautica`'s. The two together are why a pack is
+  fair: four biters on a diver take turns rather than biting four times a second.
+
+  The species differ in numbers. `mcnautica` gives the biter twenty blocks of sight and the
+  blighter eight, which is the difference a player feels; the blighter is slower and carries
+  `se`'s three armour. Both have ten health, as most donors agree, and bite for two rather than
+  the three two donors give, because a pack bites several times where a bleeder bites once.
+
+  Twelve variants, five bodies. **Every donor drew the blighter on its own biter's model** - the
+  donors' renderers and class names say so - so five biter geometries were taken (one file, four
+  recovered from Java) and each blighter wears its donor's biter in its donor's blighter skin. The
+  4546B pack dressed the two separately, on a zombie's head. Neither species has a length on the
+  wiki, and the wiki refused automated reads when they went in, so both are an estimated metre,
+  flagged in the size table.
+
+  They live in bands rather than in their own biomes, as the ampeel does: the biter in the kelp
+  forest and the blighter in the grand reef, the depths of the Grassy Plateaus and the Blood Kelp
+  where the 4546B map's spawn tables put them.
+
+  Three behaviour tests and a box test. The two that hold the rally and the break after a bite
+  were run once with each behaviour switched off as a control, and failed with their own
+  messages, so they measure the pack and not the pool. The sight ranges key on a player and are
+  not game-testable. **Not yet looked at in a client**: the bridge was down for this work, so the
+  twelve models have not been compared side by side and a pack has not been watched against a
+  diver. Both are the next thing to do with these two.
+
+  Also fixed: the egg tests checked the first seven species only, so the eleven added since had
+  never had their egg contents or tooltips tested. All eighteen are in both now.
+
 - **The rest of the small fish**: boomerang, holefish, reginald and eyeye, so every common small
   fish of the shallows and the reef is now in. Twenty-four donor models, seven of them
   boomerangs. Each species does one thing of its own rather than wearing another set of flee
@@ -1357,7 +1391,11 @@ scavengers → ambush predators → leviathans.
   table waits for that rather than inventing an item here.
 - No sounds yet. `All Files.zip` has per-animal near and distant pairs, which is the ready-made
   scheme for the near/far box below.
-- Everything past the bleeder: the rest of the scavengers, ambush predators, leviathans.
+- Still to come: the crawlers and the lava larva, the rest of the large predators - boneshark,
+  crabsquid, lava lizard, river prowler, warper - and the leviathans. The crawlers walk the
+  floor rather than swim, which nothing here does yet.
+- The biter and the blighter play only their swim. `subnautica_flow` and `mcnautica` ship an
+  `attack` animation each, which wants a second animation controller on `Fauna`.
 
 - The bleeder does not latch. In Subnautica it attaches and drains, and the donors model that -
   `subnautica_flow` rides the player and applies Wither, `se` has a `sucking` animation for it.

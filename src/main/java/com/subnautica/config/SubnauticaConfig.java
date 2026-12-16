@@ -1,8 +1,10 @@
 package com.subnautica.config;
 
 import com.subnautica.entity.AmpeelVariant;
+import com.subnautica.entity.BiterVariant;
 import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.BlighterVariant;
 import com.subnautica.entity.BoomerangVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
@@ -96,6 +98,8 @@ public final class SubnauticaConfig
     private static final NaturalModels<HolefishVariant> NATURAL_HOLEFISH_MODELS;
     private static final NaturalModels<ReginaldVariant> NATURAL_REGINALD_MODELS;
     private static final NaturalModels<EyeyeVariant> NATURAL_EYEYE_MODELS;
+    private static final NaturalModels<BiterVariant> NATURAL_BITER_MODELS;
+    private static final NaturalModels<BlighterVariant> NATURAL_BLIGHTER_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
@@ -189,6 +193,8 @@ public final class SubnauticaConfig
         // Ember's eyeye holds still - se drew it no animation - but the default stays Ember's, as
         // for every species Ember drew; flow's swims, and is one line of the server config away.
         NATURAL_EYEYE_MODELS = new NaturalModels<>(server, "eyeye", EyeyeVariant.EMBER);
+        NATURAL_BITER_MODELS = new NaturalModels<>(server, "biter", BiterVariant.EMBER);
+        NATURAL_BLIGHTER_MODELS = new NaturalModels<>(server, "blighter", BlighterVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
                 "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
@@ -333,6 +339,16 @@ public final class SubnauticaConfig
     public static List<EyeyeVariant> naturalEyeyeModels()
     {
         return NATURAL_EYEYE_MODELS.enabled;
+    }
+
+    public static List<BiterVariant> naturalBiterModels()
+    {
+        return NATURAL_BITER_MODELS.enabled;
+    }
+
+    public static List<BlighterVariant> naturalBlighterModels()
+    {
+        return NATURAL_BLIGHTER_MODELS.enabled;
     }
 
     /**

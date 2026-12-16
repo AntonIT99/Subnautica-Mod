@@ -195,6 +195,25 @@ CONVERSIONS = [
     Conversion("eyeye_zoli", "zoli2D's Subnautica", "All Rights Reserved",
                "zoli2d-subnautica-1.16.5/src/net/mcreator/subnautica/entity/renderer/EyeyeRenderer.java",
                note="one bone; it only turns its head, so it holds a still pose"),
+
+    # The biter's body, which is the blighter's too in every donor that drew both: the blighter
+    # variants wear these geometries with their own donor's blighter texture, and nothing is
+    # converted twice. mcnautica's BlighterModel is BiterModel to the box, and its two animation
+    # classes are the same file with the name changed.
+    Conversion("biter_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelBiter.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/BiterAnimation.java",
+               note="its blighter renderer bakes this same model"),
+    Conversion("biter_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/BiterModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/BiterAnims.java",
+               note="BlighterModel is the same boxes"),
+    Conversion("biter_belowzero", "Below Zero", "unrecorded",
+               "below-zero-1.15.2/src/net/mcreator/subnautica/entity/BiterEntity.java",
+               note="the class is ModelBiterBlighter, one body for both"),
+    Conversion("biter_zoli", "zoli2D's Subnautica", "All Rights Reserved",
+               "zoli2d-subnautica-1.16.5/src/net/mcreator/subnautica/entity/renderer/BiterRenderer.java",
+               note="its BlighterRenderer holds the same Modelbiter class"),
 ]
 
 def still_pose(target):

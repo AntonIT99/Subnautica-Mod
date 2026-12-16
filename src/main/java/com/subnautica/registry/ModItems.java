@@ -2,8 +2,10 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.AmpeelVariant;
+import com.subnautica.entity.BiterVariant;
 import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
+import com.subnautica.entity.BlighterVariant;
 import com.subnautica.entity.BoomerangVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
@@ -241,6 +243,10 @@ public final class ModItems
     public static final Map<EyeyeVariant, DeferredItem<Item>> EYEYE_SPAWN_EGGS = registerVariantEggs("eyeye", ModEntities.EYEYE, EyeyeVariant.values(), EyeyeVariant.class);
 
     public static final Map<MesmerVariant, DeferredItem<Item>> MESMER_SPAWN_EGGS = registerVariantEggs("mesmer", ModEntities.MESMER, MesmerVariant.values(), MesmerVariant.class);
+
+    public static final Map<BiterVariant, DeferredItem<Item>> BITER_SPAWN_EGGS = registerVariantEggs("biter", ModEntities.BITER, BiterVariant.values(), BiterVariant.class);
+
+    public static final Map<BlighterVariant, DeferredItem<Item>> BLIGHTER_SPAWN_EGGS = registerVariantEggs("blighter", ModEntities.BLIGHTER, BlighterVariant.values(), BlighterVariant.class);
 
     public static final Map<AmpeelVariant, DeferredItem<Item>> AMPEEL_SPAWN_EGGS = registerVariantEggs("ampeel", ModEntities.AMPEEL, AmpeelVariant.values(), AmpeelVariant.class);
 
