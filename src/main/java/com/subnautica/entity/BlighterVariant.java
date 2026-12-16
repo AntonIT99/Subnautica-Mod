@@ -17,25 +17,25 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum BlighterVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}'s blighter skin on its biter body. */
-    FLOW("biter_flow", "blighter_flow", "animation.Biter.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x918356, 0xDFE4D5), new Body(0.958F, 1.0F, 0.41F)),
+    FLOW("biter_flow", "blighter_flow", "animation.Biter.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x918356, 0xDFE4D5), new Body(1.437F, 1.5F, 0.62F)),
 
     /** Subnautica Ember's: the {@code blighter2} texture its renderer draws, not the unused one beside it. */
-    EMBER("biter_ember", "blighter_ember", "animation.biter_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0xC4C19B, 0xF1F1F1), new Body(1.0F, 1.0F, 0.46F)),
+    EMBER("biter_ember", "blighter_ember", "animation.biter_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0xC4C19B, 0xF1F1F1), new Body(1.5F, 1.5F, 0.69F)),
 
     /** {@code mcnautica}'s, whose blighter model class is its biter's to the box. */
-    MCNAUTICA("biter_mcnautica", "blighter_mcnautica", "animation.biter_mcnautica.move", "mcnautica", "MIT", new Egg(0xBFBE91, 0xFFFFFF), new Body(0.615F, 1.0F, 0.53F)),
+    MCNAUTICA("biter_mcnautica", "blighter_mcnautica", "animation.biter_mcnautica.move", "mcnautica", "MIT", new Egg(0xBFBE91, 0xFFFFFF), new Body(0.923F, 1.5F, 0.8F)),
 
     /** Below Zero's, on the body it names for both. */
-    BELOWZERO("biter_belowzero", "blighter_belowzero", "animation.biter_belowzero.swim", "Below Zero", "unrecorded", new Egg(0xB8A644, 0xFFFFFF), new Body(0.794F, 1.0F, 0.65F)),
+    BELOWZERO("biter_belowzero", "blighter_belowzero", "animation.biter_belowzero.swim", "Below Zero", "unrecorded", new Egg(0xB8A644, 0xFFFFFF), new Body(1.19F, 1.5F, 0.98F)),
 
     /** zoli2D's, whose blighter renderer holds the same one-bone model as its biter's. */
-    ZOLI("biter_zoli", "blighter_zoli", "animation.biter_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xB6C4A3, 0xFFFFFF), new Body(1.6F, 1.0F, 0.6F)),
+    ZOLI("biter_zoli", "blighter_zoli", "animation.biter_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xB6C4A3, 0xFFFFFF), new Body(2.4F, 1.5F, 0.9F)),
 
     /**
      * The 4546B resource pack's, worn on a zombie's head like its biter. Its own item model, so
      * this one is not a reskin. Last, because the variant travels as its ordinal.
      */
-    PACK_4546B("blighter_4546b", "blighter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x805525, 0xC79447), new Body(1.0F, 1.0F, 0.46F));
+    PACK_4546B("blighter_4546b", "blighter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x805525, 0xC79447), new Body(1.0F, 1.5F, 0.69F));
 
     private final String model;
     private final String texture;

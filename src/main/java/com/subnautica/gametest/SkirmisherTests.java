@@ -155,7 +155,7 @@ public final class SkirmisherTests
         });
     }
 
-    /** Both species spawn with a variant and a box a metre-long fish could fill. */
+    /** Both species spawn with a variant and a box a fish a metre and a half long could fill, at any natural size. */
     @GameTest(template = "empty")
     public static void everySkirmisherGetsASaneBox(GameTestHelper helper)
     {
@@ -168,8 +168,8 @@ public final class SkirmisherTests
             fish.finalizeSpawn(level, level.getCurrentDifficultyAt(fish.blockPosition()), MobSpawnType.NATURAL, null);
             String name = kind.get().toShortString();
             helper.assertTrue(fish.variant() != null, name + " spawned without a variant");
-            helper.assertTrue(fish.getBbWidth() >= 0.5F && fish.getBbWidth() <= 1.5F, name + " has a box " + fish.getBbWidth() + " wide");
-            helper.assertTrue(fish.getBbHeight() >= 0.2F && fish.getBbHeight() <= 1.0F, name + " has a box " + fish.getBbHeight() + " tall");
+            helper.assertTrue(fish.getBbWidth() >= 1.0F && fish.getBbWidth() <= 2.0F, name + " has a box " + fish.getBbWidth() + " wide");
+            helper.assertTrue(fish.getBbHeight() >= 0.4F && fish.getBbHeight() <= 1.3F, name + " has a box " + fish.getBbHeight() + " tall");
         }
         helper.succeed();
     }

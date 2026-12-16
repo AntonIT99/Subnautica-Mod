@@ -643,8 +643,7 @@ WORN_IMPORTS = [
     Worn("eyeye_4546b", "skeleton", 0.4, (("head", "eyeye"),)),
     Worn("stalker_4546b", "zombie", 4.0, (("head", "stalker_body"), ("mainhand", "stalker_head"))),
     Worn("ampeel_4546b", "zombie", 15.0, (("mainhand", "ampeel_body"), ("head", "ampeel_head"))),
-    # Its length is subnautica_flow's model as drawn, measured off the geometry: nothing states one.
-    Worn("sandshark_4546b", "zombie", 7.7, (("mainhand", "sandshark_body"), ("head", "sandshark_head"))),
+    Worn("sandshark_4546b", "zombie", 4.5, (("mainhand", "sandshark_body"), ("head", "sandshark_head"))),
     Worn("crabsnake_4546b", "zombie", 25.0, (("head", "crabsnake"),)),
     # Held in the hand on the map, though its model only says how to sit on a head; in the hand it
     # takes no transform at all, which is how the map drew it too.
@@ -652,8 +651,8 @@ WORN_IMPORTS = [
     Worn("bleeder_4546b", "zombie", 0.25, (("mainhand", "bleeder"),)),
     Worn("rockgrub_4546b", "zombie", 0.2, (("mainhand", "rockgrub"),)),
     Worn("crashfish_4546b", "zombie", 0.7, (("mainhand", "crashfish"),)),
-    Worn("biter_4546b", "zombie", 1.0, (("head", "biter"),)),
-    Worn("blighter_4546b", "zombie", 1.0, (("head", "blighter"),)),
+    Worn("biter_4546b", "zombie", 1.5, (("head", "biter"),)),
+    Worn("blighter_4546b", "zombie", 1.5, (("head", "blighter"),)),
 ]
 
 # Which face of a zero-thickness element looks out the other way, and which texture axis turns

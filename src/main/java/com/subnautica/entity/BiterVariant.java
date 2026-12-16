@@ -14,31 +14,31 @@ import software.bernie.geckolib.animation.RawAnimation;
  * which is why {@link BlighterVariant} names the same models with other skins.
  *
  * <p>
- * The wiki gives no length for the biter, so each is scaled to an estimated metre: longer than the
- * holefish, shorter than the mesmer, and about where the donors themselves draw it.
+ * Each is scaled to a metre and a half, the biter's length in the wiki's size table. It was first an
+ * estimated metre, chosen while the wiki could not be read and short by a third.
  */
 public enum BiterVariant implements FaunaVariant
 {
     /** {@code subnautica_flow}: six bones, a jaw and an antenna, and an attack animation it does not yet play. */
-    FLOW("biter_flow", "biter_flow", "animation.Biter.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6B4448, 0xD6F5F8), new Body(0.958F, 1.0F, 0.41F)),
+    FLOW("biter_flow", "biter_flow", "animation.Biter.swim", "subnautica_flow", "Academic Free License v3.0", new Egg(0x6B4448, 0xD6F5F8), new Body(1.437F, 1.5F, 0.62F)),
 
     /** Subnautica Ember, recovered: six bones, and very nearly flow's proportions. */
-    EMBER("biter_ember", "biter_ember", "animation.biter_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x67696A, 0x50FFDD), new Body(1.0F, 1.0F, 0.46F)),
+    EMBER("biter_ember", "biter_ember", "animation.biter_ember.swim", "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x67696A, 0x50FFDD), new Body(1.5F, 1.5F, 0.69F)),
 
     /** {@code mcnautica}, recovered: five bones with a lure, drawn the largest of the five. */
-    MCNAUTICA("biter_mcnautica", "biter_mcnautica", "animation.biter_mcnautica.move", "mcnautica", "MIT", new Egg(0xB69CA2, 0xFFFFFF), new Body(0.615F, 1.0F, 0.53F)),
+    MCNAUTICA("biter_mcnautica", "biter_mcnautica", "animation.biter_mcnautica.move", "mcnautica", "MIT", new Egg(0xB69CA2, 0xFFFFFF), new Body(0.923F, 1.5F, 0.8F)),
 
     /** Below Zero, recovered: thirteen bones, and its procedural swim sampled into keyframes. */
-    BELOWZERO("biter_belowzero", "biter_belowzero", "animation.biter_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x923A46, 0xFCFFFC), new Body(0.794F, 1.0F, 0.65F)),
+    BELOWZERO("biter_belowzero", "biter_belowzero", "animation.biter_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x923A46, 0xFCFFFC), new Body(1.19F, 1.5F, 0.98F)),
 
     /** zoli2D's, recovered from inside its renderer: one bone, so it holds still. */
-    ZOLI("biter_zoli", "biter_zoli", "animation.biter_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7493AC, 0xFFFFFF), new Body(1.6F, 1.0F, 0.6F)),
+    ZOLI("biter_zoli", "biter_zoli", "animation.biter_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x7493AC, 0xFFFFFF), new Body(2.4F, 1.5F, 0.9F)),
 
     /**
      * The 4546B resource pack's: its own item model, worn on an invisible zombie's head as that
      * map wore it. Last, because the variant travels as its ordinal.
      */
-    PACK_4546B("biter_4546b", "biter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x71B8B9, 0xA3DADA), new Body(1.0F, 1.0F, 0.46F));
+    PACK_4546B("biter_4546b", "biter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x71B8B9, 0xA3DADA), new Body(1.0F, 1.5F, 0.69F));
 
     private final String model;
     private final String texture;

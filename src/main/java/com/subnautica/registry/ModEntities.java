@@ -129,14 +129,14 @@ public final class ModEntities
     /**
      * A hunter, so a monster for the cap it answers to, and tracked as far as the stalker: a pack
      * notices a diver from twenty blocks and has to be drawn before it arrives. The box is Ember's
-     * metre-long fish, its footprint as wide as the animal is long, as the size rule has it.
+     * fish at a metre and a half, its footprint as wide as the animal is long, as the size rule has it.
      */
     public static final Supplier<EntityType<Biter>> BITER = REGISTER.register("biter",
-        () -> EntityType.Builder.of(Biter::new, MobCategory.MONSTER).sized(1.0F, 0.46F).clientTrackingRange(12).build("biter"));
+        () -> EntityType.Builder.of(Biter::new, MobCategory.MONSTER).sized(1.5F, 0.69F).clientTrackingRange(12).build("biter"));
 
     /** The biter's body in another skin, alone, and tracked less far: it sees eight blocks, not twenty. */
     public static final Supplier<EntityType<Blighter>> BLIGHTER = REGISTER.register("blighter",
-        () -> EntityType.Builder.of(Blighter::new, MobCategory.MONSTER).sized(1.0F, 0.46F).clientTrackingRange(8).build("blighter"));
+        () -> EntityType.Builder.of(Blighter::new, MobCategory.MONSTER).sized(1.5F, 0.69F).clientTrackingRange(8).build("blighter"));
 
     private ModEntities()
     {}

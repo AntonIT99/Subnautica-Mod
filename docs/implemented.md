@@ -254,7 +254,8 @@ eight blocks (`mcnautica`'s figure for the game's shorter range), is slower, and
 three armour, so it is something you swim into rather than something that comes for you.
 
 Both have ten health and bite for two: the game's seven of a diver's hundred is a point and a
-half of Minecraft's twenty.
+half of Minecraft's twenty. Both are a metre and a half long, the biter's figure in the wiki's
+size table; the blighter has none of its own and takes its cousin's.
 
 Every donor drew the blighter on its own biter's body, so the two species share five geometries
 and differ in skin; the 4546B pack, which dressed both, is the exception. Biters spawn in packs
@@ -265,8 +266,10 @@ them and which the mod does not have as biomes of their own.
 ## Size
 
 Every creature is scaled to its species' length from the Subnautica wiki's size table, one block
-to the metre: bleeder 0.25 m, peeper 0.5, crashfish 0.7, mesmer 1.5, stalker 4, ampeel 15,
-crabsnake 25. Each donor variant carries its own `Body(scale, width, height)`, measured from the
+to the metre: rockgrub 0.2 m, bleeder 0.25, peeper and bladderfish 0.5, hoverfish 0.6, crashfish
+0.7, cuddlefish 0.8, biter and mesmer 1.5, stalker 4, sand shark 4.5, ampeel 15, crabsnake 25.
+Where the table has no figure - the eyeye, boomerang, reginald, holefish and blighter - the length
+is an estimate against those that do, and `docs/porting-creatures.md` marks it. Each donor variant carries its own `Body(scale, width, height)`, measured from the
 model with bone rotations applied, so the hitbox is the drawn animal rather than a guess - capped
 at four blocks, past which a box covers open water instead of a creature.
 

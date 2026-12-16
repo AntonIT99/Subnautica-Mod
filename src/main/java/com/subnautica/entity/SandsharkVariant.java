@@ -38,7 +38,7 @@ public enum SandsharkVariant implements FaunaVariant, Burrowing
      * name is never looked up. Last, because the variant travels as its ordinal.
      */
     PACK_4546B("sandshark_4546b", "sandshark_4546b", new Poses(Pack4546B.NO_ANIMATION, Pack4546B.NO_ANIMATION), Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4F4245, 0xDCC097),
-        new Body(1.0F, 4.0F, 4.0F));
+        new Body(1.0F, 4.0F, 2.83F));
 
     /** The two animations a burrower needs, kept together so the constructor stays readable. */
     private record Poses(String swim, String buried)

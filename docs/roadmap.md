@@ -1139,9 +1139,9 @@ scavengers → ambush predators → leviathans.
   Twelve variants, five bodies. **Every donor drew the blighter on its own biter's model** - the
   donors' renderers and class names say so - so five biter geometries were taken (one file, four
   recovered from Java) and each blighter wears its donor's biter in its donor's blighter skin. The
-  4546B pack dressed the two separately, on a zombie's head. Neither species has a length on the
-  wiki or in the game data wikily.gg publishes, so both are an estimated metre, flagged in the size
-  table.
+  4546B pack dressed the two separately, on a zombie's head. Both are a metre and a half, the
+  biter's length in the wiki's size table; the blighter has no figure there and takes its cousin's,
+  flagged as an estimate. They were first an estimated metre, set while the wiki could not be read.
 
   They live in bands rather than in their own biomes, as the ampeel does: the biter in the kelp
   forest in twos and threes and the blighter singly in the grand reef, the depths of the Grassy

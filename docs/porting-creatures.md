@@ -208,23 +208,34 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 
 | Species | Length | Species | Length |
 | --- | --- | --- | --- |
+| Rockgrub | 0.2 m | Mesmer | 1.5 m |
 | Bleeder | 0.25 m | Stalker | 4 m |
-| Peeper | 0.5 m | Ampeel | 15 m |
-| Crashfish | 0.7 m | Crabsnake | 25 m |
-| Mesmer | 1.5 m | Eyeye | 0.4 m * |
-| Boomerang | 0.5 m * | Reginald | 0.6 m * |
-| Holefish | 0.8 m * | Biter | 1.0 m * |
-| Blighter | 1.0 m * | | |
+| Peeper | 0.5 m | Sandshark | 4.5 m |
+| Bladderfish | 0.5 m | Ampeel | 15 m |
+| Hoverfish | 0.6 m | Crabsnake | 25 m |
+| Crashfish | 0.7 m | Eyeye | 0.4 m * |
+| Cuddlefish | 0.8 m, upright | Boomerang | 0.5 m * |
+| Biter | 1.5 m | Reginald | 0.6 m * |
+| | | Holefish | 0.8 m * |
+| | | Blighter | 1.5 m * |
 
 \* The table and the species' own pages give no length for these, so they are estimates set
 against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
-size, the reginald a hoverfish's, the holefish as long as the cuddlefish, and the biter and
-blighter a metre - longer than the holefish, shorter than the mesmer, and in the middle of where
-the five donors draw them (0.6 to 1.6 blocks). The wiki could not be read when they went in. Correct them if a
-source turns up; one number per species changes and the variants' rows are recomputed from it.
+size, the reginald a hoverfish's, the holefish as long as the cuddlefish, and the blighter its
+cousin the biter's, since every donor draws the two on one body. Correct them if a source turns
+up; one number per species changes and the variants' rows are recomputed from it.
 
-For the ones still to come it also gives Sandshark 4.5 m, Warper 5 m, Boneshark 7 m and Crabsquid
-15 m. The page is community-written and some figures look generous beside the game, but it is
+Every variant of a species is drawn at that one length, the 4546B dresses included: a dress
+carries its length in its `dress/*.json`, set by its `Worn` row in `import-donor-model.py`. Two
+were wrong until the table was checked against the models: the biter and blighter had been given
+an estimated metre while the wiki could not be read, though the table says a metre and a half,
+and the 4546B sand shark had been fitted to 7.7 m, the length one donor happened to draw, rather
+than the species' 4.5. Measure every variant against this table after adding one.
+
+The species pages' own infobox `size` field is the item's inventory footprint, not the animal.
+
+For the ones still to come it also gives Cave Crawler 1 m, Blood Crawler 2 m, Lava Lizard 5 m,
+Warper 5 m, Gasopod 6 m, Boneshark 7 m and Crabsquid 15 m. The page is community-written and some figures look generous beside the game, but it is
 consistent with itself, which matters more than any one number: creatures are compared against
 each other far more often than against a ruler.
 
