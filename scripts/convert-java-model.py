@@ -214,6 +214,39 @@ CONVERSIONS = [
     Conversion("biter_zoli", "zoli2D's Subnautica", "All Rights Reserved",
                "zoli2d-subnautica-1.16.5/src/net/mcreator/subnautica/entity/renderer/BiterRenderer.java",
                note="its BlighterRenderer holds the same Modelbiter class"),
+
+    # The crawlers, which walk rather than swim. subnautica_flow and zoli2D ship files instead.
+    Conversion("cave_crawler_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelCaveCrawler.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/CaveCrawlerAnimation.java"),
+    Conversion("cave_crawler_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/CaveCrawlerModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/CaveCrawlerAnims.java"),
+    Conversion("cave_crawler_belowzero", "Below Zero", "unrecorded",
+               "below-zero-1.15.2/src/net/mcreator/subnautica/entity/CaveCrawlerEntity.java"),
+    Conversion("blood_crawler_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelBloodCrawler.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/BloodCrawlerAnimation.java"),
+    Conversion("blood_crawler_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/BloodCrawlerModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/BloodCrawlerAnims.java"),
+    Conversion("blood_crawler_belowzero", "Below Zero", "unrecorded",
+               "below-zero-1.15.2/src/net/mcreator/subnautica/entity/BloodCrawlerEntity.java"),
+
+    # The lava zone's pair. subnautica_flow ships both as files and zoli2D the lizard.
+    Conversion("lava_larva_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelLavaLarva.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/LavaLarvaAnimation.java"),
+    Conversion("lava_larva_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/LavaLarvaModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/LavaLarvaAnims.java"),
+    Conversion("lava_lizard_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelLavaLizard.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/LavaLizardAnimation.java",
+               note="its renderer scales it by 1.2, which the length fit makes moot"),
+    Conversion("lava_lizard_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/LavaLizardModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/LavaLizardAnims.java"),
 ]
 
 def still_pose(target):

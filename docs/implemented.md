@@ -49,7 +49,7 @@ One dimension, `subnautica:ocean`, with its own dimension type. Four biomes:
 | `safe_shallows` | Flora and outcrops, deliberately no hunters. |
 | `kelp_forest` | Bleeder, crashfish, stalker. |
 | `grand_reef` | Bleeder, crashfish, stalker, ampeel. |
-| `lava_zone` | Volcanic and molten rock, lava vents. |
+| `lava_zone` | Volcanic and molten rock, lava vents. Lava larvae and lava lizards. |
 
 Three world features: outcrop patches, seafloor flora and lava vents. **The Overworld is
 untouched by default** - every automatic rule is asked of `FeatureSettings`, never of the config
@@ -263,6 +263,55 @@ of two to three in the kelp forest and blighters singly in the grand reef: the b
 depth of the Grassy Plateaus and the Blood Kelp, which is where the game and the 4546B map put
 them and which the mod does not have as biomes of their own.
 
+## The crawlers
+
+The first creatures that walk. The **cave crawler** and the **blood crawler** share `Crawler`,
+which undoes what a fish is given: a ground navigator that paths up walls instead of a swimming
+one, the ordinary walking controls, air that never runs down - the game has both live on land as
+readily as in the sea - and a sink of half its weight in water, where vanilla lets a mob drift
+down at a sixteenth and a crawler that leapt would hang there for seconds. They walk the seabed at
+walking pace through vanilla's `WATER_MOVEMENT_EFFICIENCY` and climb whatever they are pushed
+against, underwater as on land, which is how the game describes both.
+
+The **cave crawler** lunges, `mcnautica`'s leap at where its target stands rather than where it is
+going - the game says its jump does not lead, so a diver who keeps moving is rarely hit - and its
+bite throws hard, as the game says it does on land. It notices a diver at twelve blocks, and fire
+does not hurt it. The **blood crawler** does not lunge; it is quicker on its feet, as the game
+makes it, sees sixteen blocks, and stands taller than a diver on its legs.
+
+Both have 25 health, `subnautica_flow`'s figure: the game gives each fifty, which here would make
+one as hard to kill as the stalker the game makes six times tougher. Both bite for 1, the game's
+five of a diver's hundred. Eleven variants, six cave crawlers and five blood crawlers. The
+4546B map built both as spiders disguised as players, the body worn as a helmet and the legs held
+in either hand, and `DressedRenderer` draws them so on a skeleton's pose, which has a player's.
+
+A walker shows something a fish hides: whether it stands on the floor. Each variant is lifted by
+the lowest point of its model at rest, bone rotations applied, and all eleven were checked
+standing on a stone floor in a running client. Blood crawlers spawn in twos and threes on the
+floor of the grand reef, standing in for the Blood Kelp; the cave crawler's homes - the islands,
+the Dunes and the Aurora - do not exist yet, so it comes from its eggs only.
+
+## The lava zone's pair
+
+The **lava lizard** wears the lava it swims through. The game gives it a shell of hardened lava
+that acts as armour and breaks to a knife, and says the same lava lets it spit molten rock, so here
+the crust is one thing and both follow from it. With its crust it has five armour and spits a
+cooled chunk of lava at a diver five to sixteen blocks off before closing to bite; a blow struck by
+hand breaks the crust, and until it touches lava, magma or a vent's molten rock again it has
+neither, only its bite. The spit is vanilla's small fireball with its arrival replaced: it does the
+lizard's damage and lights nothing, since it has cooled. Bite and spit are each the game's thirty
+of a hundred, six here; 35 health keeps it under the stalker, as the game's 200 against 300 does.
+It notices a diver at eighteen blocks. Every donor draws it swimming, so it swims.
+
+The **lava larva** is the game's parasite with nothing to feed on: it latches onto vehicles and
+drains their power, and there are no vehicles yet. Until then it drifts, keeps away from divers
+and flees when hurt. Its length is an estimate, a metre; the wiki has none.
+
+Both are fire-immune and spawn in `lava_zone`: larvae in twos to fours, lizards alone. Nine
+variants - Flow's, Ember's and mcnautica's of both, zoli2D's lizard, and the 4546B map's two,
+which held the larva and held the lizard's body while wearing its head on a zombie - each checked
+in a running client.
+
 ## Size
 
 Every creature is scaled to its species' length from the Subnautica wiki's size table, one block
@@ -324,7 +373,7 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 84 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 96 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

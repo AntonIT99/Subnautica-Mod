@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "2": "subnautica:creature_4546b/lava_larva_eye_e",
+    "particle": "subnautica:creature_4546b/lava_larva_eye_e"
+  },
+  "elements": [
+    {
+      "from": [-5, 3, 15],
+      "to": [-2, 6, 18],
+      "rotation": {
+        "origin": [8, 8, 8],
+        "axis": "x",
+        "angle": 45
+      },
+      "faces": {
+        "south": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "from": [-5, 3, -2],
+      "to": [-2, 6, 1],
+      "rotation": {
+        "origin": [8, 8, 8],
+        "axis": "x",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#2"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [30, 270, 0],
+      "translation": [-6, -11.12, 10.434]
+    }
+  }
+}

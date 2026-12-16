@@ -128,6 +128,10 @@ Eighteen species so far, in the order you will wish you had met them:
 | **Crabsnake** | Big, armoured, and tied to one place. It will not follow you home — swim forty blocks from where it lives and it forgets you. Hurt it enough and it breaks off on its own, so you rarely have to kill one. |
 | **Biter** | Small, and seldom alone. Notice one and the rest of the pack is already coming, from as far as twenty blocks. Each bites and swims off before it comes round again, so the bites come in turns; hit one and it leaves for a good while. |
 | **Blighter** | The biter's cousin in deeper water, and a loner: slower, armoured and short-sighted. It only notices you within about eight blocks, so it is something you swim into rather than something that comes for you. It bites and leaves the way a biter does. |
+| **Cave Crawler** | Walks the floor in small groups and climbs the walls, and lives on land as happily as underwater. It leaps at you from a few blocks away, at where you are rather than where you are going, so keep moving. Its bite throws you back hard. Fire does not hurt it. |
+| **Blood Crawler** | The cave crawler's long-legged relative, taller than you and much quicker on its feet. It does not leap; it runs you down across the seabed and up anything in the way. Found in twos and threes on the floor of the grand reef. |
+| **Lava Larva** | Harmless to you. It drifts around the lava zone, keeps its distance and flees when hit. In the game it latches onto vehicles and drains their power; there are no vehicles yet. |
+| **Lava Lizard** | Wears a crust of hardened lava as armour, and while it has it, spits lava at you from up to sixteen blocks before it comes in to bite. **Hit it with your own hand** - a knife will do - and the crust breaks: no armour, no spit, until it gets back to lava or a vent. Fire does not hurt it. |
 | **Mesmer** | Does not chase. It catches your eye from sixteen blocks and pulls you in, slowly, while your head swims and the screen clouds over. **Look away and it loses its hold** — the screen clearing is how you know it worked. |
 
 Hunters live in the kelp forest and the grand reef. The safe shallows are safe.

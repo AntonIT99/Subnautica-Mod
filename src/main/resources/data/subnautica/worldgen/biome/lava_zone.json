@@ -15,12 +15,26 @@
     }
   },
   "spawners": {
-    "monster": [],
+    "monster": [
+      {
+        "type": "subnautica:lava_lizard",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "creature": [],
     "ambient": [],
     "axolotls": [],
     "underground_water_creature": [],
-    "water_creature": [],
+    "water_creature": [
+      {
+        "type": "subnautica:lava_larva",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
     "water_ambient": [
       {
         "type": "subnautica:rockgrub",

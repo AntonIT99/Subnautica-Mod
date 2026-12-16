@@ -59,6 +59,12 @@
         "maxCount": 1
       },
       {
+        "type": "subnautica:blood_crawler",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
         "type": "subnautica:blighter",
         "weight": 5,
         "minCount": 1,

@@ -216,12 +216,16 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 | Crashfish | 0.7 m | Eyeye | 0.4 m * |
 | Cuddlefish | 0.8 m, upright | Boomerang | 0.5 m * |
 | Biter | 1.5 m | Reginald | 0.6 m * |
+| Cave Crawler | 1 m, across | | |
+| Blood Crawler | 2 m, across | Lava Larva | 1 m * |
+| Lava Lizard | 5 m | | |
 | | | Holefish | 0.8 m * |
 | | | Blighter | 1.5 m * |
 
 \* The table and the species' own pages give no length for these, so they are estimates set
 against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
-size, the reginald a hoverfish's, the holefish as long as the cuddlefish, and the blighter its
+size, the reginald a hoverfish's, the holefish as long as the cuddlefish, the lava larva a metre - mid-sized, as the wiki has
+it, and well short of the lizard - and the blighter its
 cousin the biter's, since every donor draws the two on one body. Correct them if a source turns
 up; one number per species changes and the variants' rows are recomputed from it.
 
@@ -234,8 +238,7 @@ than the species' 4.5. Measure every variant against this table after adding one
 
 The species pages' own infobox `size` field is the item's inventory footprint, not the animal.
 
-For the ones still to come it also gives Cave Crawler 1 m, Blood Crawler 2 m, Lava Lizard 5 m,
-Warper 5 m, Gasopod 6 m, Boneshark 7 m and Crabsquid 15 m. The page is community-written and some figures look generous beside the game, but it is
+For the ones still to come it also gives Warper 5 m, Gasopod 6 m, Boneshark 7 m and Crabsquid 15 m. The page is community-written and some figures look generous beside the game, but it is
 consistent with itself, which matters more than any one number: creatures are compared against
 each other far more often than against a ruler.
 
@@ -274,6 +277,16 @@ Scaling by lore length also fixed something that had looked like a modelling fau
 long creatures were drawn eleven times longer than thick and looked like ribbons, because they
 had been squashed to five blocks. At fifteen and twenty-five metres they are as thick as their
 donors drew them.
+
+**A walker also needs its floor.** A fish drawn a little above or below its box is never seen to
+be; a crawler whose feet are in the stone or an inch over it is the first thing anyone notices.
+For a creature that stands, measure the model's lowest point at rest with every bone rotation
+applied - not the stated extent, which leaves a splayed leg where it was before it turned - and
+lift it by that, in blocks at the variant's scale, through `renderOffsetY`. `mcnautica`'s blood
+crawler reaches nine units below its own origin once its legs are turned, and drawn as it came it
+stood most of a block into the floor. Then check it standing on stone in a client: of everything
+here, that is the one a game test cannot see. A walker's length is also its widest span, as
+`max(x, z)` gives it, and for a crawler that is usually across the legs rather than along the body.
 
 ### Individuals differ
 

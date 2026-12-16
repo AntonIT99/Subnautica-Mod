@@ -56,6 +56,9 @@ class Import:
     animation: str | None = None
     texture_only: bool = False
     hide: tuple[str, ...] = ()
+    # The glow map is otherwise looked for by the creature's name, and a donor may ship one its
+    # renderer never binds.
+    no_glow: bool = False
 
 
 # Every peeper there is, so the choice is made by looking rather than by reading bone counts.
@@ -419,6 +422,76 @@ IMPORTS = [
     Import(target="blighter_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="blighter",
            licence="All Rights Reserved", texture_only=True,
            texture="assets/subnautica/textures/entities/blighter.png"),
+    # The crawlers. subnautica_flow and zoli2D ship geometry files; se, mcnautica and Below Zero
+    # keep theirs in Java, so only their textures come from here and the bodies are converted.
+    Import(target="cave_crawler_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="cavecrawler",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/cavecrawler.geo.json",
+           texture="assets/subnautica_flow/textures/entities/cavecrawler.png",
+           animation="assets/subnautica_flow/animations/cavecrawler.animation.json"),
+    Import(target="cave_crawler_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="cavecrawler",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/cavecrawler.geo.json",
+           texture="assets/subnautica/textures/entities/cavecrawler.png",
+           animation="assets/subnautica/animations/cavecrawler.animation.json"),
+    Import(target="cave_crawler_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="cave_crawler",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/cave_crawler.png"),
+    Import(target="cave_crawler_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="cave_crawler",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/cave_crawler.png"),
+    Import(target="cave_crawler_belowzero", archive="Below Zero.jar", creature="cave_crawler",
+           licence="unrecorded", texture_only=True,
+           texture="assets/subnautica/textures/cave_crawler.png"),
+    Import(target="blood_crawler_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="bloodcrawler",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/bloodcrawler.geo.json",
+           texture="assets/subnautica_flow/textures/entities/bloodcrawler.png",
+           animation="assets/subnautica_flow/animations/bloodcrawler.animation.json"),
+    Import(target="blood_crawler_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="bloodcrawler",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/bloodcrawler.png"),
+    Import(target="blood_crawler_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="blood_crawler",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/blood_crawler.png"),
+    Import(target="blood_crawler_belowzero", archive="Below Zero.jar", creature="bloodcrawler",
+           licence="unrecorded", texture_only=True,
+           texture="assets/subnautica/textures/bloodcrawler2.png"),
+
+    # The lava zone's pair. subnautica_flow ships both as files and zoli2D the lizard; se and
+    # mcnautica keep both in Java. se's and flow's larva glow, and se's lizard; flow's lizard glow
+    # maps are in the jar but nothing in its code binds them, so they are left there.
+    Import(target="lava_larva_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="lavalarva",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/lavalarva.geo.json",
+           texture="assets/subnautica_flow/textures/entities/lavalarva.png",
+           glow="assets/subnautica_flow/textures/entities/lavalarvaglow.png",
+           animation="assets/subnautica_flow/animations/lavalarva.animation.json"),
+    Import(target="lava_larva_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="lavalarva",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/lavalarva.png",
+           glow="assets/se/textures/entities/lavalarvaglow.png"),
+    Import(target="lava_larva_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="lava_larva",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/lava_larva.png"),
+    Import(target="lava_lizard_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="lavalizard",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/lavalizard.geo.json",
+           texture="assets/subnautica_flow/textures/entities/lavalizard.png", no_glow=True,
+           animation="assets/subnautica_flow/animations/lavalizard.animation.json"),
+    # Its adult; the baby beside it waits for life stages.
+    Import(target="lava_lizard_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="newlavalizard2",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newlavalizard2.geo.json",
+           texture="assets/subnautica/textures/entities/newlavalizard.png",
+           animation="assets/subnautica/animations/newlavalizard2.animation.json"),
+    Import(target="lava_lizard_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="lava_lizard",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/lava_lizard.png",
+           glow="assets/se/textures/entities/lava_lizardglow.png"),
+    Import(target="lava_lizard_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="lava_lizard",
+           licence="MIT", texture_only=True,
+           texture="assets/mcnautica/textures/entity/lava_lizard.png"),
 
     Import(target="peeper_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="peeper",
            licence="All Rights Reserved", texture_only=True,
@@ -547,7 +620,7 @@ def take(entry: Import) -> None:
         names = bundle.namelist()
         geo = entry.geo or find(names, GEOMETRY, entry.creature)
         texture = entry.texture or find(names, TEXTURE, entry.creature)
-        glow = entry.glow or find(names, GLOW, entry.creature)
+        glow = None if entry.no_glow else entry.glow or find(names, GLOW, entry.creature)
         animation = entry.animation or find(names, ANIMATION, entry.creature)
         if entry.texture_only:
             geo = animation = None
@@ -653,6 +726,15 @@ WORN_IMPORTS = [
     Worn("crashfish_4546b", "zombie", 0.7, (("mainhand", "crashfish"),)),
     Worn("biter_4546b", "zombie", 1.5, (("head", "biter"),)),
     Worn("blighter_4546b", "zombie", 1.5, (("head", "blighter"),)),
+    # The map made both crawlers spiders disguised as players: the body worn as a helmet and the
+    # legs held in either hand, swung by the walk. The skeleton has a player's pivots and pose.
+    Worn("cave_crawler_4546b", "skeleton", 1.0,
+         (("head", "cave_crawler_body"), ("mainhand", "cave_crawler_legs"), ("offhand", "cave_crawler_legs"))),
+    Worn("blood_crawler_4546b", "skeleton", 2.0,
+         (("head", "blood_crawler_body"), ("mainhand", "blood_crawler_legs"), ("offhand", "blood_crawler_legs"))),
+    # The larva's length is an estimate: the wiki's size table has none for it.
+    Worn("lava_larva_4546b", "zombie", 1.0, (("mainhand", "lava_larva"),)),
+    Worn("lava_lizard_4546b", "zombie", 5.0, (("mainhand", "lavalizard_body"), ("head", "lavalizard_head"))),
 ]
 
 # Which face of a zero-thickness element looks out the other way, and which texture axis turns

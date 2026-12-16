@@ -1,0 +1,18 @@
+{
+  "host": "skeleton",
+  "length": 2.0,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/blood_crawler_body"
+    },
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/blood_crawler_legs"
+    },
+    {
+      "slot": "offhand",
+      "model": "subnautica:creature_4546b/blood_crawler_legs"
+    }
+  ]
+}

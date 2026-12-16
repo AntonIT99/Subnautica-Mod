@@ -6,14 +6,19 @@ import com.subnautica.entity.Biter;
 import com.subnautica.entity.Bladderfish;
 import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Blighter;
+import com.subnautica.entity.BloodCrawler;
 import com.subnautica.entity.Boomerang;
+import com.subnautica.entity.CaveCrawler;
 import com.subnautica.entity.Crabsnake;
 import com.subnautica.entity.Crashfish;
+import com.subnautica.entity.Crawler;
 import com.subnautica.entity.Cuddlefish;
 import com.subnautica.entity.Eyeye;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.Holefish;
 import com.subnautica.entity.Hoverfish;
+import com.subnautica.entity.LavaLarva;
+import com.subnautica.entity.LavaLizard;
 import com.subnautica.entity.Mesmer;
 import com.subnautica.entity.Peeper;
 import com.subnautica.entity.Reginald;
@@ -138,6 +143,25 @@ public final class ModEntities
     public static final Supplier<EntityType<Blighter>> BLIGHTER = REGISTER.register("blighter",
         () -> EntityType.Builder.of(Blighter::new, MobCategory.MONSTER).sized(1.5F, 0.69F).clientTrackingRange(8).build("blighter"));
 
+    /**
+     * A walker, which nothing before it was, and a monster for the cap it answers to. Fire-immune,
+     * as the game has it. The box is Ember's crawler at a metre across.
+     */
+    public static final Supplier<EntityType<CaveCrawler>> CAVE_CRAWLER = REGISTER.register("cave_crawler",
+        () -> EntityType.Builder.of(CaveCrawler::new, MobCategory.MONSTER).sized(1.0F, 0.49F).fireImmune().clientTrackingRange(10).build("cave_crawler"));
+
+    /** Two metres across its legs and taller than a diver, as Ember draws it; it sees sixteen blocks. */
+    public static final Supplier<EntityType<BloodCrawler>> BLOOD_CRAWLER = REGISTER.register("blood_crawler",
+        () -> EntityType.Builder.of(BloodCrawler::new, MobCategory.MONSTER).sized(2.0F, 2.47F).clientTrackingRange(10).build("blood_crawler"));
+
+    /** A creature rather than a monster: it attacks nothing. Heat does not hurt it. */
+    public static final Supplier<EntityType<LavaLarva>> LAVA_LARVA = REGISTER.register("lava_larva",
+        () -> EntityType.Builder.of(LavaLarva::new, MobCategory.WATER_CREATURE).sized(1.0F, 0.35F).fireImmune().clientTrackingRange(6).build("lava_larva"));
+
+    /** Five metres, so at the four-block cap across, as Ember draws it; it lives in lava, so fire is nothing to it. */
+    public static final Supplier<EntityType<LavaLizard>> LAVA_LIZARD = REGISTER.register("lava_lizard",
+        () -> EntityType.Builder.of(LavaLizard::new, MobCategory.MONSTER).sized(4.0F, 1.61F).fireImmune().clientTrackingRange(10).build("lava_lizard"));
+
     private ModEntities()
     {}
 
@@ -161,6 +185,10 @@ public final class ModEntities
         event.put(EYEYE.get(), Eyeye.attributes().build());
         event.put(BITER.get(), Biter.attributes().build());
         event.put(BLIGHTER.get(), Blighter.attributes().build());
+        event.put(CAVE_CRAWLER.get(), CaveCrawler.attributes().build());
+        event.put(BLOOD_CRAWLER.get(), BloodCrawler.attributes().build());
+        event.put(LAVA_LARVA.get(), LavaLarva.attributes().build());
+        event.put(LAVA_LIZARD.get(), LavaLizard.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -185,5 +213,11 @@ public final class ModEntities
         event.register(EYEYE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(BITER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(BLIGHTER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // The floor rather than the surface: a walker generated with a chunk is put on the seabed,
+        // and one spawned later is only allowed where it already stands on something.
+        event.register(CAVE_CRAWLER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Crawler::canSpawnOnFloor, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BLOOD_CRAWLER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Crawler::canSpawnOnFloor, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(LAVA_LARVA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(LAVA_LIZARD.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

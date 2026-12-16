@@ -386,6 +386,24 @@ wiki states. `AGENTS.md` says how to use it.
   | `biter_belowzero` | 13 | swim, sampled from its trigonometry | unrecorded |
   | `biter_zoli` | 1 | none: a still pose | All Rights Reserved |
 
+  **The cave crawler and the blood crawler** take six donors and eleven models.
+  `subnautica_flow` ships geometry for both and zoli2D for the cave crawler; `se`, `mcnautica` and
+  Below Zero keep both in Java (`ModelCaveCrawler`/`ModelBloodCrawler`, `CaveCrawlerModel`/
+  `BloodCrawlerModel`, and model classes nested in Below Zero's entity classes). `mcnautica`'s
+  `FloorCrawler` is the hand-written behaviour reference, and it drives its rockgrub and shuttlebug
+  as floor crawlers too. The 4546B map made both crawlers MythicMobs spiders disguised as players,
+  with a `cave_crawler_body` or `blood_crawler_body` helmet and `_legs` in either hand, and the pack
+  carries near and distant sounds and four footstep sounds (`crawler_step_a`-`c`) that nothing uses
+  yet. `se` has cave crawler idle, hurt and death sounds of its own.
+
+  **The lava lizard and the lava larva**: `subnautica_flow` ships both as files and zoli2D the
+  lizard (`newlavalizard2`, beside a baby for life stages); `se` and `mcnautica` keep both in Java.
+  `se`'s and `subnautica_flow`'s larvae and `se`'s lizard have glow maps; `subnautica_flow` also
+  ships `lavalizardglow`/`lavalizardglow2` and a second lizard skin, `lavalizard3`, that nothing in
+  its code binds. The 4546B map holds its larva and holds its lizard's body with the head worn, on
+  zombies, and its pack has near, distant and `fire` sounds for the lizard. `mcnautica`'s
+  `LavaLizard` and its `Latcher` are the behaviour references.
+
   **The sand shark**, P8's eighth, has three models from five donors. `subnautica_flow` is the
   only one shipping geometry, and it comes with a `hide` pose; `se` and `mcnautica` keep theirs in
   Java and recover at 60 and 5 bones. zoli2D's and Below Zero have a sand shark entity, a spawn

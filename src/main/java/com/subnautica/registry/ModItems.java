@@ -6,7 +6,9 @@ import com.subnautica.entity.BiterVariant;
 import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.BlighterVariant;
+import com.subnautica.entity.BloodCrawlerVariant;
 import com.subnautica.entity.BoomerangVariant;
+import com.subnautica.entity.CaveCrawlerVariant;
 import com.subnautica.entity.CrabsnakeVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
@@ -15,6 +17,8 @@ import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
+import com.subnautica.entity.LavaLarvaVariant;
+import com.subnautica.entity.LavaLizardVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
 import com.subnautica.entity.ReginaldVariant;
@@ -247,6 +251,17 @@ public final class ModItems
     public static final Map<BiterVariant, DeferredItem<Item>> BITER_SPAWN_EGGS = registerVariantEggs("biter", ModEntities.BITER, BiterVariant.values(), BiterVariant.class);
 
     public static final Map<BlighterVariant, DeferredItem<Item>> BLIGHTER_SPAWN_EGGS = registerVariantEggs("blighter", ModEntities.BLIGHTER, BlighterVariant.values(), BlighterVariant.class);
+
+    public static final Map<CaveCrawlerVariant, DeferredItem<Item>> CAVE_CRAWLER_SPAWN_EGGS = registerVariantEggs("cave_crawler", ModEntities.CAVE_CRAWLER, CaveCrawlerVariant.values(),
+        CaveCrawlerVariant.class);
+
+    public static final Map<BloodCrawlerVariant, DeferredItem<Item>> BLOOD_CRAWLER_SPAWN_EGGS = registerVariantEggs("blood_crawler", ModEntities.BLOOD_CRAWLER, BloodCrawlerVariant.values(),
+        BloodCrawlerVariant.class);
+
+    public static final Map<LavaLarvaVariant, DeferredItem<Item>> LAVA_LARVA_SPAWN_EGGS = registerVariantEggs("lava_larva", ModEntities.LAVA_LARVA, LavaLarvaVariant.values(), LavaLarvaVariant.class);
+
+    public static final Map<LavaLizardVariant, DeferredItem<Item>> LAVA_LIZARD_SPAWN_EGGS = registerVariantEggs("lava_lizard", ModEntities.LAVA_LIZARD, LavaLizardVariant.values(),
+        LavaLizardVariant.class);
 
     public static final Map<AmpeelVariant, DeferredItem<Item>> AMPEEL_SPAWN_EGGS = registerVariantEggs("ampeel", ModEntities.AMPEEL, AmpeelVariant.values(), AmpeelVariant.class);
 

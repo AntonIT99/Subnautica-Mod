@@ -1,0 +1,15 @@
+{
+  "host": "zombie",
+  "length": 5.0,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/lavalizard_body"
+    },
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/lavalizard_head",
+      "glow": "subnautica:creature_4546b/lavalizard_head_glow"
+    }
+  ]
+}

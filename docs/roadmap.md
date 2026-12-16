@@ -1158,6 +1158,57 @@ scavengers → ambush predators → leviathans.
   Also fixed: the egg tests checked the first seven species only, so the eleven added since had
   never had their egg contents or tooltips tested. All eighteen are in both now.
 
+- **The cave crawler and the blood crawler**: the first creatures that walk. `Crawler` swaps a
+  fish's swimming setup for a wall-climbing ground navigator and the ordinary controls, keeps its
+  air full on land - the game has both amphibious - and sinks it at half its weight in water, since
+  vanilla's sixteenth left a crawler that leapt hanging in the sea. Walking pace underwater is
+  vanilla's `WATER_MOVEMENT_EFFICIENCY` at its full value, and climbing is vanilla's too:
+  `LivingEntity.travel` lifts anything against a wall and on something climbable, in water as on
+  land. `mcnautica`'s hand-written `FloorCrawler` was the reference.
+
+  The cave crawler leaps (`LeapAtTargetGoal`, which jumps at where the target is, as the game says
+  its lunge does), throws hard with `mcnautica`'s knockback of 1.5, sees twelve blocks and is
+  fire-immune. The blood crawler does not leap, is faster and sees sixteen. Both have 25 health,
+  `subnautica_flow`'s, against the game's 50, which here would equal the stalker the game makes six
+  times tougher; both bite for 1, the game's 5 of 100. Lengths are the wiki's: 1 m and 2 m.
+
+  Eleven variants from six donors: `subnautica_flow` (both) and zoli2D (cave) as files, `se`,
+  `mcnautica` and Below Zero (both) recovered from Java, and the 4546B map's, which made both
+  spiders disguised as players wearing the body and holding the legs - drawn on a skeleton's pose,
+  which is a player's. Each is lifted by its lowest point at rest so it stands on the floor, and all
+  eleven were checked standing on stone through the test bridge. Groups are left to spawning: the
+  game describes packs that gather on carrion, not packs that share a hunt.
+
+  Blood crawlers spawn in twos and threes on the grand reef's floor, the Blood Kelp's stand-in.
+  **The cave crawler has no natural spawn**: its homes - the islands, the Dunes, the Aurora and the
+  caves under them - are not built, and none of the four biomes is any of them. A floor-only spawn
+  rule (`Crawler.canSpawnOnFloor`, on the `OCEAN_FLOOR` heightmap) is in place for when they are.
+
+  Seven tests: a crawler sinks to the floor, walks the floor to its quarry without rising into the
+  water, climbs a pillar to what it cannot path to, does not drown in air, the fire rule, the
+  floor-only spawn rule, and the boxes.
+
+- **The lava lizard and the lava larva**, the lava zone's pair. The lizard's crust is the game's
+  shell of hardened lava, and both its armour and its spit follow from it: with the crust it has
+  `subnautica_flow`'s five armour and spits at a target five to sixteen blocks off on
+  `mcnautica`'s cadence; a blow struck by the attacker's own hand breaks it, and touching lava,
+  magma or `molten_rock` forms it again. The spit is `LavaSpit`, vanilla's small fireball with its
+  hit replaced - six damage, nothing set alight - so the client needs no renderer of ours. Bite and
+  spit are 6, the game's 30 of 100; health 35, under the stalker as the game's 200 is under 300.
+  Every donor animates the lizard swimming, so it is a `Fauna`, not a `Crawler`.
+
+  The larva is a `PreyFish` that also panics when hurt. Its latch onto vehicles, which is the
+  whole of its threat in the game, waits for P9 as the bleeder's does. Its length is an estimated
+  metre; the size table has none.
+
+  Nine variants: Flow (both) and zoli2D (lizard) as files, `se` and `mcnautica` (both) from Java,
+  and the 4546B map's, a held larva and a lizard body held with its head worn. All nine were
+  looked at in a client, and the two dresses' boxes are their measured heights. Both spawn in
+  `lava_zone`, fire-immune. Five tests: a crusted lizard spits from range and has the armour, a
+  broken crust takes both, the crust forms again on molten rock, neither burns, and the boxes.
+  Flow's import found a lizard glow map by name that nothing in Flow binds; `Import.no_glow` now
+  says so.
+
 - **The rest of the small fish**: boomerang, holefish, reginald and eyeye, so every common small
   fish of the shallows and the reef is now in. Twenty-four donor models, seven of them
   boomerangs. Each species does one thing of its own rather than wearing another set of flee
@@ -1398,11 +1449,15 @@ scavengers → ambush predators → leviathans.
   table waits for that rather than inventing an item here.
 - No sounds yet. `All Files.zip` has per-animal near and distant pairs, which is the ready-made
   scheme for the near/far box below.
-- Still to come: the crawlers and the lava larva, the rest of the large predators - boneshark,
-  crabsquid, lava lizard, river prowler, warper - and the leviathans. The crawlers walk the
-  floor rather than swim, which nothing here does yet.
-- The biter and the blighter play only their swim. `subnautica_flow` and `mcnautica` ship an
-  `attack` animation each, which wants a second animation controller on `Fauna`.
+- Still to come: the rest of the large predators - boneshark, crabsquid, river prowler, warper -
+  and the leviathans. The lava lizard should turn on warpers, which the game has it do, once
+  there are warpers.
+- The lava larva does not latch: that waits for vehicles in P9.
+- The cave crawler waits for a biome: the islands, the Dunes or the Aurora.
+- The biter, the blighter and the crawlers play only their swim or their walk and rest.
+  `subnautica_flow` and `mcnautica` ship an `attack` animation for all four and for the lava
+  lizard, which wants a second
+  animation controller on `Fauna`.
 
 - The bleeder does not latch. In Subnautica it attaches and drains, and the donors model that -
   `subnautica_flow` rides the player and applies Wither, `se` has a `sucking` animation for it.

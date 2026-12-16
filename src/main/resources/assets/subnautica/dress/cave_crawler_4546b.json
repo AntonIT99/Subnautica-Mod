@@ -1,0 +1,18 @@
+{
+  "host": "skeleton",
+  "length": 1.0,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/cave_crawler_body"
+    },
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/cave_crawler_legs"
+    },
+    {
+      "slot": "offhand",
+      "model": "subnautica:creature_4546b/cave_crawler_legs"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "host": "zombie",
+  "length": 1.0,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/lava_larva",
+      "glow": "subnautica:creature_4546b/lava_larva_glow"
+    }
+  ]
+}
