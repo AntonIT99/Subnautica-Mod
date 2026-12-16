@@ -121,8 +121,8 @@ public final class SeafloorTests
         static Generator of(GameTestHelper helper)
         {
             RegistryAccess registries = helper.getLevel().registryAccess();
-            Holder<NoiseGeneratorSettings> settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS, Subnautica.id("ocean")));
-            DimensionType type = registries.registryOrThrow(Registries.DIMENSION_TYPE).getOrThrow(ResourceKey.create(Registries.DIMENSION_TYPE, Subnautica.id("ocean")));
+            Holder<NoiseGeneratorSettings> settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS, Subnautica.id("crater")));
+            DimensionType type = registries.registryOrThrow(Registries.DIMENSION_TYPE).getOrThrow(ResourceKey.create(Registries.DIMENSION_TYPE, Subnautica.id("crater")));
             CraterBiomeSource biomes = new CraterBiomeSource(registries.lookupOrThrow(Registries.BIOME));
             RandomState random = RandomState.create(settings.value(), registries.lookupOrThrow(Registries.NOISE), 1234L);
             return new Generator(new OceanChunkGenerator(biomes, settings), biomes, random, LevelHeightAccessor.create(type.minY(), type.height()));

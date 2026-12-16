@@ -786,7 +786,7 @@ Built before P2 it would be rebuilt after it.
 - **A dimension cannot be checked in a game test.** `minecraft:dimension` is read from the datapack
   when a world is created, and the game test server builds its world from a fixed set, so neither
   its level nor its level stem registry ever contains ours — measured against a freshly deleted
-  test world, not assumed. `scripts/ocean-check.py` does it in a running client instead: 21 of 21,
+  test world, not assumed. `scripts/crater-check.py` does it in a running client instead: 21 of 21,
   travelling to four depths and reading back dimension, biome, sea level and depth at each.
 
 - **The seafloor is tuned against a measurement, not an opinion.** `SeafloorTests` assembles a
@@ -803,7 +803,7 @@ Built before P2 it would be rebuilt after it.
 
   Two findings came out of the loop. The first shape had its mean floor 410 blocks down because
   vanilla's noise functions do not produce the range a reading of the gradient suggests — the
-  numbers here are calibrated from measurements, and `scripts/make-ocean-noise.py` keeps the
+  numbers here are calibrated from measurements, and `scripts/make-crater-noise.py` keeps the
   arithmetic next to them. The second is sharper: **`minecraft:ridge` contributes nothing.** The
   basin term was written against it and raising its factor from 9 to 16 to 100 left the survey
   identical to the digit, which is how a term that is exactly zero announces itself; the same
@@ -895,7 +895,7 @@ Built before P2 it would be rebuilt after it.
   Two blocks came with it. **Volcanic rock** is the floor, and it is laid by a surface rule keyed
   to the biome rather than by a feature, so the deep is burnt rock before anything decorates it;
   the rule lives in the noise settings next to the density functions, which are still written by
-  `scripts/make-ocean-noise.py`. **Molten rock** is what shows in the cracks, at light 13, and is
+  `scripts/make-crater-noise.py`. **Molten rock** is what shows in the cracks, at light 13, and is
   rock rather than lava for exactly the reason above: the only glow that can stand in open water
   down here is a glow that is not lava. Nothing here adds a gameplay rule — what the lava does to
   a diver who digs into it is Minecraft's business — so the only new switch is the `terrain_features`
@@ -911,14 +911,14 @@ Built before P2 it would be rebuilt after it.
   second time this phase that a number which does not move turned out to be a number that was never
   taken — the first was `minecraft:ridge`. Then the fixed probes found nothing below 471 in an ocean
   whose floor reaches 812, because the deep lies in basins a thousand blocks and more across and a
-  scatter of points misses them; `scripts/ocean-check.py` now walks downhill from its deepest probe.
+  scatter of points misses them; `scripts/crater-check.py` now walks downhill from its deepest probe.
   It also reads the seabed from the bridge, which publishes the first solid block under the player,
   so "the lava zone's floor is ours" is an assertion rather than a screenshot somebody agreed with.
   23 of 23 in a freshly created world.
 
 - **How deep the ocean should be, measured rather than argued.** `scripts/depth-benchmark.py`
   generates the same 1 024-chunk footprint from the same seed into a fresh world for each
-  geometry, with nothing else loaded in the dimension, and weighs it. `scripts/make-ocean-noise.py
+  geometry, with nothing else loaded in the dimension, and weighs it. `scripts/make-crater-noise.py
   --depth N` writes the geometry; it owns the dimension type as well as the noise settings now, so
   the two cannot drift apart.
 
@@ -1090,7 +1090,7 @@ Built before P2 it would be rebuilt after it.
   listed points are ours. Entrances open where the game has them: the Blood Kelp trenches, the Deep
   Grand Reef, the Mountains and the Jellyshroom Cave's shafts. That needed the depth this phase
   priced and put off - **the world's floor is −1520 now**, 1 583 blocks under the sea, the Lava
-  Lakes' 1 470 plus bedrock. `scripts/make-ocean-noise.py` still writes the geometry.
+  Lakes' 1 470 plus bedrock. `scripts/make-crater-noise.py` still writes the geometry.
 
   **21 biomes**, each with the wiki's fauna and flora, its own water and fog colours, and the P3
   outcrops: Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef,
@@ -1115,6 +1115,16 @@ Built before P2 it would be rebuilt after it.
   plants grow on the islands through `LandFloraFeature`. 34 of the pack's textures are 1×1
   placeholders whose real colour is in the glow twin, so those plants are drawn from the twin at
   full brightness; the rest get the twin as an overlay, which is P2's emissive handling.
+
+- **The dimension is named for its place: `subnautica:ocean` became `subnautica:crater`**
+  (2026-12-16), with its dimension type and noise settings, `CraterDimension` in code, "The Crater"
+  in the language file, and `make-crater-noise.py` and `crater-check.py` as the scripts. The other
+  two are reserved the same way - `sector_zero` for P13 and `proteus` for P14 - because naming by
+  game repeats the namespace and naming by planet would not tell the Crater from Sector Zero, which
+  are both on 4546B. The chunk generator's type keeps the id `subnautica:ocean`: it is the generator
+  that keeps deep water water, which Sector Zero will use too. Worlds made before the rename lose
+  their ocean chunks and send a player logged out there to the Overworld spawn; nothing migrates
+  them, since the Crater had just replaced that terrain anyway.
 
 **Still to do in this phase**
 
@@ -1153,7 +1163,7 @@ Built before P2 it would be rebuilt after it.
       content that needs the depth.
 - [x] ~~Biomes are reached by descending, not by walking.~~ Superseded by the Crater: biomes are
       places, laid out as the game has them, and `SeafloorTests` checks each against the wiki's
-      coordinates and depths. `scripts/ocean-check.py` visits five of them in a running client.
+      coordinates and depths. `scripts/crater-check.py` visits five of them in a running client.
 - [x] Flora generates per biome with the P2 emissive handling: 40 plants, placed per biome from the
       wiki's lists.
 - [ ] Verified with `-PwithDistantHorizons` that LOD terrain matches close terrain after switching
@@ -1161,7 +1171,7 @@ Built before P2 it would be rebuilt after it.
 - [x] `spark` profile of a descent from surface to lava zone stays inside budget: 96 fps at worst
       against a 30 fps floor, with Distant Horizons and a shader pack loaded.
 
-**Hand-off.** The dimension is `subnautica:ocean`: sea level 63, floor −1520, bedrock below that,
+**Hand-off.** The dimension is `subnautica:crater`: sea level 63, floor −1520, bedrock below that,
 and the Crater's 21 biomes where the game has them - `com.subnautica.world.crater` holds the map,
 the caves and the biome source. A coordinate in the mod is the game's x and the negative of its z.
 A creature belongs to the biomes the wiki's fauna tab puts it in, and its row in
@@ -1181,7 +1191,7 @@ below y −54 with lava whatever the dimension's fluid says; `OceanChunkGenerato
 for the ocean, so a new dimension that needs water down there has to use it (or its own) rather
 than `minecraft:noise`.
 
-Three scripts check a running client and are the fastest way to see a change: `ocean-check.py` for
+Three scripts check a running client and are the fastest way to see a change: `crater-check.py` for
 the dimension and its biomes, `descent-profile.py` for the frame-rate budget, `lod-check.py` for
 the Distant Horizons seam. All three drive the bridged client, which since this phase finally
 loads Sodium, Iris, the shader packs and Distant Horizons — every visual check made through it
@@ -1736,7 +1746,9 @@ P2 rendering compatibility requirements.
 **Status:** not started · **Blocked by:** P12 · **Size:** XL
 
 **Goal.** A separate, configurable Below Zero dimension with arctic biomes, Seatruck, Snowfox,
-Al-An and land sections.
+Al-An and land sections. Its id is reserved: `subnautica:sector_zero`, after Sector Zero, the
+arctic region of Planet 4546B where the game is set. With a second destination the Precursor
+Gateway needs a way to choose where it leads, which is this phase's decision.
 
 **Donors.** `se` for Arctic Spires, Glacial Basin, Twisty Bridges, Purple Vents, Lilypad Islands,
 Thermal Spires, Outpost Zero, Delta Island and the Pengling family; `Below Zero.jar`, the only
@@ -1754,7 +1766,11 @@ work inside this phase.
 **Status:** not started · **Blocked by:** P13 · **Size:** XL
 
 **Goal.** Original content in the Subnautica 2 setting. Add a dedicated dimension if the available
-biomes, creatures and gameplay can support a distinct exploration loop.
+biomes, creatures and gameplay can support a distinct exploration loop. Its id is reserved:
+`subnautica:proteus`, after Proteus, the ocean moon of the Eido-Thea system the game is set on.
+
+The game entered Early Access on 14 May 2026 and has its own wiki now, `subnautica2.fandom.com`;
+the main wiki's article is a redirect to it, and the local copy predates the release.
 
 **The honest position.** **The inventory contains nothing.** `the_world_tree-Beta 1-forge-1.20.1.jar`
 is 14 classes, one status effect called `World Tree Syndrome` and a vision texture. That is the

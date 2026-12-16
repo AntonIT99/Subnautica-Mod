@@ -14,9 +14,9 @@ import json
 import pathlib
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/subnautica"
-PATH = DATA / "worldgen/noise_settings/ocean.json"
-DIMENSION_TYPE = DATA / "dimension_type/ocean.json"
-DIMENSION = DATA / "dimension/ocean.json"
+PATH = DATA / "worldgen/noise_settings/crater.json"
+DIMENSION_TYPE = DATA / "dimension_type/crater.json"
+DIMENSION = DATA / "dimension/crater.json"
 
 # The sea sits at 63, where the Overworld's does and where shader packs expect one. It sat at
 # 1024 once, to keep vanilla's lava rule below y = -54 out of the water; OceanChunkGenerator
@@ -142,8 +142,10 @@ def main() -> None:
     dimension_type["logical_height"] = WORLD_HEIGHT
     DIMENSION_TYPE.write_text(json.dumps(dimension_type, indent=2) + "\n", encoding="utf-8")
 
-    dimension = {"type": "subnautica:ocean",
-                 "generator": {"type": "subnautica:ocean", "settings": "subnautica:ocean", "biome_source": {"type": "subnautica:crater"}}}
+    # The generator keeps its type id, subnautica:ocean: it is the noise generator that keeps deep
+    # water water, which Sector Zero will want too, and a registry id is never renamed.
+    dimension = {"type": "subnautica:crater",
+                 "generator": {"type": "subnautica:ocean", "settings": "subnautica:crater", "biome_source": {"type": "subnautica:crater"}}}
     DIMENSION.write_text(json.dumps(dimension, indent=2) + "\n", encoding="utf-8")
 
     print(f"sea level {SEA_LEVEL}, floor {WORLD_FLOOR}, height {WORLD_HEIGHT}, top {WORLD_FLOOR + WORLD_HEIGHT - 1}, {SEA_LEVEL - WORLD_FLOOR} blocks under the sea")

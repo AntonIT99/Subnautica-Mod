@@ -17,7 +17,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
  * Measured, not assumed: both lookups came back empty against a world deleted first.
  *
  * <p>
- * The dimension is therefore checked in a running client by {@code scripts/ocean-check.py}, which
+ * The dimension is therefore checked in a running client by {@code scripts/crater-check.py}, which
  * travels into it and reads back depth, biome and sea level. What belongs here is the half that
  * needs no dimension of ours at all: that adding one changed nothing about the Overworld.
  */

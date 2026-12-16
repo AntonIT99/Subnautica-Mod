@@ -3,7 +3,7 @@ package com.subnautica.block;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModPoiTypes;
-import com.subnautica.world.OceanDimension;
+import com.subnautica.world.CraterDimension;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -125,15 +125,15 @@ public class PrecursorGatewayBlock extends Block implements Portal, LiquidBlockC
     @Nullable
     public DimensionTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos pos)
     {
-        boolean leaving = level.dimension() == OceanDimension.OCEAN;
-        ServerLevel target = leaving ? level.getServer().overworld() : level.getServer().getLevel(OceanDimension.OCEAN);
+        boolean leaving = level.dimension() == CraterDimension.CRATER;
+        ServerLevel target = leaving ? level.getServer().overworld() : level.getServer().getLevel(CraterDimension.CRATER);
         if (target == null || !FeatureSettings.isDimensionEnabled(target.dimension()))
         {
             // An operator who switched the ocean off switched off the way there as well.
             return null;
         }
 
-        BlockPos arrival = OceanDimension.arrivalNear(target, pos);
+        BlockPos arrival = CraterDimension.arrivalNear(target, pos);
         BlockPos opening = findGateway(target, arrival).orElseGet(() -> GatewayShape.build(target, arrival));
         return new DimensionTransition(target, Vec3.atBottomCenterOf(opening), Vec3.ZERO, entity.getYRot(), entity.getXRot(),
             DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET));

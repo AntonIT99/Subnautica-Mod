@@ -7,7 +7,7 @@ the same seed and the same chunk footprint, with only the vertical bounds differ
 This measures one geometry against a running client. Switching geometry means new data on disk, so
 it cannot be done without restarting the client; the caller does that:
 
-    python scripts/make-ocean-noise.py --depth 1024
+    python scripts/make-crater-noise.py --depth 1024
     ./gradlew runClientBridge          (in another shell)
     python scripts/depth-benchmark.py --name bench-1024
 
@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 BASE = "http://127.0.0.1:9876"
-OCEAN = "subnautica:ocean"
+OCEAN = "subnautica:crater"
 SAVES = pathlib.Path(__file__).resolve().parent.parent / "run/bridge/saves"
 
 # One seed for every candidate, because a different seed is a different ocean and would be
@@ -151,7 +151,7 @@ def cache(name: str) -> float:
     database when the world closes, and a live one reads far larger - 378 MiB while running became
     143 MiB once the client had quit.
     """
-    database = SAVES / name / "dimensions/subnautica/ocean/data/DistantHorizons.sqlite"
+    database = SAVES / name / "dimensions/subnautica/crater/data/DistantHorizons.sqlite"
     return database.stat().st_size / (1024 * 1024) if database.exists() else 0.0
 
 
@@ -209,7 +209,7 @@ def main() -> int:
         time.sleep(2)
     call("POST", "wait?ticks=40")
 
-    folder = SAVES / arguments.name / "dimensions/subnautica/ocean"
+    folder = SAVES / arguments.name / "dimensions/subnautica/crater"
     print(f"{arguments.name}: forceloading {CHUNKS} chunks into {OCEAN}")
     started = time.time()
     for index, (x, z) in enumerate(BATCHES, start=1):

@@ -485,7 +485,7 @@ result backwards.
 
 ## Looking at a creature through the bridge
 
-- **Commands run in the Overworld** unless prefixed with `execute in subnautica:ocean run`. A bare
+- **Commands run in the Overworld** unless prefixed with `execute in subnautica:crater run`. A bare
   `kill @e[type=subnautica:peeper]` silently does nothing.
 - **Sky light dies with depth.** At 14 blocks under the ocean's surface it is down to 1 and every
   creature is a silhouette. For judging a model, put it in the Overworld at noon on white concrete,

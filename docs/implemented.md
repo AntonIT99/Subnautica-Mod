@@ -42,7 +42,8 @@ reads it yet beyond the trigger; P12's story opening hangs on it.
 
 ## World
 
-One dimension, `subnautica:ocean`, with its own dimension type and generator. The sea sits at
+One dimension, `subnautica:crater` ("The Crater"; it was `subnautica:ocean` before 2026-12-16), with
+its own dimension type and generator. The sea sits at
 y 63, where the Overworld's does and where shader packs expect one, with 1 583 blocks of water and
 rock under it and the world's floor at -1520. `OceanChunkGenerator` is vanilla's noise generator
 except that open space below y -54 is water rather than lava.

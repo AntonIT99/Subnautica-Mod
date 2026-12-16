@@ -33,7 +33,7 @@ public final class FirstDescent
 
     private static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event)
     {
-        if (event.getTo() != OceanDimension.OCEAN || !(event.getEntity() instanceof ServerPlayer player))
+        if (event.getTo() != CraterDimension.CRATER || !(event.getEntity() instanceof ServerPlayer player))
         {
             return;
         }

@@ -235,8 +235,9 @@ where diving gear stops mattering.
 dimension that is not ours, because the Nether and another mod's dimensions deserve the same
 promise as the Overworld, and one set of switches is easier to reason about than two.
 
-The dimension ids below are the planned ones: `subnautica:crater` arrives with P7 and
-`subnautica:below_zero` with P13. Until then `[dimensions]` has nothing to point at.
+Each dimension is named for its place: `subnautica:crater` is P7's, and `subnautica:sector_zero`
+(P13) and `subnautica:proteus` (P14) are reserved for the two still to come. A disabled entry for
+one of those is accepted and does nothing until it exists.
 
 ## The three setups
 
@@ -262,7 +263,7 @@ entirely — spawning in the Overworld does not depend on them:
 
 ```toml
 [dimensions]
-    disabled = ["subnautica:crater", "subnautica:below_zero"]
+    disabled = ["subnautica:crater", "subnautica:sector_zero"]
 
 [other_dimensions]
     natural_spawns = true

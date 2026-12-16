@@ -59,10 +59,10 @@ python scripts/databank-check.py
 ```
 
 ```powershell
-python scripts/ocean-check.py
+python scripts/crater-check.py
 ```
 
-The ocean's density functions are written by `scripts/make-ocean-noise.py` rather than edited by
+The ocean's density functions are written by `scripts/make-crater-noise.py` rather than edited by
 hand, because their numbers are calibrated against the seafloor survey in `SeafloorTests` and the
 arithmetic that justifies them belongs next to them. Change the script, run it, run the game tests
 and read the distribution it prints.

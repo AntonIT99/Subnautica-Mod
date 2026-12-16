@@ -8,7 +8,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
 /**
- * Where the ocean is, and where a traveller should come out of it.
+ * Where the Crater is, and where a traveller should come out of it.
+ *
+ * <p>
+ * The dimension is named for the place, as Below Zero's will be {@code sector_zero} and Subnautica
+ * 2's {@code proteus}: the namespace already says which mod, and two of the three lie on the same
+ * planet. It was {@code subnautica:ocean} until the map became the Crater.
  *
  * <p>
  * The sea level is asked of the destination rather than stated here. The dimension's own noise
@@ -16,14 +21,14 @@ import net.minecraft.world.level.Level;
  * belongs to a pair of benchmark candidates that were compared and dropped; taking it would put
  * an arrival four hundred blocks under water.
  */
-public final class OceanDimension
+public final class CraterDimension
 {
-    public static final ResourceKey<Level> OCEAN = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, Subnautica.id("ocean"));
+    public static final ResourceKey<Level> CRATER = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, Subnautica.id("crater"));
 
     /** Clear of the water by a block, so a gateway built here stands on the surface, not in it. */
     private static final int ABOVE_SURFACE = 1;
 
-    private OceanDimension()
+    private CraterDimension()
     {}
 
     /**
@@ -36,7 +41,7 @@ public final class OceanDimension
      */
     public static BlockPos arrivalNear(ServerLevel target, BlockPos from)
     {
-        int y = target.dimension() == OCEAN ? target.getSeaLevel() + ABOVE_SURFACE : from.getY();
+        int y = target.dimension() == CRATER ? target.getSeaLevel() + ABOVE_SURFACE : from.getY();
         return new BlockPos(from.getX(), y, from.getZ());
     }
 }

@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "http://127.0.0.1:9876"
-OCEAN = "subnautica:ocean"
+OCEAN = "subnautica:crater"
 
 # Where the sea surface is: the Overworld's height, which is where shader packs expect a sea.
 # OceanChunkGenerator keeps it water below y = -54, where vanilla would put lava. The script asserts

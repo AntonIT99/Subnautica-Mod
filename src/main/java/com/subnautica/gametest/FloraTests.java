@@ -71,7 +71,7 @@ public final class FloraTests
     @GameTest(template = "empty")
     public static void aModDimensionSaysYes(GameTestHelper helper)
     {
-        ResourceKey<Level> ocean = ResourceKey.create(Registries.DIMENSION, Subnautica.id("ocean"));
+        ResourceKey<Level> ocean = ResourceKey.create(Registries.DIMENSION, Subnautica.id("crater"));
 
         helper.assertTrue(FeatureSettings.isModDimension(ocean), "the ocean is not recognised as one of ours");
         helper.assertTrue(FeatureSettings.isEnabled(Feature.PLANTS, ocean), "plants are switched off in the ocean, so nothing would ever grow there");

@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "http://127.0.0.1:9876"
-OCEAN = "subnautica:ocean"
+OCEAN = "subnautica:crater"
 OVERWORLD = "minecraft:overworld"
 SEED = 4546
 SEA_LEVEL = 63

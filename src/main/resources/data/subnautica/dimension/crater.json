@@ -1,8 +1,8 @@
 {
-  "type": "subnautica:ocean",
+  "type": "subnautica:crater",
   "generator": {
     "type": "subnautica:ocean",
-    "settings": "subnautica:ocean",
+    "settings": "subnautica:crater",
     "biome_source": {
       "type": "subnautica:crater"
     }

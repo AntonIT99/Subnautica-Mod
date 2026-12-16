@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.DensityFunction;
  * the traced map.
  *
  * <p>
- * Referenced from {@code worldgen/noise_settings/ocean.json} as {@code subnautica:crater} inside a
+ * Referenced from {@code worldgen/noise_settings/crater.json} as {@code subnautica:crater} inside a
  * {@code minecraft:interpolated}, so it is asked once per noise cell corner rather than per block.
  * It has no parameters: the map is the same in every world.
  */

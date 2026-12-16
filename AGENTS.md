@@ -54,6 +54,8 @@ alone.
   before most of Subnautica 2 was documented, so that game is nearly absent from the copy. Fandom
   answers every scripted fetch with HTTP 402 - `WebFetch`, `curl`, `api.php` and `?action=raw`
   alike - so the browser is the only live route.
+- **Subnautica 2 has a wiki of its own**, `subnautica2.fandom.com`, since its Early Access release;
+  the main wiki's articles on it are redirects there.
 
 ## Non-negotiables
 

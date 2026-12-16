@@ -1,7 +1,7 @@
 package com.subnautica.block;
 
 import com.subnautica.config.FeatureSettings;
-import com.subnautica.world.OceanDimension;
+import com.subnautica.world.CraterDimension;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -48,7 +48,7 @@ public final class GatewayIgnition
         }
         // The frame is solid, so the opening is the block the player's aim steps into.
         BlockPos opening = event.getPos().relative(event.getFace());
-        if (!FeatureSettings.isDimensionEnabled(OceanDimension.OCEAN))
+        if (!FeatureSettings.isDimensionEnabled(CraterDimension.CRATER))
         {
             return;
         }
