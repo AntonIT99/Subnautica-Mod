@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "subnautica:block/giant_cove_tree"
+    },
+    "axis=x": {
+      "model": "subnautica:block/giant_cove_tree",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "subnautica:block/giant_cove_tree",
+      "x": 90
+    }
+  }
+}

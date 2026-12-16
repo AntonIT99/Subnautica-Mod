@@ -205,33 +205,49 @@ public final class ModEntities
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
     {
-        // REPLACE rather than AND: Fauna#canSpawn is the whole rule, feature switch included, and
-        // a second opinion from a vanilla default would quietly reintroduce spawning we gated.
-        event.register(PEEPER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BLEEDER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(CRASHFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(STALKER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(AMPEEL.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(MESMER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(CRABSNAKE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(SANDSHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BLADDERFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(HOVERFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ROCKGRUB.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(CUDDLEFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BOOMERANG.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(HOLEFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(REGINALD.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(EYEYE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BITER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BLIGHTER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        // The floor rather than the surface: a walker generated with a chunk is put on the seabed,
-        // and one spawned later is only allowed where it already stands on something.
-        event.register(CAVE_CRAWLER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Crawler::canSpawnOnFloor, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BLOOD_CRAWLER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Crawler::canSpawnOnFloor, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(LAVA_LARVA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(LAVA_LIZARD.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(BONESHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(CRABSQUID.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // How many of a species natural spawning keeps round each player (Fauna#spawnRule), across
+        // the 128 blocks it spawns in. The hostiles share vanilla's monster cap of 70, which a biome
+        // whose only monsters were stalkers and bleeders filled with 59 of them; the game shows a
+        // handful. The small fish are held by their own cap of 20 and get a loose limit.
+        swimmer(event, PEEPER.get(), 24);
+        swimmer(event, BLADDERFISH.get(), 24);
+        swimmer(event, HOVERFISH.get(), 24);
+        swimmer(event, ROCKGRUB.get(), 24);
+        swimmer(event, CUDDLEFISH.get(), 24);
+        swimmer(event, BOOMERANG.get(), 24);
+        swimmer(event, HOLEFISH.get(), 24);
+        swimmer(event, REGINALD.get(), 24);
+        swimmer(event, EYEYE.get(), 24);
+        swimmer(event, BLEEDER.get(), 10);
+        swimmer(event, CRASHFISH.get(), 8);
+        swimmer(event, STALKER.get(), 5);
+        swimmer(event, MESMER.get(), 5);
+        swimmer(event, AMPEEL.get(), 3);
+        swimmer(event, CRABSNAKE.get(), 3);
+        swimmer(event, SANDSHARK.get(), 5);
+        swimmer(event, BITER.get(), 10);
+        swimmer(event, BLIGHTER.get(), 4);
+        swimmer(event, LAVA_LARVA.get(), 10);
+        swimmer(event, LAVA_LIZARD.get(), 6);
+        swimmer(event, BONESHARK.get(), 3);
+        swimmer(event, CRABSQUID.get(), 3);
+        walker(event, CAVE_CRAWLER.get(), 10);
+        walker(event, BLOOD_CRAWLER.get(), 10);
+    }
+
+    // REPLACE rather than AND: the rule is the whole of it, feature switch included, and a second
+    // opinion from a vanilla default would quietly reintroduce spawning we gated.
+    private static <T extends Fauna> void swimmer(RegisterSpawnPlacementsEvent event, EntityType<T> type, int crowd)
+    {
+        event.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna.spawnRule(crowd), RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+
+    /**
+     * The floor rather than the surface: a walker generated with a chunk is put on the seabed, and
+     * one spawned later is only allowed where it already stands on something.
+     */
+    private static <T extends Crawler> void walker(RegisterSpawnPlacementsEvent event, EntityType<T> type, int crowd)
+    {
+        event.register(type, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Crawler.floorRule(crowd), RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

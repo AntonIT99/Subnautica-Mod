@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/earthen_coral_tubes"
+      },
+      {
+        "model": "subnautica:block/flora/earthen_coral_tubes",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/earthen_coral_tubes",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/earthen_coral_tubes",
+        "y": 270
+      }
+    ]
+  }
+}

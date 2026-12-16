@@ -24,8 +24,15 @@ What the script does to a donor model:
 
 The block's own light level, which is what lets a diver see by a plant at depth, is the row's.
 
-What is not here, and why, is in ``docs/roadmap.md`` under P7's flora: plants this pack does not
-have, or draws with thousands of elements.
+The second donor is Subnautica Ember (``se-1.3.2-neoforge-1.21.8.jar``), for what the 4546B pack
+does not have: Anchor Pods, Bloodroot, Brine Lily, Crab Claw Kelp, Spiked Horn Grass, Tiger Plant,
+Jordi's Tung, Pyrocoral, the Membrain Tree, Earthen Coral Tubes, Green Table Coral and Drooping
+Stingers, and the ground and giant growths in ``SE_TERRAIN``. Its models are Blockbench files hung
+as parents under ``se:custom/``; the script flattens each into one model of ours. Its textures land
+in ``textures/block/se/``, apart from the pack's, so where a file came from stays visible. All
+Rights Reserved, which decides nothing while this is private; the inventory records it.
+
+What is not here, and why, is in ``docs/roadmap.md`` under P7's flora.
 """
 
 from __future__ import annotations
@@ -97,6 +104,43 @@ FLORA = [
 # missing from the pack). It keeps its id and its art and takes the game's name.
 OWN = [("glow_bulb", "Bulb Bush")]
 
+SE_ARCHIVE = "Mods/se-1.3.2-neoforge-1.21.8.jar"
+SE_LICENCE = "All Rights Reserved"
+
+# Kinds as above, plus "hanging", which grows down from a cave's roof.
+# id, name in Subnautica, kind, se block models (bottom, middle, top for "tall"), light, height range
+SE_FLORA = [
+    ("anchor_pods", "Anchor Pods", "tall", ["anchor_pod_stem_post", "anchor_pod_stem_post", "anchor_pod"], 3, (4, 14)),
+    ("bloodroot", "Bloodroot", "tall", ["blood_root", "blood_root", "blood_root_top"], 3, (2, 4)),
+    ("brine_lily", "Brine Lily", "sea", ["brine_lily"], 8, None),
+    ("crab_claw_kelp", "Crab Claw Kelp", "sea", ["crab_claw_kelp"], 6, None),
+    ("spiked_horn_grass", "Spiked Horn Grass", "sea", ["spiked_horn_grass"], 3, None),
+    ("tiger_plant", "Tiger Plant", "sea", ["tiger_plant"], 4, None),
+    ("jordis_tung", "Jordi's Tung", "sea", ["jordis_tung"], 6, None),
+    ("pyrocoral", "Pyrocoral", "sea", ["pyro_coral"], 9, None),
+    ("membrain_tree", "Membrain Tree", "sea", ["membrain_tree"], 6, None),
+    ("earthen_coral_tubes", "Earthen Coral Tubes", "sea", ["earthen_coral_tubes"], 2, None),
+    ("green_table_coral", "Green Table Coral", "sea", ["table_coral_green"], 4, None),
+    ("drooping_stingers", "Drooping Stingers", "hanging", ["dropping_stingers"], 7, (1, 3)),
+    # Ours: the game's tree has tendrils but gives them no name of their own.
+    ("cove_tree_tendril", "Giant Cove Tree Tendril", "hanging", ["big_tree_cove_tendril"], 5, (1, 4)),
+]
+
+# Ground and the bodies of the giant growths. The game names none of the ground, so those names are
+# ours. id, name, se block model, shape ("cube" or "pillar"), texture override
+SE_TERRAIN = [
+    ("safe_shallows_sand", "Safe Shallows Sand", "safe_shallows_sand", "cube", None),
+    ("grassy_plateaus_sand", "Grassy Plateaus Sand", "grassy_plateau_sand", "cube", None),
+    ("grassy_plateaus_rock", "Grassy Plateaus Rock", "grassy_plateau_stone", "cube", None),
+    ("kelp_moss", "Kelp Moss", "kelp_moss", "cube", None),
+    ("tree_mushroom_stem", "Tree Mushroom Stem", "mushroom_tree_wood", "pillar", None),
+    ("tree_mushroom", "Tree Mushroom", "tree_mushroom", "cube", None),
+    ("giant_coral_tubes", "Giant Coral Tubes", "coral_tube_block", "cube", None),
+    ("giant_cove_tree", "Giant Cove Tree", "tree_cove_log", "pillar", None),
+    # se draws its gel sack block with base glass; its gel sack texture is the gel sack.
+    ("cove_tree_gel_sack", "Cove Tree Gel Sack", "tree_cove_gel_sack_core", "cube", "gelsack"),
+]
+
 PARTS = ("bottom", "middle", "top")
 OVERLAY_GROWTH = 0.01
 
@@ -116,6 +160,51 @@ class Donor:
     def meta(self, name: str) -> bytes | None:
         path = f"{PACK}textures/{name}.png.mcmeta"
         return self.zip.read(path) if path in self.names else None
+
+
+class SeDonor:
+    """Subnautica Ember's jar, read as a resource pack."""
+
+    def __init__(self) -> None:
+        self.zip = zipfile.ZipFile(RESOURCES / SE_ARCHIVE)
+        self.names = set(self.zip.namelist())
+
+    def model(self, path: str) -> dict:
+        return json.loads(self.zip.read(f"assets/se/models/{path}.json"))
+
+    def texture(self, name: str) -> bytes | None:
+        path = f"assets/se/textures/block/{name}.png"
+        return self.zip.read(path) if path in self.names else None
+
+
+# Vanilla's legal element rotations, and how far an element may reach; a donor past either fails
+# to load rather than drawing wrong, so the script refuses it here instead.
+LEGAL_ANGLES = {-45.0, -22.5, 0.0, 22.5, 45.0}
+
+
+def convert_se(donor: SeDonor, name: str, copied: set[str], override: str | None = None) -> dict:
+    """An se block model as one of ours: its Blockbench parent flattened in, its textures moved."""
+    model = donor.model("block/" + name)
+    textures = {}
+    for key, ref in model.get("textures", {}).items():
+        texture = override or ref.split("/")[-1]
+        copied.add(texture)
+        textures[key] = f"subnautica:block/se/{texture}"
+    parent = model.get("parent", "")
+    if parent.startswith("se:custom/"):
+        body = donor.model(parent.split(":", 1)[1])
+        for element in body["elements"]:
+            angle = float(element.get("rotation", {}).get("angle", 0))
+            if angle not in LEGAL_ANGLES or min(element["from"]) < -16 or max(element["to"]) > 32:
+                raise SystemExit(f"{name}: an element vanilla would refuse ({angle} degrees, {element['from']}..{element['to']})")
+        out = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": textures, "elements": body["elements"]}
+        if "display" in body:
+            out["display"] = body["display"]
+        return out
+    out = {"parent": "minecraft:" + parent.split(":")[-1], "textures": textures}
+    if parent.split("/")[-1] in ("cross", "fence_post", "crop"):
+        out["render_type"] = "minecraft:cutout"
+    return out
 
 
 def png_size(data: bytes) -> tuple[int, int]:
@@ -185,13 +274,57 @@ def rotations(model: str) -> list[dict]:
     return [{"model": model}] + [{"model": model, "y": y} for y in (90, 180, 270)]
 
 
+FEATURE_TYPES = {"land": "subnautica:land_flora", "hanging": "subnautica:hanging_flora"}
+
+
 def feature(block_id: str, kind: str, heights: tuple[int, int] | None) -> dict:
     config: dict = {"plant": {"type": "minecraft:simple_state_provider", "state": {"Name": f"subnautica:{block_id}"}}}
     if heights:
         config["height"] = {"type": "minecraft:uniform", "min_inclusive": heights[0], "max_inclusive": heights[1]}
     config["attempts"] = 10 if kind == "tall" else 16
     config["spread"] = 6
-    return {"type": "subnautica:land_flora" if kind == "land" else "subnautica:seafloor_flora", "config": config}
+    return {"type": FEATURE_TYPES.get(kind, "subnautica:seafloor_flora"), "config": config}
+
+
+def write_se(donor: SeDonor, lang: dict) -> int:
+    """The se rows: plants as the pack's are written, then the ground and the giant growths."""
+    copied: set[str] = set()
+    for block_id, name, kind, models, _light, heights in SE_FLORA:
+        if kind == "tall":
+            variants = {}
+            for part, source in zip(PARTS, models):
+                write_json(ASSETS / f"models/block/flora/{block_id}_{part}.json", convert_se(donor, source, copied))
+                variants[f"part={part}"] = rotations(f"subnautica:block/flora/{block_id}_{part}")
+            write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": variants})
+            # The crown is the plant a diver recognises; an anchor pod's foot is a bare stem.
+            item_parent = f"subnautica:block/flora/{block_id}_top"
+        else:
+            write_json(ASSETS / f"models/block/flora/{block_id}.json", convert_se(donor, models[0], copied))
+            write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": {"": rotations(f"subnautica:block/flora/{block_id}")}})
+            item_parent = f"subnautica:block/flora/{block_id}"
+        write_json(ASSETS / f"models/item/{block_id}.json", {"parent": item_parent})
+        write_json(DATA / f"loot_table/blocks/{block_id}.json",
+                   {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{block_id}"}]}]})
+        write_json(DATA / f"worldgen/configured_feature/flora/{block_id}.json", feature(block_id, kind, heights))
+        lang[f"block.subnautica.{block_id}"] = name
+    for block_id, name, source, shape, override in SE_TERRAIN:
+        write_json(ASSETS / f"models/block/{block_id}.json", convert_se(donor, source, copied, override))
+        model = f"subnautica:block/{block_id}"
+        if shape == "pillar":
+            variants = {"axis=y": {"model": model}, "axis=x": {"model": model, "x": 90, "y": 90}, "axis=z": {"model": model, "x": 90}}
+        else:
+            variants = {"": {"model": model}}
+        write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": variants})
+        write_json(ASSETS / f"models/item/{block_id}.json", {"parent": model})
+        write_json(DATA / f"loot_table/blocks/{block_id}.json",
+                   {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{block_id}"}]}]})
+        lang[f"block.subnautica.{block_id}"] = name
+    for texture in sorted(copied):
+        out = ASSETS / f"textures/block/se/{texture}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(donor.texture(texture))
+    print(f"{len(SE_FLORA)} plants and {len(SE_TERRAIN)} blocks, {len(copied)} textures from {SE_ARCHIVE} ({SE_LICENCE})")
+    return len(copied)
 
 
 def write_all(donor: Donor) -> None:
@@ -216,6 +349,7 @@ def write_all(donor: Donor) -> None:
                    {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{block_id}"}]}]})
         write_json(DATA / f"worldgen/configured_feature/flora/{block_id}.json", feature(block_id, kind, heights))
         lang[f"block.subnautica.{block_id}"] = name
+    write_se(SeDonor(), lang)
     for block_id, name in OWN:
         # Drawn by make-item-textures.py rather than taken from a donor, but planted like the rest.
         write_json(DATA / f"worldgen/configured_feature/flora/{block_id}.json", feature(block_id, "sea", None))
@@ -237,6 +371,11 @@ def check(donor: Donor) -> int:
     for out in sorted((ASSETS / "textures/block/flora").glob("*.png")):
         data = donor.texture("flora/" + out.stem)
         if data != out.read_bytes():
+            print(f"differs from its donor: {out.relative_to(ROOT)}")
+            stale += 1
+    se = SeDonor()
+    for out in sorted((ASSETS / "textures/block/se").glob("*.png")):
+        if se.texture(out.stem) != out.read_bytes():
             print(f"differs from its donor: {out.relative_to(ROOT)}")
             stale += 1
     print("all flora textures match their donor" if not stale else f"{stale} differ")

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/spiked_horn_grass"
+      },
+      {
+        "model": "subnautica:block/flora/spiked_horn_grass",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/spiked_horn_grass",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/spiked_horn_grass",
+        "y": 270
+      }
+    ]
+  }
+}

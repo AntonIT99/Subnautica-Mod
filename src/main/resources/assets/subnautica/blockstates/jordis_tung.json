@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/jordis_tung"
+      },
+      {
+        "model": "subnautica:block/flora/jordis_tung",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/jordis_tung",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/jordis_tung",
+        "y": 270
+      }
+    ]
+  }
+}

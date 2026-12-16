@@ -4,25 +4,32 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 /**
- * The Crater's caves: the Jellyshroom Cave, the Lost River, the Inactive Lava Zone and the Lava
- * Lakes, at the depths the wiki gives them and under the places its coordinates put them.
+ * The Crater's caves: every cave biome the game has, at the depths the wiki gives them and under
+ * the places its coordinates put them.
  *
  * <p>
- * They are laid out rather than generated, as the rest of the map is. Each is a tube between two
- * points or a chamber around one, written in the game's own coordinates - x east, depth down,
- * z north - so that every number here can be checked against an infobox: the Lost River's two
- * listed points at 970 and 909 metres, its laboratory cache at 685, the Inactive Lava Zone's two at
- * 1 340 and 1 260, the Lava Lakes' at 1 440, the Jellyshroom Cave's abandoned base at 264. Where the
- * wiki gives no coordinates the route between them is ours, kept inside each cave's canon depth
- * range: what is drawn is the game's set of places and how deep they are, not its exact tunnels.
+ * They are laid out rather than generated, as the rest of the map is, and the layout is data:
+ * {@code caves.txt} beside this class, written by {@code scripts/make-crater-caves.py} in the
+ * game's own coordinates so that every number can be held against the wiki's <em>Crater Map</em>.
+ * The script also checks that each point the wiki lists inside a cave lands in that cave.
  *
  * <p>
- * Entrances reach up to the seabed where the game has them: the Blood Kelp's trenches north and
- * south, the Deep Grand Reef, the Mountains and the Jellyshroom Cave's two shafts.
+ * A point is carved in three passes. The caves first, as the deepest a point lies inside any of
+ * them; then the pillars, solid rock standing in a cave, which the Lava Castle is; then the inner
+ * caves, carved again after the pillars so that a pillar can be hollow.
  */
 final class CraterCaves
 {
@@ -30,52 +37,26 @@ final class CraterCaves
 
     /** How far a tube's radius may wander either way, as a fraction of the radius. */
     private static final double TUBE_WOBBLE = 0.3;
-    /** How far a chamber's wall may stand off its ellipsoid, in blocks. */
-    private static final double CHAMBER_WOBBLE = 14.0;
+    /**
+     * How far a chamber's wall may stand off its ellipsoid, as a fraction of its height, and at
+     * most in blocks. Scaled because a fixed fourteen blocks closed the small Safe Shallows caves
+     * outright or broke them open through the seabed above.
+     */
+    private static final double CHAMBER_WOBBLE = 0.3;
+    private static final double CHAMBER_WOBBLE_MAX = 14.0;
 
-    private final List<Cave> caves = new ArrayList<>();
+    /** The side of a cell of the index, in blocks: a point only asks the shapes that reach its cell. */
+    private static final int CELL = 128;
+
     private final SimplexNoise wobble = new SimplexNoise(RandomSource.create(4546L));
+    private final Map<Long, Layers> index = new HashMap<>();
 
     CraterCaves(CraterMap map)
     {
-        // The Jellyshroom Cave, 135 to 305 metres down under the seam between the Safe Shallows and
-        // the Grassy Plateaus. Its abandoned base stands at (85, -260, -356).
-        chamber(110, 225, -370, 150, 70, 120, CraterBiome.JELLYSHROOM_CAVE);
-        shaft(map, -30, -260, at(40, 200, -320), 9, CraterBiome.JELLYSHROOM_CAVE);
-        shaft(map, 230, -470, at(180, 215, -430), 8, CraterBiome.JELLYSHROOM_CAVE);
-
-        // The Lost River, 525 to 1 065 metres. South: the Blood Kelp trench and the Deep Grand Reef
-        // both lead down to the laboratory cache.
-        shaft(map, -1080, -540, at(-1111, 685, -655), 26, CraterBiome.LOST_RIVER);
-        shaft(map, -560, -1000, at(-640, 520, -940), 24, CraterBiome.LOST_RIVER);
-        tube(at(-640, 520, -940), at(-880, 640, -760), 30, CraterBiome.LOST_RIVER);
-        tube(at(-880, 640, -760), at(-1111, 685, -655), 30, CraterBiome.LOST_RIVER);
-        // West, under the Dunes: the Tree Cove and the Ghost Forest, the deepest of it.
-        tube(at(-1111, 685, -655), at(-1200, 760, -380), 34, CraterBiome.LOST_RIVER);
-        tube(at(-1200, 760, -380), at(-1240, 850, -150), 36, CraterBiome.LOST_RIVER);
-        chamber(-1240, 870, -150, 110, 60, 100, CraterBiome.LOST_RIVER);
-        tube(at(-1240, 850, -150), at(-1280, 970, 400), 38, CraterBiome.LOST_RIVER);
-        chamber(-1280, 960, 400, 140, 70, 130, CraterBiome.LOST_RIVER);
-        // North-west: the Bone Fields, and the way up into the northern Blood Kelp.
-        tube(at(-1280, 970, 400), at(-850, 800, 560), 36, CraterBiome.LOST_RIVER);
-        chamber(-850, 800, 560, 120, 55, 110, CraterBiome.LOST_RIVER);
-        tube(at(-850, 800, 560), at(-700, 700, 1000), 30, CraterBiome.LOST_RIVER);
-        tube(at(-700, 700, 1000), at(-620, 560, 1350), 28, CraterBiome.LOST_RIVER);
-        shaft(map, -620, 1390, at(-620, 560, 1350), 24, CraterBiome.LOST_RIVER);
-        // North and east: the corridor under the Underwater Islands to the Mountains.
-        tube(at(-850, 800, 560), at(-300, 830, 760), 32, CraterBiome.LOST_RIVER);
-        tube(at(-300, 830, 760), at(270, 909, 688), 32, CraterBiome.LOST_RIVER);
-        tube(at(270, 909, 688), at(720, 650, 1150), 28, CraterBiome.LOST_RIVER);
-        shaft(map, 800, 1250, at(720, 650, 1150), 22, CraterBiome.LOST_RIVER);
-
-        // The Inactive Lava Zone, 960 to 1 390 metres, entered from the Lost River's north. Its tube
-        // starts a little down the slope rather than on the corridor's listed point: a wider tube
-        // there would claim the point, and the wiki has it in the Lost River.
-        tube(at(250, 925, 650), at(120, 1010, 420), 34, CraterBiome.INACTIVE_LAVA_ZONE);
-        chamber(-80, 1175, 120, 330, 200, 300, CraterBiome.INACTIVE_LAVA_ZONE);
-        // The Lava Lakes beneath it, 1 280 to 1 470 metres, where the Primary Containment is.
-        tube(at(-40, 1260, 0), at(180, 1360, -200), 45, CraterBiome.LAVA_LAKES);
-        chamber(180, 1395, -220, 230, 85, 210, CraterBiome.LAVA_LAKES);
+        for (String line : lines())
+        {
+            add(parse(map, line));
+        }
     }
 
     /**
@@ -84,83 +65,179 @@ final class CraterCaves
      */
     double carve(double x, double y, double z)
     {
-        double best = Double.NEGATIVE_INFINITY;
-        for (Cave cave : caves)
+        Layers layers = index.get(key(x, z));
+        if (layers == null)
         {
-            if (cave.reaches(x, y, z))
+            return Double.NEGATIVE_INFINITY;
+        }
+        double best = deepest(layers.caves(), x, y, z).carve();
+        for (Shape pillar : layers.pillars())
+        {
+            if (pillar.reaches(x, y, z))
             {
-                best = Math.max(best, cave.carve(x, y, z, wobble));
+                best = Math.min(best, -pillar.carve(x, y, z, wobble));
             }
         }
-        return best;
+        return Math.max(best, deepest(layers.inner(), x, y, z).carve());
     }
 
     /** The cave a point is in or right beside, or null if it is nowhere near one. */
     CraterBiome biomeAt(double x, double y, double z, double margin)
     {
-        double best = -margin;
-        CraterBiome biome = null;
-        for (Cave cave : caves)
+        Layers layers = index.get(key(x, z));
+        if (layers == null)
         {
-            if (cave.reaches(x, y, z))
+            return null;
+        }
+        Deepest inner = deepest(layers.inner(), x, y, z);
+        if (inner.carve() > -margin)
+        {
+            return inner.biome();
+        }
+        // A pillar's rock belongs to the cave it stands in, as the Lava Castle's outside is the
+        // Inactive Lava Zone. Answering null there handed the water against its wall, which shares
+        // a four-block biome cell with the rock, to the open sea's biome 1 100 blocks up, and
+        // spawned Safe Shallows fish beside the castle.
+        Deepest cave = deepest(layers.caves(), x, y, z);
+        return cave.carve() > -margin ? cave.biome() : null;
+    }
+
+    private Deepest deepest(List<Shape> shapes, double x, double y, double z)
+    {
+        double best = Double.NEGATIVE_INFINITY;
+        CraterBiome biome = null;
+        for (Shape shape : shapes)
+        {
+            if (shape.reaches(x, y, z))
             {
-                double carve = cave.carve(x, y, z, wobble);
+                double carve = shape.carve(x, y, z, wobble);
                 if (carve > best)
                 {
                     best = carve;
-                    biome = cave.biome();
+                    biome = shape.biome();
                 }
             }
         }
-        return biome;
+        return new Deepest(best, biome);
     }
 
-    /** A point in the game's coordinates, as the wiki writes them. */
-    private record Spot(double x, double depth, double z)
+    private void add(Entry entry)
+    {
+        Box box = entry.shape().box();
+        for (int i = Mth.floor(box.minX() / CELL); i <= Mth.floor(box.maxX() / CELL); i++)
+        {
+            for (int j = Mth.floor(box.minZ() / CELL); j <= Mth.floor(box.maxZ() / CELL); j++)
+            {
+                Layers layers = index.computeIfAbsent(cellKey(i, j), k -> new Layers(new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
+                switch (entry.layer())
+                {
+                    case CAVE -> layers.caves().add(entry.shape());
+                    case PILLAR -> layers.pillars().add(entry.shape());
+                    case INNER -> layers.inner().add(entry.shape());
+                }
+            }
+        }
+    }
+
+    private static long key(double x, double z)
+    {
+        return cellKey(Mth.floor(x / CELL), Mth.floor(z / CELL));
+    }
+
+    private static long cellKey(int i, int j)
+    {
+        return ((long) i << 32) ^ (j & 0xFFFFFFFFL);
+    }
+
+    /** One line of {@code caves.txt}, turned from the game's coordinates into ours: y = 63 - depth, z = -z. */
+    private static Entry parse(CraterMap map, String line)
+    {
+        String[] f = line.trim().split("\\s+");
+        String kind = f[0].toLowerCase(Locale.ROOT);
+        boolean inner = kind.endsWith("!");
+        Layer layer = inner ? Layer.INNER : Layer.CAVE;
+        CraterBiome biome = "-".equals(f[1]) ? null : CraterBiome.ofId(f[1]);
+        return switch (kind.replace("!", ""))
+        {
+            case "chamber" -> new Entry(layer, new Chamber(n(f, 2), SEA - n(f, 3), -n(f, 4), n(f, 5), n(f, 6), n(f, 7), biome));
+            case "tube" -> new Entry(layer, new Tube(n(f, 2), SEA - n(f, 3), -n(f, 4), n(f, 5), SEA - n(f, 6), -n(f, 7), n(f, 8), biome));
+            case "shaft" -> {
+                // The upper end a little above the seabed at its position, so it opens there.
+                double x = n(f, 2);
+                double z = -n(f, 3);
+                double radius = n(f, 7);
+                double opening = SEA + map.floorAt(x, z) + radius * 0.5;
+                yield new Entry(layer, new Tube(x, opening, z, n(f, 4), SEA - n(f, 5), -n(f, 6), radius, biome));
+            }
+            case "pillar" -> new Entry(Layer.PILLAR, new Pillar(n(f, 2), SEA - n(f, 3), -n(f, 4), SEA - n(f, 5), n(f, 6)));
+            default -> throw new IllegalArgumentException("caves.txt has a shape the Crater does not know: " + line);
+        };
+    }
+
+    private static double n(String[] fields, int index)
+    {
+        return Double.parseDouble(fields[index]);
+    }
+
+    /** Beside this class in the jar: a relative name resolves against its package already. */
+    private static List<String> lines()
+    {
+        try (InputStream stream = CraterCaves.class.getResourceAsStream("caves.txt"))
+        {
+            if (stream == null)
+            {
+                throw new IllegalStateException("The Crater's caves are missing; run scripts/make-crater-caves.py");
+            }
+            List<String> rows = new ArrayList<>();
+            BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
+            for (String line = reader.readLine(); line != null; line = reader.readLine())
+            {
+                if (!line.isBlank() && !line.startsWith("#"))
+                {
+                    rows.add(line);
+                }
+            }
+            return rows;
+        }
+        catch (IOException e)
+        {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private enum Layer
+    {
+        CAVE, PILLAR, INNER
+    }
+
+    private record Entry(Layer layer, Shape shape)
     {}
 
-    private static Spot at(double x, double depth, double z)
-    {
-        return new Spot(x, depth, z);
-    }
+    private record Layers(List<Shape> caves, List<Shape> pillars, List<Shape> inner)
+    {}
 
-    private void tube(Spot from, Spot to, double radius, CraterBiome biome)
-    {
-        caves.add(new Tube(from.x(), SEA - from.depth(), -from.z(), to.x(), SEA - to.depth(), -to.z(), radius, biome));
-    }
+    private record Deepest(double carve, CraterBiome biome)
+    {}
 
-    /** A tube whose upper end is a little above the seabed at its position, so it opens there. */
-    private void shaft(CraterMap map, double x, double z, Spot to, double radius, CraterBiome biome)
+    private interface Shape
     {
-        double opening = SEA + map.floorAt(x, -z) + radius * 0.5;
-        caves.add(new Tube(x, opening, -z, to.x(), SEA - to.depth(), -to.z(), radius, biome));
-    }
+        Box box();
 
-    private void chamber(double x, double depth, double z, double rx, double ry, double rz, CraterBiome biome)
-    {
-        caves.add(new Chamber(x, SEA - depth, -z, rx, ry, rz, biome));
-    }
-
-    private interface Cave
-    {
-        boolean reaches(double x, double y, double z);
+        default boolean reaches(double x, double y, double z)
+        {
+            return box().contains(x, y, z);
+        }
 
         double carve(double x, double y, double z, SimplexNoise wobble);
 
         CraterBiome biome();
     }
 
-    private record Tube(double ax, double ay, double az, double bx, double by, double bz, double radius, CraterBiome biome, Box box) implements Cave
+    private record Tube(double ax, double ay, double az, double bx, double by, double bz, double radius, CraterBiome biome, Box box) implements Shape
     {
         Tube(double ax, double ay, double az, double bx, double by, double bz, double radius, CraterBiome biome)
         {
             this(ax, ay, az, bx, by, bz, radius, biome, Box.around(ax, ay, az, bx, by, bz, radius * (1 + TUBE_WOBBLE) + 2));
-        }
-
-        @Override
-        public boolean reaches(double x, double y, double z)
-        {
-            return box.contains(x, y, z);
         }
 
         @Override
@@ -182,18 +259,16 @@ final class CraterCaves
         }
     }
 
-    private record Chamber(double cx, double cy, double cz, double rx, double ry, double rz, CraterBiome biome, Box box) implements Cave
+    private record Chamber(double cx, double cy, double cz, double rx, double ry, double rz, CraterBiome biome, double amplitude, Box box) implements Shape
     {
         Chamber(double cx, double cy, double cz, double rx, double ry, double rz, CraterBiome biome)
         {
-            this(cx, cy, cz, rx, ry, rz, biome,
-                new Box(cx - rx - CHAMBER_WOBBLE, cy - ry - CHAMBER_WOBBLE, cz - rz - CHAMBER_WOBBLE, cx + rx + CHAMBER_WOBBLE, cy + ry + CHAMBER_WOBBLE, cz + rz + CHAMBER_WOBBLE));
+            this(cx, cy, cz, rx, ry, rz, biome, Math.min(CHAMBER_WOBBLE_MAX, CHAMBER_WOBBLE * ry), Math.min(CHAMBER_WOBBLE_MAX, CHAMBER_WOBBLE * ry));
         }
 
-        @Override
-        public boolean reaches(double x, double y, double z)
+        private Chamber(double cx, double cy, double cz, double rx, double ry, double rz, CraterBiome biome, double amplitude, double pad)
         {
-            return box.contains(x, y, z);
+            this(cx, cy, cz, rx, ry, rz, biome, amplitude, new Box(cx - rx - pad, cy - ry - pad, cz - rz - pad, cx + rx + pad, cy + ry + pad, cz + rz + pad));
         }
 
         @Override
@@ -203,11 +278,34 @@ final class CraterCaves
             double qy = (y - cy) / ry;
             double qz = (z - cz) / rz;
             double reach = Math.sqrt(qx * qx + qy * qy + qz * qz);
-            return (1 - reach) * ry + CHAMBER_WOBBLE * wobble.getValue(x / 64, y / 40, z / 64);
+            return (1 - reach) * ry + amplitude * wobble.getValue(x / 64, y / 40, z / 64);
         }
     }
 
-    /** Where a cave can carve at all, so the rest of the map skips its arithmetic. */
+    /** A cone of rock standing from {@code base} up to {@code top}; positive inside, like a cave. */
+    private record Pillar(double cx, double top, double cz, double base, double radius, Box box) implements Shape
+    {
+        Pillar(double cx, double top, double cz, double base, double radius)
+        {
+            this(cx, top, cz, base, radius, new Box(cx - radius - 8, base, cz - radius - 8, cx + radius + 8, top, cz + radius + 8));
+        }
+
+        @Override
+        public double carve(double x, double y, double z, SimplexNoise wobble)
+        {
+            double width = radius * (top - y) / (top - base);
+            double ragged = 6 * wobble.getValue(x / 20, y / 16, z / 20);
+            return width + ragged - Math.sqrt((x - cx) * (x - cx) + (z - cz) * (z - cz));
+        }
+
+        @Override
+        public CraterBiome biome()
+        {
+            return null;
+        }
+    }
+
+    /** Where a shape can carve at all, so the rest of the map skips its arithmetic. */
     private record Box(double minX, double minY, double minZ, double maxX, double maxY, double maxZ)
     {
         static Box around(double ax, double ay, double az, double bx, double by, double bz, double pad)

@@ -63,15 +63,13 @@
     [],
     [],
     [
-      "subnautica:crater/sandstone_outcrop_seabed_1",
-      "subnautica:crater/shale_outcrop_seabed_2",
-      "subnautica:crater/brain_coral_seabed_1",
       "subnautica:crater/cave_bush_seabed_1",
       "subnautica:crater/gel_sack_seabed_1",
       "subnautica:crater/ghost_weed_seabed_1",
-      "subnautica:crater/violet_beau_seabed_1",
+      "subnautica:crater/sandstone_outcrop_seabed_1",
+      "subnautica:crater/shale_outcrop_seabed_2",
       "subnautica:crater/spotted_reeds_seabed_1",
-      "subnautica:crater/glow_bulb_seabed_1"
+      "subnautica:crater/violet_beau_seabed_1"
     ],
     []
   ]

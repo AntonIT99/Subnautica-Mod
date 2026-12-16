@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/membrain_tree"
+      },
+      {
+        "model": "subnautica:block/flora/membrain_tree",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/membrain_tree",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/membrain_tree",
+        "y": 270
+      }
+    ]
+  }
+}

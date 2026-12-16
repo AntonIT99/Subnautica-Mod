@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/drooping_stingers"
+      },
+      {
+        "model": "subnautica:block/flora/drooping_stingers",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/drooping_stingers",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/drooping_stingers",
+        "y": 270
+      }
+    ]
+  }
+}

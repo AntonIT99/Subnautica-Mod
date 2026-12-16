@@ -54,11 +54,11 @@ WORLD_HEIGHT = section_ceil(SEA_LEVEL + HEADROOM - WORLD_FLOOR)
 # What each biome's ground is made of: the block on top and the few under it. Vanilla blocks that
 # read as the game's ground under water; where the game's ground is its own material - the Blood
 # Kelp's dark silt, the Lost River's bone-white rock - the nearest vanilla block stands in until
-# there is a block of ours.
+# there is a block of ours. The Safe Shallows, Kelp Forest and Grassy Plateaus have theirs, from se.
 GROUND = {
-    "safe_shallows": ("minecraft:sand", "minecraft:sandstone"),
-    "kelp_forest": ("minecraft:sand", "minecraft:sandstone"),
-    "grassy_plateaus": ("minecraft:sand", "minecraft:sandstone"),
+    "safe_shallows": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
+    "kelp_forest": ("subnautica:kelp_moss", "minecraft:sand"),
+    "grassy_plateaus": ("subnautica:grassy_plateaus_sand", "subnautica:grassy_plateaus_rock"),
     "mushroom_forest": ("minecraft:clay", "minecraft:clay"),
     "jellyshroom_cave": ("minecraft:mycelium", "minecraft:dirt"),
     "sparse_reef": ("minecraft:gravel", "minecraft:andesite"),
@@ -68,13 +68,31 @@ GROUND = {
     "mountains": ("minecraft:gravel", "minecraft:andesite"),
     "underwater_islands": ("minecraft:gravel", "minecraft:tuff"),
     "bulb_zone": ("minecraft:clay", "minecraft:clay"),
-    "crash_zone": ("minecraft:sand", "minecraft:sandstone"),
+    "crash_zone": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
     "crag_field": ("minecraft:red_sand", "minecraft:red_sandstone"),
-    "sea_treaders_path": ("minecraft:sand", "minecraft:sandstone"),
+    "sea_treaders_path": ("subnautica:grassy_plateaus_sand", "minecraft:sandstone"),
     "crater_edge": ("minecraft:gravel", "minecraft:stone"),
-    "lost_river": ("minecraft:calcite", "minecraft:tuff"),
     "lava_zone": ("subnautica:volcanic_rock", "subnautica:volcanic_rock"),
     "lava_lakes": ("subnautica:volcanic_rock", "subnautica:volcanic_rock"),
+    "inactive_lava_zone_corridor": ("subnautica:volcanic_rock", "subnautica:volcanic_rock"),
+    "lava_castle": ("subnautica:volcanic_rock", "subnautica:volcanic_rock"),
+    "blood_kelp_caves": ("minecraft:mud", "minecraft:packed_mud"),
+    "bulb_zone_caves": ("minecraft:clay", "minecraft:clay"),
+    "deep_grand_reef": ("minecraft:gravel", "minecraft:tuff"),
+    "deep_sparse_reef": ("minecraft:gravel", "minecraft:andesite"),
+    "dunes_caves": ("minecraft:sand", "minecraft:sandstone"),
+    "grand_reef_caves": ("minecraft:sand", "minecraft:sandstone"),
+    "grassy_plateaus_caves": ("subnautica:grassy_plateaus_rock", "subnautica:grassy_plateaus_rock"),
+    "kelp_forest_caves": ("minecraft:sand", "minecraft:sandstone"),
+    "mountains_caves": ("minecraft:gravel", "minecraft:andesite"),
+    "mushroom_forest_caves": ("minecraft:clay", "minecraft:clay"),
+    "safe_shallows_caves": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
+    "sea_treaders_tunnel_caves": ("minecraft:sand", "minecraft:sandstone"),
+    "underwater_islands_caves": ("minecraft:gravel", "minecraft:tuff"),
+    # The Lost River's bone-white rock, every sub-biome of it.
+    **{biome: ("minecraft:calcite", "minecraft:tuff") for biome in (
+        "lost_river", "bone_fields_caves", "lost_river_bone_fields", "lost_river_corridor", "lost_river_ghost_canyon",
+        "lost_river_ghost_forest", "lost_river_junction", "lost_river_tree_cove", "lost_river_mountains_corridor")},
 }
 
 # The islands are grass where they are dry and sand where the sea reaches.

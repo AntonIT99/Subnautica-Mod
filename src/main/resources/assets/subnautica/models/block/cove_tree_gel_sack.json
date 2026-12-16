@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/gelsack",
+    "up": "subnautica:block/se/gelsack",
+    "north": "subnautica:block/se/gelsack",
+    "east": "subnautica:block/se/gelsack",
+    "south": "subnautica:block/se/gelsack",
+    "west": "subnautica:block/se/gelsack",
+    "particle": "subnautica:block/se/gelsack"
+  }
+}

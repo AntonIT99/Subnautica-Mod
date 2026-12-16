@@ -25,6 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -41,6 +42,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -92,6 +94,41 @@ public final class FaunaTests
 
         helper.assertTrue(canSpawn(helper, MobSpawnType.SPAWN_EGG), "a spawn egg was refused by the natural-spawn switch");
         helper.succeed();
+    }
+
+    /**
+     * The crowd limit counts its own species only, and only for natural spawns: three stalkers
+     * crowd out a fourth, a peeper is not crowded by them, and a spawn egg is never refused.
+     */
+    @GameTest(template = "empty")
+    public static void aCrowdOfItsOwnKindStopsANaturalSpawn(GameTestHelper helper)
+    {
+        flood(helper);
+        ServerLevel level = helper.getLevel();
+        BlockPos here = helper.absolutePos(WET);
+        EntityType<Stalker> stalker = ModEntities.STALKER.get();
+        EntityType<Peeper> peeper = ModEntities.PEEPER.get();
+        // Other tests run beside this one in the same world, so the limits are counted from
+        // whatever is already near; the test runs within one tick, so that count holds.
+        int limit = near(level, stalker, here) + 3;
+        int peepers = near(level, peeper, here) + 1;
+        helper.assertFalse(Fauna.crowded(stalker, level, MobSpawnType.NATURAL, here, limit), "the spot was crowded before any stalker came");
+        List<Stalker> crowd = new ArrayList<>();
+        for (int i = 0; i < 3; i++)
+        {
+            crowd.add(helper.spawn(stalker, WET));
+        }
+        helper.assertTrue(Fauna.crowded(stalker, level, MobSpawnType.NATURAL, here, limit), "a fourth stalker could spawn beside three");
+        helper.assertFalse(Fauna.crowded(stalker, level, MobSpawnType.SPAWN_EGG, here, limit), "a spawn egg was refused for a crowd");
+        helper.assertFalse(Fauna.crowded(peeper, level, MobSpawnType.NATURAL, here, peepers), "stalkers crowded out a peeper");
+        // Hunters left alive outlast the test and scatter the prey in the tests beside it.
+        crowd.forEach(Stalker::discard);
+        helper.succeed();
+    }
+
+    private static int near(ServerLevel level, EntityType<?> type, BlockPos pos)
+    {
+        return level.getEntities(type, new AABB(pos).inflate(Fauna.CROWD_RADIUS), entity -> true).size();
     }
 
     /** Fish need water, and need it over their heads as well as around them. */

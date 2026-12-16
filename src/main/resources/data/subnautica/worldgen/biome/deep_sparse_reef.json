@@ -1,0 +1,79 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1328726,
+    "water_fog_color": 798780,
+    "fog_color": 798780,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:bleeder",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:peeper",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "subnautica:reginald",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "subnautica:rockgrub",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/eye_stalk_deep_sparse_reef_1",
+      "subnautica:crater/furled_papyrus_deep_sparse_reef_1",
+      "subnautica:crater/gabes_feather_deep_sparse_reef_1",
+      "subnautica:crater/gel_sack_deep_sparse_reef_1",
+      "subnautica:crater/regress_shell_deep_sparse_reef_1",
+      "subnautica:crater/sandstone_outcrop_deep_sparse_reef_1",
+      "subnautica:crater/shale_outcrop_deep_sparse_reef_1",
+      "subnautica:crater/table_coral_deep_sparse_reef_1",
+      "subnautica:crater/tiger_plant_deep_sparse_reef_1",
+      "subnautica:crater/violet_beau_deep_sparse_reef_1"
+    ],
+    []
+  ]
+}

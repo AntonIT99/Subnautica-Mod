@@ -1,0 +1,200 @@
+# The Crater's caves, written by scripts/make-crater-caves.py - edit that, not this.
+# Game coordinates: x east, depth down, z north. Shapes are explained in the script.
+chamber jellyshroom_cave -575 280 -190 75 32 60
+chamber jellyshroom_cave -420 262 -220 85 38 70
+chamber jellyshroom_cave -310 262 -50 70 34 75
+chamber jellyshroom_cave -130 268 -300 75 34 60
+chamber jellyshroom_cave 100 240 -370 120 55 100
+tube jellyshroom_cave -575 280 -190 -420 262 -220 18
+tube jellyshroom_cave -420 262 -220 -310 262 -50 18
+tube jellyshroom_cave -420 262 -220 -130 268 -300 20
+tube jellyshroom_cave -130 268 -300 100 240 -370 20
+shaft jellyshroom_cave -725 0 -600 270 -150 9
+shaft jellyshroom_cave -495 15 -330 255 -60 9
+shaft jellyshroom_cave -360 -225 -400 250 -220 9
+shaft jellyshroom_cave 130 -390 110 220 -380 9
+shaft lost_river_corridor -1220 -325 -1210 640 -320 24
+tube lost_river_corridor -1210 640 -320 -1060 680 -220 28
+tube lost_river_corridor -1060 680 -220 -930 700 -230 28
+shaft lost_river_ghost_canyon -1137 -446 -1120 650 -470 22
+chamber lost_river_ghost_canyon -1095 672 -570 65 42 130
+tube lost_river_ghost_canyon -1095 672 -470 -1000 690 -360 28
+tube lost_river_ghost_canyon -1000 690 -360 -900 705 -300 28
+tube lost_river_ghost_canyon -1100 680 -680 -950 640 -820 26
+tube lost_river_ghost_canyon -950 640 -820 -760 580 -950 26
+chamber lost_river_bone_fields -780 705 -230 190 70 150
+chamber lost_river_bone_fields -950 715 -50 110 55 90
+chamber bone_fields_caves -760 625 -300 40 16 35
+chamber bone_fields_caves -690 620 -170 35 15 30
+tube bone_fields_caves -760 625 -300 -760 660 -280 9
+tube bone_fields_caves -690 620 -170 -700 655 -180 8
+tube lost_river -750 745 -100 -590 760 -110 30
+tube lost_river -590 760 -110 -560 810 150 30
+tube lost_river -560 810 150 -590 830 260 30
+chamber lost_river_junction -600 835 290 120 55 110
+chamber lost_river_tree_cove -1000 890 415 150 62 145
+tube lost_river -700 850 320 -860 875 400 30
+tube lost_river_tree_cove -1080 920 440 -1280 970 400 28
+tube inactive_lava_zone_corridor -1280 970 400 -1170 1040 240 32
+tube inactive_lava_zone_corridor -1170 1040 240 -820 1080 150 32
+tube inactive_lava_zone_corridor -820 1080 150 -470 1110 100 32
+tube inactive_lava_zone_corridor -470 1110 100 -330 1130 80 32
+shaft lost_river_ghost_forest -705 1090 -760 585 1020 24
+chamber lost_river_ghost_forest -890 600 920 120 55 120
+tube lost_river -850 625 800 -760 720 600 30
+tube lost_river -760 720 600 -650 800 400 30
+tube lost_river -520 825 320 -250 805 540 32
+chamber lost_river -250 800 560 90 50 80
+tube lost_river_mountains_corridor -250 805 560 250 833 742 32
+tube lost_river_mountains_corridor 250 833 742 450 740 980 32
+tube lost_river_mountains_corridor 450 740 980 640 680 1020 32
+tube lost_river_mountains_corridor 640 680 1020 865 600 965 32
+tube lost_river_mountains_corridor 865 600 965 1010 520 930 32
+shaft lost_river_mountains_corridor 1166 889 1010 520 930 24
+tube lost_river_mountains_corridor 250 833 742 270 909 688 30
+tube lava_zone 255 940 640 120 1010 420 34
+tube lava_zone 120 1010 420 60 1100 320 34
+chamber lava_zone -120 1180 80 280 170 260
+chamber lava_zone 60 1160 300 150 110 130
+chamber lava_zone -285 1305 -155 60 40 60
+pillar - -75 1070 130 1345 95
+chamber! lava_castle -65 1170 125 42 55 45
+tube! lava_castle -79 1180 0 -68 1175 110 10
+tube! lava_castle -20 1180 210 -55 1175 140 10
+tube lava_lakes -250 1340 -80 -60 1380 -80 40
+tube lava_lakes -60 1380 -80 100 1400 -90 40
+tube lava_lakes 75 1260 340 110 1330 150 30
+tube lava_lakes 110 1330 150 120 1385 20 30
+chamber lava_lakes 100 1400 -90 120 60 100
+chamber lava_lakes 180 1395 -220 230 85 210
+chamber deep_grand_reef -690 525 -1020 130 55 140
+chamber deep_grand_reef -610 495 -1200 100 45 90
+chamber deep_grand_reef -560 560 -900 75 40 70
+tube deep_grand_reef -690 525 -1020 -610 495 -1200 30
+tube deep_grand_reef -690 525 -1020 -560 560 -900 26
+shaft deep_grand_reef -840 -1335 -700 520 -1150 10
+shaft deep_grand_reef -710 -1190 -680 520 -1100 10
+shaft deep_grand_reef -670 -1280 -630 500 -1230 10
+shaft deep_grand_reef -650 -1100 -670 520 -1060 10
+shaft deep_grand_reef -640 -1205 -620 495 -1190 10
+shaft deep_grand_reef -510 -1220 -570 495 -1210 10
+shaft deep_grand_reef -460 -1020 -540 550 -930 10
+chamber blood_kelp_caves -1110 455 -575 45 22 45
+shaft blood_kelp_caves -1150 -510 -1115 450 -565 8
+shaft blood_kelp_caves -1025 -610 -1080 450 -590 8
+chamber blood_kelp_caves -990 520 -545 45 22 45
+shaft blood_kelp_caves -1065 -530 -990 515 -545 8
+shaft blood_kelp_caves -1015 -500 -990 515 -545 8
+shaft blood_kelp_caves -950 -580 -990 515 -545 8
+chamber blood_kelp_caves -1310 475 -255 40 20 35
+shaft blood_kelp_caves -1320 -260 -1310 470 -255 8
+chamber bulb_zone_caves 800 275 520 70 28 50
+shaft bulb_zone_caves 860 520 830 255 520 8
+tube bulb_zone_caves 790 255 540 745 225 580 9
+chamber bulb_zone_caves 925 275 635 40 18 40
+shaft bulb_zone_caves 910 615 920 270 625 7
+shaft bulb_zone_caves 910 650 920 270 645 7
+chamber bulb_zone_caves 1205 305 585 45 20 40
+shaft bulb_zone_caves 1205 560 1205 300 575 7
+shaft bulb_zone_caves 1215 565 1212 300 580 7
+chamber mushroom_forest_caves 720 215 600 50 22 45
+shaft mushroom_forest_caves 740 580 730 210 590 8
+chamber mushroom_forest_caves -870 205 590 40 22 35
+shaft mushroom_forest_caves -890 590 -880 190 590 7
+shaft mushroom_forest_caves -855 575 -860 190 580 7
+chamber mushroom_forest_caves -985 222 715 30 15 25
+shaft mushroom_forest_caves -990 710 -985 210 712 6
+chamber dunes_caves -1630 412 740 45 14 45
+shaft dunes_caves -1640 700 -1635 408 715 7
+shaft dunes_caves -1620 775 -1625 408 760 7
+chamber dunes_caves -1480 445 520 55 14 55
+shaft dunes_caves -1500 530 -1480 440 520 7
+shaft dunes_caves -1490 580 -1480 440 520 7
+shaft dunes_caves -1475 515 -1480 440 520 7
+shaft dunes_caves -1470 465 -1480 440 520 7
+chamber grassy_plateaus_caves -650 175 -130 60 22 45
+shaft grassy_plateaus_caves -700 -100 -650 170 -130 7
+shaft grassy_plateaus_caves -680 -140 -650 170 -130 7
+shaft grassy_plateaus_caves -645 -150 -650 170 -130 7
+shaft grassy_plateaus_caves -625 -195 -650 170 -130 7
+tube grassy_plateaus_caves -600 175 -125 -520 165 -105 9
+shaft grassy_plateaus_caves -505 -100 -520 160 -105 7
+chamber grassy_plateaus_caves 90 170 -660 45 20 60
+shaft grassy_plateaus_caves 65 -610 80 165 -625 7
+shaft grassy_plateaus_caves 115 -715 100 165 -700 7
+chamber grassy_plateaus_caves -800 165 -150 30 14 30
+shaft grassy_plateaus_caves -800 -150 -800 160 -150 6
+chamber kelp_forest_caves -30 120 470 75 16 28
+shaft kelp_forest_caves -110 450 -94.0 116 470 6
+shaft kelp_forest_caves -25 470 -26.0 116 470 6
+shaft kelp_forest_caves 55 475 38.0 116 470 6
+chamber kelp_forest_caves 0 105 255 90 14 24
+shaft kelp_forest_caves -90 265 -75 102 262 6
+shaft kelp_forest_caves 80 245 70 102 248 6
+chamber kelp_forest_caves 230 118 610 60 16 45
+shaft kelp_forest_caves 180 630 205.0 115 620.0 6
+shaft kelp_forest_caves 205 570 217.5 115 590.0 6
+shaft kelp_forest_caves 300 635 265.0 115 622.5 6
+chamber mountains_caves 950 350 1420 55 24 55
+chamber mountains_caves 1040 365 1280 55 24 55
+tube mountains_caves 950 350 1420 1000 360 1350 14
+tube mountains_caves 1000 360 1350 1040 365 1280 14
+tube mountains_caves 1080 370 1290 1280 375 1320 10
+shaft mountains_caves 860 1360 920 345 1390 7
+shaft mountains_caves 885 1515 930 345 1460 7
+shaft mountains_caves 960 1200 1010 360 1250 7
+shaft mountains_caves 985 1385 970 350 1400 7
+shaft mountains_caves 1085 1325 1060 362 1300 7
+shaft mountains_caves 1315 1320 1280 375 1320 7
+tube mountains_caves 335 -8 1025 300 40 1000 7
+tube mountains_caves 300 40 1000 255 100 975 7
+tube mountains_caves 255 100 975 240 120 970 7
+chamber mountains_caves 245 125 970 30 14 25
+chamber sea_treaders_tunnel_caves -1230 300 -755 50 20 60
+shaft sea_treaders_tunnel_caves -1260 -680 -1245 295 -705 7
+shaft sea_treaders_tunnel_caves -1200 -830 -1215 290 -805 7
+chamber deep_sparse_reef -850 285 -820 90 30 75
+chamber deep_sparse_reef -740 298 -735 40 22 40
+tube deep_sparse_reef -790 282 -790 -750 280 -745 16
+chamber safe_shallows_caves 105 49.8 -187 18 6 14
+shaft safe_shallows_caves 91 -187 99 49.8 -187 4
+chamber safe_shallows_caves 101 68.6 191 18 6 14
+shaft safe_shallows_caves 87 191 95 68.6 191 4
+chamber safe_shallows_caves -176 66.0 158 18 6 14
+shaft safe_shallows_caves -190 158 -182 66.0 158 4
+chamber safe_shallows_caves 158 72.1 19 18 6 14
+shaft safe_shallows_caves 144 19 152 72.1 19 4
+chamber safe_shallows_caves -631 44.4 224 18 6 14
+shaft safe_shallows_caves -645 224 -637 44.4 224 4
+chamber safe_shallows_caves -30 49.7 -386 18 6 14
+shaft safe_shallows_caves -44 -386 -36 49.7 -386 4
+chamber safe_shallows_caves -198 59.3 26 18 6 14
+shaft safe_shallows_caves -212 26 -204 59.3 26 4
+chamber safe_shallows_caves 335 56.0 -254 18 6 14
+shaft safe_shallows_caves 321 -254 329 56.0 -254 4
+chamber safe_shallows_caves 422 54.9 -69 18 6 14
+shaft safe_shallows_caves 408 -69 416 54.9 -69 4
+chamber safe_shallows_caves -417 64.0 178 18 6 14
+shaft safe_shallows_caves -431 178 -423 64.0 178 4
+tube grand_reef_caves -800 440 -1480 -720 445 -1420 8
+shaft grand_reef_caves -800 -1480 -795 435 -1475 6
+tube grand_reef_caves -611 372.6 -1429 -561 378.6 -1399 7
+shaft grand_reef_caves -611 -1429 -607 372.6 -1427 5
+tube grand_reef_caves -957 257.7 -995 -907 263.7 -965 7
+shaft grand_reef_caves -957 -995 -953 257.7 -993 5
+tube grand_reef_caves -547 381.2 -995 -497 387.2 -965 7
+shaft grand_reef_caves -547 -995 -543 381.2 -993 5
+tube grand_reef_caves -179 328.6 -1361 -129 334.6 -1331 7
+shaft grand_reef_caves -179 -1361 -175 328.6 -1359 5
+tube grand_reef_caves -1351 394.6 -1436 -1301 400.6 -1406 7
+shaft grand_reef_caves -1351 -1436 -1347 394.6 -1434 5
+tube grand_reef_caves -839 441.9 -1580 -789 447.9 -1550 7
+shaft grand_reef_caves -839 -1580 -835 441.9 -1578 5
+chamber underwater_islands_caves -285 413.8 1033 28 12 24
+tube underwater_islands_caves -285 413.8 1033 -255 403.8 1063 6
+chamber underwater_islands_caves -161 358.8 1229 28 12 24
+tube underwater_islands_caves -161 358.8 1229 -131 348.8 1259 6
+chamber underwater_islands_caves 61 230.3 885 28 12 24
+tube underwater_islands_caves 61 230.3 885 91 220.3 915 6
+chamber underwater_islands_caves -632 217.7 979 28 12 24
+tube underwater_islands_caves -632 217.7 979 -602 207.7 1009 6

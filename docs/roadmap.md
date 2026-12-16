@@ -1126,22 +1126,56 @@ Built before P2 it would be rebuilt after it.
   their ocean chunks and send a player logged out there to the Overworld spawn; nothing migrates
   them, since the Crater had just replaced that terrain anyway.
 
+- **Every biome of the first game, caves included: 44 instead of 21** (2026-12-16). The wiki
+  splits what the map drew as one cave or one open biome into the places a diver actually names,
+  and so does the mod now: the Lost River's Corridor, Ghost Canyon, Bone Fields, Junction, Tree
+  Cove, Ghost Forest and Mountains Corridor; the Inactive Lava Zone's Corridor and the Lava Castle;
+  the Deep Grand Reef and the Deep Sparse Reef; and a cave system under each open biome that has
+  one - Blood Kelp, Bone Fields, Bulb Zone, Dunes, Grand Reef, Grassy Plateaus, Kelp Forest,
+  Mountains, Mushroom Forest, Safe Shallows, Sea Treader's Tunnel and Underwater Islands. Biome
+  ids of the earlier 21 stayed.
+
+  The caves became data: `scripts/make-crater-caves.py` writes `caves.txt` beside `CraterCaves`,
+  198 chambers, tubes, shafts and pillars in the game's coordinates, and fails if any of the 44
+  points the wiki lists inside a cave lands outside it. The routes between those points, and the
+  small caves the wiki names but does not place (ten under the Safe Shallows, six under the Grand
+  Reef, four under the Underwater Islands), are ours and seeded, held under the deepest seabed
+  their footprint crosses so that they never break it open. A point is carved in three passes -
+  caves, then pillars, then inner caves - which is what lets the Lava Castle stand as a cone of
+  rock with a chamber inside it.
+
+  Cave features scan to their floor or roof with `subnautica:cave_scan`, a placement modifier of
+  ours, because vanilla's `environment_scan` stops at 32 steps and a Lost River chamber is 120
+  high. Every biome's feature lists are sorted, because the vanilla sorter refuses a dimension
+  whose biomes order the same two features differently - `theBiomesAgreeOnTheirFeatureOrder`
+  builds the sorter over all 44 so that a new row cannot reintroduce it.
+
+  `scripts/crater-survey.py` checks it in a running client: 14 stops from the Safe Shallows to the
+  Lava Lakes, each in its biome, and 397 creatures of 20 species within 128 blocks of them, every
+  hunter at or under its cap (P8). It found two faults the game tests could not: the Lava Castle's
+  outer wall answered no biome, which let the open sea's biome 1 100 blocks up claim the water
+  beside it and spawn Safe Shallows fish there, and hostiles filled vanilla's whole monster cap.
+
+- **The missing flora, from Subnautica Ember** (`se`, All Rights Reserved, recorded per row):
+  Anchor Pods, Bloodroot, Brine Lily, Crab Claw Kelp, Spiked Horn Grass, Tiger Plant, Jordi's
+  Tung, Pyrocoral, the Membrain Tree, Earthen Coral Tubes, Green Table Coral, and two that hang
+  from a roof through `HangingSeaPlantBlock` - Drooping Stingers and the Giant Cove Tree's
+  tendrils. `import-donor-flora.py` flattens the donor's Blockbench parents and refuses an element
+  Minecraft would reject. The large ones are features rather than blocks: Tree Mushrooms, Giant
+  Coral Tubes, and the Giant Cove Tree, which grows once, at the game's (−920, −860, 425), from the
+  chunk that holds that point. Nine ground and growth blocks came with them, named by us because
+  the game has no block names for its ground: Safe Shallows Sand, Grassy Plateaus Sand and Rock,
+  Kelp Moss, Tree Mushroom and its stem, Giant Coral Tubes, Giant Cove Tree and the Cove Tree Gel
+  Sack. 53 plants now.
+
 **Still to do in this phase**
 
-- **Flora the mod does not have yet**, by why:
-  - *No donor in the 4546B pack*: Anchor Pods, Bloodroot, Brine Lily, Crab Claw Kelp, Giant Cove
-    Tree, Spiked Horn Grass, Tiger Plant, Tree Mushroom, Chinese Potato Plant, Jordi's Tung,
-    Pyrocoral, the Creepvine Seed Cluster. Look in `se` (Subnautica Ember), which names most of
-    them, and AfterZero before drawing any.
-  - *Too heavy as donor models*: the Membrain Tree (3 328 elements) and the Giant and Earthen
-    Coral Tubes (2 239 and 631). Each wants a block entity model or a structure, not a block model.
-  - *Needs a block that hangs*: Drooping Stingers grow down from a ceiling.
-  - *No donor texture*: the Bulb Bush is still drawn by `make-item-textures.py`.
-- **Places the Crater does not have yet**: the Lost River's sub-biomes are one biome (`mcnautica`
-  models the Bone Fields, Corridor, Ghost Forest, Junction and Tree Cove apart and is the donor for
-  splitting them), and the Blood Kelp Caves, the Deep Sparse Reef's caves, the Underwater Islands'
-  cave system and the Primary Containment Facility are not built. The Aurora's crash site is open
-  seabed until P11.
+- **Flora the mod does not have yet**: the Creepvine Seed Cluster, Grue Cluster, Slanted and
+  Veined Shell Plates and the Chinese Potato Plant have no donor model in any archive surveyed,
+  and the Bulb Bush is still drawn by `make-item-textures.py`. Each wants a model of ours.
+- **Places the Crater does not have yet**: the Crash Zone Mesas, the Lava Geysers as their own
+  feature (the lava biomes use P3's vents in their place), the brine pools of the Lost River, and
+  the Primary Containment Facility. The Aurora's crash site is open seabed until P11.
 - Entering is by the Precursor Gateway: a craftable frame lit with a bucket of water, two-way,
   building its counterpart on arrival (`PrecursorGatewayBlock`, `GatewayTests`). That closes the
   first box below; P11 no longer owes the way in.
@@ -1164,7 +1198,7 @@ Built before P2 it would be rebuilt after it.
 - [x] ~~Biomes are reached by descending, not by walking.~~ Superseded by the Crater: biomes are
       places, laid out as the game has them, and `SeafloorTests` checks each against the wiki's
       coordinates and depths. `scripts/crater-check.py` visits five of them in a running client.
-- [x] Flora generates per biome with the P2 emissive handling: 40 plants, placed per biome from the
+- [x] Flora generates per biome with the P2 emissive handling: 53 plants, placed per biome from the
       wiki's lists.
 - [ ] Verified with `-PwithDistantHorizons` that LOD terrain matches close terrain after switching
       between the Overworld and the ocean dimension.
@@ -1172,13 +1206,14 @@ Built before P2 it would be rebuilt after it.
       against a 30 fps floor, with Distant Horizons and a shader pack loaded.
 
 **Hand-off.** The dimension is `subnautica:crater`: sea level 63, floor −1520, bedrock below that,
-and the Crater's 21 biomes where the game has them - `com.subnautica.world.crater` holds the map,
+and the Crater's 44 biomes where the game has them - `com.subnautica.world.crater` holds the map,
 the caves and the biome source. A coordinate in the mod is the game's x and the negative of its z.
 A creature belongs to the biomes the wiki's fauna tab puts it in, and its row in
 `scripts/make-crater-biomes.py` is where it goes; re-run the script rather than editing
 `data/subnautica/worldgen/biome/*.json`. Cave features cannot use a heightmap - it stops at the
 seabed hundreds of metres above them - so they scan down from a height inside the cave's range, as
-the script's do. Never compute a depth from `Level#getSeaLevel()`: P1 says why - ask `Depths`.
+the script's do, with `subnautica:cave_scan`; a new cave goes in `make-crater-caves.py`, which
+checks it against the wiki's listed points. Never compute a depth from `Level#getSeaLevel()`: P1 says why - ask `Depths`.
 
 `FeatureSettings.isEnabled(Feature.NATURAL_SPAWNS, level)` is the switch every automatic spawn has
 to pass, the same way `TERRAIN_FEATURES` gates vents and `PLANTS` gates flora. Add a category to
@@ -1191,11 +1226,12 @@ below y −54 with lava whatever the dimension's fluid says; `OceanChunkGenerato
 for the ocean, so a new dimension that needs water down there has to use it (or its own) rather
 than `minecraft:noise`.
 
-Three scripts check a running client and are the fastest way to see a change: `crater-check.py` for
-the dimension and its biomes, `descent-profile.py` for the frame-rate budget, `lod-check.py` for
-the Distant Horizons seam. All three drive the bridged client, which since this phase finally
+Four scripts check a running client and are the fastest way to see a change: `crater-check.py` for
+the dimension and its biomes, `crater-survey.py` for what spawns where, `descent-profile.py` for
+the frame-rate budget, `lod-check.py` for the Distant Horizons seam. All four drive the bridged client, which since this phase finally
 loads Sodium, Iris, the shader packs and Distant Horizons — every visual check made through it
-before that was made with vanilla rendering and is worth repeating.
+before that was made with vanilla rendering and is worth repeating. The bridge counts creatures with
+the `fauna_census` action; it has to run in creative, since nothing spawns around a spectator.
 
 ---
 
@@ -1503,6 +1539,16 @@ scavengers → ambush predators → leviathans.
   placement is registered with `Operation.REPLACE` rather than `AND`, because a vanilla default
   left in place would quietly reintroduce the spawning the switch exists to stop.
 
+  **Natural spawns have a cap per player and species** (2026-12-16), `Fauna#spawnRule(crowd)`: no
+  natural spawn when that many of its species are within 128 blocks of the player it spawns for.
+  `scripts/crater-survey.py` found what vanilla's caps do to a sea of few hostiles: they share the
+  monster cap of 70, so the Kelp Forest had 43 bleeders and 16 stalkers within 64 blocks and the
+  Grassy Plateaus 46 biters and 21 sandsharks. A first try counted a 48-block box round the spawn
+  itself; it held there and still let 40 bleeders fill the range round one player, back within 50
+  ticks of being killed. Vanilla's `spawn_costs` were the data-driven alternative and were passed
+  over: their charge field repels a creature's own pack, so biters and peepers could not spawn in
+  groups. The caps are in `ModEntities#registerSpawnPlacements`, one per species.
+
 - **The models are the donors', and there are two of them on purpose.** The first peeper here was
   built from scratch, which was the wrong instinct: the project's rule is to take an existing model
   and build only where no donor covers the object. That model is gone, and with it the generator
@@ -1586,8 +1632,10 @@ scavengers → ambush predators → leviathans.
   drawn to the seaglide's and vehicles' lights as well as the flashlight's. The lava lizard should turn on warpers, which the game has it do, once
   there are warpers.
 - The lava larva does not latch: that waits for vehicles in P9.
-- The cave crawler spawns in the Dunes and the Crag Field; the islands and the Aurora wait for
-  P11's structures.
+- The cave crawler spawns on the islands, in the Dunes and their caves, the Crag Field and the
+  Underwater Islands' caves; the Aurora waits for P11's structures. The floor rule needs no
+  heightmap for a cave: the `OCEAN_FLOOR` registered with it is read only by chunk-generation
+  spawns, and natural spawning asks the predicate alone.
 - The biter, the blighter and the crawlers play only their swim or their walk and rest.
   `subnautica_flow` and `mcnautica` ship an `attack` animation for all four and for the lava
   lizard, which wants a second

@@ -1,0 +1,63 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1722942,
+    "water_fog_color": 928804,
+    "fog_color": 928804,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:bleeder",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:mesmer",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/lava_vent_lost_river_bone_fields_one_in_4"
+    ],
+    [
+      "subnautica:crater/crab_claw_kelp_lost_river_bone_fields_3",
+      "subnautica:crater/gel_sack_lost_river_bone_fields_1",
+      "subnautica:crater/ghost_weed_lost_river_bone_fields_1",
+      "subnautica:crater/green_table_coral_lost_river_bone_fields_1",
+      "subnautica:crater/shale_outcrop_lost_river_bone_fields_2"
+    ],
+    []
+  ]
+}

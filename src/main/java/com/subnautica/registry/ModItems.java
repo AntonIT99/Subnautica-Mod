@@ -200,6 +200,7 @@ public final class ModItems
      * plant in {@link ModBlocks#FLORA}, in the order they were registered.
      */
     public static final List<DeferredItem<BlockItem>> FLORA = ModBlocks.FLORA.stream().map(REGISTER::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> TERRAIN = ModBlocks.TERRAIN.stream().map(REGISTER::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> VOLCANIC_ROCK = REGISTER.registerSimpleBlockItem(ModBlocks.VOLCANIC_ROCK);
     public static final DeferredItem<BlockItem> MOLTEN_ROCK = REGISTER.registerSimpleBlockItem(ModBlocks.MOLTEN_ROCK);
 

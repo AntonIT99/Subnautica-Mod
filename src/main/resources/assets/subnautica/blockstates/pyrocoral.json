@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/pyrocoral"
+      },
+      {
+        "model": "subnautica:block/flora/pyrocoral",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/pyrocoral",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/pyrocoral",
+        "y": 270
+      }
+    ]
+  }
+}

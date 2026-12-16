@@ -58,18 +58,6 @@
         "weight": 6,
         "minCount": 1,
         "maxCount": 3
-      },
-      {
-        "type": "subnautica:reginald",
-        "weight": 6,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "subnautica:boomerang",
-        "weight": 6,
-        "minCount": 3,
-        "maxCount": 6
       }
     ],
     "misc": []
@@ -87,10 +75,12 @@
     [],
     [],
     [
-      "subnautica:crater/sandstone_outcrop_seabed_1",
-      "subnautica:crater/shale_outcrop_seabed_2",
+      "subnautica:crater/anchor_pods_seabed_3",
       "subnautica:crater/gel_sack_seabed_3",
-      "subnautica:crater/grub_basket_seabed_one_in_3"
+      "subnautica:crater/membrain_tree_seabed_3",
+      "subnautica:crater/purple_pinecone_seabed_1",
+      "subnautica:crater/sandstone_outcrop_seabed_1",
+      "subnautica:crater/shale_outcrop_seabed_2"
     ],
     []
   ]

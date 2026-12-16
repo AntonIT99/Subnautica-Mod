@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "subnautica:block/se/spikedhorngrass",
+    "particle": "subnautica:block/se/spikedhorngrass"
+  },
+  "render_type": "minecraft:cutout"
+}

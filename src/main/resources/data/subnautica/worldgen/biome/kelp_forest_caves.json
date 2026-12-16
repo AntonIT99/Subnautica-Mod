@@ -1,0 +1,76 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1662064,
+    "water_fog_color": 1130318,
+    "fog_color": 1130318,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:bleeder",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:crashfish",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "subnautica:mesmer",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:eyeye",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/brain_coral_kelp_forest_caves_1",
+      "subnautica:crater/drooping_stingers_kelp_forest_caves_3",
+      "subnautica:crater/eye_stalk_kelp_forest_caves_1",
+      "subnautica:crater/limestone_outcrop_kelp_forest_caves_1",
+      "subnautica:crater/sandstone_outcrop_kelp_forest_caves_1",
+      "subnautica:crater/sulfur_plant_kelp_forest_caves_1",
+      "subnautica:crater/tree_leech_kelp_forest_caves_1"
+    ],
+    []
+  ]
+}

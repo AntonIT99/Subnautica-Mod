@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/tiger_plant"
+      },
+      {
+        "model": "subnautica:block/flora/tiger_plant",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/tiger_plant",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/tiger_plant",
+        "y": 270
+      }
+    ]
+  }
+}

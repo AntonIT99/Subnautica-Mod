@@ -15,17 +15,21 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
 
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -56,6 +60,13 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     /** What the mod will draw and give a box to, however the config is set. */
     private static final float MIN_SIZE = 0.25F;
     private static final float MAX_SIZE = 4.0F;
+    /**
+     * How far round a player a species is counted for its crowd limit, in blocks: the whole range
+     * natural spawning works in, so the limit is a cap per player and species. A box round the
+     * spawn itself was tried first, at 48 blocks, and held where it looked while letting 40
+     * bleeders fill the range round one player.
+     */
+    public static final double CROWD_RADIUS = 128.0;
 
     private static final String VARIANT_TAG = "Variant";
     private static final String SIZE_TAG = "Size";
@@ -99,6 +110,31 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
             return false;
         }
         return level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above()).is(FluidTags.WATER);
+    }
+
+    /**
+     * {@link #canSpawn}, and for a natural spawn also fewer than {@code crowd} of the species round
+     * the nearest player. The mob caps count every creature of a category round a player, so
+     * without this the few hostiles of a biome fill the whole monster cap between them.
+     */
+    public static <T extends Fauna> SpawnPlacements.SpawnPredicate<T> spawnRule(int crowd)
+    {
+        return (type, level, reason, pos, random) -> canSpawn(type, level, reason, pos, random) && !crowded(type, level, reason, pos, crowd);
+    }
+
+    /**
+     * Whether a natural spawn here would make one too many round the player it spawns for, or
+     * round the spawn itself if no player is in range; deliberate spawns are never crowded.
+     */
+    public static boolean crowded(EntityType<?> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, int crowd)
+    {
+        if (reason != MobSpawnType.NATURAL)
+        {
+            return false;
+        }
+        Player player = level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, CROWD_RADIUS, EntitySelector.NO_SPECTATORS);
+        AABB around = player != null ? player.getBoundingBox().inflate(CROWD_RADIUS) : new AABB(pos).inflate(CROWD_RADIUS);
+        return level.getEntities(type, around, entity -> true).size() >= crowd;
     }
 
     @Override

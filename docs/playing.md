@@ -34,7 +34,10 @@ Plateaus near them, the Grand Reef and the Blood Kelp further out and much deepe
 rim the floor falls away into nothing you want to swim over. The coordinates match the game's, except that
 north is the other way: the game's z is your -z. The Lost River and the two lava zones are under
 the seabed, reached through the openings the game has - the Blood Kelp's trenches, the Deep
-Grand Reef, the Mountains. The same map repeats every 4 096 blocks.
+Grand Reef, the Mountains. Most open biomes have a cave system of their own under them too, as in
+the game, from the small caves under the Safe Shallows to the Underwater Islands' tunnels, and the
+Lost River is the game's string of places: the Bone Fields, the Ghost Forest and, deepest, the
+Tree Cove with its giant tree. The same map repeats every 4 096 blocks.
 
 ## Staying alive
 

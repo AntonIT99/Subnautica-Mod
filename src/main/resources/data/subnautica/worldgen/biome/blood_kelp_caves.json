@@ -1,0 +1,76 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1317934,
+    "water_fog_color": 659484,
+    "fog_color": 659484,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:ampeel",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:blighter",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:blood_crawler",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:crabsquid",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/bloodroot_blood_kelp_caves_3",
+      "subnautica:crater/bloodvine_blood_kelp_caves_3",
+      "subnautica:crater/deep_shroom_blood_kelp_caves_3",
+      "subnautica:crater/gabes_feather_blood_kelp_caves_1",
+      "subnautica:crater/ghost_weed_blood_kelp_caves_1",
+      "subnautica:crater/regress_shell_blood_kelp_caves_1",
+      "subnautica:crater/rouge_cradle_blood_kelp_caves_1",
+      "subnautica:crater/shale_outcrop_blood_kelp_caves_2"
+    ],
+    []
+  ]
+}

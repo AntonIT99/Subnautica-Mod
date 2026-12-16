@@ -1,0 +1,63 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1722942,
+    "water_fog_color": 928804,
+    "fog_color": 928804,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:reginald",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/lava_vent_lost_river_mountains_corridor_one_in_4"
+    ],
+    [
+      "subnautica:crater/acid_mushroom_lost_river_mountains_corridor_1",
+      "subnautica:crater/cave_bush_lost_river_mountains_corridor_1",
+      "subnautica:crater/ghost_weed_lost_river_mountains_corridor_1",
+      "subnautica:crater/jordis_tung_lost_river_mountains_corridor_1",
+      "subnautica:crater/pyrocoral_lost_river_mountains_corridor_1",
+      "subnautica:crater/rouge_cradle_lost_river_mountains_corridor_1",
+      "subnautica:crater/shale_outcrop_lost_river_mountains_corridor_2",
+      "subnautica:crater/spotted_dockleaf_lost_river_mountains_corridor_1",
+      "subnautica:crater/table_coral_lost_river_mountains_corridor_1",
+      "subnautica:crater/veined_nettle_lost_river_mountains_corridor_1",
+      "subnautica:crater/violet_beau_lost_river_mountains_corridor_1"
+    ],
+    []
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 2244454,
+    "water_fog_color": 1452616,
+    "fog_color": 1452616,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:eyeye",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:holefish",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "subnautica:rockgrub",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/brain_coral_bulb_zone_caves_1",
+      "subnautica:crater/earthen_coral_tubes_bulb_zone_caves_1",
+      "subnautica:crater/eye_stalk_bulb_zone_caves_1",
+      "subnautica:crater/shale_outcrop_bulb_zone_caves_1",
+      "subnautica:crater/spiked_horn_grass_bulb_zone_caves_1",
+      "subnautica:crater/spotted_dockleaf_bulb_zone_caves_3",
+      "subnautica:crater/tree_leech_bulb_zone_caves_1"
+    ],
+    []
+  ]
+}

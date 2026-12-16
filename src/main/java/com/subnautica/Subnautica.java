@@ -52,6 +52,7 @@ public class Subnautica
         ModBlocks.REGISTER.register(modEventBus);
         ModPoiTypes.REGISTER.register(modEventBus);
         ModFeatures.REGISTER.register(modEventBus);
+        ModFeatures.PLACEMENTS.register(modEventBus);
         ModChunkGenerators.REGISTER.register(modEventBus);
         ModChunkGenerators.BIOME_SOURCES.register(modEventBus);
         ModChunkGenerators.DENSITY_FUNCTIONS.register(modEventBus);

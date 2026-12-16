@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/mushroomtreewood",
+    "up": "subnautica:block/se/mushroomtreewood",
+    "north": "subnautica:block/se/mushroomtreewood",
+    "east": "subnautica:block/se/mushroomtreewood",
+    "south": "subnautica:block/se/mushroomtreewood",
+    "west": "subnautica:block/se/mushroomtreewood",
+    "particle": "subnautica:block/se/mushroomtreewood"
+  }
+}

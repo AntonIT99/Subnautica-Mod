@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/kelptop",
+    "up": "subnautica:block/se/kelptop",
+    "north": "subnautica:block/se/kelptop",
+    "east": "subnautica:block/se/kelptop",
+    "south": "subnautica:block/se/kelptop",
+    "west": "subnautica:block/se/kelptop",
+    "particle": "subnautica:block/se/kelptop"
+  }
+}

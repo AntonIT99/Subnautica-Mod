@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/green_table_coral"
+      },
+      {
+        "model": "subnautica:block/flora/green_table_coral",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/green_table_coral",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/green_table_coral",
+        "y": 270
+      }
+    ]
+  }
+}

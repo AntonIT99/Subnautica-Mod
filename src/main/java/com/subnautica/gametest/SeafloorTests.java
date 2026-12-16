@@ -9,6 +9,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -16,12 +17,17 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.FeatureSorter;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.material.Fluids;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The Crater, checked against the wiki it was traced from.
@@ -52,8 +58,9 @@ public final class SeafloorTests
         Generator generator = Generator.of(helper);
         // Safe Shallows, 0-80 m: a wreck at (65, -10, -85).
         generator.seabed(helper, 65, -85, 0, 80, CraterBiome.SAFE_SHALLOWS);
-        // Kelp Forest, 0-160 m: (-110, -55, 450).
-        generator.seabed(helper, -110, 450, 20, 160, CraterBiome.KELP_FOREST);
+        // Kelp Forest, 0-160 m: Wreck 18's entrance at (-320, -75, 255). Not (-110, -55, 450), which
+        // is an entrance to the Kelp Forest Caves, so the first ground under it is the cave floor.
+        generator.seabed(helper, -320, 255, 20, 160, CraterBiome.KELP_FOREST);
         // Grassy Plateaus, 40-200 m: a wreck at (-665, -80, -15).
         generator.seabed(helper, -665, -15, 40, 200, CraterBiome.GRASSY_PLATEAUS);
         // Grand Reef, 90-620 m: (-900, -420, -1430). Not the wiki's (-650, -390, -1100), which is
@@ -76,8 +83,9 @@ public final class SeafloorTests
     public static void theIslandsStandOutOfTheSea(GameTestHelper helper)
     {
         Generator generator = Generator.of(helper);
-        // Mountain Island, up to 155 m above the sea: its summit cache is at (335, 10, 1025).
-        int mountain = generator.surface(335, 1025);
+        // Mountain Island, up to 155 m above the sea: its Alien Arch at (340, 61, 903). The summit
+        // cache at (335, 10, 1025) is the top of the Mountains Caves' shaft, open water to the sea.
+        int mountain = generator.surface(340, 903);
         helper.assertTrue(mountain > CraterTerrain.SEA_LEVEL, "the Mountain Island's ground is at y " + mountain + ", under the sea");
         // Floating Island, up to 85 m above the sea, over open water: (-662, 2, -1050).
         int floating = generator.surface(-662, -1050);
@@ -103,15 +111,57 @@ public final class SeafloorTests
     public static void theCavesAreOpenWaterAtTheirDepths(GameTestHelper helper)
     {
         Generator generator = Generator.of(helper);
-        // The Jellyshroom Cave's abandoned base, 264 m: (85, -264, -356).
-        generator.cave(helper, 85, 250, -356, CraterBiome.JELLYSHROOM_CAVE);
-        // The Lost River, 525-1 065 m: (-1280, -970, 400) and (270, -909, 688).
-        generator.cave(helper, -1280, 950, 400, CraterBiome.LOST_RIVER);
-        generator.cave(helper, 270, 905, 688, CraterBiome.LOST_RIVER);
+        // The Jellyshroom Cave's abandoned base, 264 m: (95, -250, -375).
+        generator.cave(helper, 95, 250, -375, CraterBiome.JELLYSHROOM_CAVE);
+        // The Lost River's sub-biomes, each at a point the wiki lists in it.
+        generator.cave(helper, -776, 684, -256, CraterBiome.LOST_RIVER_BONE_FIELDS);
+        generator.cave(helper, -1111, 685, -655, CraterBiome.LOST_RIVER_GHOST_CANYON);
+        generator.cave(helper, -625, 830, 285, CraterBiome.LOST_RIVER_JUNCTION);
+        generator.cave(helper, -1030, 910, 370, CraterBiome.LOST_RIVER_TREE_COVE);
+        generator.cave(helper, -884, 590, 866, CraterBiome.LOST_RIVER_GHOST_FOREST);
+        generator.cave(helper, 270, 905, 688, CraterBiome.LOST_RIVER_MOUNTAINS_CORRIDOR);
+        // The Deep Grand Reef's Degasi Seabase at (-680, -515, -941).
+        generator.cave(helper, -680, 515, -941, CraterBiome.DEEP_GRAND_REEF);
         // The Inactive Lava Zone, 960-1 390 m: (-250, -1340, -80) is on its floor; one higher.
         generator.cave(helper, -250, 1250, -80, CraterBiome.INACTIVE_LAVA_ZONE);
         // The Lava Lakes, 1 280-1 470 m: (200, -1440, -222) is on their floor; one higher.
         generator.cave(helper, 200, 1400, -222, CraterBiome.LAVA_LAKES);
+        helper.succeed();
+    }
+
+    /**
+     * The Lava Castle is solid where it stands in the Inactive Lava Zone and hollow inside: its
+     * walls are a pillar of rock the cave is carved around, and its chamber is carved again after.
+     */
+    @GameTest(template = "empty")
+    public static void theLavaCastleIsHollowRock(GameTestHelper helper)
+    {
+        Generator generator = Generator.of(helper);
+        generator.cave(helper, -65, 1170, 125, CraterBiome.LAVA_CASTLE);
+        // Its wall, between the chamber inside and the zone around it.
+        NoiseColumn wall = generator.column(-25, 125);
+        int y = CraterTerrain.SEA_LEVEL - 1250;
+        helper.assertFalse(wall.getBlock(y).getFluidState().is(Fluids.WATER), "the Lava Castle's wall at y " + y + " is water");
+        helper.succeed();
+    }
+
+    /**
+     * Every Crater biome lists its features in an order the others agree with. Minecraft sorts all
+     * of a dimension's features into one order and refuses to generate a chunk if two biomes
+     * disagree; this asks its sorter directly, so a disagreement fails here rather than in a
+     * player's first world.
+     */
+    @GameTest(template = "empty")
+    public static void theBiomesAgreeOnTheirFeatureOrder(GameTestHelper helper)
+    {
+        Registry<Biome> registry = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        List<Holder<Biome>> crater = new ArrayList<>();
+        for (CraterBiome biome : CraterBiome.values())
+        {
+            crater.add(registry.getHolderOrThrow(biome.key()));
+        }
+        List<FeatureSorter.StepFeatureData> steps = FeatureSorter.buildFeaturesPerStep(crater, holder -> holder.value().getGenerationSettings().features(), true);
+        helper.assertTrue(!steps.isEmpty(), "the Crater's biomes have no features to sort");
         helper.succeed();
     }
 

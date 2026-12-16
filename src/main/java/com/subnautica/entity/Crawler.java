@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.LookControl;
@@ -116,6 +117,12 @@ public abstract class Crawler extends Fauna
         }
         BlockPos below = pos.below();
         return level.getFluidState(pos).is(FluidTags.WATER) && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
+    }
+
+    /** {@link #canSpawnOnFloor} with {@link Fauna#spawnRule}'s crowd limit. */
+    public static <T extends Crawler> SpawnPlacements.SpawnPredicate<T> floorRule(int crowd)
+    {
+        return (type, level, reason, pos, random) -> canSpawnOnFloor(type, level, reason, pos, random) && !crowded(type, level, reason, pos, crowd);
     }
 
     /** How far away it notices a diver, in blocks. */

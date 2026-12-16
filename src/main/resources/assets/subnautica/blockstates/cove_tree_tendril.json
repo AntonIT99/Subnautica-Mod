@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "subnautica:block/flora/cove_tree_tendril"
+      },
+      {
+        "model": "subnautica:block/flora/cove_tree_tendril",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/flora/cove_tree_tendril",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/flora/cove_tree_tendril",
+        "y": 270
+      }
+    ]
+  }
+}

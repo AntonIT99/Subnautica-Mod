@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "subnautica:block/se/tablecoralgreen",
+    "particle": "subnautica:block/se/tablecoralgreen",
+    "0": "subnautica:block/se/tablecoralgreen"
+  },
+  "elements": [
+    {
+      "from": [4, 8, 11],
+      "to": [12, 10, 17],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [7, 8, 15]
+      },
+      "faces": {
+        "north": {
+          "uv": [6, 6, 10, 7],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [0, 8, 3, 9],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [6, 7, 10, 8],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [3, 8, 6, 9],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [10, 3, 6, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [10, 3, 6, 6],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [2, 9, 9],
+      "to": [14, 9, 17],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [7, 8, 15]
+      },
+      "faces": {
+        "north": {
+          "uv": [0, 0, 6, 0],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [0, 0, 4, 0],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [0, 0, 6, 0],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [0, 0, 4, 0],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [6, 4, 0, 0],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [6, 0, 0, 4],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [0, 0, -5.5]
+    },
+    "thirdperson_lefthand": {
+      "translation": [0, 0, -5]
+    },
+    "firstperson_righthand": {
+      "translation": [0, 3.25, 0]
+    },
+    "firstperson_lefthand": {
+      "translation": [0, 3.75, 0]
+    },
+    "gui": {
+      "rotation": [21, 159, 5],
+      "translation": [-1.25, -2.5, 0]
+    },
+    "head": {
+      "translation": [0, 0, -14]
+    },
+    "fixed": {
+      "translation": [0, 0, -6.75]
+    },
+    "on_shelf": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 0, 6.5]
+    }
+  }
+}

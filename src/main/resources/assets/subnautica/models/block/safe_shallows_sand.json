@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/sesand",
+    "up": "subnautica:block/se/safeshallowssand",
+    "north": "subnautica:block/se/sesand",
+    "east": "subnautica:block/se/sesand",
+    "south": "subnautica:block/se/sesand",
+    "west": "subnautica:block/se/sesand",
+    "particle": "subnautica:block/se/sesand"
+  }
+}

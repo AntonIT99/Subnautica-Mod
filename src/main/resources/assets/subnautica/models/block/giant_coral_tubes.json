@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/coraltube",
+    "up": "subnautica:block/se/coraltube",
+    "north": "subnautica:block/se/coraltube",
+    "east": "subnautica:block/se/coraltube",
+    "south": "subnautica:block/se/coraltube",
+    "west": "subnautica:block/se/coraltube",
+    "particle": "subnautica:block/se/coraltube"
+  }
+}

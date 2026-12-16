@@ -73,23 +73,25 @@
     [],
     [],
     [],
-    [],
     [
-      "subnautica:crater/sandstone_outcrop_seabed_2",
-      "subnautica:crater/glow_bulb_seabed_3",
-      "subnautica:crater/pygmy_fan_seabed_3",
-      "subnautica:crater/spotted_dockleaf_seabed_3",
+      "subnautica:crater/lava_vent_seabed_one_in_6"
+    ],
+    [
       "subnautica:crater/brain_coral_seabed_1",
       "subnautica:crater/cave_bush_seabed_1",
       "subnautica:crater/coral_shell_plate_seabed_1",
-      "subnautica:crater/eye_stalk_seabed_1",
       "subnautica:crater/ghost_weed_seabed_1",
+      "subnautica:crater/glow_bulb_seabed_3",
+      "subnautica:crater/pygmy_fan_seabed_3",
       "subnautica:crater/redwort_seabed_1",
-      "subnautica:crater/rouge_cradle_seabed_1",
-      "subnautica:crater/sea_crown_seabed_1",
-      "subnautica:crater/violet_beau_seabed_1",
       "subnautica:crater/ribbon_weed_seabed_1",
-      "subnautica:crater/spotted_reeds_seabed_1"
+      "subnautica:crater/rouge_cradle_seabed_1",
+      "subnautica:crater/sandstone_outcrop_seabed_2",
+      "subnautica:crater/sea_crown_seabed_1",
+      "subnautica:crater/spotted_dockleaf_seabed_3",
+      "subnautica:crater/spotted_reeds_seabed_1",
+      "subnautica:crater/table_coral_seabed_1",
+      "subnautica:crater/violet_beau_seabed_1"
     ],
     []
   ]

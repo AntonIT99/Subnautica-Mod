@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/grassyplateaustone",
+    "up": "subnautica:block/se/grassyplateaustone",
+    "north": "subnautica:block/se/grassyplateaustone",
+    "east": "subnautica:block/se/grassyplateaustone",
+    "south": "subnautica:block/se/grassyplateaustone",
+    "west": "subnautica:block/se/grassyplateaustone",
+    "particle": "subnautica:block/se/grassyplateaustone"
+  }
+}

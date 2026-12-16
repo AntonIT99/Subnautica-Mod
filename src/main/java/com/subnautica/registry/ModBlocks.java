@@ -2,6 +2,7 @@ package com.subnautica.registry;
 
 import com.subnautica.Subnautica;
 import com.subnautica.block.FabricatorBlock;
+import com.subnautica.block.HangingSeaPlantBlock;
 import com.subnautica.block.LandPlantBlock;
 import com.subnautica.block.LitFlareBlock;
 import com.subnautica.block.OutcropBlock;
@@ -12,6 +13,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.material.PushReaction;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  * Block registry. The three outcrops are the whole of P3's placed content: what a diver finds on
@@ -112,6 +115,38 @@ public final class ModBlocks
     public static final DeferredBlock<LandPlantBlock> BULBO_TREE = land("bulbo_tree", MapColor.COLOR_GREEN, 3);
     public static final DeferredBlock<LandPlantBlock> PINK_CAP = land("pink_cap", MapColor.COLOR_PINK, 5);
 
+    // From Subnautica Ember (se), which has the plants the 4546B pack does not.
+    public static final DeferredBlock<TallSeaPlantBlock> ANCHOR_PODS = tall("anchor_pods", MapColor.COLOR_LIGHT_BLUE, 3);
+    public static final DeferredBlock<TallSeaPlantBlock> BLOODROOT = tall("bloodroot", MapColor.COLOR_RED, 3);
+    public static final DeferredBlock<SeaPlantBlock> BRINE_LILY = sea("brine_lily", MapColor.COLOR_LIGHT_GREEN, 8);
+    public static final DeferredBlock<SeaPlantBlock> CRAB_CLAW_KELP = sea("crab_claw_kelp", MapColor.COLOR_LIGHT_BLUE, 6);
+    public static final DeferredBlock<SeaPlantBlock> SPIKED_HORN_GRASS = sea("spiked_horn_grass", MapColor.COLOR_BLUE, 3);
+    public static final DeferredBlock<SeaPlantBlock> TIGER_PLANT = sea("tiger_plant", MapColor.COLOR_ORANGE, 4);
+    public static final DeferredBlock<SeaPlantBlock> JORDIS_TUNG = sea("jordis_tung", MapColor.COLOR_PINK, 6);
+    public static final DeferredBlock<SeaPlantBlock> PYROCORAL = sea("pyrocoral", MapColor.COLOR_ORANGE, 9);
+    public static final DeferredBlock<SeaPlantBlock> MEMBRAIN_TREE = sea("membrain_tree", MapColor.COLOR_PURPLE, 6);
+    public static final DeferredBlock<SeaPlantBlock> EARTHEN_CORAL_TUBES = sea("earthen_coral_tubes", MapColor.TERRACOTTA_BROWN, 2);
+    public static final DeferredBlock<SeaPlantBlock> GREEN_TABLE_CORAL = sea("green_table_coral", MapColor.COLOR_GREEN, 4);
+    public static final DeferredBlock<HangingSeaPlantBlock> DROOPING_STINGERS = hanging("drooping_stingers", MapColor.COLOR_LIGHT_BLUE, 7);
+    public static final DeferredBlock<HangingSeaPlantBlock> COVE_TREE_TENDRIL = hanging("cove_tree_tendril", MapColor.COLOR_CYAN, 5);
+
+    /**
+     * Ground and the bodies of the giant growths, also from se. None has a name in the game - a
+     * sand is not something it names - so the names are ours, and docs/implemented.md says so.
+     * Sand that does not fall, because a seabed that slid into every cave under it would empty
+     * them.
+     */
+    public static final List<DeferredBlock<? extends Block>> TERRAIN = new ArrayList<>();
+    public static final DeferredBlock<Block> SAFE_SHALLOWS_SAND = terrain("safe_shallows_sand", () -> new Block(sand(MapColor.SAND)));
+    public static final DeferredBlock<Block> GRASSY_PLATEAUS_SAND = terrain("grassy_plateaus_sand", () -> new Block(sand(MapColor.COLOR_ORANGE)));
+    public static final DeferredBlock<Block> GRASSY_PLATEAUS_ROCK = terrain("grassy_plateaus_rock", () -> new Block(rock(MapColor.TERRACOTTA_RED)));
+    public static final DeferredBlock<Block> KELP_MOSS = terrain("kelp_moss", () -> new Block(sand(MapColor.PLANT).sound(SoundType.MOSS)));
+    public static final DeferredBlock<RotatedPillarBlock> TREE_MUSHROOM_STEM = terrain("tree_mushroom_stem", () -> new RotatedPillarBlock(wood(MapColor.TERRACOTTA_WHITE, 0)));
+    public static final DeferredBlock<Block> TREE_MUSHROOM = terrain("tree_mushroom", () -> new Block(wood(MapColor.COLOR_PURPLE, 3)));
+    public static final DeferredBlock<Block> GIANT_CORAL_TUBES = terrain("giant_coral_tubes", () -> new Block(rock(MapColor.COLOR_LIGHT_BLUE).strength(1.0F, 3.0F).sound(SoundType.CORAL_BLOCK)));
+    public static final DeferredBlock<RotatedPillarBlock> GIANT_COVE_TREE = terrain("giant_cove_tree", () -> new RotatedPillarBlock(wood(MapColor.COLOR_BLACK, 0)));
+    public static final DeferredBlock<Block> COVE_TREE_GEL_SACK = terrain("cove_tree_gel_sack", () -> new Block(wood(MapColor.COLOR_CYAN, 15).sound(SoundType.SLIME_BLOCK).strength(0.3F)));
+
     /**
      * The lava zone's floor and the rock its vents are built of. A surface rule in the ocean's
      * noise settings lays it wherever that biome is, so the deep looks burnt rather than sandy
@@ -158,6 +193,33 @@ public final class ModBlocks
     private static DeferredBlock<LandPlantBlock> land(String id, MapColor color, int light)
     {
         return flora(REGISTER.register(id, () -> new LandPlantBlock(plant(color, light).sound(SoundType.GRASS))));
+    }
+
+    private static DeferredBlock<HangingSeaPlantBlock> hanging(String id, MapColor color, int light)
+    {
+        return flora(REGISTER.register(id, () -> new HangingSeaPlantBlock(plant(color, light), 14.0)));
+    }
+
+    private static BlockBehaviour.Properties sand(MapColor color)
+    {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(SoundType.SAND);
+    }
+
+    private static BlockBehaviour.Properties rock(MapColor color)
+    {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties wood(MapColor color, int light)
+    {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(2.0F).sound(SoundType.WOOD).lightLevel(state -> light);
+    }
+
+    private static <T extends Block> DeferredBlock<T> terrain(String id, Supplier<T> block)
+    {
+        DeferredBlock<T> registered = REGISTER.register(id, block);
+        TERRAIN.add(registered);
+        return registered;
     }
 
     private static <T extends Block> DeferredBlock<T> flora(DeferredBlock<T> block)

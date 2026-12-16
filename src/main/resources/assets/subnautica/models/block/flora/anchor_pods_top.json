@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "subnautica:block/se/anchorpod",
+    "up": "subnautica:block/se/anchorpod",
+    "north": "subnautica:block/se/anchorpod",
+    "east": "subnautica:block/se/anchorpod",
+    "south": "subnautica:block/se/anchorpod",
+    "west": "subnautica:block/se/anchorpod",
+    "particle": "subnautica:block/se/anchorpod"
+  }
+}

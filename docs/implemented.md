@@ -54,25 +54,39 @@ coordinates the wiki lists, and the seabed is within 24 m of their depth at the 
 function of our own (`CraterDensity`) draws the traced floor with a relief per biome, and a biome
 source of our own reads the same map. The map is the same in every world and repeats every 4 096
 blocks; a block's x is the game's x and its z the game's negative z. The caves are laid out at the
-wiki's coordinates and depths (`CraterCaves`). 21 biomes:
+wiki's coordinates and depths (`CraterCaves`, from `caves.txt`, which
+`scripts/make-crater-caves.py` writes and checks against the 44 points the wiki lists inside a
+cave). 44 biomes:
 
 | Where | Biomes |
 | --- | --- |
 | Open water | Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef, Blood Kelp Zone, Dunes, Mountains, Underwater Islands, Bulb Zone, Crash Zone, Crag Field, Sea Treader's Path, Crater Edge (the abyss past the rim, to 1 200 m) |
-| Caves | Jellyshroom Cave (135-305 m), Lost River (525-1 065 m), Inactive Lava Zone (`lava_zone`, 960-1 390 m), Lava Lakes (1 280-1 470 m) |
+| Caves | Jellyshroom Cave (135-305 m); the Lost River (525-1 065 m) as its Corridor, Ghost Canyon, Bone Fields, Junction, Tree Cove, Ghost Forest and Mountains Corridor, with the rest of the river between them; the Inactive Lava Zone (`lava_zone`, 960-1 390 m), its Corridor and the Lava Castle, a hollow cone of rock; the Lava Lakes (1 280-1 470 m); the Deep Grand Reef and Deep Sparse Reef |
+| Cave systems under open biomes | Blood Kelp, Bone Fields, Bulb Zone, Dunes, Grand Reef, Grassy Plateaus, Kelp Forest, Mountains, Mushroom Forest, Safe Shallows, Sea Treader's Tunnel and Underwater Islands Caves |
 | Above the sea | Mountain Island, Floating Island |
 
 Each biome has the wiki's fauna and flora, its own water and fog colours, and the P3 outcrops; the
 two lava zones are floored with volcanic rock and have lava vents. All of it is written by
 `scripts/make-crater-biomes.py`, one row per biome.
 
-**Flora**: 40 plants. 39 come from the 4546B resource pack's models (`scripts/import-donor-flora.py`),
-among them the Creepvine and Bloodvine, which grow as segmented stacks up to 30 blocks
-(`TallSeaPlantBlock`), and nine land plants on the islands (`LandPlantBlock`, `LandFloraFeature`);
-the Bulb Bush is our own drawing. Glowing parts are lit at full brightness. The plants the mod
-still lacks are listed under P7 in `docs/roadmap.md`.
+**Flora**: 53 plants (`scripts/import-donor-flora.py`). 39 come from the 4546B resource pack's
+models, among them the Creepvine and Bloodvine, which grow as segmented stacks up to 30 blocks
+(`TallSeaPlantBlock`), and nine land plants on the islands (`LandPlantBlock`, `LandFloraFeature`).
+13 come from Subnautica Ember: Anchor Pods, Bloodroot, Brine Lily, Crab Claw Kelp, Spiked Horn
+Grass, Tiger Plant, Jordi's Tung, Pyrocoral, the Membrain Tree, Earthen Coral Tubes, Green Table
+Coral, and two that hang from cave roofs (`HangingSeaPlantBlock`): Drooping Stingers and the
+Giant Cove Tree's tendrils. The Bulb Bush is our own drawing. Glowing parts are lit at full
+brightness. The plants the mod still lacks are listed under P7 in `docs/roadmap.md`.
 
-World features: outcrop patches, seafloor and land flora, and lava vents. **The Overworld is
+**Ground and growths**, named by us because the game names none of its ground: Safe Shallows Sand,
+Grassy Plateaus Sand and Rock, Kelp Moss, Tree Mushroom and Tree Mushroom Stem, Giant Coral
+Tubes, Giant Cove Tree and Cove Tree Gel Sack, all textured from Subnautica Ember. Tree Mushrooms
+and Giant Coral Tubes grow as features in their biomes; the Giant Cove Tree grows once, at the
+game's position in the Tree Cove.
+
+World features: outcrop patches, seafloor, cave-floor, cave-roof and land flora, the giant
+growths, and lava vents. Cave features find their floor or roof with `subnautica:cave_scan`, which
+scans further than vanilla's 32 steps. **The Overworld is
 untouched by default** - every automatic rule is asked of `FeatureSettings`, never of the config
 directly, and each has a per-dimension off switch.
 
@@ -142,6 +156,13 @@ Seven species, **35 donor models between them**, each with its own `Creature Spa
 in the Subnautica and vanilla Spawn Eggs creative tabs. Natural spawns choose independently from
 the species' configured variant list, so several donor variants can share one group. Each list
 defaults to Subnautica Ember.
+
+Natural spawning also keeps a cap per species round each player, over the 128 blocks it spawns
+in: five stalkers, sandsharks or mesmers, three bonesharks, crabsquids, ampeels or crabsnakes,
+four blighters, six lava lizards, eight crashfish, ten biters, bleeders, crawlers or lava larvae,
+24 of a small fish (`ModEntities#registerSpawnPlacements`). Vanilla's cap counts all monsters
+round a player together, so a biome whose only hostiles were stalkers and bleeders had 59 of them
+in sight before this. A spawn egg or command is never refused.
 
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
@@ -294,9 +315,8 @@ size table; the blighter has none of its own and takes its cousin's.
 
 Every donor drew the blighter on its own biter's body, so the two species share six geometries
 and differ in skin; the 4546B pack, which dressed both, is the exception. Biters spawn in packs
-of two to three in the kelp forest and blighters singly in the grand reef: the bands at the
-depth of the Grassy Plateaus and the Blood Kelp, which is where the game and the 4546B map put
-them and which the mod does not have as biomes of their own.
+of two to three on the Grassy Plateaus, the Mountains, the Crash Zone and the Jellyshroom Cave,
+and blighters singly in the Blood Kelp Zone and its caves, as the wiki has them.
 
 ## The crawlers
 
@@ -322,9 +342,9 @@ in either hand, and `DressedRenderer` draws them so on a skeleton's pose, which 
 
 A walker shows something a fish hides: whether it stands on the floor. Each variant is lifted by
 the lowest point of its model at rest, bone rotations applied, and all eleven were checked
-standing on a stone floor in a running client. Blood crawlers spawn in twos and threes on the
-floor of the grand reef, standing in for the Blood Kelp; the cave crawler's homes - the islands,
-the Dunes and the Aurora - do not exist yet, so it comes from its eggs only.
+standing on a stone floor in a running client. Blood crawlers spawn in twos and threes in the
+Blood Kelp Zone, its caves and the Ghost Forest; cave crawlers on the islands, in the Dunes and
+their caves, the Crag Field and the Underwater Islands' caves. The Aurora waits for P11.
 
 ## The lava zone's pair
 
@@ -342,7 +362,8 @@ The **lava larva** is the game's parasite with nothing to feed on: it latches on
 drains their power, and there are no vehicles yet. Until then it drifts, keeps away from divers
 and flees when hurt. Its length is an estimate, a metre; the wiki has none.
 
-Both are fire-immune and spawn in `lava_zone`: larvae in twos to fours, lizards alone. Nine
+Both are fire-immune and spawn in the Inactive Lava Zone, its Corridor, the Lava Castle and the
+Lava Lakes: larvae in twos to fours, lizards alone. Nine
 variants - Flow's, Ember's and mcnautica's of both, zoli2D's lizard, and the 4546B map's two,
 which held the larva and held the lizard's body while wearing its head on a zombie - each checked
 in a running client.
@@ -364,7 +385,10 @@ and armour, drops to nothing for ten seconds and then gets all of it back. A fla
 with it and stays off until switched on. Slash 8, the game's 40; health 80, the game's 500 against
 the stalker's 300. The vehicles and bases the game's pulse also shuts down wait for P9.
 
-Both spawn alone in `grand_reef`. Twelve variants - Flow's, zoli2D's and the Bedrock add-on's as files, `se`'s and
+Both spawn alone: the boneshark on the Grand Reef, the Bulb Zone, the Mushroom Forest, the Crag
+Field, the Crash Zone and the Underwater Islands, the crabsquid on the Grand Reef and the Deep
+Grand Reef, in the Blood Kelp and in the Lost River's Corridor and Ghost Canyon. Twelve variants -
+Flow's, zoli2D's and the Bedrock add-on's as files, `se`'s and
 `mcnautica`'s from Java, and the 4546B map's, a boneshark body held with its head worn and a
 crabsquid top worn with a set of legs in each hand - each checked standing beside a marker post in
 a running client. The crabsquid is fifteen metres along its longest side, since zoli2D and `se`

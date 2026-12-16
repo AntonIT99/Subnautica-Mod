@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "subnautica:block/se/mushroomtreewood",
+    "particle": "subnautica:block/se/mushroomtreewood"
+  },
+  "render_type": "minecraft:cutout"
+}

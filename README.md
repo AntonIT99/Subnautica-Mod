@@ -62,13 +62,22 @@ python scripts/databank-check.py
 python scripts/crater-check.py
 ```
 
-The ocean's density functions are written by `scripts/make-crater-noise.py` rather than edited by
-hand, because their numbers are calibrated against the seafloor survey in `SeafloorTests` and the
-arithmetic that justifies them belongs next to them. Change the script, run it, run the game tests
-and read the distribution it prints.
+```powershell
+python scripts/crater-survey.py
+```
+
+`crater-survey.py` visits fourteen of the Crater's biomes and caves, checks each is where the wiki
+puts it and counts the creatures that spawned there.
+
+The Crater is data, each part written by a script rather than edited by hand:
+`scripts/make-crater-map.py` (the traced biome and depth map), `scripts/make-crater-caves.py` (every
+cave, at the wiki's coordinates), `scripts/make-crater-biomes.py` (fauna, flora and colours per
+biome), `scripts/make-crater-noise.py` (the dimension's height and surface rules) and
+`scripts/import-donor-flora.py` (the plants and ground blocks). Each checks its result against the
+wiki or the donor; run the one you changed, then the game tests.
 
 **The bridge cannot send input.** No keypress, no click, no held right-click. That is why the mod
-registers *actions* — `open_databank`, `close_screen`, `learn_entry` — in
+registers *actions* — `open_databank`, `close_screen`, `learn_entry`, `fauna_census` — in
 `com.subnautica.client.SubnauticaBridgeHooks`, which is the only class that mentions the bridge and
 is entered only when the bridge mod is loaded. An action gets a check to the part of the client a
 keypress would otherwise be needed for; it is not a second implementation of the rule, since

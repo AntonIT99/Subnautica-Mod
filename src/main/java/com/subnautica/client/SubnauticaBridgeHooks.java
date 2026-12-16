@@ -5,6 +5,7 @@ import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.entity.Fauna;
 import com.subnautica.pda.Knowledge;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.ScanEntry;
@@ -25,9 +26,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 
 import dev.testbridge.api.StateBuilder;
 import dev.testbridge.api.TestBridge;
@@ -122,6 +126,21 @@ final class SubnauticaBridgeHooks
             result.put("voiceEnabled", SubnauticaConfig.VOICE_LINES.get());
         });
 
+        // How many of this mod's creatures are alive near the player, by species. Natural spawning
+        // is the one rule no game test can drive - the test server has no Crater to spawn into -
+        // and a screenshot of an empty sea cannot tell "nothing spawned" from "it spawned behind
+        // you", so a check counts them on the server instead.
+        TestBridge.registerAction("fauna_census", (request, result) ->
+        {
+            MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+            if (server == null)
+            {
+                result.put(ERROR, "no single player server");
+                return;
+            }
+            server.submit(() -> census(server, request.integer("radius", 128), result)).join();
+        });
+
         TestBridge.registerAction("learn_entry", (request, result) ->
         {
             ResourceLocation id = ResourceLocation.parse(request.require("entry"));
@@ -133,6 +152,26 @@ final class SubnauticaBridgeHooks
             }
             server.submit(() -> grant(server, id, request.integer("scans", Integer.MAX_VALUE), result)).join();
         });
+    }
+
+    private static void census(MinecraftServer server, int radius, StateBuilder result)
+    {
+        ServerPlayer player = server.getPlayerList().getPlayers().stream().findFirst().orElse(null);
+        if (player == null)
+        {
+            result.put(ERROR, "no player");
+            return;
+        }
+        Map<String, Integer> counts = new TreeMap<>();
+        int total = 0;
+        for (Entity entity : player.serverLevel().getEntities((Entity) null, player.getBoundingBox().inflate(radius), entity -> entity instanceof Fauna))
+        {
+            counts.merge(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath(), 1, Integer::sum);
+            total++;
+        }
+        counts.forEach((species, count) -> result.put("fauna." + species, count));
+        result.put("faunaTotal", total);
+        result.put("faunaSpecies", String.join(",", counts.keySet()));
     }
 
     private static void grant(MinecraftServer server, ResourceLocation id, int scans, StateBuilder result)

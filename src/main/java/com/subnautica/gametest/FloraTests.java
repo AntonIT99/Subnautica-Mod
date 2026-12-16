@@ -6,7 +6,10 @@ import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.registry.ModBlocks;
 import com.subnautica.world.feature.FloraConfiguration;
+import com.subnautica.world.feature.GiantCoralTubesFeature;
+import com.subnautica.world.feature.HangingFloraFeature;
 import com.subnautica.world.feature.SeafloorFloraFeature;
+import com.subnautica.world.feature.TreeMushroomFeature;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -206,6 +209,95 @@ public final class FloraTests
         helper.assertTrue(SeafloorFloraFeature.grow(helper.getLevel(), RandomSource.create(9), helper.absolutePos(new BlockPos(1, 1, 1)), kelp) > 0,
             "the configured kelp bed grew nothing on a seabed");
         helper.succeed();
+    }
+
+    /**
+     * Drooping Stingers hang: they grow down from a roof, root on the block above, and fall with
+     * it. A plant that only knew how to stand would grow nowhere in a cave's ceiling.
+     */
+    @GameTest(template = "empty")
+    public static void droopingStingersHangFromTheRoof(GameTestHelper helper)
+    {
+        flood(helper, 2);
+        for (int x = 0; x < 3; x++)
+        {
+            for (int z = 0; z < 3; z++)
+            {
+                helper.setBlock(new BlockPos(x, 3, z), BED);
+            }
+        }
+        FloraConfiguration stingers = new FloraConfiguration(BlockStateProvider.simple(ModBlocks.DROOPING_STINGERS.get()), ConstantInt.of(1), 16, 1);
+        int grown = HangingFloraFeature.grow(helper.getLevel(), RandomSource.create(5), helper.absolutePos(new BlockPos(1, 1, 1)), stingers);
+
+        helper.assertTrue(grown > 0, "no Drooping Stingers grew under a roof");
+        helper.assertValueEqual(count(helper, ModBlocks.DROOPING_STINGERS.get()), countAt(helper, 2, ModBlocks.DROOPING_STINGERS.get()), "stingers not hanging right under the roof");
+        helper.assertTrue(ModBlocks.DROOPING_STINGERS.get().defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(new BlockPos(1, 2, 1))), "a stinger under rock cannot survive there");
+        // Cleared first: a stinger above is a root as good as rock, and the grow may have put one there.
+        helper.setBlock(new BlockPos(1, 2, 1), Blocks.WATER);
+        helper.assertFalse(ModBlocks.DROOPING_STINGERS.get().defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1))),
+            "a stinger survives with water above it and nothing to hang from");
+        helper.succeed();
+    }
+
+    /** A Tree Mushroom stands a stem off the seabed and opens a cap at its top. */
+    @GameTest(template = "empty")
+    public static void treeMushroomsStandOnTheSeabed(GameTestHelper helper)
+    {
+        // A column of water walled in glass: open water this tall above the template spills into the
+        // test next door, which is how a boomerang shoal test once failed because of this one.
+        helper.setBlock(new BlockPos(1, 0, 1), BED);
+        for (int y = 1; y <= 24; y++)
+        {
+            for (int x = 0; x < 3; x++)
+            {
+                for (int z = 0; z < 3; z++)
+                {
+                    helper.setBlock(new BlockPos(x, y, z), x == 1 && z == 1 ? Blocks.WATER : Blocks.GLASS);
+                }
+            }
+        }
+        helper.assertTrue(TreeMushroomFeature.grow(helper.getLevel(), RandomSource.create(2), helper.absolutePos(new BlockPos(1, 1, 1))), "no Tree Mushroom grew in 24 blocks of water");
+        helper.assertBlockPresent(ModBlocks.TREE_MUSHROOM_STEM.get(), new BlockPos(1, 1, 1));
+        int top = 1;
+        while (helper.getBlockState(new BlockPos(1, top, 1)).is(ModBlocks.TREE_MUSHROOM_STEM.get()))
+        {
+            top++;
+        }
+        helper.assertTrue(top >= 9, "the stem stopped at " + top);
+        helper.assertBlockPresent(ModBlocks.TREE_MUSHROOM.get(), new BlockPos(1, top, 1));
+        helper.succeed();
+    }
+
+    /** Giant Coral Tubes stand in columns, only where there is seabed under water. */
+    @GameTest(template = "empty")
+    public static void giantCoralTubesStandInColumns(GameTestHelper helper)
+    {
+        flood(helper, 2);
+        int stood = 0;
+        for (int seed = 0; seed < 32 && stood == 0; seed++)
+        {
+            stood = GiantCoralTubesFeature.grow(helper.getLevel(), RandomSource.create(seed), helper.absolutePos(new BlockPos(1, 1, 1)));
+        }
+        helper.assertTrue(stood > 0, "no Giant Coral Tubes stood on a flooded seabed");
+        helper.assertTrue(countAt(helper, 1, ModBlocks.GIANT_CORAL_TUBES.get()) > 0, "no tube stands on the seabed itself");
+        helper.succeed();
+    }
+
+    /** Counts one block on one layer of the laid seabed, ignoring the structure block's corner. */
+    private static int countAt(GameTestHelper helper, int y, net.minecraft.world.level.block.Block block)
+    {
+        int found = 0;
+        for (int x = 0; x < 3; x++)
+        {
+            for (int z = 0; z < 3; z++)
+            {
+                if ((x != STRUCTURE.getX() || z != STRUCTURE.getZ()) && helper.getBlockState(new BlockPos(x, y, z)).is(block))
+                {
+                    found++;
+                }
+            }
+        }
+        return found;
     }
 
     private static FloraConfiguration weed(int height)

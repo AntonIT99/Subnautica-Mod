@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "subnautica:block/tree_mushroom_stem"
+    },
+    "axis=x": {
+      "model": "subnautica:block/tree_mushroom_stem",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "subnautica:block/tree_mushroom_stem",
+      "x": 90
+    }
+  }
+}
