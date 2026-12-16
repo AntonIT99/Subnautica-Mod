@@ -1,6 +1,7 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.world.OceanChunkGenerator;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -11,14 +12,15 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -46,9 +48,10 @@ public final class SeafloorTests
      * Where each band starts, in blocks below the sea rather than in heights.
      *
      * <p>
-     * Heights were the wrong unit. The whole ocean had to be lifted a thousand blocks when it
-     * turned out that Minecraft fills anything below y = -54 with lava, and a ladder written in
-     * absolute y would have had to move with it. Depth is what the biomes actually mean.
+     * Heights were the wrong unit. The whole ocean has moved twice - lifted a thousand blocks over
+     * vanilla's lava line at y = -54, then lowered again to the Overworld's sea level once the
+     * generator stopped drawing that line - and a ladder written in absolute y would have had to
+     * move with it each time. Depth is what the biomes actually mean.
      */
     private enum Band
     {
@@ -94,12 +97,14 @@ public final class SeafloorTests
         LevelHeightAccessor height = LevelHeightAccessor.create(type.minY(), type.height());
 
         Holder<Biome> anyBiome = registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(ResourceKey.create(Registries.BIOME, Subnautica.id("safe_shallows")));
-        ChunkGenerator generator = new NoiseBasedChunkGenerator(new FixedBiomeSource(anyBiome), settings);
+        ChunkGenerator generator = new OceanChunkGenerator(new FixedBiomeSource(anyBiome), settings);
         RandomState random = RandomState.create(settings.value(), registries.lookupOrThrow(Registries.NOISE), 1234L);
 
         Map<Band, Integer> counts = new EnumMap<>(Band.class);
         int lowest = Integer.MAX_VALUE;
         int highest = Integer.MIN_VALUE;
+        int deepestX = 0;
+        int deepestZ = 0;
         long total = 0;
         for (int ix = 0; ix < SAMPLES; ix++)
         {
@@ -107,7 +112,12 @@ public final class SeafloorTests
             {
                 int floor = generator.getBaseHeight(ix * STRIDE, iz * STRIDE, Heightmap.Types.OCEAN_FLOOR_WG, height, random);
                 counts.merge(Band.of(settings.value().seaLevel() - floor), 1, Integer::sum);
-                lowest = Math.min(lowest, floor);
+                if (floor < lowest)
+                {
+                    lowest = floor;
+                    deepestX = ix * STRIDE;
+                    deepestZ = iz * STRIDE;
+                }
                 highest = Math.max(highest, floor);
                 total += floor;
             }
@@ -137,13 +147,17 @@ public final class SeafloorTests
         helper.assertTrue(percent(land, columns) <= 15, "land is " + percent(land, columns) + "% of columns, which is a coastline rather than an ocean");
         helper.assertTrue(sea - lowest >= 500, "the deepest column found was " + (sea - lowest) + " down, so nothing reaches the lava zone");
 
-        // The rule that cost an afternoon. Minecraft's generator fills open space below y = -54
-        // with lava rather than with the settings' own default_fluid, whatever that says. An ocean
-        // reaching -1024 was therefore water down to -54 and lava under it: no plant and no
-        // outcrop could generate there, because both need to stand in water, and a diver who swam
-        // deep enough burned. Keeping the world's floor above that line is what makes this an
-        // ocean, and it is one number away from being broken again.
-        helper.assertTrue(type.minY() > -54, "the ocean reaches y " + type.minY() + ", and below -54 Minecraft fills it with lava instead of water");
+        // The rule that cost an afternoon. Vanilla's generator fills open space below y = -54 with
+        // lava rather than with the settings' own default_fluid, whatever that says, so an ocean
+        // reaching under that line was lava at the bottom: no plant and no outcrop could generate
+        // there, because both need to stand in water, and a diver who swam deep enough burned.
+        // OceanChunkGenerator replaces the rule; this is the check that it still does, made on the
+        // deepest column the survey found, which lies far below the old line.
+        NoiseColumn deepest = generator.getBaseColumn(deepestX, deepestZ, height, random);
+        int justAboveFloor = lowest + 1;
+        helper.assertTrue(justAboveFloor < -54, "the deepest column found ends at y " + lowest + ", which does not test the water below -54");
+        helper.assertTrue(deepest.getBlock(justAboveFloor).getFluidState().is(Fluids.WATER),
+            "the open water at y " + justAboveFloor + " is " + deepest.getBlock(justAboveFloor) + ", so the ocean is lava at the bottom again");
         Subnautica.LOGGER.info("Sea level {}, world floor {}, deepest column {} down", sea, type.minY(), sea - lowest);
 
         helper.succeed();

@@ -37,8 +37,9 @@ public final class ModAttachments
      * <p>
      * It has to be synced because only the server can know it: the chunk generator holds the
      * value and {@code Level#getSeaLevel()} answers with the vanilla Overworld number in every
-     * dimension. Without this, fog and light at Y 300 in an ocean whose surface is at Y 1024 would
-     * be computed as if the camera were far above the water.
+     * dimension. The ocean's surface happens to be at that number, but a dimension whose surface is
+     * not - the ocean's was at Y 1024 for a while - would have fog and light computed as if the
+     * camera were far above or below the water.
      *
      * <p>
      * Not serialized: it is read from the generator every time a level loads, so saving it would

@@ -120,9 +120,10 @@ The depth column measures the distance from sea level to the build floor.
 | `mcnautica:b_4546` (26.3) | −1024 | 2048 | 640 | 1664 |
 | Deep-floor test for our ocean (1.21.1) | −2032 | 3056 | 640 | 2672 |
 
-**That last row is no longer buildable**, and P7 records what replaced it. Minecraft fills open
-space below y = −54 with lava whatever the settings say, so the floor has to stay above that line;
-with the ceiling at y 2032 the deepest ocean that fits holds 1 824 blocks of water, not 2 672.
+**That last row is no longer buildable**, and P7 records what replaced it. Vanilla's generator
+fills open space below y = −54 with lava whatever the settings say; our ocean has its own generator
+that keeps it water, so with the sea at y 63 and the floor no lower than y −2032 the deepest ocean
+that fits holds 2 047 blocks of water, not 2 672.
 
 Use the `mcnautica` dimensions as a starting point for the shallower test. Both test settings
 share sea level Y 640 and a highest buildable layer of Y 1023. This isolates additional depth and
@@ -828,8 +829,8 @@ Built before P2 it would be rebuilt after it.
   The fix is to lift the whole column over that line: the sea now sits at **y 1024** and the floor
   of the world at **-48**, with the same 1024-block span and the same calibrated terrain, measured
   from a different number. Depth is what the bands and the checks talk about now, not height,
-  because height turned out to be the thing that had to move. `SeafloorTests` asserts the world's
-  floor stays above -54, so this cannot come back quietly.
+  because height turned out to be the thing that had to move. (Superseded below: the sea is back at
+  63, and the generator rather than the height keeps the water.)
 
   Counted afterwards on a located seafloor, in a 16-by-16 column: **100 ribbon weed and 25 glow
   bulbs**, and no kelp and no limestone — which is exactly what `grand_reef` lists and does not
@@ -842,6 +843,23 @@ Built before P2 it would be rebuilt after it.
   in the world where vanilla's own seagrass succeeded in the same column, which ruled out the
   position — and one log line printed what the feature was actually looking at:
   `here=minecraft:lava, below=minecraft:sand`.
+
+  **The sea moved back down to y 63, because shader packs could not live with 1 024** (2026-12-16).
+  Weird lighting under several packs turned out to be no conflict between Sodium, Iris, Euphoria
+  Patches and the SEUS patcher - those check out against each other - but the height: packs
+  hard-code the Overworld's numbers. Complementary puts its ocean at 61.9, its atmospheric fog at 63
+  and its clouds at 192 and 288; Noble and Photon define `SEA_LEVEL 63`; BSL and Prismarine anchor
+  height fog at 62 and 70. Over a sea at 1 024 they drew the clouds 800 blocks under the player, no
+  haze, and never darkened the deep, because every depth was still far above their cave line.
+
+  The fix keeps the water and moves the number. `OceanChunkGenerator` is vanilla's noise generator
+  with one rule replaced: the fluid picker that puts lava under y -54 now answers the settings' own
+  fluid at every height (one access-transformer line opens the field). The sea sits at **63**, the
+  floor of the world at **-1024**, the top at 271, with the same 1 024-block span and the same
+  calibrated terrain. `SeafloorTests` now builds the deepest column it finds and asserts the water
+  just above its floor is water, which is the check that replaced "the floor stays above -54".
+  A side effect worth having: vanilla's `Level#getSeaLevel()`, hard-coded to 63, is now right here
+  too, and so is every vanilla spawn rule that reads it.
 
   **Seen, finally, and the first reading of it was wrong.** Three screenshots came back black and
   were written up here as "P2's fog beats a light level of 11". They were not: the camera was
@@ -919,10 +937,11 @@ Built before P2 it would be rebuilt after it.
   reasons below: a live one reads two and a half times larger, and the save's total is mostly the
   Overworld's.
 
-  **The deepest ocean that fits is 1 824 blocks, not the 2 032 this file used to name.** That
-  figure assumed a world floor the lava rule has since made unusable: the floor has to stay over
-  y = -54, nothing may be built over y = 2032, and the headroom above the sea has to survive. The
-  script does that arithmetic itself and refuses anything deeper, with the number that does fit.
+  **The deepest ocean that fits was 1 824 blocks when this was measured**, because the floor had to
+  stay over y = -54. With the sea back at 63 and our own generator keeping the deep water, the limit
+  is Minecraft's floor at y = -2032 instead, which leaves 2 047 blocks. The script does that
+  arithmetic itself and refuses anything deeper, with the number that does fit. The 1 824-block
+  benchmark row was measured with the sea at 1 024; its costs scale with the span, not the height.
 
   What the measurements say is that **depth is cheap in storage and dear in time.** Chunk data
   grows 12.5 % for 78 % more water, which is sub-linear because the extra space is uniform water
@@ -1029,7 +1048,7 @@ Built before P2 it would be rebuilt after it.
 
   **The sea-level suspicion is dead** (checked against the 3.4.1 jar, 2026-12-16). The only
   place Distant Horizons reads a sea level is `DhRoughSurfaceGenerator`, and it asks
-  `ChunkGenerator#getSeaLevel()`, which is our noise settings' 1 024, not `Level#getSeaLevel()`.
+  `ChunkGenerator#getSeaLevel()`, which is our noise settings' value (then 1 024, now 63), not `Level#getSeaLevel()`.
   That generator is not even used here: `chunkGeneratorMode = "FEATURES"` builds LODs from real
   chunks. So the water is in the LOD data; what is wrong is how it is drawn from beneath.
   The 7.3.0 API does give handles, just not the one first looked for: `IDhApiGraphicsConfig`
@@ -1074,7 +1093,7 @@ Built before P2 it would be rebuilt after it.
 - [x] `spark` profile of a descent from surface to lava zone stays inside budget: 96 fps at worst
       against a 30 fps floor, with Distant Horizons and a shader pack loaded.
 
-**Hand-off.** The dimension is `subnautica:ocean`: sea level 1 024, floor −48, bedrock below that,
+**Hand-off.** The dimension is `subnautica:ocean`: sea level 63, floor −1024, bedrock below that,
 and four biomes chosen by depth alone — safe shallows, kelp forest from about 60 down, grand reef
 from 240, lava zone from 520. Depth is a parameter the generator varies and nothing else, so a
 creature that belongs to a band belongs to a biome, and `data/subnautica/worldgen/biome/*.json`
@@ -1087,9 +1106,10 @@ to pass, the same way `TERRAIN_FEATURES` gates vents and `PLANTS` gates flora. A
 
 Two rules of this ocean bite anything placed in it. Lava only survives sealed in rock, because
 water turns a source to obsidian and a flow to cobblestone through the block above and the four
-horizontals — `LavaVentFeature` is the worked example. And Minecraft fills open space below y −54
-with lava whatever the dimension's fluid says, which is why the floor sits at −48 and why nothing
-should be built under it.
+horizontals — `LavaVentFeature` is the worked example. And vanilla's generator fills open space
+below y −54 with lava whatever the dimension's fluid says; `OceanChunkGenerator` replaces that rule
+for the ocean, so a new dimension that needs water down there has to use it (or its own) rather
+than `minecraft:noise`.
 
 Three scripts check a running client and are the fastest way to see a change: `ocean-check.py` for
 the dimension and its biomes, `descent-profile.py` for the frame-rate budget, `lod-check.py` for

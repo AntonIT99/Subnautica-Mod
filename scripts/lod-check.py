@@ -23,7 +23,7 @@ BASE = "http://127.0.0.1:9876"
 OCEAN = "subnautica:ocean"
 OVERWORLD = "minecraft:overworld"
 SEED = 4546
-SEA_LEVEL = 1024
+SEA_LEVEL = 63
 
 # How long to let Distant Horizons work before each frame. It builds in the background, so a frame
 # taken too early shows a hole rather than a mismatch.

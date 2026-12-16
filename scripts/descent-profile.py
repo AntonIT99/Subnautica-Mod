@@ -26,7 +26,7 @@ import urllib.request
 BASE = "http://127.0.0.1:9876"
 OCEAN = "subnautica:ocean"
 SEED = 4546
-SEA_LEVEL = 1024
+SEA_LEVEL = 63
 
 # The dive itself: where it starts and ends, how far each step falls and how long a step lasts.
 # Fourteen blocks a second is far faster than a diver swims, which is the point - it asks for

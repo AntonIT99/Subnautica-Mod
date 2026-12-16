@@ -42,7 +42,10 @@ reads it yet beyond the trigger; P12's story opening hangs on it.
 
 ## World
 
-One dimension, `subnautica:ocean`, with its own dimension type. Four biomes:
+One dimension, `subnautica:ocean`, with its own dimension type and generator. The sea sits at
+y 63, where the Overworld's does and where shader packs expect one, with 1 024 blocks of water under
+it and the world's floor at -1024. `OceanChunkGenerator` is vanilla's noise generator except that
+open space below y -54 is water rather than lava. Four biomes, chosen by depth alone:
 
 | Biome | Holds |
 | --- | --- |

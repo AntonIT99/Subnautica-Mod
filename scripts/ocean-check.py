@@ -19,10 +19,10 @@ import urllib.request
 BASE = "http://127.0.0.1:9876"
 OCEAN = "subnautica:ocean"
 
-# Where the sea surface is. The ocean was lifted here because Minecraft fills open space below
-# y = -54 with lava whatever the settings say, which left everything under that line unlivable.
-# The script asserts this rather than trusting it.
-SEA_LEVEL = 1024
+# Where the sea surface is: the Overworld's height, which is where shader packs expect a sea.
+# OceanChunkGenerator keeps it water below y = -54, where vanilla would put lava. The script asserts
+# the level rather than trusting it.
+SEA_LEVEL = 63
 
 # The ladder as the data lays it out, with a sample depth inside each band. Depths, not heights:
 # which height that is depends on where the sea is.
@@ -83,7 +83,7 @@ def arrive(expected_dimension: str, expected_y: int, attempts: int = 120, namesp
 
     The biome is how it knows the client has the chunk and not just the coordinates: an unloaded
     column answers with the empty chunk's plains, in our dimension as readily as in the Overworld.
-    That is also why this waits as long as it does — a first visit to a column 1 280 blocks tall
+    That is also why this waits as long as it does — a first visit to a column 1 296 blocks tall
     takes the server tens of seconds, and the earlier fifteen made the check report a generator
     fault whenever the machine was busy.
 

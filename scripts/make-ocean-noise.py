@@ -17,36 +17,48 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data
 PATH = DATA / "worldgen/noise_settings/ocean.json"
 DIMENSION_TYPE = DATA / "dimension_type/ocean.json"
 
-# The sea sits at 1024 rather than 0, and the floor of the world at -48.
+# The sea sits at 63, where the Overworld's does, and the ocean runs 1024 blocks under it.
 #
-# Not a preference: below y = -54 Minecraft fills open space with lava rather than with the
-# settings' own default_fluid, so an ocean that reached -1024 was water down to -54 and lava under
-# it. Nothing that needs water could live there - no plant, no outcrop, nothing - and a diver who
-# swam down far enough died in it. Lifting the whole column over that line is the fix; it is the
-# same water and the same terrain, measured from a different number.
-#
-# The span stays exactly 1024 blocks so the shape calibrated below is unchanged.
-SEA_LEVEL = 1024
+# It sat at 1024 for a while, with the world's floor at -48, because below y = -54 vanilla's
+# generator fills open space with lava rather than with the settings' default_fluid: an ocean
+# reaching -1024 was water down to -54 and lava under it. Lifting the column over that line fixed
+# the water and broke every shader pack, which hard-code the Overworld's heights - a sea near 63,
+# clouds at 192, height fog around 62 - and above a sea at 1024 drew clouds under the player and
+# no haze. OceanChunkGenerator now replaces the lava rule instead, so the sea can sit where the
+# packs, vanilla's Level#getSeaLevel() and every water-mob spawn rule already expect it.
+SEA_LEVEL = 63
+
+# How far the deepest water the gradient can cut lies under the sea. The terrain's shape is written
+# against this span, so the calibration below holds whatever SEA_LEVEL is.
+DEPTH = 1024
+
+# At least this much solid ground under the deepest water, so the bottom of the map is rock rather
+# than a surprise. The floor is then rounded down to a whole section, so there may be a little more.
+BEDROCK_BELOW = 48
+
+# What is left over the sea for islands and anything built above water, before the height is
+# rounded up to a whole section.
+HEADROOM = 208
+
+# Minecraft's own limits: nothing may be built below -2032 or above 2032.
+WORLD_BOTTOM_LIMIT = -2032
+WORLD_CEILING = 2032
+
+
+def section_floor(y: int) -> int:
+    return y // 16 * 16
+
+
+def section_ceil(y: int) -> int:
+    return -(-y // 16) * 16
+
 
 # Where the world itself begins and how tall it is. These have to match the dimension type, which
 # is why this script writes both files: they were allowed to drift apart once and the terrain came
 # out capped at the old range's top edge, which the survey reported as a seafloor 244 to 256
-# blocks up. They are also what the noise is generated over.
-WORLD_FLOOR, WORLD_HEIGHT = -48, 1280
-
-# How much solid ground sits under the deepest water the gradient can cut. The gradient is anchored
-# this far above the world's floor, so the bottom of the map is rock rather than a surprise.
-BEDROCK_BELOW = 48
-
-# What is left over the sea for islands and anything built above water. Keeping it fixed is what
-# makes two geometries comparable: the only thing that differs between them is the water.
-HEADROOM = 208
-
-# Minecraft's own limit: nothing may be built above 2032. With the floor held over the lava line
-# at -54 and the headroom above, that caps the water at 1 824 blocks - so "the deepest practical
-# ocean" is a smaller number than the roadmap's original Y -2032 framing suggested, which assumed
-# a floor the lava rule has since made unusable.
-WORLD_CEILING = 2032
+# blocks up.
+WORLD_FLOOR = section_floor(SEA_LEVEL - DEPTH - BEDROCK_BELOW)
+WORLD_HEIGHT = section_ceil(SEA_LEVEL + HEADROOM - WORLD_FLOOR)
 
 # The gradient's own slope is 2.5 / 1024, but what the floor actually does per unit of offset is
 # less, because the basin term is one-sided and bends the curve near the crossing. This is the
@@ -93,7 +105,7 @@ def add(*parts: object) -> object:
 
 
 def gradient_floor() -> int:
-    return WORLD_FLOOR + BEDROCK_BELOW
+    return SEA_LEVEL - DEPTH
 
 
 def final_density() -> object:
@@ -114,20 +126,20 @@ def final_density() -> object:
 def geometry(depth: int) -> None:
     """Sets the whole vertical geometry from one number: how deep the ocean is under its sea.
 
-    Everything else follows. The floor stays where it is, because it has to stay over the lava
-    line at -54 whatever the depth is; the sea rises instead, and the world's height grows with
-    it. The terrain's shape is written against the span rather than against fixed heights, so a
-    deeper ocean is the same ocean stretched — which is what "the same settings apart from the
-    vertical bounds" has to mean for the benchmark to compare anything.
+    Everything else follows. The sea stays at SEA_LEVEL and the floor moves down, and the world's
+    height grows with it. The terrain's shape is written against the span rather than against
+    fixed heights, so a deeper ocean is the same ocean stretched - which is what "the same settings
+    apart from the vertical bounds" has to mean for the benchmark to compare anything.
     """
-    global SEA_LEVEL, WORLD_HEIGHT
-    SEA_LEVEL = WORLD_FLOOR + BEDROCK_BELOW + depth
-    WORLD_HEIGHT = SEA_LEVEL - WORLD_FLOOR + HEADROOM
-    if WORLD_HEIGHT % 16:
-        raise SystemExit(f"a {depth}-block ocean is {WORLD_HEIGHT} tall, which is not whole sections")
+    global DEPTH, WORLD_FLOOR, WORLD_HEIGHT
+    DEPTH = depth
+    WORLD_FLOOR = section_floor(SEA_LEVEL - DEPTH - BEDROCK_BELOW)
+    WORLD_HEIGHT = section_ceil(SEA_LEVEL + HEADROOM - WORLD_FLOOR)
+    if WORLD_FLOOR < WORLD_BOTTOM_LIMIT:
+        deepest = SEA_LEVEL - BEDROCK_BELOW - WORLD_BOTTOM_LIMIT
+        raise SystemExit(f"a {depth}-block ocean would reach below {WORLD_BOTTOM_LIMIT}; the deepest that fits is {deepest}")
     if WORLD_FLOOR + WORLD_HEIGHT > WORLD_CEILING:
-        deepest = WORLD_CEILING - HEADROOM - BEDROCK_BELOW - WORLD_FLOOR
-        raise SystemExit(f"a {depth}-block ocean would build above {WORLD_CEILING}; the deepest that fits is {deepest}")
+        raise SystemExit(f"a {depth}-block ocean would build above {WORLD_CEILING}")
 
 
 def main() -> None:
@@ -155,7 +167,7 @@ def main() -> None:
     dimension["logical_height"] = WORLD_HEIGHT
     DIMENSION_TYPE.write_text(json.dumps(dimension, indent=2) + "\n", encoding="utf-8")
 
-    print(f"sea level {SEA_LEVEL}, floor {WORLD_FLOOR}, height {WORLD_HEIGHT}, {SEA_LEVEL - gradient_floor()} blocks of water")
+    print(f"sea level {SEA_LEVEL}, floor {WORLD_FLOOR}, height {WORLD_HEIGHT}, top {WORLD_FLOOR + WORLD_HEIGHT - 1}, {SEA_LEVEL - gradient_floor()} blocks of water")
     print(f"offset {OFFSET}, shelf {SHELF}, relief {RELIEF}, basin {BASIN}")
 
 

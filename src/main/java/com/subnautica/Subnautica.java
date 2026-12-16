@@ -12,6 +12,7 @@ import com.subnautica.registry.ModArmorMaterials;
 import com.subnautica.registry.ModAttachments;
 import com.subnautica.registry.ModBlockEntities;
 import com.subnautica.registry.ModBlocks;
+import com.subnautica.registry.ModChunkGenerators;
 import com.subnautica.registry.ModCreativeTabs;
 import com.subnautica.registry.ModDataComponents;
 import com.subnautica.registry.ModEffects;
@@ -51,6 +52,7 @@ public class Subnautica
         ModBlocks.REGISTER.register(modEventBus);
         ModPoiTypes.REGISTER.register(modEventBus);
         ModFeatures.REGISTER.register(modEventBus);
+        ModChunkGenerators.REGISTER.register(modEventBus);
         ModBlockEntities.REGISTER.register(modEventBus);
         ModMenus.REGISTER.register(modEventBus);
         ModRecipes.TYPES.register(modEventBus);

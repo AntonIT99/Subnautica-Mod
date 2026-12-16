@@ -166,7 +166,7 @@ def horizons(name: str, settle_seconds: int) -> None:
     # Just under the sea surface, read from the generator rather than written down: the two
     # geometries put their sea at different heights, and parking both at one height would have
     # been a dive in one world and a flight in the other.
-    command(f"execute in {OCEAN} run tp @s {CENTRE} 1000 {CENTRE}")
+    command(f"execute in {OCEAN} run tp @s {CENTRE} 200 {CENTRE}")
     time.sleep(10)
     sea = call("GET", "state?sources=subnautica").get("sources", {}).get("subnautica", {}).get("water", {}).get("seaLevel")
     if sea is None:

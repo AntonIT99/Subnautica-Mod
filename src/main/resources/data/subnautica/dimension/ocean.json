@@ -1,7 +1,7 @@
 {
   "type": "subnautica:ocean",
   "generator": {
-    "type": "minecraft:noise",
+    "type": "subnautica:ocean",
     "settings": "subnautica:ocean",
     "biome_source": {
       "type": "minecraft:multi_noise",
