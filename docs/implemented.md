@@ -19,6 +19,7 @@ Last reviewed against the code: 2026-12-12.
 | Depth | Below a configurable safe depth, every few blocks costs an extra unit of air per second. |
 | Air sources | An interface, so a tank, a vehicle or a base all refill the same way. |
 | Tank handoff | Air moves from a tank into the lungs in gulps, so surfacing does not hand back what was taken. |
+| Vanilla air | In dimensions using vanilla air, the worn tank starts supplying air when the vanilla meter empties. |
 | Drowning | Its own damage type, separate from vanilla's. |
 | Respiration | Raises capacity rather than skipping ticks, which keeps the bar readable. |
 

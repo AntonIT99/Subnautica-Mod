@@ -127,15 +127,17 @@ public final class SurvivalTicker
                 source.refill(tuning.tankRefillPerTick());
                 return;
             }
-            int missing = player.getMaxAirSupply() - player.getAirSupply();
-            if (missing <= 0)
+            int air = player.getAirSupply();
+            if (air > 0)
             {
                 return;
             }
-            int supplied = source.drain(Math.min(missing, tuning.tankTransferChunk()));
+            // Spend the reserve at the same point as the custom loop, while vanilla still owns
+            // the air meter and damage. A charged tank should not start draining on submersion.
+            int supplied = source.drain(Math.min(player.getMaxAirSupply() - air, tuning.tankTransferChunk()));
             if (supplied > 0)
             {
-                player.setAirSupply(player.getAirSupply() + supplied);
+                player.setAirSupply(air + supplied);
             }
         });
     }

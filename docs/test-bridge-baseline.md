@@ -133,22 +133,15 @@ owns depth-dependent drain, as P1 decided.
 below `pressure_safe_depth`. Reading the drain curve as evidence about pressure would pass
 unchanged with the pressure rule switched off entirely, which is the opposite of a check.
 
-**This run does not cover ambient pressure at all**, and no reproducible check does yet. The fog
-series ran in creative, where `tickPressure` returns immediately on `invulnerable`, and the oxygen
-series stayed between 19 and 29 blocks, above any threshold worth testing. A crush death has been
-seen once, during the dive recorded in `a956627`, but only because `pressure_safe_depth` had been
-set to 40 by hand. The checked-in default is 200, and `scripts/dive-check.py` reaches 118 blocks,
-so a fresh checkout triggers no pressure damage and proves nothing either way. Covering it needs a
-run that is deeper than the threshold, in survival, with the threshold recorded.
+This historical run stayed above the default pressure threshold. The current
+`scripts/dive-check.py` sets up a separate save and checks pressure in Survival at roughly
+220 blocks of depth, with the default 200-block threshold.
 
 ### What these numbers depend on
 
-The measurements above were taken with three server settings that are **not** in the repository:
-`custom_oxygen` and `ambient_pressure` on, and `pressure_safe_depth` lowered from its default of
-200 to 40. They live in `run/bridge/config/subnautica-server.toml`, and `run/` is ignored by git.
-Everything else — `breath_ticks` 900, `safe_depth` 20, `depth_penalty_interval` 4,
-`tank_transfer_chunk` 20 — is the checked-in default, which is why the drain curve and the tank
-handover reproduce from a clean checkout and the pressure numbers do not.
+The measurements above used local settings that enabled `custom_oxygen` and `ambient_pressure`
+for the Overworld and lowered `pressure_safe_depth` to 40. The current check configures its own
+save and exercises the default behavior in the Overworld and the Crater.
 
 **With a 600-charge tank worn**, same dive: `breath` fell 824 → 69.8 over 35 seconds while
 `tankCharge` stayed at **600 the whole time**. The tank is seen by the loop (`tankCapacity: 600`)

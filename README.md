@@ -47,12 +47,15 @@ running game over `http://127.0.0.1:9876`: `/state`, `/command`, `/world`, `/wai
 `/action`, `/input`, `/quit`. Use `-PwithoutIris` for a vanilla-rendering baseline or
 `-PwithDistantHorizons` to include the LOD renderer.
 
-Two scripts drive it, and both assert against what the client reports rather than what it was told
-to do:
+These checks assert against the state the client reports:
 
 ```powershell
 python scripts/dive-check.py
 ```
+
+The dive check creates its own save and server settings for vanilla air in the Overworld and
+custom oxygen in the Crater. It checks reserve air, pressure, and persistence across travel,
+reload and respawn. Vignette samples go to `run/bridge/screenshots`.
 
 ```powershell
 python scripts/databank-check.py
@@ -398,8 +401,8 @@ protocol and cannot work until this mod has a network protocol of its own.
 
 `docs/roadmap.md` holds the implementation order: phases P0–P14 from the survival core to
 Subnautica 2, each with dependencies, the donor material to draw on, and a done-when list. It also
-records the standing decisions (GeckoLib, dimension, world height) and says why the order is what
-it is. P0 is done; P1, P2 and P3 are open.
+records the standing decisions (GeckoLib, dimension, world height), current phase status and
+the open checks.
 
 P2 added the rendering foundation: water colour, view distance and remaining light from one model,
 plus a camera that is never quite still underwater. It goes through NeoForge's viewport events with

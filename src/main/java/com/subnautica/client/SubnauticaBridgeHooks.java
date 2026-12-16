@@ -28,6 +28,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.PrimaryLevelData;
 
 import java.util.Map;
 import java.util.Optional;
@@ -115,6 +116,19 @@ final class SubnauticaBridgeHooks
             result.put(SCREEN, screenName());
         });
 
+        TestBridge.registerAction("prepare_dive_fixture", (request, result) ->
+        {
+            MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+            if (server == null || !(server.getWorldData() instanceof PrimaryLevelData world) || !world.getLevelName().equals("subnautica-p1-dive-fixture"))
+            {
+                throw new IllegalArgumentException("Expected the dedicated P1 dive fixture");
+            }
+            // This disposable world opts into experimental dimensions so the test can reopen it
+            // through the normal save loader without a backup dialog.
+            server.submit(() -> world.withConfirmedWarning(true)).join();
+            result.put("ready", true);
+        });
+
         // Scanning needs a right-click, which the bridge cannot send. This grants the knowledge
         // through the same Knowledge.scan the scanner calls, so what a check sets up is what
         // playing would have produced rather than a second way of writing the attachment.
@@ -124,6 +138,12 @@ final class SubnauticaBridgeHooks
         {
             SubnauticaConfig.VOICE_LINES.set(request.flag("enabled", true));
             result.put("voiceEnabled", SubnauticaConfig.VOICE_LINES.get());
+        });
+
+        TestBridge.registerAction("set_oxygen_vignette", (request, result) ->
+        {
+            result.put("previous", SubnauticaConfig.OXYGEN_VIGNETTE.getAsBoolean());
+            SubnauticaConfig.OXYGEN_VIGNETTE.set(request.flag("enabled", true));
         });
 
         // How many of this mod's creatures are alive near the player, by species. Natural spawning

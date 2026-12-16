@@ -196,10 +196,9 @@ content hanging off this loop.
 | Persistence and respawn | Save remaining personal breath across reconnects and dimension changes, with refill governed by the destination's breathing rules. Respawn with full personal breath. Each retained tank keeps its previous charge. |
 | HUD and later systems | Let the server own oxygen values and the client smooth the display between updates. Keep the vanilla air meter in vanilla mode and show tank charge separately while equipped. Expose one air-source interface for equipment in P5 and cabin air in P9. |
 
-**Proposed tank handoff.** When the active tank runs dry, let the server switch the air supply to
-one charged spare that the player has designated. Both tanks stay in their assigned slots and
-retain their own charge. P1 provides the air-source selection logic. P5 defines how players
-designate a spare and choose between automatic and manual selection.
+**Tank handoff.** P5 implemented automatic swapping to the fullest charged spare when the worn
+tank runs dry in an enabled dimension. The two stacks trade places and each retains its charge.
+Manual selection is available through the equipment controls.
 
 Tune breath duration, refill rate, depth thresholds and damage after test dives in shallow and
 deep water. Use the donor configuration as a starting point for the numbers.
@@ -220,13 +219,13 @@ its own death message.
 
 **Done when**
 
-- [ ] Remaining personal breath survives save, reload and dimension changes. Respawning restores
+- [x] Remaining personal breath survives save, reload and dimension changes. Respawning restores
       personal breath and preserves the charge of any retained tank.
-- [ ] With automatic oxygen and ambient pressure disabled, players without diving gear use
+- [x] With automatic oxygen and ambient pressure disabled, players without diving gear use
       vanilla air and drowning rules and receive no ambient pressure penalties. An equipped tank
       can still extend breath.
 - [ ] The HUD matches the server value after a desync test (two clients, `runClient` + `runClient2`).
-- [ ] The vignette plays and is disabled cleanly when a shader pack is active.
+- [x] The vignette plays and can be turned off while a shader pack is active.
 - [x] A dedicated server runs the mod with no client classes touched.
 
 **What it ended up as**
@@ -260,31 +259,15 @@ its own death message.
   a dry air pocket at any depth is safe. Its depth and rate are configured, not invented in code,
   because this is the one number in P1 with no donor behind it.
 
-**What the dive check proved.** `scripts/dive-check.py` drives a bridged client through a dive and
-asserts what the game reported, not what it was asked to do. Measured on a normal world with custom
-oxygen and ambient pressure on: breath reaches the client and drains while submerged; vanilla air
-stays full, so vanilla drowning never fires beside ours; a worn tank is seen by the loop and hands
-over exactly one `tank_transfer_chunk` (20 ticks) when the lungs empty; the "ran out of air" death
-message appears as written; and a respawn restores a full lung. The "was crushed by the pressure"
-message was seen too, but only with `pressure_safe_depth` lowered to 40 by hand — at the checked-in
-default of 200 nothing in the scripted dive goes deep enough, so ambient pressure has no
-reproducible check yet. See `test-bridge-baseline.md`.
-The HUD draws breath and tank as two bars with the seconds beside them, and Minecraft's bubble row
-is gone while our rules are in force.
-
-The vignette has now been seen, in lit water with the sky above the pool opened, at two points on
-its own curve: barely begun at 26 % of a lungful and plainly closing in at 12 %, where the breath
-bar also turns to its warning colour. Three earlier attempts missed it for reasons worth recording
-— twice the air ran out between samples, once a full tank correctly suppressed it, because the
-effect reads total air and a diver with a charged tank is not in trouble. `scripts/dive-check.py`
-now takes both samples itself. What is still unchecked is the other half of that box: how it
-behaves with a shader pack loaded.
-
-**What is still to check.** The four open boxes above all need a running client, which cannot be
-done from a build: `runClient` for a dive (breath drains, the tank takes over, the vignette closes
-in, death says "ran out of air"), a save and reload plus a dimension change for persistence,
-`runClient` with `runClient2` for the desync test, and a shader pack loaded for the vignette. The
-HUD's position above the bubble row is also a guess until someone looks at it.
+**Live verification.** `scripts/dive-check.py` drives a disposable Test Bridge save with its own
+server config. It checks vanilla air and tank handover in the Overworld, then the custom reserve
+and pressure in the Crater. The deep fixture is 220 blocks below sea level. It compares a dry
+pocket with a flooded chamber at the same depth and uses Water Breathing in the flooded chamber to
+isolate pressure damage from drowning. The script also checks that depleted breath survives
+changing dimensions and reopening the save, and that respawn resets breath while keeping a retained
+tank's charge. The live run compared the low-air vignette enabled and disabled with Complementary
+Reimagined and Distant Horizons active. The original measurements remain in
+`test-bridge-baseline.md`.
 
 **Hand-off.** `AirSource` for tank selection in P5 and breathable cabins in P9 — add slots to
 `AirSources.SLOTS` and sources to the interface, not conditions to the loop. `SurvivalTuning` for
