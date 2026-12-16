@@ -49,9 +49,12 @@ public enum StalkerVariant implements FaunaVariant
     /**
      * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
      * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
-     * name is never looked up. Last, because the variant travels as its ordinal.
+     * name is never looked up. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("stalker_4546b", "stalker_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x757C8B, 0xF0F5B8), new Body(1.0F, 4.0F, 1.27F));
+    PACK_4546B("stalker_4546b", "stalker_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x757C8B, 0xF0F5B8), new Body(1.0F, 4.0F, 1.27F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: twenty bones and an attack, on a 128px skin. */
+    ADDON("stalker_addon", "stalker_addon", "animation.sa_stalker.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x6B929D, 0xECFFD9), new Body(0.896F, 4.0F, 0.93F));
 
     private final String model;
     private final String texture;

@@ -47,9 +47,19 @@ LICENCES = {
 # subnautica_flow, which holds the best model for a hundred creatures, carries an Academic Free
 # License v3.0 in its mods.toml that nobody had opened.
 METADATA = ("META-INF/mods.toml", "META-INF/neoforge.mods.toml", "mcmod.info", "fabric.mod.json")
-DECLARED = re.compile(r'^\s*license\s*[=:]\s*"([^"]+)"', re.IGNORECASE | re.MULTILINE)
+# The optional quotes are for fabric.mod.json, whose `"license":` puts a quote between the key and
+# the colon. Without them every Fabric donor read as unrecorded, though each one states a licence.
+DECLARED = re.compile(r'^\s*"?license"?\s*[=:]\s*"([^"]+)"', re.IGNORECASE | re.MULTILINE)
 
 GEOMETRY = re.compile(r"(?:^|/)geo/(?:.*/)?([^/]+)\.geo\.json$", re.IGNORECASE)
+# A Bedrock add-on keeps the same geometry format - it is where GeckoLib's comes from - under
+# `models/entity/` with a plain `.json`. Its blocks and projectiles live there too, so only a file
+# with an entity texture of the same name counts as a creature.
+BEDROCK = (".mcaddon", ".mcpack")
+BEDROCK_GEOMETRY = re.compile(r"(?:^|/)models/entity/(?:.*/)?([^/]+)\.json$", re.IGNORECASE)
+# Add-on makers prefix every file with a short namespace (`sa_peeper`). Left on, the creature would
+# never meet the same species from another donor in the comparison.
+BEDROCK_PREFIX = re.compile(r"^[a-z]{1,4}_")
 ANIMATION = re.compile(r"(?:^|/)animations/(?:.*/)?([^/]+)\.animation\.json$", re.IGNORECASE)
 # Donors disagree on the folder: `entity` and `entities` are both in use. The glow companion is
 # worth knowing about separately, because P2 renders emissive maps and a donor that ships one has
@@ -60,6 +70,9 @@ SOUND = re.compile(r"\.ogg$", re.IGNORECASE)
 # MCreator builds its entity models as Java classes rather than data files. A donor full of those
 # has models, just not ones that can be copied: they are a behaviour reference, as AGENTS.md says.
 COMPILED_MODEL = re.compile(r"/client/model/.*\.class$", re.IGNORECASE)
+# minenautica's skinned meshes, extracted from the game into a gzip binary of its own. This survey
+# cannot read their bones, but a donor holding 56 of them must not be listed as textures only.
+FOREIGN_MESH = re.compile(r"\.gmdl$", re.IGNORECASE)
 
 
 def declared_licence(bundle: zipfile.ZipFile) -> str | None:
@@ -84,6 +97,7 @@ class Archive:
     textures: int = 0
     sounds: int = 0
     compiled: int = 0
+    foreign: int = 0
     licence: str = "unrecorded"
     error: str = ""
 
@@ -92,6 +106,9 @@ class Archive:
             return f"unreadable: {self.error}"
         if self.geometries:
             return ""
+        if self.foreign:
+            return (f"{self.foreign} animated `.gmdl` meshes, not GeckoLib - "
+                    "need a converter before they can be compared")
         if self.compiled:
             return f"no geometry data; {self.compiled} compiled model classes, a behaviour reference only"
         if self.textures or self.sounds:
@@ -188,6 +205,7 @@ def survey(archive: pathlib.Path) -> tuple[list[Model], Archive]:
                 "unrecorded")
             summary.sounds = sum(1 for name in names if SOUND.search(name))
             summary.compiled = sum(1 for name in names if COMPILED_MODEL.search(name))
+            summary.foreign = sum(1 for name in names if FOREIGN_MESH.search(name))
             textures = {}
             animations = {}
             for name in names:
@@ -197,8 +215,13 @@ def survey(archive: pathlib.Path) -> tuple[list[Model], Archive]:
                 match = ANIMATION.search(name)
                 if match:
                     animations.setdefault(match.group(1).lower(), name)
+            bedrock = archive.suffix.lower() in BEDROCK
             for name in names:
                 match = GEOMETRY.search(name)
+                if not match and bedrock:
+                    match = BEDROCK_GEOMETRY.search(name)
+                    if match and match.group(1).lower() not in textures:
+                        match = None
                 if not match:
                     continue
                 parsed = read_geometry(bundle.read(name))
@@ -217,6 +240,8 @@ def survey(archive: pathlib.Path) -> tuple[list[Model], Archive]:
                         model.animations = len(content.get("animations") or {})
                     except (UnicodeDecodeError, json.JSONDecodeError):
                         model.animations = 0
+                if bedrock:
+                    model.creature = BEDROCK_PREFIX.sub("", creature)
                 models.append(model)
             summary.textures = len(textures)
             summary.geometries = len(models)
@@ -233,7 +258,7 @@ def main() -> None:
     seen: set[str] = set()
     archives = []
     for path in sorted(RESOURCES.rglob("*")):
-        if path.suffix.lower() in (".jar", ".zip") and path.name not in seen:
+        if path.suffix.lower() in (".jar", ".zip", *BEDROCK) and path.name not in seen:
             seen.add(path.name)
             archives.append(path)
     models: list[Model] = []

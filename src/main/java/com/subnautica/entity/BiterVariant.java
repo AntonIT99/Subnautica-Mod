@@ -36,9 +36,12 @@ public enum BiterVariant implements FaunaVariant
 
     /**
      * The 4546B resource pack's: its own item model, worn on an invisible zombie's head as that
-     * map wore it. Last, because the variant travels as its ordinal.
+     * map wore it. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("biter_4546b", "biter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x71B8B9, 0xA3DADA), new Body(1.0F, 1.5F, 0.69F));
+    PACK_4546B("biter_4546b", "biter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x71B8B9, 0xA3DADA), new Body(1.0F, 1.5F, 0.69F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: twelve bones, a hinged jaw and an attack. */
+    ADDON("biter_addon", "biter_addon", "animation.sa_biter.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x89605F, 0xE2C8AC), new Body(0.632F, 1.5F, 0.59F));
 
     private final String model;
     private final String texture;

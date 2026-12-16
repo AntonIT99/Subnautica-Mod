@@ -24,7 +24,14 @@ public enum CuddlefishVariant implements FaunaVariant
     ZOLI("cuddlefish_zoli", "cuddlefish_zoli", "swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x74777D, 0xFEFEFF), new Body(0.445F, 0.33F, 0.8F)),
 
     /** {@code mcnautica}, recovered from Java. */
-    MCNAUTICA("cuddlefish_mcnautica", "cuddlefish_mcnautica", "animation.cuddlefish_mcnautica.move", "mcnautica", "MIT", new Egg(0x848488, 0xFFFFFF), new Body(0.621F, 0.6F, 0.8F));
+    MCNAUTICA("cuddlefish_mcnautica", "cuddlefish_mcnautica", "animation.cuddlefish_mcnautica.move", "mcnautica", "MIT", new Egg(0x848488, 0xFFFFFF), new Body(0.621F, 0.6F, 0.8F)),
+
+    /**
+     * The Bedrock add-on {@code subnautica addon v4}: nineteen bones, and the one cuddlefish drawn
+     * lying along its length with the tentacles trailing rather than hanging, so its eighty
+     * centimetres are measured along the body and its box is long and low.
+     */
+    ADDON("cuddlefish_addon", "cuddlefish_addon", "animation.sa_cuddlefish.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x404349, 0xD4D3D8), new Body(0.371F, 0.8F, 0.21F));
 
     private final String model;
     private final String texture;

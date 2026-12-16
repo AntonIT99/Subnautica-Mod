@@ -30,9 +30,12 @@ public enum BladderfishVariant implements FaunaVariant
     /**
      * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
      * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
-     * name is never looked up. Last, because the variant travels as its ordinal.
+     * name is never looked up. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("bladderfish_4546b", "bladderfish_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x8A6EA5, 0xBFA4EA), new Body(1.0F, 0.5F, 0.48F));
+    PACK_4546B("bladderfish_4546b", "bladderfish_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x8A6EA5, 0xBFA4EA), new Body(1.0F, 0.5F, 0.48F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: seven bones. */
+    ADDON("bladderfish_addon", "bladderfish_addon", "animation.sa_bladderfish.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x745A82, 0xFCF6FB), new Body(0.383F, 0.5F, 0.35F));
 
     private final String model;
     private final String texture;

@@ -144,12 +144,12 @@ defaults to Subnautica Ember.
 
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
-| Peeper | 11 | 6 | Flees. The passive baseline. |
+| Peeper | 12 | 6 | Flees. The passive baseline. |
 | Bleeder | 5 | 4 | Bites for 2. Scavenger; the latch is not built. |
 | Crashfish | 6 | 3 | Detonates on contact for 2 blast, harming what is in it and leaving the floor intact. Tethered to where it spawned. |
-| Stalker | 6 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
-| Ampeel | 5 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
-| Crabsnake | 9 | 100 | Armour 4. Keeps the spot it was born in as a den, never wanders, and lunges when something comes close. Loses interest past 40 blocks from the den, and breaks off for 15 seconds after taking 30 damage in one fight. |
+| Stalker | 7 | 50 | Hunts and bites for 4. Salvage-collecting deferred. |
+| Ampeel | 6 | 60 | Bites for 5, and discharges every four seconds: 3 lightning damage to everything living within six blocks, **in the water only**. |
+| Crabsnake | 10 | 100 | Armour 4. Keeps the spot it was born in as a den, never wanders, and lunges when something comes close. Loses interest past 40 blocks from the den, and breaks off for 15 seconds after taking 30 damage in one fight. |
 | Mesmer | 5 | 60 | Does not chase. Takes hold of a diver's gaze at sixteen blocks and pulls them in, with nausea, until it can bite. Looking away for fifteen ticks breaks the hold, and the screen clouding over is what tells you there is a hold to break. |
 
 All but four variants animate. The donors that compute their animation instead of stating it
@@ -194,6 +194,17 @@ which the pack drew only in that layer, is lit like everything else, as the peep
 mesmer and the crashfish sit sideways to their heading, because the map held them in a hand their
 models were never posed for; that is how they looked there, and it is left alone.
 
+Thirteen species also have a variant from a **Bedrock add-on**, `subnautica addon v4`: ampeel,
+biter, blighter, bladderfish, boneshark, boomerang, crabsnake, crabsquid, cuddlefish, eyeye,
+peeper, sand shark and stalker, each with an egg marked `(Subnautica Addon v4)`. Bedrock entity
+geometry is the format GeckoLib's comes from, so its files load as they are and play the add-on's
+own swim. Its rigs are jointed but sparse - its stalker has 20 bones and 33 cubes against Flow's
+18 and 153 - so they are there to be compared, not because they rank high on bones. Two differ
+from the rest of their species: its cuddlefish is drawn lying along its length rather than
+hanging, so it is measured that way, and its sand shark has no buried pose and swims on in the
+sand. The same add-on's gasopod, hoopfish and river prowler are imported and wait for those
+species.
+
 Shared machinery: `Fauna` holds the variant and syncs it; `FaunaVariant` lets a model state its
 own render scale and vertical offset, both read off the donor's renderer; `FaunaRenderer` and
 `FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
@@ -217,7 +228,7 @@ would have been one species wearing four skins.
   twelve blocks, swims over, and keeps two and a half blocks' company. Not tameable and not
   hatched from an egg: both need items and a container, which is P10's.
 
-Fifteen donor models between them, and the cuddlefish is the first species measured down its
+Seventeen donor models between them, and the cuddlefish is the first species measured down its
 vertical axis - it is drawn hanging, so its length is its height.
 
 ## The small fish
@@ -236,7 +247,7 @@ does one thing the others do not:
 - **Eyeye** (0.4 m) - watches you. Within eight blocks it keeps its eye on the nearest diver, and
   only leaves when they are within three.
 
-Twenty-four donor models between them, seven boomerangs alone - every donor that drew a fish drew
+Twenty-six donor models between them, eight boomerangs alone - every donor that drew a fish drew
 one. The first models taken from zoli2D's Java rather than its files are here too: single bones
 inside its renderers. The wiki gives no length for any of the four, so theirs are estimates set
 against the fish already in (see `docs/porting-creatures.md`).
@@ -251,7 +262,7 @@ cannot hide and behaves like any other predator, which keeps invisible animals o
 player has no way to read.
 
 Armoured rather than healthy: 70 health behind 6 armour, against the crabsnake's 100 behind 4.
-Two of the three donors drew a buried pose - `subnautica_flow` calls it `hide`, `se` `idlesand` -
+Two of the four donors drew a buried pose - `subnautica_flow` calls it `hide`, `se` `idlesand` -
 and the variant plays its own.
 
 ## The biter and the blighter
@@ -280,7 +291,7 @@ Both have ten health and bite for two: the game's seven of a diver's hundred is 
 half of Minecraft's twenty. Both are a metre and a half long, the biter's figure in the wiki's
 size table; the blighter has none of its own and takes its cousin's.
 
-Every donor drew the blighter on its own biter's body, so the two species share five geometries
+Every donor drew the blighter on its own biter's body, so the two species share six geometries
 and differ in skin; the 4546B pack, which dressed both, is the exception. Biters spawn in packs
 of two to three in the kelp forest and blighters singly in the grand reef: the bands at the
 depth of the Grassy Plateaus and the Blood Kelp, which is where the game and the 4546B map put
@@ -352,7 +363,7 @@ and armour, drops to nothing for ten seconds and then gets all of it back. A fla
 with it and stays off until switched on. Slash 8, the game's 40; health 80, the game's 500 against
 the stalker's 300. The vehicles and bases the game's pulse also shuts down wait for P9.
 
-Both spawn alone in `grand_reef`. Ten variants - Flow's and zoli2D's as files, `se`'s and
+Both spawn alone in `grand_reef`. Twelve variants - Flow's, zoli2D's and the Bedrock add-on's as files, `se`'s and
 `mcnautica`'s from Java, and the 4546B map's, a boneshark body held with its head worn and a
 crabsquid top worn with a set of legs in each hand - each checked standing beside a marker post in
 a running client. The crabsquid is fifteen metres along its longest side, since zoli2D and `se`

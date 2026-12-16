@@ -55,9 +55,12 @@ public enum PeeperVariant implements FaunaVariant
     /**
      * The 4546B resource pack's: one flat picture, cut by {@code scripts/cut-sprite-model.py} into
      * a body, a tail and two fins so it can swim, with an animation of ours since it never had one.
-     * Last, because the variant travels as its ordinal and saved peepers must keep theirs.
+     * Kept in place, because the variant travels as its ordinal and saved peepers must keep theirs.
      */
-    PACK_4546B("peeper_4546b", "peeper_4546b", "animation.peeper_4546b.swim", Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x32573E, 0xF5F3A7), new Body(0.5F, 0.5F, 0.42F));
+    PACK_4546B("peeper_4546b", "peeper_4546b", "animation.peeper_4546b.swim", Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x32573E, 0xF5F3A7), new Body(0.5F, 0.5F, 0.42F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: seven bones, the tail in four. */
+    ADDON("peeper_addon", "peeper_addon", "animation.sa_peeper.swim", "subnautica addon v4 (Bedrock)", Shared.UNRECORDED, new Egg(0x616B66, 0xFFFF6F), new Body(0.421F, 0.5F, 0.47F));
 
     private static final PeeperVariant[] ALL = values();
 

@@ -8,6 +8,11 @@ Rescanned 2026-12-12 after 17 new downloads: `Resources/Resource Packs and Maps`
 24 archives plus a `Skins/` folder, 2.3 GB, and `Resources/` as a whole 4.5 GB. No new mod jars —
 §2–§4 are unchanged. The new material is five resource packs, one datapack, ten builds or world
 saves and four player skins; every file is named in `../../Resources/Inhalt-der-Resources.md`.
+Two more jars came in on 2026-12-16: `minenautica-1.0.0.jar` (§2, Fabric 1.21.1) and
+`subnautica_test_one-1.21.1-neoforge-update.jar` (§3, MC 26.1.2 despite its name). The §1
+totals below still count the 24 jars of 2026-12-12 and leave both of them out. The same day
+brought `Soundnautica_2_OST.zip` (§6), 26 Subnautica 2 soundtrack tracks, and a new folder,
+`Resources/Bedrock Addons`, with two Bedrock add-ons (end of §6).
 
 Every jar below was opened and its metadata, asset tree and class packages counted. Numbers are
 exact file counts, not estimates.
@@ -80,6 +85,43 @@ Good starting point for the module-slot system, which Subnautica needs everywher
 - Does **not** load on NeoForge, but it is 7 classes: read the mixin and reimplement.
 - **Use for:** the exact shape of the low-oxygen screen effect. Tiny, high value per byte.
 
+### `minenautica-1.0.0.jar` — 228 MB, **Fabric**, the game's own meshes and map
+Not related to the older Minenautica jars in §4. Mod id `gargantuan`, display name "Minenautica",
+hand-written (`com.garg.gargantuan`, 117 classes, 10 mixins), needs Fabric API. It ports the
+Gargantuan Leviathan from the *Return of the Ancients* mod and adds a whole planet around it.
+Licence field: "All original assets belong to their authors". The textures are named the way
+the game names them (`t_reaper_bc`, `t_gargantuan_adult_head_e`, a mesh part called
+`AdultHead_Transparent`), so treat the meshes and textures as extracted from the game. That is
+acceptable while the mod stays private, and rules them out the day it is published.
+- **52 skinned, animated meshes** in a format of its own: gzip-compressed `GARG` files,
+  `garg/*.gmdl` with a bone hierarchy (name, position, rotation as a quaternion, scale) and a
+  matching `*.ganm` animation file. They cover 40 fauna, the Reaper, Ghost, Sea Dragon and
+  Gargantuan leviathans, the Sea Emperor baby and juvenile, the Reefback and its young, plus the
+  Seamoth and the Prawn Suit with its claw and drill. They are loaded by `client/GargModel` and
+  drawn by `FaunaRenderer`. None of them is GeckoLib: we need a converter before any can be
+  used. `survey-donor-models.py` counts them but cannot read their bones.
+- 134 entity textures, up to 2048² for the leviathans with separate `_e` emissive maps; 153 item,
+  124 block and 30 particle textures; 13 Lifepod 5 textures.
+- **The real map:** `data/gargantuan/planet/terrain.bin` (15.7 MB, header `SNT1`, a 260 × 260
+  tile grid of column runs with a biome per column), read by `planet/RealTerrain`. Beside it are
+  `structures.bin.gz`, `struct_vox.bin.gz` (voxelised wrecks and bases), `doodads.bin` and
+  `lifepod5.bin.gz`. The dimension `planet_4546b` takes its 22 biomes from that map; they are named in
+  `Inhalt-der-Resources.md`.
+- 359 lang keys: 53 entities, 128 blocks (terrain, coral, flora, hull), 153 items (raw and cooked
+  meat for every creature, 12 ores and minerals, nutrient block, filtered water, first aid kit,
+  battery). 152 recipes, 173 loot tables.
+- 92 sounds: 44 biome ambiences, 26 fauna sounds, the Reaper's roars at three distances.
+- Client work worth reading: `CausticsRenderer`, `OceanSurfaceRenderer`, `PlanetFogMixin`,
+  `EmpHud` (the crabsquid's EMP), `RoarShake`, swim pose and animation mixins.
+- Bundles a Fabric port of **SubCraftica** (namespace `subcraftica`): its 25 OBJ models are
+  byte-identical to `SubCraftica_2.5_1.12.2.jar` (§4), with Seamoth and Prawn entities in Java
+  and 38 vehicle sounds.
+- Two built-in resource packs: `texturas_realistas` (34 more realistic textures) and
+  `plantas_antigas` (22 hand-drawn flora textures).
+- **Use for:** the best creature meshes in the inventory, once a `.gmdl` converter exists, and
+  the closest thing anywhere to the real layout of 4546B. Code is a behaviour reference only: it
+  is Fabric with intermediary names (`class_1937`).
+
 ## 3. NeoForge, but a newer Minecraft — assets port, code needs a version jump
 
 ### `se-1.3.2-neoforge-1.21.8.jar` — "Subnautica Ember", 1.1 GB, the largest asset trove
@@ -126,6 +168,21 @@ Crashfish Mod** — so it is a legitimate, attribution-friendly base.
 ### `the_reaper_leviathan-1.0.0-neoforge-1.21.4.jar` — 0.8 MB, MC 1.21.4, CC BY-NC-SA 3.0
 20 classes, one entity, 6 sounds, one entity texture. A single well-made Reaper Leviathan.
 **Use for:** the model and its roar; the code is a 20-class MCreator entity, trivial to redo.
+
+### `subnautica_test_one-1.21.1-neoforge-update.jar` — 0.2 MB, MC 26.1.2, licence "Not specified"
+The file name says 1.21.1, but its `neoforge.mods.toml` requires Minecraft 26.1.2 and NeoForge
+26.1.2.95. "1.21.1" is only its version string. It is a small MCreator mod
+(`net.mcreator.subnauticatestone`, 54 classes) with one portal dimension, `subnautica_world`, which
+mixes one biome of its own with `deep_ocean`, and a custom sun and moon.
+- 16 items: Rebreather Helmet, Fins, Power Fins, two oxygen tank tiers (spelled
+  `Qxygen Tank Level One`), Survival Knife, Heated Knife, Underwater Drill, Power Drill, Power
+  Upgrade, Nautica Key, Nautica Core, Nautica Flower, Oil Bucket. An oil fluid, 13 recipes and 8
+  advancements.
+- **Three lifepod structures** as `.nbt` (`lifepod1`, `lifepod2`, `upsidedownlifepod`, 1.7–2.3 KB
+  each) with structure sets and template pools.
+- 50 textures, nearly all 16×16 armour and item icons.
+- **Use for:** little. The lifepod NBTs are worth opening in a running client to compare against
+  Lifepod 5. Everything else is already covered better elsewhere.
 
 ## 4. Forge 1.20.1 and older — asset donors and behaviour references only
 
@@ -180,6 +237,7 @@ menu, network/packets, tooltip, util
 | `All Files.zip` | 211 MB | **Correction: an OptiFine pack for Minecraft 1.12.2** — its `How To Install.txt` says so, the `.properties` files are CIT and CTM, which nothing reads on 1.21.1, but the `.json` models are vanilla block and item models, not CEM - there is not one `.jem` in the pack - and they load as they are; the PNGs and OGGs are unaffected. The "Project Files" folder is a complete Spigot server, not pack data. Per-creature the pack ships a texture **and** separate near and distant sounds, and **the 24 real PDA voice lines live here**, under `sounds/ai/` (`aurora`, `hull_failure`, `distress`, `sunbeam`, `selfscan1`–3, …). **The 4546B Resource Pack** (4 393 files). 492 block textures, 249 creature textures, **225 PDA textures with 114 PDA models**, 305 HUD models, 185 flora textures, 151 item textures, 126 + 63 "hb" files, 21 vignette textures with 20 models, **377 ogg sounds**, 45 mcmeta animations. Ships OptiFine/shaderpack installers and `options.txt`. **The richest single source of PDA, HUD and vignette art — exactly the UI layer no mod in §2–4 provides well.** |
 | `subnautica.zip` | 6.8 MB | A 2018 full-game retexture: 539 block, 303 entity, 260 item, 226 font, 57 GUI textures, and **3 988 translation keys** — every vanilla string rewritten in Subnautica language (1 206 blocks, 442 items, 405 subtitles, 354 commands). **Use as the naming and tone reference for all our text.** |
 | `Subnautica Background Music v1.4.zip` | 260 MB | **51 ogg music tracks** + a `now_playing` namespace. The complete soundtrack layer. |
+| `Soundnautica_2_OST.zip` | 87 MB | Added 2026-12-16. **26 tracks of the Subnautica 2 soundtrack** (Title Screen, Adventure, Aftermath, Atmos, Axum Architecture, Blight, Collector Level A–C and Ending, Cure, Deep Start High and Ending, Dredge, Drone, Erhu, Graveyard, Mercury, Observatory, Power Station, Secret World, Sediments, Shallows, Shimmer Ghosts, Thereminimal, Wrecks): the first Subnautica 2 audio in the inventory. By Souanpt, `pack_format` 34. It is not a vanilla pack: `ReactiveMusic.yaml` maps tracks to the *Reactive Music* mod's events (`UNDERWATER`, `BOSS`, `DEEP_UNDERGROUND`, …). The files are **MP3, which Minecraft cannot play**, so they must be converted to OGG first. The YAML's song names don't match the files either: it calls Blight `05`, and the file is `07`. **Use for:** a Subnautica 2 music layer once converted; the YAML's event mapping is a starting point for which track fits which mood. |
 | `Subnautica_AI_v2.0.zip` | 4.8 MB | **Correction: not PDA voice.** The 41 ogg files are `ambient/cave/cave1`–`cave19`, 18 `ambient/nether/*` mood sounds, `entity/player/hurt/drown2` and `ui/toast/in` — vanilla ambience replacements. The 34 GUI textures and 233 `mco.*` keys hang off the Realms menu. **Use the 19 cave sounds as underwater ambience; the real PDA voice is in `All Files.zip`.** |
 | `SubnauticaAfterZero.zip` | 562 MB | **A world save, not a pack.** "New World" for `subanuticaafterzero`, with custom dimensions (`intro_start`), a `HigherHeightsUltimateDefault_1.21-1.21.1` datapack, and **`DistantHorizons.sqlite` LOD databases in DIM-1 and DIM1**. Proof that the 1.21.1 DH pipeline works with a Subnautica world, and a ready-made test world. |
 | `Beautiful prot. 4.zip` | 0.3 MB | 97 block textures, 81 block models, 36 mcmeta. A small vanilla-namespace pack; marginal. |
@@ -206,6 +264,19 @@ is WorldEdit for the pre-1.13 ones and `/structure save` for the modern ones.
 | `mercury-ii.zip` | Mercury II | 1.21.4 | 267 / 29 826 | 240 × 496 | A fully fitted ship interior, built with the Axiom editor (the `axiom` datapack is enabled): 470 signs name BRIDGE, CONTROL ROOM, ENGINE ROOM, LEFT/RIGHT THRUSTER, NUCLEAR REACTOR, RESEARCH DEPARTMENT, LABORATORY, CREW QUARTERS, CAFETERIA, INTERIOR GROWBEDS, PRAWN BAY, SEAMOTH, AIRLOCK. 132 blast furnaces, 106 command blocks, 610 banners. **The best wreck-interior reference in the folder; note `pale_oak_*` is 1.21.4-only and must be substituted on export.** |
 | `VentGardenWorld Download.zip` | VentGarden 2:1 Scale | **1.21.1** | 96 / 3 646 | 176 × 176 | The Below Zero Vent Garden at 2:1, in light blue stained glass, mushroom stem, warped hyphae, waxed copper and prismarine. **The only new world on our exact version — it loads as-is and exports with `/structure save`.** |
 | `subnautica-2.zip` | Subnautica 2 | 1.21.10 | 135 / 6 026 | 304 × 272 | Despite the name, **not Subnautica 2 content**: a base-building catalogue using 2 652 signs, 1 298 banners and 707 shelves as wall panelling, with glyphs (⬛ ■ ● ▼) instead of text. Only five real labels, among them "Half Round Room w/ Hatch" and "Nook". Room shapes and colour choices are the takeaway; the sign trick is useless to a mod. |
+
+### Bedrock add-ons — `Bedrock Addons/`
+
+Added 2026-12-16. Bedrock Edition does not run on Java, but a Bedrock resource pack's entity
+geometry (`models/entity/*.json`, `minecraft:geometry`) is the format GeckoLib's `.geo.json`
+derives from, and its `animations/*.animation.json` are GeckoLib animations already. The models
+come across with a rename; the behaviour JSON is a reference only. `survey-donor-models.py`
+reads `.mcaddon` and `.mcpack` since this addition.
+
+| Archive | Size | Contents |
+| --- | --- | --- |
+| `subnautica addon v4.mcaddon` | 0.4 MB | By "dinomaster", built with Addons Maker (MAM 3.9.4), engine 1.21.30, no licence stated. **16 animated creatures with real bone rigs:** Ampeel (48 bones), Biter, Bladderfish, Blighter, Boneshark, Boomerang, Crabsnake, Crabsquid (53 bones), Cuddlefish, Eyeye, Gasopod, Hoopfish, Peeper, River Prowler, Sand Shark, Stalker. Each has a 32–256 px texture and `flop`, `swim` and often `attack` and `look_at_target` animations with controllers. Plus 7 flora block models (Acid Mushroom, Bloodvine log, leaves and top, Creepvine with seed and top) and 10 spawn rules. The entities are a generic fish template (stalker: 100 HP, `type_family` salmon/fish) and the lang file carries leftovers from the maker's template (Lamborghinis, furniture) with no assets behind them. **By bone count it is now the best donor for 11 creatures in `donor-models.md`**, but its models are low-detail: its stalker has 33 cubes on a 128 px skin against `subnautica_flow`'s 153 on 512 px. Compare in a client before taking one. **Imported 2026-12-16** by `import-donor-model.py` as `<species>_addon`: 13 variants with their own eggs (the blighter on the biter's body), plus the gasopod, hoopfish and river prowler, which wait for their species. The 7 flora models are not taken. |
+| `capybara_subnautica_modd.mcaddon` | 200 MB | MCreator (Bedrock), engine 1.21.90. **No models: a picture gallery.** All 336 blocks are flat `geometry.cross` sprites or `full_block` cubes showing an image. **95 use original Subnautica 2 UI icons** (`subnautica-2-t_ui_icon_creatures_collectorleviathan.png` and so on): creatures (Collector Leviathan, Void Leviathan, Bullethead, Cerathecan, Coralcrab, Deepwing Brooder, Epicurean, Flashfish, Foureye, Geordie, Electric Geordie, Halfmoon, Hammerhead, Houndgar, Jellyfisher, Jelly Ring, Jetocaris, Marrowbreach, Needler, Nibbler Mango, Pneumo, Quadrate, Sandspear, Spineytail, Surgejelly, Symbiote, Twin Eels, Waterslug, Waxmoon), flora (Amphora, Aster, Macaron and tube sponges, Boa Kelp, Feather Kelp, Coral Cabbage, Glow Lettuce, Wort Wort, Sea Whip, Male Tallshroom, Titan Rockbore, Cage Gorgon, tunics, raions, …) and base pieces (Hull Plate, Locker Wall, Wall Rack, greebles, Power Transmitter, posters). **130 more are 1000 px renders** of Subnautica and Below Zero creatures, eggs and vehicles, Cyclops, Sea Truck and Hoverbike included. **111 are textures cut from screenshots** (Precursor walls, floors, forcefield and egg containment, Lost River, Inactive Lava Zone, sand, water). 114 items: 23 cooked and 23 cured fish, ores, gear (Ultra High Capacity Tank, Swim Charge Fins, Reinforced Dive Suit, Radiation Suit, Cold Suit, Headlamp, …), 3 tablets. No sounds, only empty definitions. **Use for:** the first visual reference anywhere in the inventory for most of Subnautica 2's creatures and flora. They are game artwork to look at while building, not to ship. |
 
 ### The wiki — `Wiki/`
 
@@ -535,6 +606,10 @@ quantities; that one carries the names.
    laid out and labelled.
 9. **`diving-datapack`** — compare its numbers against `SubnauticaConfig` before tuning pressure
    and oxygen ourselves.
+10. **`minenautica-1.0.0.jar`** — before porting any further creature, decide whether to write a
+    `.gmdl`/`.ganm` converter. Its 52 meshes are the game's own, animated, and cover every
+    leviathan the other donors model badly. Its `terrain.bin` is the reference to check the
+    Crater's layout against.
 
 ## What the 4546B pack is worth, folder by folder
 

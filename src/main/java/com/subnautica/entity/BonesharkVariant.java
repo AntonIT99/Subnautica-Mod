@@ -32,10 +32,13 @@ public enum BonesharkVariant implements FaunaVariant
     MCNAUTICA("boneshark_mcnautica", "animation.boneshark_mcnautica.move", "mcnautica", "MIT", new Egg(0xAA92A6, 0xF4F4E4), new Body(1.867F, 4.0F, 3.0F), 1.19F),
 
     /**
-     * The 4546B resource pack's, as that map dressed it on an invisible zombie. Last, because the
-     * variant travels as its ordinal.
+     * The 4546B resource pack's, as that map dressed it on an invisible zombie. Kept in place,
+     * because the variant travels as its ordinal.
      */
-    PACK_4546B("boneshark_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x625156, 0x7CD4D4), new Body(1.0F, 4.0F, 2.17F), 0.0F);
+    PACK_4546B("boneshark_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x625156, 0x7CD4D4), new Body(1.0F, 4.0F, 2.17F), 0.0F),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: seventeen bones, a hinged jaw and an attack. */
+    ADDON("boneshark_addon", "animation.sa_boneshark.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x856A62, 0xF2D6B5), new Body(1.681F, 4.0F, 2.2F), 1.466F);
     private final String model;
     private final RawAnimation swim;
     private final String donor;

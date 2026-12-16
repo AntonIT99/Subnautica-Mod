@@ -558,6 +558,31 @@ IMPORTS = [
     Import(target="peeper_4546b", archive="All Files.zip", creature="peeper",
            licence="unrecorded", texture_only=True,
            texture="4546B Resource Pack/assets/minecraft/textures/creatures/peeper_e.png"),
+] + [
+    # A Bedrock add-on by "dinomaster", built with Addons Maker, which states no licence. Bedrock
+    # entity geometry is the format GeckoLib's comes from, so its files load as they are; only
+    # the layout differs, every file prefixed `sa_` and the textures in a `pamobile` folder. Its
+    # rigs are jointed - twenty bones for the stalker, fifty-three for the crabsquid - but sparse in
+    # cubes and small in skin, which is why it ranks high on bones and still has to be looked at.
+    Import(target=f"{species}_addon", archive="subnautica addon v4.mcaddon", creature=donor_name,
+           licence="unrecorded",
+           geo=f"subnautica addon v4_resource_pack/models/entity/sa_{donor_name}.json",
+           texture=f"subnautica addon v4_resource_pack/textures/entity/pamobile/sa_{donor_name}.png",
+           animation=f"subnautica addon v4_resource_pack/animations/sa_{donor_name}.animation.json")
+    for species, donor_name in (
+        ("ampeel", "ampeel"), ("biter", "biter"), ("bladderfish", "bladderfish"),
+        ("boneshark", "boneshark"), ("boomerang", "boomerang"), ("crabsnake", "crabsnake"),
+        ("crabsquid", "crabsquid"), ("cuddlefish", "cuddlefish"), ("eyeye", "eyeye"),
+        ("peeper", "peeper"), ("sandshark", "sand_shark"), ("stalker", "stalker"),
+        # No species of ours yet: taken now so the model is waiting when the creature is built.
+        ("gasopod", "gasopod"), ("hoopfish", "hoopfish"), ("river_prowler", "river_prowler"),
+    )
+] + [
+    # Its blighter's geometry is its biter's, bone for bone, as in every other donor that has the
+    # pair, so only the second skin is taken and the blighter is drawn on `biter_addon`.
+    Import(target="blighter_addon", archive="subnautica addon v4.mcaddon", creature="blighter",
+           licence="unrecorded", texture_only=True,
+           texture="subnautica addon v4_resource_pack/textures/entity/pamobile/sa_blighter.png"),
 ]
 
 

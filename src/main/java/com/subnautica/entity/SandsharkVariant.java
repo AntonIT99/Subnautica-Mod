@@ -35,10 +35,18 @@ public enum SandsharkVariant implements FaunaVariant, Burrowing
     /**
      * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
      * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
-     * name is never looked up. Last, because the variant travels as its ordinal.
+     * name is never looked up. Kept in place, because the variant travels as its ordinal.
      */
     PACK_4546B("sandshark_4546b", "sandshark_4546b", new Poses(Pack4546B.NO_ANIMATION, Pack4546B.NO_ANIMATION), Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4F4245, 0xDCC097),
-        new Body(1.0F, 4.0F, 2.83F));
+        new Body(1.0F, 4.0F, 2.83F)),
+
+    /**
+     * The Bedrock add-on {@code subnautica addon v4}: sixteen bones and an attack, but no buried
+     * pose, so it keeps swimming in the sand; its other loop, {@code flop}, is a fish thrashing on
+     * land and would read worse.
+     */
+    ADDON("sandshark_addon", "sandshark_addon", new Poses("animation.sa_sand_shark.swim", "animation.sa_sand_shark.swim"), "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x453441, 0xC5B8B9),
+        new Body(2.394F, 4.0F, 2.38F));
 
     /** The two animations a burrower needs, kept together so the constructor stays readable. */
     private record Poses(String swim, String buried)

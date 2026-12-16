@@ -23,10 +23,10 @@ public enum EyeyeVariant implements FaunaVariant
     MCNAUTICA("eyeye_mcnautica", "eyeye_mcnautica", "animation.eyeye_mcnautica.move", "mcnautica", "MIT", new Egg(0x4D6252, 0x4A7AD0), new Body(0.376F, 0.4F, 0.25F)),
 
     /** Minenautica's: three boxes, still. */
-    MINENAUTICA("eyeye_minenautica", "eyeye_minenautica", "animation.eyeye_minenautica.swim", "Minenautica", "unrecorded", new Egg(0x849365, 0xC8CBB9), new Body(0.914F, 0.4F, 0.4F)),
+    MINENAUTICA("eyeye_minenautica", "eyeye_minenautica", "animation.eyeye_minenautica.swim", "Minenautica", Shared.UNRECORDED, new Egg(0x849365, 0xC8CBB9), new Body(0.914F, 0.4F, 0.4F)),
 
     /** Below Zero's: nearly Minenautica's three boxes, laid out on another skin; still. */
-    BELOWZERO("eyeye_belowzero", "eyeye_belowzero", "animation.eyeye_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x238558, 0xC1EBCE), new Body(0.914F, 0.4F, 0.4F)),
+    BELOWZERO("eyeye_belowzero", "eyeye_belowzero", "animation.eyeye_belowzero.swim", "Below Zero", Shared.UNRECORDED, new Egg(0x238558, 0xC1EBCE), new Body(0.914F, 0.4F, 0.4F)),
 
     /** zoli2D's, recovered from Java: one bone, which only ever turned its head. */
     ZOLI("eyeye_zoli", "eyeye_zoli", "animation.eyeye_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x416C71, 0xFFF899), new Body(0.64F, 0.4F, 0.28F)),
@@ -34,9 +34,24 @@ public enum EyeyeVariant implements FaunaVariant
     /**
      * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
      * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
-     * name is never looked up. Last, because the variant travels as its ordinal.
+     * name is never looked up. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("eyeye_4546b", "eyeye_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x6D8757, 0xEDEB92), new Body(1.0F, 0.4F, 0.38F));
+    PACK_4546B("eyeye_4546b", "eyeye_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x6D8757, 0xEDEB92), new Body(1.0F, 0.4F, 0.38F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: five bones. */
+    ADDON("eyeye_addon", "eyeye_addon", "animation.sa_eyeye.swim", "subnautica addon v4 (Bedrock)", Shared.UNRECORDED, new Egg(0x8DA990, 0xCAF0E3), new Body(0.356F, 0.4F, 0.36F));
+
+    /**
+     * Three donors state no licence. Enum constants cannot name a static field of their own enum
+     * in their arguments, so the shared value lives in a holder, as {@link PeeperVariant} does.
+     */
+    private static final class Shared
+    {
+        private static final String UNRECORDED = "unrecorded";
+
+        private Shared()
+        {}
+    }
 
     private final String model;
     private final String texture;

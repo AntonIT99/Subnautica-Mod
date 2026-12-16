@@ -1,0 +1,108 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sa_sand_shark.flop": {
+      "loop": true,
+      "animation_length": 1.5
+    },
+    "animation.sa_sand_shark.swim": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "Body": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.25": [0, 0, -5],
+            "0.75": [0, 0, 5],
+            "1.0": [0, 0, 0]
+          }
+        },
+        "bone2": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.75": [0, 0, -7.5],
+            "1.0": [0, 0, 0]
+          }
+        },
+        "Tail2": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.75": [0, 0, -5],
+            "1.0": [0, 0, 0]
+          }
+        },
+        "Tail3": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.75": [0, 0, -5],
+            "1.0": [0, 0, 0]
+          }
+        },
+        "Head": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.4167": [0, 0, 7.5],
+            "1.0": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.sa_sand_shark.attack": {
+      "animation_length": 0.75,
+      "bones": {
+        "Head": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.5": [0, 0, 12.5],
+            "0.5833": [0, 0, 0]
+          }
+        },
+        "Inferior": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.5": [0, 0, -30],
+            "0.5833": [0, 0, 20],
+            "0.625": [0, 0, 12.5],
+            "0.7083": [0, 0, 0]
+          }
+        },
+        "Body": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.25": [0, 5, 0],
+            "0.5": [0, -5, 0],
+            "0.75": [0, 0, 0]
+          }
+        },
+        "Tail": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.25": [0, -5, 0],
+            "0.5": [0, 5, 0],
+            "0.75": [0, 0, 0]
+          }
+        },
+        "Tail2": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.25": [0, -5, 0],
+            "0.5": [0, 5, 0],
+            "0.75": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.sa_sand_shark.look_at_target": {
+      "loop": true,
+      "bones": {
+        "Head": {
+          "rotation": [
+            "query.target_x_rotation",
+            "query.target_y_rotation",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

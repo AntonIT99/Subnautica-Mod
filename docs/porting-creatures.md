@@ -23,7 +23,11 @@ creature from there to here.
    nothing to look at.
 4. **Import or convert**, declaring each one as a row in `scripts/import-donor-model.py` or
    `scripts/convert-java-model.py`. Never edit the assets by hand: the table is what keeps the
-   files and the record from drifting apart.
+   files and the record from drifting apart. A Bedrock add-on's `models/entity/*.json` and
+   `animations/*.animation.json` are already GeckoLib's format and import as they are. The
+   importer rewrites every row, not only the new ones, and writes JSON with different line
+   breaks from the committed files; run `./gradlew spotlessApply` straight after, and `git status`
+   shows only what really changed.
 5. **Look at it in a client**, side by side with a model known to be right. This is not optional.
    Every fault below renders a wrong model rather than failing, so nothing here is believed until
    it has been seen.

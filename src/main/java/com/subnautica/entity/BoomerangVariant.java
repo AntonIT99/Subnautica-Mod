@@ -27,10 +27,10 @@ public enum BoomerangVariant implements FaunaVariant
         new Body(0.4F, 0.5F, 0.4F)),
 
     /** Minenautica's, whose computed swim is sampled into keyframes. */
-    MINENAUTICA("boomerang_minenautica", "boomerang_minenautica", "animation.boomerang_minenautica.swim", "Minenautica", "unrecorded", new Egg(0x243D2D, 0xFFFFFF), new Body(0.615F, 0.5F, 0.62F)),
+    MINENAUTICA("boomerang_minenautica", "boomerang_minenautica", "animation.boomerang_minenautica.swim", "Minenautica", Shared.UNRECORDED, new Egg(0x243D2D, 0xFFFFFF), new Body(0.615F, 0.5F, 0.62F)),
 
     /** Below Zero's: one bone and no motion at all. */
-    BELOWZERO("boomerang_belowzero", "boomerang_belowzero", "animation.boomerang_belowzero.swim", "Below Zero", "unrecorded", new Egg(0x588143, 0xFFFFFF), new Body(0.593F, 0.5F, 0.59F)),
+    BELOWZERO("boomerang_belowzero", "boomerang_belowzero", "animation.boomerang_belowzero.swim", "Below Zero", Shared.UNRECORDED, new Egg(0x588143, 0xFFFFFF), new Body(0.593F, 0.5F, 0.59F)),
 
     /** zoli2D's, recovered from Java: one bone, which only ever turned its head. */
     ZOLI("boomerang_zoli", "boomerang_zoli", "animation.boomerang_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x246B92, 0xFFFFFF), new Body(0.615F, 0.5F, 0.77F)),
@@ -38,9 +38,24 @@ public enum BoomerangVariant implements FaunaVariant
     /**
      * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
      * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
-     * name is never looked up. Last, because the variant travels as its ordinal.
+     * name is never looked up. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("boomerang_4546b", "boomerang_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x5D8A62, 0xB5FFFD), new Body(1.0F, 0.5F, 0.48F));
+    PACK_4546B("boomerang_4546b", "boomerang_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x5D8A62, 0xB5FFFD), new Body(1.0F, 0.5F, 0.48F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: two bones, so it swims as one piece with a tail. */
+    ADDON("boomerang_addon", "boomerang_addon", "animation.sa_boomerang.swim", "subnautica addon v4 (Bedrock)", Shared.UNRECORDED, new Egg(0x3B8067, 0xFFFFFF), new Body(0.536F, 0.5F, 0.47F));
+
+    /**
+     * Three donors state no licence. Enum constants cannot name a static field of their own enum
+     * in their arguments, so the shared value lives in a holder, as {@link PeeperVariant} does.
+     */
+    private static final class Shared
+    {
+        private static final String UNRECORDED = "unrecorded";
+
+        private Shared()
+        {}
+    }
 
     private final String model;
     private final String texture;

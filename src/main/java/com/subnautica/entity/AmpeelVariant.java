@@ -34,9 +34,12 @@ public enum AmpeelVariant implements FaunaVariant
     /**
      * The 4546B resource pack's: its own item models, worn and held by an invisible humanoid as
      * that map drew it. The model names a dress, so GeckoLib never draws it and the animation
-     * name is never looked up. Last, because the variant travels as its ordinal.
+     * name is never looked up. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("ampeel_4546b", "ampeel_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x716F3E, 0xF7F6F0), new Body(1.0F, 4.0F, 4.0F));
+    PACK_4546B("ampeel_4546b", "ampeel_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x716F3E, 0xF7F6F0), new Body(1.0F, 4.0F, 4.0F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: 48 bones down a segmented body, with an attack. */
+    ADDON("ampeel_addon", "ampeel_addon", "animation.sa_ampeel.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x738B71, 0x58FFF6), new Body(2.581F, 4.0F, 4.0F));
 
     private final String model;
     private final String texture;

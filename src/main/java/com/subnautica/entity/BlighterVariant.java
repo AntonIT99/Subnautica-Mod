@@ -33,9 +33,12 @@ public enum BlighterVariant implements FaunaVariant
 
     /**
      * The 4546B resource pack's, worn on a zombie's head like its biter. Its own item model, so
-     * this one is not a reskin. Last, because the variant travels as its ordinal.
+     * this one is not a reskin. Kept in place, because the variant travels as its ordinal.
      */
-    PACK_4546B("blighter_4546b", "blighter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x805525, 0xC79447), new Body(1.0F, 1.5F, 0.69F));
+    PACK_4546B("blighter_4546b", "blighter_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x805525, 0xC79447), new Body(1.0F, 1.5F, 0.69F)),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: its biter, bone for bone, under the second skin. */
+    ADDON("biter_addon", "blighter_addon", "animation.sa_biter.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0xC5A759, 0xFFFFFF), new Body(0.632F, 1.5F, 0.59F));
 
     private final String model;
     private final String texture;

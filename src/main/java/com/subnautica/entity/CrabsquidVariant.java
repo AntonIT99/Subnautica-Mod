@@ -34,10 +34,13 @@ public enum CrabsquidVariant implements FaunaVariant
     MCNAUTICA("crabsquid_mcnautica", "animation.crabsquid_mcnautica.walk", "mcnautica", "MIT", new Egg(0x684E57, 0x948CC4), new Body(5.622F, 4.0F, 4.0F), -4.357F),
 
     /**
-     * The 4546B resource pack's, as that map dressed it on an invisible zombie. Last, because the
-     * variant travels as its ordinal.
+     * The 4546B resource pack's, as that map dressed it on an invisible zombie. Kept in place,
+     * because the variant travels as its ordinal.
      */
-    PACK_4546B("crabsquid_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x654427, 0xF4D49C), new Body(1.0F, 4.0F, 4.0F), 0.0F);
+    PACK_4546B("crabsquid_4546b", Pack4546B.NO_ANIMATION, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x654427, 0xF4D49C), new Body(1.0F, 4.0F, 4.0F), 0.0F),
+
+    /** The Bedrock add-on {@code subnautica addon v4}: 53 bones, the legs jointed three times each, drawn standing on its origin. */
+    ADDON("crabsquid_addon", "animation.sa_crabsquid.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x676957, 0xB1FDFF), new Body(6.586F, 4.0F, 4.0F), 0.183F);
     private final String model;
     private final RawAnimation swim;
     private final String donor;
