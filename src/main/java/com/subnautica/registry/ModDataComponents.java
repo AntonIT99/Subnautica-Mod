@@ -2,6 +2,7 @@ package com.subnautica.registry;
 
 import com.mojang.serialization.Codec;
 import com.subnautica.Subnautica;
+import com.subnautica.item.Disruption;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.minecraft.core.component.DataComponentType;
@@ -51,6 +52,14 @@ public final class ModDataComponents
      */
     public static final Supplier<DataComponentType<Boolean>> LIT = REGISTER.register("lit",
         () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
+
+    /**
+     * Charge a crabsquid's pulse took out of a powered item, held until it is given back.
+     * Synchronized like the charge, because a creative-mode client writes whole stacks back to the
+     * server, and a component it was never sent would be dropped from them - and the charge with it.
+     */
+    public static final Supplier<DataComponentType<Disruption>> DISRUPTION = REGISTER.register("disruption",
+        () -> DataComponentType.<Disruption>builder().persistent(Disruption.CODEC).networkSynchronized(Disruption.STREAM_CODEC).build());
 
     private ModDataComponents()
     {}

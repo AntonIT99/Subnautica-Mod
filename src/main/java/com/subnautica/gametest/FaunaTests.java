@@ -227,6 +227,8 @@ public final class FaunaTests
         eachEggCarriesItsOwnModel(helper, ModItems.BLOOD_CRAWLER_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.LAVA_LARVA_SPAWN_EGGS);
         eachEggCarriesItsOwnModel(helper, ModItems.LAVA_LIZARD_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.BONESHARK_SPAWN_EGGS);
+        eachEggCarriesItsOwnModel(helper, ModItems.CRABSQUID_SPAWN_EGGS);
         helper.succeed();
     }
 
@@ -274,6 +276,8 @@ public final class FaunaTests
         eachEggNamesItsDonor(helper, ModItems.BLOOD_CRAWLER_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.LAVA_LARVA_SPAWN_EGGS);
         eachEggNamesItsDonor(helper, ModItems.LAVA_LIZARD_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.BONESHARK_SPAWN_EGGS);
+        eachEggNamesItsDonor(helper, ModItems.CRABSQUID_SPAWN_EGGS);
         helper.succeed();
     }
 

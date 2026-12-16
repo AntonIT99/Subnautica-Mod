@@ -48,7 +48,7 @@ One dimension, `subnautica:ocean`, with its own dimension type. Four biomes:
 | --- | --- |
 | `safe_shallows` | Flora and outcrops, deliberately no hunters. |
 | `kelp_forest` | Bleeder, crashfish, stalker. |
-| `grand_reef` | Bleeder, crashfish, stalker, ampeel. |
+| `grand_reef` | Bleeder, crashfish, stalker, ampeel, and the boneshark and crabsquid among others. |
 | `lava_zone` | Volcanic and molten rock, lava vents. Lava larvae and lava lizards. |
 
 Three world features: outcrop patches, seafloor flora and lava vents. **The Overworld is
@@ -80,7 +80,10 @@ blocked and on what, and where each icon came from.
 | Chips | Compass: slotted, it draws a heading tape across the top of the screen; carried, it does nothing, which is what a chip is. |
 | Rest | Air Bladder (a shove to the surface), First Aid Kit (five hearts), Scanner, Seaglide, Battery, Power Cell. |
 
-Charge-carrying items share one `PoweredItem` base and a `charge` data component. Nothing wears
+Charge-carrying items share one `PoweredItem` base and a `charge` data component. A crabsquid's
+pulse empties them for ten seconds and holds what it took in a `disruption` component on the
+stack, which `PoweredItem`'s inventory tick gives back on time, on top of anything put in meanwhile
+and no further than full. Nothing wears
 out: no piece of gear has durability, because there is no way to repair one at depth.
 
 ### Where it is worn
@@ -312,6 +315,32 @@ variants - Flow's, Ember's and mcnautica's of both, zoli2D's lizard, and the 454
 which held the larva and held the lizard's body while wearing its head on a zombie - each checked
 in a running client.
 
+## The grand reef's hunters
+
+The **boneshark** charges whatever it sees. It hunts divers within twenty-four blocks and prey fish
+alike, and once its target is six to twenty-two blocks off and in sight it screeches and throws
+itself at it for a second and a half - `mcnautica`'s burst - before the ordinary chase resumes; a
+diver who circles out of its sight loses it, as the game's advice to swim in circles expects. It
+goes for its own kind too, rarely and only to butt: one bite and it lets go. Bite 6, the game's 30
+of 100; health 35 and six armour, between Flow's none and `se`'s twenty.
+
+The **crabsquid** answers light with an electromagnetic pulse. It goes for a diver within ten
+blocks, or twenty-four with a lit flashlight, and eats prey fish; when anything within sixteen
+blocks holds a lit flashlight on it - within about twenty-five degrees, in sight - it pulses, and
+every powered item within twelve blocks, a player's whole inventory or another creature's hands
+and armour, drops to nothing for ten seconds and then gets all of it back. A flashlight goes dark
+with it and stays off until switched on. Slash 8, the game's 40; health 80, the game's 500 against
+the stalker's 300. The vehicles and bases the game's pulse also shuts down wait for P9.
+
+Both spawn alone in `grand_reef`. Ten variants - Flow's and zoli2D's as files, `se`'s and
+`mcnautica`'s from Java, and the 4546B map's, a boneshark body held with its head worn and a
+crabsquid top worn with a set of legs in each hand - each checked standing beside a marker post in
+a running client. The crabsquid is fifteen metres along its longest side, since zoli2D and `se`
+draw it upright, and each variant carries a lift that stands the model on its box's floor: the
+donors' origins run from the feet to the mantle. That check found the lift was never scaled with
+an individual's size, now fixed in `FaunaRenderer`, and that a dress taller than its capped box was
+centred on it with its legs in the ground; `DressedRenderer` now stands such a dress on the floor.
+
 ## Size
 
 Every creature is scaled to its species' length from the Subnautica wiki's size table, one block
@@ -373,7 +402,7 @@ them. The jar loads on a dedicated server; client-only code sits behind `Dist.CL
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 96 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 102 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

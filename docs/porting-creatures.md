@@ -218,7 +218,8 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 | Biter | 1.5 m | Reginald | 0.6 m * |
 | Cave Crawler | 1 m, across | | |
 | Blood Crawler | 2 m, across | Lava Larva | 1 m * |
-| Lava Lizard | 5 m | | |
+| Lava Lizard | 5 m | Boneshark | 7 m |
+| Crabsquid | 15 m, longest side | | |
 | | | Holefish | 0.8 m * |
 | | | Blighter | 1.5 m * |
 
@@ -235,6 +236,18 @@ were wrong until the table was checked against the models: the biter and blighte
 an estimated metre while the wiki could not be read, though the table says a metre and a half,
 and the 4546B sand shark had been fitted to 7.7 m, the length one donor happened to draw, rather
 than the species' 4.5. Measure every variant against this table after adding one.
+
+**Measure a model converted from Java in the client, not only on paper.** `geo.rotated_extent`
+applies each bone's rotation, which is right for the mesmer's fanned wings and for every `.geo`
+file tried, but wrong for `se`'s boneshark and crabsquid: it put the crabsquid's legs sixty-six
+units below its origin when they hang nineteen, and scaled it to ten blocks rather than fifteen.
+Their unrotated extent, which `convert-java-model.py` prints, matched what was drawn. Stand each
+variant beside a marker post of the species' length and look.
+
+**A model taller than its capped box needs a lift.** A swimmer's origin can sit anywhere in its
+geometry - `se`'s crabsquid has it at the mantle, `mcnautica`'s twelve units above the legs - and
+the box starts at the origin. The variant's lift, in blocks at its ordinary size, moves the model's
+lowest point to the box's floor; `FaunaRenderer` scales it with the individual's size.
 
 The species pages' own infobox `size` field is the item's inventory footprint, not the animal.
 

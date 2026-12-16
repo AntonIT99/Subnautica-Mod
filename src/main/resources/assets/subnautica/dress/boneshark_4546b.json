@@ -1,0 +1,15 @@
+{
+  "host": "zombie",
+  "length": 7.0,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/boneshark_body"
+    },
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/boneshark_head",
+      "glow": "subnautica:creature_4546b/boneshark_head_glow"
+    }
+  ]
+}

@@ -73,10 +73,12 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         FaunaVariant variant = animatable.variant();
         // The variant says how big the species is drawn; the individual says how big it grew.
         float scale = (variant != null ? variant.renderScale() : 1.0F) * animatable.size();
-        float lift = variant != null ? variant.renderOffsetY() : 0.0F;
+        float lift = variant != null ? variant.renderOffsetY() * animatable.size() : 0.0F;
         if (lift != 0.0F)
         {
-            // Before the scale, so the figure means blocks in the world rather than model units.
+            // Before the scale, so the figure means blocks in the world rather than model units -
+            // blocks at the variant's ordinary size, so a larger individual is lifted further, as
+            // the feet the lift brings to the floor are further below its origin.
             poseStack.translate(0.0F, lift, 0.0F);
         }
         // A burrower in the seabed is drawn sunk into it rather than hidden outright: a little of

@@ -4,9 +4,11 @@ import com.subnautica.registry.ModDataComponents;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -94,6 +96,61 @@ public abstract class PoweredItem extends Item
         return added;
     }
 
+    /**
+     * Takes all the charge out until {@code until}, as a crabsquid's pulse does, and holds it on
+     * the stack to be given back. A second pulse while the first is still out adds whatever has
+     * come in since to what is held and pushes the return back, so nothing is lost and nothing is
+     * counted twice.
+     */
+    public static void disrupt(ItemStack stack, long until)
+    {
+        if (!(stack.getItem() instanceof PoweredItem))
+        {
+            return;
+        }
+        Disruption held = stack.get(ModDataComponents.DISRUPTION.get());
+        int owed = (held == null ? 0 : held.charge()) + charge(stack);
+        stack.set(ModDataComponents.DISRUPTION.get(), new Disruption(owed, Math.max(until, held == null ? until : held.until())));
+        setCharge(stack, 0);
+    }
+
+    /** Whether a pulse's charge is still held on this stack. */
+    public static boolean isDisrupted(ItemStack stack)
+    {
+        return stack.has(ModDataComponents.DISRUPTION.get());
+    }
+
+    /**
+     * Gives a pulse's charge back once its time has come, on top of whatever was put in meanwhile
+     * and no further than full. Returns whether it did.
+     */
+    public static boolean restore(ItemStack stack, long now)
+    {
+        Disruption held = stack.get(ModDataComponents.DISRUPTION.get());
+        if (held == null || now < held.until() || !(stack.getItem() instanceof PoweredItem powered))
+        {
+            return false;
+        }
+        stack.remove(ModDataComponents.DISRUPTION.get());
+        setCharge(stack, Math.min(powered.capacity(), charge(stack) + held.charge()));
+        return true;
+    }
+
+    /**
+     * Where a pulse's charge comes back: on any tick the stack spends in an inventory that ticks,
+     * so a battery left in a chest through its return gets its charge when it is next carried.
+     * Subclasses that override this call it first, so a tool sees its charge back before it decides
+     * whether it has any.
+     */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected)
+    {
+        if (!level.isClientSide())
+        {
+            restore(stack, level.getGameTime());
+        }
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack)
     {
@@ -116,5 +173,9 @@ public abstract class PoweredItem extends Item
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag)
     {
         tooltip.add(Component.translatable("item.subnautica.powered.charge", charge(stack), capacity).withStyle(ChatFormatting.GOLD));
+        if (isDisrupted(stack))
+        {
+            tooltip.add(Component.translatable("item.subnautica.powered.disrupted").withStyle(ChatFormatting.DARK_AQUA));
+        }
     }
 }

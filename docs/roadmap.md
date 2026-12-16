@@ -1209,6 +1209,25 @@ scavengers → ambush predators → leviathans.
   Flow's import found a lizard glow map by name that nothing in Flow binds; `Import.no_glow` now
   says so.
 
+- **The boneshark and the crabsquid**, the grand reef's large hunters. The boneshark hunts divers
+  and prey fish, and charges a target six to twenty-two blocks off for thirty ticks on `mcnautica`'s
+  burst, screeching; it butts its own kind once and lets go. Bite 6, health 35, armour 6.
+
+  The crabsquid goes for a diver at ten blocks, or twenty-four carrying a lit flashlight, and when a
+  lit flashlight within sixteen blocks is held on it, it pulses on `mcnautica`'s range and cadence:
+  every `PoweredItem` within twelve blocks is emptied for 200 ticks. The charge is held on the stack
+  in a `Disruption` component and given back by `PoweredItem.inventoryTick`, so it survives the
+  item being dropped or stored. Slash 8, health 80.
+
+  Ten variants, all looked at in a client beside a marker post. The crabsquid is measured along its
+  longest side, since two donors draw it upright, and every variant carries a lift to stand it on
+  its box's floor. The look found two renderer faults, both fixed: `FaunaRenderer`'s lift ignored
+  an individual's size, and `DressedRenderer` centred a dress taller than its box on that box, which
+  buried the 4546B crabsquid's legs. `se`'s two models were measured unrotated; the rotated extent
+  was wrong for them. Both spawn alone in `grand_reef`. Six tests: the charge, the butt, the pulse
+  from a flashlight held on it emptying a bystander's battery too, the rule for what counts as
+  shining at it, the charge coming back on time, and the boxes.
+
 - **The rest of the small fish**: boomerang, holefish, reginald and eyeye, so every common small
   fish of the shallows and the reef is now in. Twenty-four donor models, seven of them
   boomerangs. Each species does one thing of its own rather than wearing another set of flee
@@ -1449,8 +1468,9 @@ scavengers → ambush predators → leviathans.
   table waits for that rather than inventing an item here.
 - No sounds yet. `All Files.zip` has per-animal near and distant pairs, which is the ready-made
   scheme for the near/far box below.
-- Still to come: the rest of the large predators - boneshark, crabsquid, river prowler, warper -
-  and the leviathans. The lava lizard should turn on warpers, which the game has it do, once
+- Still to come: the rest of the large predators - river prowler, warper - and the leviathans.
+  The crabsquid's pulse should shut down vehicles and bases once P9 has them, and it should be
+  drawn to the seaglide's and vehicles' lights as well as the flashlight's. The lava lizard should turn on warpers, which the game has it do, once
   there are warpers.
 - The lava larva does not latch: that waits for vehicles in P9.
 - The cave crawler waits for a biome: the islands, the Dunes or the Aurora.

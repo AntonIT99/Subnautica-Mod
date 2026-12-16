@@ -7,9 +7,11 @@ import com.subnautica.entity.Bladderfish;
 import com.subnautica.entity.Bleeder;
 import com.subnautica.entity.Blighter;
 import com.subnautica.entity.BloodCrawler;
+import com.subnautica.entity.Boneshark;
 import com.subnautica.entity.Boomerang;
 import com.subnautica.entity.CaveCrawler;
 import com.subnautica.entity.Crabsnake;
+import com.subnautica.entity.Crabsquid;
 import com.subnautica.entity.Crashfish;
 import com.subnautica.entity.Crawler;
 import com.subnautica.entity.Cuddlefish;
@@ -162,6 +164,14 @@ public final class ModEntities
     public static final Supplier<EntityType<LavaLizard>> LAVA_LIZARD = REGISTER.register("lava_lizard",
         () -> EntityType.Builder.of(LavaLizard::new, MobCategory.MONSTER).sized(4.0F, 1.61F).fireImmune().clientTrackingRange(10).build("lava_lizard"));
 
+    /** Seven metres, so at the four-block cap across and as tall as Ember draws it. */
+    public static final Supplier<EntityType<Boneshark>> BONESHARK = REGISTER.register("boneshark",
+        () -> EntityType.Builder.of(Boneshark::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(10).build("boneshark"));
+
+    /** Fifteen metres, so at the four-block cap both ways; seen from further off than most, at that size. */
+    public static final Supplier<EntityType<Crabsquid>> CRABSQUID = REGISTER.register("crabsquid",
+        () -> EntityType.Builder.of(Crabsquid::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(12).build("crabsquid"));
+
     private ModEntities()
     {}
 
@@ -189,6 +199,8 @@ public final class ModEntities
         event.put(BLOOD_CRAWLER.get(), BloodCrawler.attributes().build());
         event.put(LAVA_LARVA.get(), LavaLarva.attributes().build());
         event.put(LAVA_LIZARD.get(), LavaLizard.attributes().build());
+        event.put(BONESHARK.get(), Boneshark.attributes().build());
+        event.put(CRABSQUID.get(), Crabsquid.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)
@@ -219,5 +231,7 @@ public final class ModEntities
         event.register(BLOOD_CRAWLER.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Crawler::canSpawnOnFloor, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(LAVA_LARVA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(LAVA_LIZARD.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(BONESHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(CRABSQUID.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Fauna::canSpawn, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

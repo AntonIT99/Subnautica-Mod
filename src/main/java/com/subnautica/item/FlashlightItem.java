@@ -92,6 +92,7 @@ public class FlashlightItem extends PoweredItem
     @Override
     public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected)
     {
+        super.inventoryTick(stack, level, entity, slot, selected);
         if (level.isClientSide() || !Boolean.TRUE.equals(stack.get(ModDataComponents.LIT.get())))
         {
             return;

@@ -1,0 +1,21 @@
+{
+  "host": "zombie",
+  "length": 15.0,
+  "parts": [
+    {
+      "slot": "head",
+      "model": "subnautica:creature_4546b/crabsquid_top",
+      "glow": "subnautica:creature_4546b/crabsquid_top_glow"
+    },
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/crabsquid_legs",
+      "glow": "subnautica:creature_4546b/crabsquid_legs_glow"
+    },
+    {
+      "slot": "offhand",
+      "model": "subnautica:creature_4546b/crabsquid_legs",
+      "glow": "subnautica:creature_4546b/crabsquid_legs_glow"
+    }
+  ]
+}

@@ -102,6 +102,8 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_blood_crawler_model = ["EMBER"]
     natural_lava_larva_model = ["EMBER"]
     natural_lava_lizard_model = ["EMBER"]
+    natural_boneshark_model = ["EMBER"]
+    natural_crabsquid_model = ["EMBER"]
     natural_size_variation = 0.15
 ```
 
@@ -186,6 +188,8 @@ the biter of the same name in that donor's blighter skin.
 | Blood Crawler | `EMBER`, `FLOW`, `MCNAUTICA`, `BELOWZERO`, `PACK_4546B` |
 | Lava Larva | `EMBER`, `FLOW`, `MCNAUTICA`, `PACK_4546B` |
 | Lava Lizard | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA`, `PACK_4546B` |
+| Boneshark | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA`, `PACK_4546B` |
+| Crabsquid | `EMBER`, `FLOW`, `ZOLI`, `MCNAUTICA`, `PACK_4546B` |
 
 ### The survival numbers
 

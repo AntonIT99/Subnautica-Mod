@@ -493,6 +493,43 @@ IMPORTS = [
            licence="MIT", texture_only=True,
            texture="assets/mcnautica/textures/entity/lava_lizard.png"),
 
+    # The grand reef's two large hunters. subnautica_flow and zoli2D ship both as files; se and
+    # mcnautica keep both in Java. Flow's and se's crabsquids glow; zoli2D's babies wait.
+    Import(target="boneshark_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="boneshark",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/boneshark.geo.json",
+           texture="assets/subnautica_flow/textures/entities/boneshark.png", no_glow=True,
+           animation="assets/subnautica_flow/animations/boneshark.animation.json"),
+    Import(target="boneshark_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="bonesharknew",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/bonesharknew.geo.json",
+           texture="assets/subnautica/textures/entities/newboneshark.png", no_glow=True,
+           animation="assets/subnautica/animations/bonesharknew.animation.json"),
+    Import(target="boneshark_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="boneshark",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/boneshark.png"),
+    Import(target="boneshark_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="boneshark",
+           licence="MIT", texture_only=True, no_glow=True,
+           texture="assets/mcnautica/textures/entity/boneshark.png"),
+    Import(target="crabsquid_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="crabsquid",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/crabsquid.geo.json",
+           texture="assets/subnautica_flow/textures/entities/crabsquid.png",
+           glow="assets/subnautica_flow/textures/entities/glowcrabsquid.png",
+           animation="assets/subnautica_flow/animations/crabsquid.animation.json"),
+    Import(target="crabsquid_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="crabsquid2",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/crabsquid2.geo.json",
+           texture="assets/subnautica/textures/entities/crabsquid2.png", no_glow=True,
+           animation="assets/subnautica/animations/crabsquid2.animation.json"),
+    Import(target="crabsquid_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="crabsquid",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/crabsquid.png",
+           glow="assets/se/textures/entities/crabsquidglow.png"),
+    Import(target="crabsquid_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="crabsquid",
+           licence="MIT", texture_only=True, no_glow=True,
+           texture="assets/mcnautica/textures/entity/crabsquid.png"),
+
     Import(target="peeper_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="peeper",
            licence="All Rights Reserved", texture_only=True,
            texture="assets/se/textures/entities/peeper.png"),
@@ -735,6 +772,9 @@ WORN_IMPORTS = [
     # The larva's length is an estimate: the wiki's size table has none for it.
     Worn("lava_larva_4546b", "zombie", 1.0, (("mainhand", "lava_larva"),)),
     Worn("lava_lizard_4546b", "zombie", 5.0, (("mainhand", "lavalizard_body"), ("head", "lavalizard_head"))),
+    Worn("boneshark_4546b", "zombie", 7.0, (("mainhand", "boneshark_body"), ("head", "boneshark_head"))),
+    # The map's item is crabsquid_leg in either hand; the model it draws is crabsquid_legs.
+    Worn("crabsquid_4546b", "zombie", 15.0, (("head", "crabsquid_top"), ("mainhand", "crabsquid_legs"), ("offhand", "crabsquid_legs"))),
 ]
 
 # Which face of a zero-thickness element looks out the other way, and which texture axis turns

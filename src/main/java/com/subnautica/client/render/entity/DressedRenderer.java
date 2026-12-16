@@ -101,7 +101,9 @@ final class DressedRenderer
         int overlay = LivingEntityRenderer.getOverlayCoords(creature, 0.0F);
 
         pose.pushPose();
-        pose.translate(0.0F, creature.getBbHeight() / 2.0F, 0.0F);
+        // Centred on the box, unless it is taller than the box: then stood on the box's floor, as a
+        // fifteen-metre crabsquid on its four-block box would otherwise have its legs in the ground.
+        pose.translate(0.0F, Math.max(creature.getBbHeight(), fit.height() * scale) / 2.0F, 0.0F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
         pose.scale(scale, scale, scale);
         pose.translate(-fit.centre().x, -fit.centre().y, -fit.centre().z);
@@ -236,7 +238,7 @@ final class DressedRenderer
         float scale = dress.length() / length;
         Subnautica.LOGGER.info("Dressed {} on a {}: {} x {} x {} blocks as the map drew it, scaled {} to be {} long", creature.getType().getDescriptionId(), dress.host(), size.x, size.y, size.z,
             scale, dress.length());
-        return Optional.of(new Fit(scale, all.middle(), List.copyOf(middles)));
+        return Optional.of(new Fit(scale, all.middle(), size.y, List.copyOf(middles)));
     }
 
     /**
@@ -268,10 +270,12 @@ final class DressedRenderer
      *            what makes it its species' length
      * @param centre
      *            the middle of everything drawn, in the creature's frame
+     * @param height
+     *            how tall everything drawn is, unscaled
      * @param middles
      *            each part's middle, in the humanoid model's frame
      */
-    private record Fit(float scale, Vector3f centre, List<Vector3f> middles)
+    private record Fit(float scale, Vector3f centre, float height, List<Vector3f> middles)
     {}
 
     /** A box grown around transformed model vertices. */

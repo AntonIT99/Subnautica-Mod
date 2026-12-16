@@ -1,0 +1,120 @@
+{
+  "textures": {
+    "1": "subnautica:creature_4546b/boneshark_head_a",
+    "2": "subnautica:creature_4546b/boneshark_head_c",
+    "3": "subnautica:creature_4546b/boneshark_head_b",
+    "4": "subnautica:creature_4546b/boneshark_head_d",
+    "5": "subnautica:creature_4546b/dark_stalker",
+    "particle": "subnautica:creature_4546b/boneshark_head_a"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 0],
+      "to": [2.001, 8, 16],
+      "rotation": {
+        "origin": [8, 8, 8],
+        "axis": "y",
+        "angle": -22.5
+      },
+      "faces": {
+        "west": {
+          "uv": [0, 5, 16, 14],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "from": [14, -0.5, 0],
+      "to": [14.001, 7.5, 16],
+      "rotation": {
+        "origin": [8, 7.5, 8],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "east": {
+          "uv": [0, 5, 16, 15],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "from": [0, 8, -2.5],
+      "to": [16, 8.001, 13.5],
+      "rotation": {
+        "origin": [8, 8, 8],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#3",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [5.5, 0, -1.7],
+      "to": [10.5, 4, -1.699],
+      "faces": {
+        "north": {
+          "uv": [0, 3, 16, 16],
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "from": [5, 0, 2],
+      "to": [11, 5, 16],
+      "faces": {
+        "down": {
+          "uv": [0, 0, 6, 14],
+          "texture": "#5"
+        },
+        "up": {
+          "uv": [0, 0, 6, 14],
+          "texture": "#5"
+        },
+        "north": {
+          "uv": [0, 0, 6, 5],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [0, 0, 6, 5],
+          "texture": "#5"
+        },
+        "west": {
+          "uv": [0, 0, 14, 5],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [0, 0, 14, 5],
+          "texture": "#5"
+        }
+      }
+    },
+    {
+      "from": [0.5, -0.0009, -2],
+      "to": [16.5, 0.0001004044, 14],
+      "faces": {
+        "down": {
+          "uv": [16, 16, 0, 0],
+          "texture": "#3",
+          "rotation": 180
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_lefthand": {
+      "rotation": [15, 0, 0],
+      "translation": [-6, 0, 0],
+      "scale": [1.913, 1.8782, 1.8434]
+    },
+    "head": {
+      "translation": [0, -9.042, -6.956],
+      "scale": [2.7129, 3.2694, 3.3042]
+    }
+  }
+}

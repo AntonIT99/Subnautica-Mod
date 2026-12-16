@@ -404,6 +404,15 @@ wiki states. `AGENTS.md` says how to use it.
   zombies, and its pack has near, distant and `fire` sounds for the lizard. `mcnautica`'s
   `LavaLizard` and its `Latcher` are the behaviour references.
 
+  **The boneshark and the crabsquid**: `subnautica_flow` ships both as files, the crabsquid with
+  a glow map (`glowcrabsquid`, bound by its `CrabsquidLayer`); zoli2D ships `bonesharknew` and
+  `crabsquid2` beside babies for life stages. `se` and `mcnautica` keep both in Java, `se`'s
+  crabsquid with `crabsquidglow`. `mcnautica` has an older MCreator crabsquid beside its own; the
+  one its renderer draws, `client/model/CrabsquidModel`, is the one taken. The 4546B map holds a
+  boneshark body with the head worn, and wears a crabsquid top with `crabsquid_leg` in each hand;
+  its top needs `glass_cyan`. `mcnautica`'s `Boneshark` (the charge) and `Crabsquid` (the pulse)
+  are the behaviour references.
+
   **The sand shark**, P8's eighth, has three models from five donors. `subnautica_flow` is the
   only one shipping geometry, and it comes with a `hide` pose; `se` and `mcnautica` keep theirs in
   Java and recover at 60 and 5 bones. zoli2D's and Below Zero have a sand shark entity, a spawn

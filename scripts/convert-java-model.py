@@ -247,6 +247,21 @@ CONVERSIONS = [
     Conversion("lava_lizard_mcnautica", "mcnautica", "MIT",
                "mcnautica-26.3/src/net/mcnautica/client/model/fauna/LavaLizardModel.java",
                animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/LavaLizardAnims.java"),
+
+    # The grand reef's two large hunters. mcnautica has an older MCreator crabsquid beside its own;
+    # the one taken is the one its renderer draws.
+    Conversion("boneshark_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelBoneshark.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/BonesharkAnimation.java"),
+    Conversion("boneshark_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/fauna/BonesharkModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/fauna/BonesharkAnims.java"),
+    Conversion("crabsquid_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelCrabsquid.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/CrabsquidAnimation.java"),
+    Conversion("crabsquid_mcnautica", "mcnautica", "MIT",
+               "mcnautica-26.3/src/net/mcnautica/client/model/CrabsquidModel.java",
+               animations="mcnautica-26.3/src/net/mcnautica/client/model/CrabsquidAnims.java"),
 ]
 
 def still_pose(target):

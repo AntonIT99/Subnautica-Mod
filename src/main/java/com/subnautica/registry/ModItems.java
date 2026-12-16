@@ -7,9 +7,11 @@ import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.BlighterVariant;
 import com.subnautica.entity.BloodCrawlerVariant;
+import com.subnautica.entity.BonesharkVariant;
 import com.subnautica.entity.BoomerangVariant;
 import com.subnautica.entity.CaveCrawlerVariant;
 import com.subnautica.entity.CrabsnakeVariant;
+import com.subnautica.entity.CrabsquidVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.EyeyeVariant;
@@ -262,6 +264,10 @@ public final class ModItems
 
     public static final Map<LavaLizardVariant, DeferredItem<Item>> LAVA_LIZARD_SPAWN_EGGS = registerVariantEggs("lava_lizard", ModEntities.LAVA_LIZARD, LavaLizardVariant.values(),
         LavaLizardVariant.class);
+
+    public static final Map<BonesharkVariant, DeferredItem<Item>> BONESHARK_SPAWN_EGGS = registerVariantEggs("boneshark", ModEntities.BONESHARK, BonesharkVariant.values(), BonesharkVariant.class);
+
+    public static final Map<CrabsquidVariant, DeferredItem<Item>> CRABSQUID_SPAWN_EGGS = registerVariantEggs("crabsquid", ModEntities.CRABSQUID, CrabsquidVariant.values(), CrabsquidVariant.class);
 
     public static final Map<AmpeelVariant, DeferredItem<Item>> AMPEEL_SPAWN_EGGS = registerVariantEggs("ampeel", ModEntities.AMPEEL, AmpeelVariant.values(), AmpeelVariant.class);
 

@@ -6,9 +6,11 @@ import com.subnautica.entity.BladderfishVariant;
 import com.subnautica.entity.BleederVariant;
 import com.subnautica.entity.BlighterVariant;
 import com.subnautica.entity.BloodCrawlerVariant;
+import com.subnautica.entity.BonesharkVariant;
 import com.subnautica.entity.BoomerangVariant;
 import com.subnautica.entity.CaveCrawlerVariant;
 import com.subnautica.entity.CrabsnakeVariant;
+import com.subnautica.entity.CrabsquidVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.EyeyeVariant;
@@ -108,6 +110,8 @@ public final class SubnauticaConfig
     private static final NaturalModels<BloodCrawlerVariant> NATURAL_BLOOD_CRAWLER_MODELS;
     private static final NaturalModels<LavaLarvaVariant> NATURAL_LAVA_LARVA_MODELS;
     private static final NaturalModels<LavaLizardVariant> NATURAL_LAVA_LIZARD_MODELS;
+    private static final NaturalModels<BonesharkVariant> NATURAL_BONESHARK_MODELS;
+    private static final NaturalModels<CrabsquidVariant> NATURAL_CRABSQUID_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
@@ -207,6 +211,8 @@ public final class SubnauticaConfig
         NATURAL_BLOOD_CRAWLER_MODELS = new NaturalModels<>(server, "blood_crawler", BloodCrawlerVariant.EMBER);
         NATURAL_LAVA_LARVA_MODELS = new NaturalModels<>(server, "lava_larva", LavaLarvaVariant.EMBER);
         NATURAL_LAVA_LIZARD_MODELS = new NaturalModels<>(server, "lava_lizard", LavaLizardVariant.EMBER);
+        NATURAL_BONESHARK_MODELS = new NaturalModels<>(server, "boneshark", BonesharkVariant.EMBER);
+        NATURAL_CRABSQUID_MODELS = new NaturalModels<>(server, "crabsquid", CrabsquidVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
                 "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
@@ -381,6 +387,16 @@ public final class SubnauticaConfig
     public static List<LavaLizardVariant> naturalLavaLizardModels()
     {
         return NATURAL_LAVA_LIZARD_MODELS.enabled;
+    }
+
+    public static List<BonesharkVariant> naturalBonesharkModels()
+    {
+        return NATURAL_BONESHARK_MODELS.enabled;
+    }
+
+    public static List<CrabsquidVariant> naturalCrabsquidModels()
+    {
+        return NATURAL_CRABSQUID_MODELS.enabled;
     }
 
     /**
