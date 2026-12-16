@@ -4,13 +4,11 @@ import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.registry.ModAttachments;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 
 import java.util.Optional;
 
@@ -24,9 +22,6 @@ import java.util.Optional;
  */
 public final class Knowledge
 {
-    /** How far from a fabricator a diver counts as standing at it. */
-    private static final double REACH = 8.0;
-
     private Knowledge()
     {}
 
@@ -108,28 +103,6 @@ public final class Knowledge
         }
         boolean gated = ScanEntries.entries(level).stream().anyMatch(entry -> entry.unlocks().filter(recipe::equals).isPresent());
         return gated && !progress.hasBlueprint(recipe);
-    }
-
-    /**
-     * Whether a machine at {@code pos} should refuse this recipe.
-     *
-     * <p>
-     * A fabricator is a thing a diver stands at, not an automation block, so the blueprint it
-     * honours is the one held by somebody standing there. The alternative — remembering whoever
-     * last touched it — ties a machine's behaviour to a player who may have left the world, and
-     * saves a UUID to do it.
-     */
-    public static boolean isBlueprintLockedAt(Level level, BlockPos pos, ResourceLocation recipe)
-    {
-        if (!FeatureSettings.isEnabled(Feature.PROGRESSION_GATES, level))
-        {
-            return false;
-        }
-        if (ScanEntries.entries(level).stream().noneMatch(entry -> entry.unlocks().filter(recipe::equals).isPresent()))
-        {
-            return false;
-        }
-        return level.getEntitiesOfClass(Player.class, new AABB(pos).inflate(REACH)).stream().noneMatch(player -> of(player).hasBlueprint(recipe));
     }
 
     /** A progress record and what changed about it. */

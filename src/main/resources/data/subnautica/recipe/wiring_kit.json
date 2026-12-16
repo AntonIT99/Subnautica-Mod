@@ -1,0 +1,15 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:silver_ore"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "subnautica:wiring_kit"
+  }
+}

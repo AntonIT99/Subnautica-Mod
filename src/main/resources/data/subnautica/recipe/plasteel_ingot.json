@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:titanium_ingot"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:lithium"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "subnautica:plasteel_ingot"
+  }
+}

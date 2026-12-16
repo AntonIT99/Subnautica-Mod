@@ -145,6 +145,70 @@ WIRE = [
     "................",
 ]
 
+MESH = [
+    "................",
+    "................",
+    "....oooooooo....",
+    "...oHBHBHBHso...",
+    "..oHBHBHBHBsso..",
+    "..oBHBHBHBHsso..",
+    "..oHBHBHBHBsso..",
+    "..oBHBHBHBHsso..",
+    "..oHBHBHBHBsso..",
+    "..oBBBBBBBBsso..",
+    "...osssssssso...",
+    "....oooooooo....",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+VIAL = [
+    "................",
+    "......oooo......",
+    ".....oHHBso.....",
+    ".....osssso.....",
+    ".....oHBBso.....",
+    "....oHHBBBso....",
+    "....oHBBBBso....",
+    "....oHBBBBso....",
+    "....oBBBBBso....",
+    "....oBBBBBso....",
+    "....oBBBBBso....",
+    "....osssssso....",
+    ".....oooooo.....",
+    "................",
+    "................",
+    "................",
+]
+
+CHIP = [
+    "................",
+    "................",
+    "...o.o.o.o.o....",
+    "..oooooooooooo..",
+    ".ooHBBBBBBBBsoo.",
+    "..oHBoHHHoBBso..",
+    ".ooHBoBBBoBBsoo.",
+    "..oBBoBBBoBBso..",
+    ".ooBBBoooBBBsoo.",
+    "..oBBBBBBBBBso..",
+    ".ooosssssssssoo.",
+    "..oooooooooooo..",
+    "...o.o.o.o.o....",
+    "................",
+    "................",
+    "................",
+]
+
+
+def material_palette(body: tuple) -> tuple:
+    highlight = tuple(round(channel + (255 - channel) * 0.48) for channel in body)
+    shade = tuple(round(channel * 0.70) for channel in body)
+    outline = tuple(round(channel * 0.38) for channel in body)
+    return highlight, body, shade, outline
+
 # highlight, body, shade, outline
 MATERIALS = {
     "titanium": ((0xE8, 0xEE, 0xF2), (0xB4, 0xC0, 0xC8), (0x7D, 0x8A, 0x93), (0x3A, 0x43, 0x49)),
@@ -154,6 +218,39 @@ MATERIALS = {
     "lead": ((0xA8, 0xA8, 0xB8), (0x78, 0x78, 0x8C), (0x53, 0x53, 0x64), (0x2B, 0x2B, 0x35)),
     "diamond": ((0xDC, 0xFC, 0xF8), (0x8E, 0xE8, 0xE0), (0x4F, 0xA8, 0xA4), (0x25, 0x5A, 0x5C)),
     "lithium": ((0xF2, 0xE8, 0xF8), (0xCB, 0xB4, 0xDE), (0x92, 0x7C, 0xA6), (0x47, 0x3A, 0x55)),
+    "quartz": material_palette((0xe2, 0xe5, 0xe6)),
+    "salt": material_palette((0xe1, 0xbd, 0xa5)),
+    "magnetite": material_palette((0x71, 0x64, 0xa0)),
+    "ruby": material_palette((0xcc, 0x40, 0x51)),
+    "nickel_ore": material_palette((0x7d, 0x97, 0x7b)),
+    "crystalline_sulfur": material_palette((0xf1, 0xbb, 0x29)),
+    "kyanite": material_palette((0x4c, 0xa3, 0xec)),
+    "uraninite_crystal": material_palette((0x8b, 0xc3, 0x4a)),
+    "metal_salvage": material_palette((0x7f, 0xab, 0xae)),
+    "creepvine_seed_cluster": material_palette((0xe2, 0xad, 0x4b)),
+    "cave_sulfur": material_palette((0xe1, 0x8b, 0x37)),
+    "blood_oil": material_palette((0xb2, 0x29, 0x44)),
+    "stalker_tooth": material_palette((0xd9, 0xc8, 0x99)),
+    "bladderfish": material_palette((0xab, 0x76, 0xc0)),
+}
+
+COMPONENTS = {
+    "glass": (INGOT, material_palette((0xa9, 0xdc, 0xe6))),
+    "plasteel_ingot": (INGOT, material_palette((0xa0, 0x97, 0xc5))),
+    "silicone_rubber": (INGOT, material_palette((0x72, 0x6a, 0x60))),
+    "fiber_mesh": (MESH, material_palette((0xc6, 0xce, 0xaa))),
+    "lubricant": (VIAL, material_palette((0xe1, 0xc1, 0x50))),
+    "wiring_kit": (CHIP, material_palette((0xcd, 0xb5, 0x76))),
+    "computer_chip": (CHIP, material_palette((0x41, 0xb1, 0x96))),
+    "advanced_wiring_kit": (CHIP, material_palette((0xb8, 0x77, 0xcf))),
+    "enameled_glass": (INGOT, material_palette((0x57, 0xb8, 0xc5))),
+    "aerogel": (MESH, material_palette((0xdb, 0x8d, 0x93))),
+    "benzene": (VIAL, material_palette((0xb5, 0x41, 0x63))),
+    "synthetic_fibers": (MESH, material_palette((0xa5, 0xbc, 0xf0))),
+    "hydrochloric_acid": (VIAL, material_palette((0x87, 0xb9, 0x43))),
+    "polyaniline": (CHIP, material_palette((0xde, 0xa5, 0x48))),
+    "titanium_ingot": (INGOT, MATERIALS["titanium"]),
+    "copper_wire": (WIRE, MATERIALS["copper_ore"]),
 }
 
 # base, light, dark, accent - the accent is the mineral showing through the rock.
@@ -164,6 +261,20 @@ ROCKS = {
     # The lava zone's floor. Appended rather than inserted: the seed each rock is drawn from is its
     # position in this table, so a new entry in the middle would redraw the three above it.
     "volcanic_rock": ((0x2B, 0x27, 0x29), (0x3B, 0x36, 0x38), (0x1A, 0x17, 0x18), (0x6E, 0x3B, 0x27)),
+    **{
+        name: (MATERIALS[material][2], MATERIALS[material][1], MATERIALS[material][3], MATERIALS[material][0])
+        for name, material in (
+            ("quartz_deposit", "quartz"),
+            ("salt_deposit", "salt"),
+            ("magnetite_deposit", "magnetite"),
+            ("ruby_deposit", "ruby"),
+            ("nickel_ore_deposit", "nickel_ore"),
+            ("crystalline_sulfur_deposit", "crystalline_sulfur"),
+            ("kyanite_deposit", "kyanite"),
+            ("uraninite_crystal_deposit", "uraninite_crystal"),
+            ("metal_salvage_scrap", "metal_salvage"),
+        )
+    },
 }
 
 # What shows through a vent's cracks. Dark basalt with heat in it, and the heat is the point: see
@@ -308,10 +419,10 @@ WELL = (0x8B, 0x8B, 0x8B, 0xFF)
 WELL_DARK = (0x37, 0x37, 0x37, 0xFF)
 
 # Slot positions, mirrored from FabricatorMenu. If the two drift, the wells stop lining up.
-INPUT_SLOTS = [(26 + index * 22, 35) for index in range(3)]
-OUTPUT_SLOT = (134, 35)
 PLAYER_SLOTS = ([(8 + column * 18, 84 + row * 18) for row in range(3) for column in range(9)]
                 + [(8 + column * 18, 142) for column in range(9)])
+FABRICATOR_SLOTS = ([(8 + column * 18, 140 + row * 18) for row in range(3) for column in range(9)]
+                    + [(8 + column * 18, 198) for column in range(9)] + [(80, 96)])
 
 
 # Slot positions, mirrored from DiveGearMenu. Same rule as above: if the two drift, the wells and
@@ -319,13 +430,13 @@ PLAYER_SLOTS = ([(8 + column * 18, 84 + row * 18) for row in range(3) for column
 GEAR_SLOTS = [(62 + index * 18, 36) for index in range(3)]
 
 
-def panel() -> list[list[tuple]]:
+def panel(height: int = GUI_HEIGHT) -> list[list[tuple]]:
     """A blank vanilla-style panel: the bevel every container screen is drawn on."""
-    pixels = [[PANEL for _ in range(GUI_WIDTH)] for _ in range(GUI_HEIGHT)]
+    pixels = [[PANEL for _ in range(GUI_WIDTH)] for _ in range(height)]
     for column in range(GUI_WIDTH):
         pixels[0][column] = PANEL_LIGHT
-        pixels[GUI_HEIGHT - 1][column] = PANEL_DARK
-    for row in range(GUI_HEIGHT):
+        pixels[height - 1][column] = PANEL_DARK
+    for row in range(height):
         pixels[row][0] = PANEL_LIGHT
         pixels[row][GUI_WIDTH - 1] = PANEL_DARK
     return pixels
@@ -334,7 +445,7 @@ def panel() -> list[list[tuple]]:
 def wells(pixels: list[list[tuple]], slots: list[tuple]) -> None:
     """Sinks a slot-sized well at each position, which is all a slot is in a vanilla screen."""
     for x, y in slots:
-        for row in range(max(0, y - 1), min(GUI_HEIGHT, y + 17)):
+        for row in range(max(0, y - 1), min(len(pixels), y + 17)):
             for column in range(max(0, x - 1), min(GUI_WIDTH, x + 17)):
                 inside = y <= row < y + 16 and x <= column < x + 16
                 pixels[row][column] = WELL if inside else WELL_DARK
@@ -353,26 +464,11 @@ def dive_gear() -> list[list[tuple]]:
 
 
 def gui() -> list[list[tuple]]:
-    pixels = [[PANEL for _ in range(GUI_WIDTH)] for _ in range(GUI_HEIGHT)]
-
-    def rectangle(x, y, w, h, colour):
-        for row in range(max(0, y), min(GUI_HEIGHT, y + h)):
-            for column in range(max(0, x), min(GUI_WIDTH, x + w)):
-                pixels[row][column] = colour
-
-    # Outer bevel: light top and left, dark bottom and right, as every vanilla panel has.
-    rectangle(0, 0, GUI_WIDTH, 1, PANEL_LIGHT)
-    rectangle(0, 0, 1, GUI_HEIGHT, PANEL_LIGHT)
-    rectangle(0, GUI_HEIGHT - 1, GUI_WIDTH, 1, PANEL_DARK)
-    rectangle(GUI_WIDTH - 1, 0, 1, GUI_HEIGHT, PANEL_DARK)
-
-    for x, y in INPUT_SLOTS + [OUTPUT_SLOT] + PLAYER_SLOTS:
-        rectangle(x - 1, y - 1, 18, 18, WELL_DARK)
-        rectangle(x, y, 16, 16, WELL)
-
-    # The track the progress bar fills, between the inputs and the output.
-    rectangle(94, 34, 34, 10, WELL_DARK)
-    rectangle(95, 35, 32, 8, WELL)
+    pixels = panel(222)
+    wells(pixels, FABRICATOR_SLOTS)
+    for row in range(100, 110):
+        for column in range(7, 75):
+            pixels[row][column] = WELL if 101 <= row < 109 and 8 <= column < 74 else WELL_DARK
     return pixels
 
 
@@ -387,8 +483,8 @@ def main() -> None:
         (items / f"{name}.png").write_bytes(png(recoloured_chunk(colours)))
         written += 1
     # Crafted items borrow the colours of what they are made of, so a diver reads the chain.
-    for name, shape, source in (("titanium_ingot", INGOT, "titanium"), ("copper_wire", WIRE, "copper_ore")):
-        highlight, body, shade, outline = MATERIALS[source]
+    for name, (shape, colours) in COMPONENTS.items():
+        highlight, body, shade, outline = colours
         palette = {".": TRANSPARENT, "o": outline + (0xFF,), "H": highlight + (0xFF,),
                    "B": body + (0xFF,), "s": shade + (0xFF,)}
         (items / f"{name}.png").write_bytes(png([[palette[key] for key in row] for row in shape]))

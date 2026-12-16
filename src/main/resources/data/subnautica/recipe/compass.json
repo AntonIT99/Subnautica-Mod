@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
@@ -9,13 +10,7 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:gold"
-      },
-      "count": 1
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:titanium"
+        "item": "subnautica:wiring_kit"
       },
       "count": 1
     }

@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:gold"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:hydrochloric_acid"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:polyaniline"
+  }
+}

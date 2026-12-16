@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:gel_sack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:ruby"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:aerogel"
+  }
+}

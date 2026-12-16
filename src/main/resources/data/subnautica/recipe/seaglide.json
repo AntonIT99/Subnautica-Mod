@@ -1,12 +1,7 @@
 {
   "type": "subnautica:fabricating",
+  "category": "deployables",
   "materials": [
-    {
-      "ingredient": {
-        "item": "subnautica:titanium_ingot"
-      },
-      "count": 1
-    },
     {
       "ingredient": {
         "item": "subnautica:battery"
@@ -15,7 +10,19 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:diamond"
+        "item": "subnautica:lubricant"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:copper_wire"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
       },
       "count": 1
     }

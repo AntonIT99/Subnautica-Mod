@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
@@ -9,13 +10,13 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:copper_wire"
+        "item": "subnautica:wiring_kit"
       },
       "count": 1
     },
     {
       "ingredient": {
-        "item": "subnautica:battery"
+        "item": "subnautica:polyaniline"
       },
       "count": 1
     }

@@ -59,6 +59,20 @@ CEILINGS = {"underwater_islands": (150, 450)}
 
 LOST_RIVER_WATER = (0x1A4A3E, 0x0E2C24)
 
+# Loose resources use the same gated patch feature as limestone, sandstone and shale.
+# A negative frequency places one patch in that many chunks.
+DEPOSITS = {
+    "quartz_deposit": (-2, {"safe_shallows", "kelp_forest_caves", "grassy_plateaus_caves"}),
+    "salt_deposit": (-2, {"kelp_forest", "grassy_plateaus", "sparse_reef"}),
+    "magnetite_deposit": (-4, {"jellyshroom_cave", "mountains_caves"}),
+    "ruby_deposit": (-4, {"grand_reef", "deep_sparse_reef", "lost_river"}),
+    "nickel_ore_deposit": (-4, {"lost_river", "lost_river_corridor", "lost_river_bone_fields", "lava_zone"}),
+    "crystalline_sulfur_deposit": (-4, {"lost_river_ghost_forest", "lost_river_junction", "lava_zone"}),
+    "kyanite_deposit": (-4, {"lava_zone", "lava_lakes"}),
+    "uraninite_crystal_deposit": (-4, {"deep_grand_reef", "blood_kelp_caves", "lost_river_mountains_corridor"}),
+    "metal_salvage_scrap": (-4, {"kelp_forest", "crash_zone"}),
+}
+
 
 def row(name, water, fog, fauna, flora, outcrops=None, vents=0, growths=None, landmarks=()):
     return {"name": name, "water": water, "fog": fog, "fauna": fauna, "flora": flora, "outcrops": outcrops or {}, "vents": vents,
@@ -370,6 +384,9 @@ def main() -> None:
         decoration = []
         for outcrop, count in spec["outcrops"].items():
             decoration.append(placed(f"{outcrop}_outcrop", f"subnautica:{outcrop}_outcrop_patch", biome, count))
+        for deposit, (count, biomes) in DEPOSITS.items():
+            if biome in biomes:
+                decoration.append(placed(deposit, f"subnautica:{deposit}_patch", biome, count))
         for plant, tier in spec["flora"].items():
             decoration.append(placed(plant, f"subnautica:flora/{plant}", biome, TIERS[tier], plant in HANGING))
         for growth, count in spec["growths"].items():

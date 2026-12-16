@@ -1,17 +1,12 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:kelp_frond"
+        "item": "subnautica:silicone_rubber"
       },
       "count": 2
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:titanium"
-      },
-      "count": 1
     }
   ],
   "result": {

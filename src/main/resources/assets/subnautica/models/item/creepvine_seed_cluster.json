@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "subnautica:item/creepvine_seed_cluster"
+  }
+}

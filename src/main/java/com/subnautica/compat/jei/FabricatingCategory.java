@@ -14,8 +14,10 @@ import java.util.List;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 
@@ -30,12 +32,13 @@ public class FabricatingCategory implements IRecipeCategory<RecipeHolder<Fabrica
 {
     public static final RecipeType<RecipeHolder<FabricatingRecipe>> TYPE = RecipeType.createRecipeHolderType(Subnautica.id("fabricating"));
 
-    private static final int WIDTH = 136;
-    private static final int HEIGHT = 36;
+    private static final int VISIBLE_INPUTS = 5;
     private static final int ROW_Y = 10;
     private static final int FIRST_INPUT_X = 2;
-    private static final int INPUT_SPACING = 22;
-    private static final int OUTPUT_X = 110;
+    private static final int INPUT_SPACING = 20;
+    private static final int OUTPUT_X = FIRST_INPUT_X + VISIBLE_INPUTS * INPUT_SPACING + 10;
+    private static final int WIDTH = OUTPUT_X + 20;
+    private static final int HEIGHT = 36;
 
     private final IDrawable icon;
 
@@ -81,9 +84,18 @@ public class FabricatingCategory implements IRecipeCategory<RecipeHolder<Fabrica
         List<MaterialCost> costs = recipe.costs();
         for (int index = 0; index < costs.size(); index++)
         {
-            builder.addInputSlot(FIRST_INPUT_X + index * INPUT_SPACING, ROW_Y).addItemStacks(withCount(costs.get(index)));
+            builder.addInputSlot(FIRST_INPUT_X + (index % VISIBLE_INPUTS) * INPUT_SPACING, ROW_Y).addItemStacks(withCount(costs.get(index)));
         }
         builder.addOutputSlot(OUTPUT_X, ROW_Y).addItemStack(recipe.result());
+    }
+
+    @Override
+    public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<FabricatingRecipe> holder, IFocusGroup focuses)
+    {
+        if (holder.value().costs().size() > VISIBLE_INPUTS)
+        {
+            builder.addScrollGridWidget(builder.getRecipeSlots().getSlots(RecipeIngredientRole.INPUT), VISIBLE_INPUTS, 1).setPosition(FIRST_INPUT_X, ROW_Y - 1);
+        }
     }
 
     /** The ingredient's possible items, each carrying the amount the recipe actually wants. */

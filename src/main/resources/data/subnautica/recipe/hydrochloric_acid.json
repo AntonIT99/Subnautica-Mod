@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:deep_shroom"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:salt"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:hydrochloric_acid"
+  }
+}

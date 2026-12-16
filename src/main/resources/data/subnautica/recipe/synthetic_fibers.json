@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:benzene"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:fiber_mesh"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:synthetic_fibers"
+  }
+}

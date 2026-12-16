@@ -1,0 +1,21 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:stalker_tooth"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:glass"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:enameled_glass"
+  }
+}

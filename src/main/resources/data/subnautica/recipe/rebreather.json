@@ -1,17 +1,18 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:diving_mask"
+        "item": "subnautica:fiber_mesh"
       },
       "count": 1
     },
     {
       "ingredient": {
-        "item": "subnautica:copper_wire"
+        "item": "subnautica:wiring_kit"
       },
-      "count": 2
+      "count": 1
     }
   ],
   "result": {

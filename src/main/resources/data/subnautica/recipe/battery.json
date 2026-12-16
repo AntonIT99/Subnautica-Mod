@@ -1,15 +1,16 @@
 {
   "type": "subnautica:fabricating",
+  "category": "resources",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:copper_wire"
+        "item": "subnautica:acid_mushroom"
       },
       "count": 2
     },
     {
       "ingredient": {
-        "item": "subnautica:lithium"
+        "item": "subnautica:copper_ore"
       },
       "count": 1
     }

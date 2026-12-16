@@ -1,15 +1,10 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:kelp_frond"
-      },
-      "count": 2
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:silver_ore"
+        "item": "subnautica:fiber_mesh"
       },
       "count": 1
     }

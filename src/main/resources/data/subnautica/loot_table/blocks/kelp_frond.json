@@ -9,6 +9,24 @@
           "name": "subnautica:kelp_frond"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:creepvine_seed_cluster"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "subnautica:kelp_frond",
+          "properties": {
+            "part": "top"
+          }
+        }
+      ]
     }
   ]
 }

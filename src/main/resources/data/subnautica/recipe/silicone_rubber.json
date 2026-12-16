@@ -1,0 +1,16 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:creepvine_seed_cluster"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:silicone_rubber",
+    "count": 2
+  }
+}

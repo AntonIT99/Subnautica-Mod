@@ -1,0 +1,15 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:kelp_frond"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "subnautica:fiber_mesh"
+  }
+}

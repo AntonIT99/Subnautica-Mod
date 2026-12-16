@@ -1,15 +1,10 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:titanium_ingot"
-      },
-      "count": 1
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:copper_wire"
+        "item": "subnautica:titanium"
       },
       "count": 1
     },

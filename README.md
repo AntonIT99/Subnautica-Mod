@@ -44,8 +44,8 @@ Produces `build/libs/subnautica-1.21.1-<version>.jar`.
 
 `runClientBridge` starts a client with the **test bridge**, a small mod of ours that exposes the
 running game over `http://127.0.0.1:9876`: `/state`, `/command`, `/world`, `/wait`, `/screenshot`,
-`/action`, `/quit`. It is a required-mods-only run on purpose, so it stays a clean baseline rather
-than a measurement of Sodium and Iris.
+`/action`, `/input`, `/quit`. Use `-PwithoutIris` for a vanilla-rendering baseline or
+`-PwithDistantHorizons` to include the LOD renderer.
 
 Two scripts drive it, and both assert against what the client reports rather than what it was told
 to do:
@@ -76,12 +76,14 @@ biome), `scripts/make-crater-noise.py` (the dimension's height and surface rules
 `scripts/import-donor-flora.py` (the plants and ground blocks). Each checks its result against the
 wiki or the donor; run the one you changed, then the game tests.
 
-**The bridge cannot send input.** No keypress, no click, no held right-click. That is why the mod
-registers *actions* — `open_databank`, `close_screen`, `learn_entry`, `fauna_census` — in
-`com.subnautica.client.SubnauticaBridgeHooks`, which is the only class that mentions the bridge and
-is entered only when the bridge mod is loaded. An action gets a check to the part of the client a
-keypress would otherwise be needed for; it is not a second implementation of the rule, since
-`learn_entry` grants knowledge through the same `Knowledge.scan` the scanner calls.
+`POST /input?action=use_block` activates the block under the crosshair. After the menu opens,
+`POST /input?action=click&screen=...&x=...&y=...` clicks the container in scaled GUI coordinates.
+The screen class and scale come from `/state`. Install the current Test Bridge checkout locally
+with its `gradlew install` task for these inputs.
+
+The mod registers actions such as `open_databank`, `learn_entry` and `fauna_census` through
+`com.subnautica.client.SubnauticaBridgeHooks`. For example, `learn_entry` grants knowledge through
+the same `Knowledge.scan` the scanner calls.
 
 Actions and state sources are **called on the client thread**. Handing work to
 `Minecraft.submit(...)` and waiting for it inside one is that thread waiting for itself; it froze a

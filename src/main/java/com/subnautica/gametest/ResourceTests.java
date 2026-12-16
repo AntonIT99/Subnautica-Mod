@@ -59,6 +59,21 @@ public final class ResourceTests
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void theCraterDepositsDropTheirOwnMaterials(GameTestHelper helper)
+    {
+        gather(helper, ModBlocks.QUARTZ_DEPOSIT.get(), "quartz deposit", Set.of(ModItems.QUARTZ.get()));
+        gather(helper, ModBlocks.SALT_DEPOSIT.get(), "salt deposit", Set.of(ModItems.SALT.get()));
+        gather(helper, ModBlocks.MAGNETITE_DEPOSIT.get(), "magnetite deposit", Set.of(ModItems.MAGNETITE.get()));
+        gather(helper, ModBlocks.RUBY_DEPOSIT.get(), "ruby deposit", Set.of(ModItems.RUBY.get()));
+        gather(helper, ModBlocks.NICKEL_ORE_DEPOSIT.get(), "nickel deposit", Set.of(ModItems.NICKEL_ORE.get()));
+        gather(helper, ModBlocks.CRYSTALLINE_SULFUR_DEPOSIT.get(), "sulfur deposit", Set.of(ModItems.CRYSTALLINE_SULFUR.get()));
+        gather(helper, ModBlocks.KYANITE_DEPOSIT.get(), "kyanite deposit", Set.of(ModItems.KYANITE.get()));
+        gather(helper, ModBlocks.URANINITE_CRYSTAL_DEPOSIT.get(), "uraninite deposit", Set.of(ModItems.URANINITE_CRYSTAL.get()));
+        gather(helper, ModBlocks.METAL_SALVAGE_SCRAP.get(), "metal salvage", Set.of(ModItems.METAL_SALVAGE.get()));
+        helper.succeed();
+    }
+
     /**
      * The opt-in, which is the half of P0's invariant 6 that worldgen can break quietly. A world
      * nobody asked anything of must come back from generation exactly as Minecraft left it.
@@ -144,7 +159,8 @@ public final class ResourceTests
         BlockPos position = new BlockPos(1, 1, 1);
         Set<Item> seen = new HashSet<>();
 
-        for (int attempt = 0; attempt < BREAKS; attempt++)
+        int breaks = expected.size() == 1 ? 1 : BREAKS;
+        for (int attempt = 0; attempt < breaks; attempt++)
         {
             helper.setBlock(position, outcrop);
             // Not helper.destroyBlock: that one passes dropBlock=false and removes the block
@@ -164,6 +180,6 @@ public final class ResourceTests
             entity.discard();
         }
 
-        helper.assertTrue(seen.size() >= 2, rock + " only ever dropped " + seen + " in " + BREAKS + " breaks; its table has " + expected.size() + " entries");
+        helper.assertTrue(seen.size() >= Math.min(2, expected.size()), rock + " only ever dropped " + seen + " in " + breaks + " breaks; its table has " + expected.size() + " entries");
     }
 }

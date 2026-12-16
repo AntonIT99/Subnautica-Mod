@@ -9,6 +9,15 @@
           "name": "subnautica:sulfur_plant"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:cave_sulfur"
+        }
+      ]
     }
   ]
 }

@@ -52,7 +52,9 @@
     [
       "subnautica:crater/lava_vent_lava_lakes_6"
     ],
-    [],
+    [
+      "subnautica:crater/kyanite_deposit_lava_lakes_one_in_4"
+    ],
     []
   ]
 }

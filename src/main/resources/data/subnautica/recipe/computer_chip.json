@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "tag": "subnautica:table_coral"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:gold"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:copper_wire"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:computer_chip"
+  }
+}

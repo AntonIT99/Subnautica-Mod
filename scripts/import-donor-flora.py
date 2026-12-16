@@ -286,6 +286,22 @@ def feature(block_id: str, kind: str, heights: tuple[int, int] | None) -> dict:
     return {"type": FEATURE_TYPES.get(kind, "subnautica:seafloor_flora"), "config": config}
 
 
+def plant_loot(block_id: str) -> dict:
+    pools = [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{block_id}"}]}]
+    harvests = {
+        "kelp_frond": ("creepvine_seed_cluster", "top"),
+        "bloodvine": ("blood_oil", "top"),
+        "sulfur_plant": ("cave_sulfur", None),
+    }
+    if block_id in harvests:
+        item, part = harvests[block_id]
+        extra = {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{item}"}]}
+        if part is not None:
+            extra["conditions"] = [{"condition": "minecraft:block_state_property", "block": f"subnautica:{block_id}", "properties": {"part": part}}]
+        pools.append(extra)
+    return {"type": "minecraft:block", "pools": pools}
+
+
 def write_se(donor: SeDonor, lang: dict) -> int:
     """The se rows: plants as the pack's are written, then the ground and the giant growths."""
     copied: set[str] = set()
@@ -303,8 +319,7 @@ def write_se(donor: SeDonor, lang: dict) -> int:
             write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": {"": rotations(f"subnautica:block/flora/{block_id}")}})
             item_parent = f"subnautica:block/flora/{block_id}"
         write_json(ASSETS / f"models/item/{block_id}.json", {"parent": item_parent})
-        write_json(DATA / f"loot_table/blocks/{block_id}.json",
-                   {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{block_id}"}]}]})
+        write_json(DATA / f"loot_table/blocks/{block_id}.json", plant_loot(block_id))
         write_json(DATA / f"worldgen/configured_feature/flora/{block_id}.json", feature(block_id, kind, heights))
         lang[f"block.subnautica.{block_id}"] = name
     for block_id, name, source, shape, override in SE_TERRAIN:
@@ -345,8 +360,7 @@ def write_all(donor: Donor) -> None:
             write_json(ASSETS / f"blockstates/{block_id}.json", {"variants": {"": rotations(f"subnautica:block/flora/{block_id}")}})
             item_parent = f"subnautica:block/flora/{block_id}"
         write_json(ASSETS / f"models/item/{block_id}.json", {"parent": item_parent})
-        write_json(DATA / f"loot_table/blocks/{block_id}.json",
-                   {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"subnautica:{block_id}"}]}]})
+        write_json(DATA / f"loot_table/blocks/{block_id}.json", plant_loot(block_id))
         write_json(DATA / f"worldgen/configured_feature/flora/{block_id}.json", feature(block_id, kind, heights))
         lang[f"block.subnautica.{block_id}"] = name
     write_se(SeDonor(), lang)

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "TCT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "subnautica:titanium"
+    },
+    "C": {
+      "item": "subnautica:copper_ore"
+    }
+  },
+  "result": {
+    "id": "subnautica:fabricator"
+  }
+}

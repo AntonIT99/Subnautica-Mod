@@ -9,6 +9,24 @@
           "name": "subnautica:bloodvine"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "subnautica:blood_oil"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "subnautica:bloodvine",
+          "properties": {
+            "part": "top"
+          }
+        }
+      ]
     }
   ]
 }

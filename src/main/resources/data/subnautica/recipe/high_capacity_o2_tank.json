@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
@@ -9,9 +10,21 @@
     },
     {
       "ingredient": {
+        "item": "subnautica:glass"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
         "item": "subnautica:silver_ore"
       },
-      "count": 3
+      "count": 1
     }
   ],
   "result": {

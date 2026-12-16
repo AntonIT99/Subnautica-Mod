@@ -55,6 +55,17 @@ public final class ModBlocks
     /** Diamond, lithium and gold: the deep tier, worth the dive that reaches it. */
     public static final DeferredBlock<OutcropBlock> SHALE_OUTCROP = REGISTER.register("shale_outcrop", () -> new OutcropBlock(MapColor.DEEPSLATE));
 
+    // These deposits have guaranteed drops so depth and location determine what a diver can find.
+    public static final DeferredBlock<OutcropBlock> QUARTZ_DEPOSIT = REGISTER.register("quartz_deposit", () -> new OutcropBlock(MapColor.QUARTZ));
+    public static final DeferredBlock<OutcropBlock> SALT_DEPOSIT = REGISTER.register("salt_deposit", () -> new OutcropBlock(MapColor.TERRACOTTA_WHITE));
+    public static final DeferredBlock<OutcropBlock> MAGNETITE_DEPOSIT = REGISTER.register("magnetite_deposit", () -> new OutcropBlock(MapColor.COLOR_PURPLE));
+    public static final DeferredBlock<OutcropBlock> RUBY_DEPOSIT = REGISTER.register("ruby_deposit", () -> new OutcropBlock(MapColor.COLOR_RED));
+    public static final DeferredBlock<OutcropBlock> NICKEL_ORE_DEPOSIT = REGISTER.register("nickel_ore_deposit", () -> new OutcropBlock(MapColor.TERRACOTTA_GREEN));
+    public static final DeferredBlock<OutcropBlock> CRYSTALLINE_SULFUR_DEPOSIT = REGISTER.register("crystalline_sulfur_deposit", () -> new OutcropBlock(MapColor.COLOR_YELLOW));
+    public static final DeferredBlock<OutcropBlock> KYANITE_DEPOSIT = REGISTER.register("kyanite_deposit", () -> new OutcropBlock(MapColor.COLOR_BLUE));
+    public static final DeferredBlock<OutcropBlock> URANINITE_CRYSTAL_DEPOSIT = REGISTER.register("uraninite_crystal_deposit", () -> new OutcropBlock(MapColor.COLOR_LIGHT_GREEN));
+    public static final DeferredBlock<OutcropBlock> METAL_SALVAGE_SCRAP = REGISTER.register("metal_salvage_scrap", () -> new OutcropBlock(MapColor.METAL));
+
     /**
      * The fabricator. Harder than a rock and quiet about it: a machine a diver carries to a base
      * and sets down, not something to break by hand on the way past.

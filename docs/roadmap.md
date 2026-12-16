@@ -56,8 +56,8 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | P0 | Decisions and skeleton hardening | done | — | S |
 | P1 | Survival core: oxygen, depth, drowning | in progress | P0 | M |
 | P2 | Rendering foundation: water, fog, light | in progress | P0 | L |
-| P3 | Resource layer: outcrops and ores | in progress | P0 | M |
-| P4 | Fabricator and crafting progression | in progress | P3 | M |
+| P3 | Resource layer: outcrops and ores | done | P0 | M |
+| P4 | Fabricator and crafting progression | done | P3 | M |
 | P5 | Equipment tiers and tools | done | P1, P4 | M |
 | P6 | PDA, scanner and databank | done | P5 | L |
 | P7 | Ocean worldgen and biomes | done | P1, P2, P3 | XL |
@@ -395,7 +395,7 @@ which of the three stacks were tested and how.
 
 ## P3 — Resource layer: outcrops and ores
 
-**Status:** in progress · **Blocked by:** P0 · **Size:** M
+**Status:** done · **Blocked by:** P0 · **Size:** M
 
 **Goal.** Subnautica's gathering model: break an outcrop, get a chunk, not vanilla ore veins.
 
@@ -424,15 +424,9 @@ is also almost pure data, so it is cheap.
 
 **Done when**
 
-- [ ] Every material needed by P4–P10 exists with a loot table and a texture. Seven exist:
-      titanium, copper ore, silver ore, gold, lead, diamond, lithium. The rest arrive as the phases
-      that need them name them — the donor inventory also lists quartz, salt, lithium, magnetite,
-      kyanite, sulfur, ruby, nickel and uraninite.
-- [ ] Outcrops generate in a test dimension and drop chunks. Overworld deposits require an opt-in.
-      **Dropping, placement and the opt-in are done and tested.** What is left is the dimension
-      itself: there is none to generate in until P7, so the placed features currently reach ocean
-      biomes only, through a biome modifier, and do nothing until `resource_deposits` is switched
-      on for that world.
+- [x] Materials for the equipment chain and planned construction tiers have textures and survival
+      sources. Fabricated components have their own data recipes.
+- [x] Outcrops generate in the Crater and drop materials. Overworld deposits require an opt-in.
 - [x] No vanilla ore generation is relied upon. There is none: the materials come out of our own
       rock, through our own tables.
 
@@ -464,11 +458,19 @@ is also almost pure data, so it is cheap.
   material, so the set reads as a set, and three speckled rock faces from a seeded generator, so a
   diff that says a texture changed means somebody changed it.
 
+- The Crater places dedicated patches for quartz, salt, metal salvage, magnetite, ruby, nickel,
+  crystalline sulfur, kyanite and uraninite. Their distribution lives in
+  `scripts/make-crater-biomes.py` and uses the existing `resource_deposits` setting. Kelp and
+  Bloodvine crowns, Sulfur Plants, Bladderfish and Stalkers supply the organic inputs.
+
+**Hand-off.** Use the mod's resource and component items in vehicle and habitat recipes. Give
+any new material a survival source alongside its first recipe.
+
 ---
 
 ## P4 — Fabricator and crafting progression
 
-**Status:** in progress · **Blocked by:** P3 · **Size:** M
+**Status:** done · **Blocked by:** P3 · **Size:** M
 
 **Goal.** The Fabricator, and the recipe gating that turns materials into progression.
 
@@ -491,14 +493,14 @@ this is ever published. Record where the code came from.
 
 - `FabricatingRecipe` with `MaterialCost`, read from `data/subnautica/recipe`, plus the machine:
   `FabricatorBlock`, `FabricatorBlockEntity`, `FabricatorMenu` and `FabricatorScreen`.
-- Three input slots and one output. The inputs are a list rather than a grid because the recipes
-  are shapeless, and the output is a slot rather than a hand-over so a finished item waits for the
-  player instead of vanishing when nobody is standing there.
-- **Spending the materials lives in the recipe, not the machine.** Matching and spending have to
-  agree about which slot pays for which line, and two copies of that decision in two classes is how
-  a machine ends up eating the wrong stack, or the right one twice.
-- Progress rides on `ContainerData`, the narrow channel vanilla uses for exactly this, so the
-  screen stays in step without a packet of our own.
+- The menu groups blueprints by category. The diver orders a recipe and pays from their main
+  inventory and hotbar. The recipe allocator can combine stacks or redistribute ingredients when
+  two recipe lines accept the same material.
+- A finished result goes to the diver who ordered it if they are nearby, or waits in the output
+  slot. The paid result and progress are saved together, so a datapack reload cannot change a
+  running job. Old input stacks are returned on the first open after upgrading.
+- Progress rides on `ContainerData`, and the selected recipe travels as a vanilla menu button.
+  The server checks payment and the requesting player's blueprint.
 - The screen's background is drawn by `scripts/make-item-textures.py` from the same slot
   coordinates the menu uses, so the wells cannot drift away from the slots.
 
@@ -512,22 +514,13 @@ this is ever published. Record where the code came from.
 
 **Done when**
 
-- [ ] Fabricator places, opens, crafts, syncs to the client and saves its inventory. **Places and
-      crafts are tested**: a game test puts one in a world, feeds it ten titanium and waits for the
-      ingot, which also proves that spending the materials agrees with having matched them. The
-      inventory is written and read in `saveAdditional`, the progress travels over `ContainerData`,
-      and the screen exists — but none of those three has been seen working, because opening a
-      block's menu needs a right-click and the test bridge has no input injection.
-- [x] The recipe tree is data-driven, not hardcoded. `data/subnautica/recipe` holds it, a game test
-      reads it back out of a running server's recipe manager, and nothing in code names a recipe.
-- [ ] With progression gates disabled, enabled equipment and vehicles can be obtained without
-      campaign unlocks.
-- [x] JEI shows the recipes when JEI is present, and the mod loads when it is not. Both halves were
-      run: without JEI the game test server loads and all seven tests pass, and with `-PwithJei` the
-      client logs `Handed 2 fabricator recipes to JEI`, which is the whole tree, with no JEI error.
-      What has not been seen is the list on screen — opening JEI needs a keypress, and the test
-      bridge has no input injection, so the plugin is proven to hand its recipes over rather than
-      proven to draw them.
+- [x] GameTests cover ordering, payment, refusal, job persistence and old inventory migration.
+- [x] Recipe categories and ingredients are defined under `data/subnautica/recipe`.
+- [x] With progression gates disabled, a player who has never scanned can craft gated gear.
+- [x] JEI registers Fabricator recipes and the dedicated server runs without JEI.
+
+**Hand-off.** P9 owns the gates-off vehicle check once vehicles can be built. Its crafting
+stations can reuse `MaterialCost` and the allocation and blueprint checks from P4.
 
 ---
 
@@ -567,10 +560,8 @@ this is ever published. Record where the code came from.
 - The seaglide decides its push on the server and tells the client, which is what the done-when
   asks for. Player motion is normally the client's to decide, so it sets `hurtMarked`, the same
   mechanism knockback uses to make the server state a player's velocity.
-- Seven fabricator recipes, so the ladder is climbed rather than given: tank from titanium and wire,
-  high capacity from a tank and silver, mask from titanium and a diamond, rebreather from a mask
-  and wire, battery from wire and lithium, power cell from two batteries, seaglide from a battery,
-  an ingot and a diamond.
+- The current equipment costs are in the Fabricator's recipe datapack. P4 updated the original
+  seven recipes and added the components used by the expanded equipment chain.
 - `TankHandoff` is written against a `LivingEntity` and a `Container` rather than a player, which
   is what makes the rule testable at all, and the mark lives on the tank rather than as a slot
   number in player data, so it survives the tank being stored or handed to someone else.
@@ -690,9 +681,8 @@ gates the fragment-driven progression that P9 vehicles and P11 structures rely o
   one switch that turns it off. Its logic is split from its storage — `apply` is arithmetic on a
   progress record, `scan` only saves the result — which is what makes any of it testable, since a
   game test cannot create a player without joining one.
-- The fabricator honours the blueprint of **a diver standing at it** rather than remembering whoever
-  last touched it, which would tie a machine to a player who may have left the world and save a
-  UUID to do it. A recipe no entry claims is never gated, so gating is opt-in from the data side.
+- The Fabricator checks the blueprint of the player who orders the job. A scan entry can opt a
+  recipe into progression gating by claiming it.
 - Five entries to exercise it: the three outcrops, a cod to prove entity scanning, and the
   fabricator as a three-scan fragment that unlocks the power cell. Their text is written for this
   mod rather than taken from a donor.
@@ -1689,6 +1679,7 @@ vehicle with its own depth limit.
 - [ ] Depth modules raise the crush depth and the hull takes damage past it.
 - [ ] Power draws from the P5 battery system.
 - [ ] Entering and leaving transfers the P1 oxygen source.
+- [ ] With progression gates disabled, players can build enabled vehicles without campaign unlocks.
 
 ---
 

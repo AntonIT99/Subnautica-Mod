@@ -1,0 +1,27 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:wiring_kit"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:gold"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:computer_chip"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:advanced_wiring_kit"
+  }
+}

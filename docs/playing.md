@@ -114,10 +114,14 @@ entry, and some entries unlock what you can make.
 
 ## The fabricator
 
-Place one and use it. It crafts the mod's own materials and equipment from what you bring up —
-titanium, copper, silver, gold, lead, diamond, lithium — mined out of the outcrops that lie on
-the seafloor. It is a separate recipe book from the crafting table, and JEI shows it if you have
-JEI.
+Craft a Fabricator at a crafting table with eight titanium around one copper ore. Limestone
+outcrops in the Crater drop both. Place the Fabricator, use it, then choose a blueprint and
+select **Fabricate**. It draws materials from your main inventory and hotbar. The finished item
+goes into your inventory if you are nearby and have space. Otherwise, check the output slot.
+
+Break mineral deposits or pick up the materials dropped by plants and fish to expand what you
+can make. Quartz makes glass, and Creepvine crowns provide seed clusters for silicone rubber
+and lubricant. JEI can show the full recipe tree.
 
 ## What lives down there
 

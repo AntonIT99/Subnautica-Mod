@@ -1,15 +1,10 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
         "item": "subnautica:survival_knife"
-      },
-      "count": 1
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:lithium"
       },
       "count": 1
     },

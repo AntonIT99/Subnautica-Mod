@@ -86,12 +86,38 @@ public final class ModItems
     public static final DeferredItem<Item> DIAMOND = REGISTER.registerSimpleItem("diamond");
     public static final DeferredItem<Item> LITHIUM = REGISTER.registerSimpleItem("lithium");
 
-    /**
-     * What the fabricator makes from them. Two for now: the first thing a diver builds out of
-     * copper, and the first refined metal. P5 turns these into equipment.
-     */
+    public static final DeferredItem<Item> QUARTZ = REGISTER.registerSimpleItem("quartz");
+    public static final DeferredItem<Item> SALT = REGISTER.registerSimpleItem("salt");
+    public static final DeferredItem<Item> MAGNETITE = REGISTER.registerSimpleItem("magnetite");
+    public static final DeferredItem<Item> RUBY = REGISTER.registerSimpleItem("ruby");
+    public static final DeferredItem<Item> NICKEL_ORE = REGISTER.registerSimpleItem("nickel_ore");
+    public static final DeferredItem<Item> CRYSTALLINE_SULFUR = REGISTER.registerSimpleItem("crystalline_sulfur");
+    public static final DeferredItem<Item> KYANITE = REGISTER.registerSimpleItem("kyanite");
+    public static final DeferredItem<Item> URANINITE_CRYSTAL = REGISTER.registerSimpleItem("uraninite_crystal");
+    public static final DeferredItem<Item> METAL_SALVAGE = REGISTER.registerSimpleItem("metal_salvage");
+    public static final DeferredItem<Item> CREEPVINE_SEED_CLUSTER = REGISTER.registerSimpleItem("creepvine_seed_cluster");
+    public static final DeferredItem<Item> CAVE_SULFUR = REGISTER.registerSimpleItem("cave_sulfur");
+    public static final DeferredItem<Item> BLOOD_OIL = REGISTER.registerSimpleItem("blood_oil");
+    public static final DeferredItem<Item> STALKER_TOOTH = REGISTER.registerSimpleItem("stalker_tooth");
+    public static final DeferredItem<Item> BLADDERFISH = REGISTER.registerSimpleItem("bladderfish");
+
+    /** Components shared by the equipment and construction recipes. */
     public static final DeferredItem<Item> COPPER_WIRE = REGISTER.registerSimpleItem("copper_wire");
     public static final DeferredItem<Item> TITANIUM_INGOT = REGISTER.registerSimpleItem("titanium_ingot");
+    public static final DeferredItem<Item> GLASS = REGISTER.registerSimpleItem("glass");
+    public static final DeferredItem<Item> PLASTEEL_INGOT = REGISTER.registerSimpleItem("plasteel_ingot");
+    public static final DeferredItem<Item> SILICONE_RUBBER = REGISTER.registerSimpleItem("silicone_rubber");
+    public static final DeferredItem<Item> FIBER_MESH = REGISTER.registerSimpleItem("fiber_mesh");
+    public static final DeferredItem<Item> LUBRICANT = REGISTER.registerSimpleItem("lubricant");
+    public static final DeferredItem<Item> WIRING_KIT = REGISTER.registerSimpleItem("wiring_kit");
+    public static final DeferredItem<Item> COMPUTER_CHIP = REGISTER.registerSimpleItem("computer_chip");
+    public static final DeferredItem<Item> ADVANCED_WIRING_KIT = REGISTER.registerSimpleItem("advanced_wiring_kit");
+    public static final DeferredItem<Item> ENAMELED_GLASS = REGISTER.registerSimpleItem("enameled_glass");
+    public static final DeferredItem<Item> AEROGEL = REGISTER.registerSimpleItem("aerogel");
+    public static final DeferredItem<Item> BENZENE = REGISTER.registerSimpleItem("benzene");
+    public static final DeferredItem<Item> SYNTHETIC_FIBERS = REGISTER.registerSimpleItem("synthetic_fibers");
+    public static final DeferredItem<Item> HYDROCHLORIC_ACID = REGISTER.registerSimpleItem("hydrochloric_acid");
+    public static final DeferredItem<Item> POLYANILINE = REGISTER.registerSimpleItem("polyaniline");
 
     /**
      * The second tank tier, and the proof that the survival loop knows nothing about item ids:

@@ -1,0 +1,15 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:blood_oil"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "subnautica:benzene"
+  }
+}

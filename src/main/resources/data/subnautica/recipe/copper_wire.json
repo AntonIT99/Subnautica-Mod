@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "resources",
   "materials": [
     {
       "ingredient": {

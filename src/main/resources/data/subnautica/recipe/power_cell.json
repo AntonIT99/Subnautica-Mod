@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "resources",
   "materials": [
     {
       "ingredient": {
@@ -9,7 +10,7 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:titanium_ingot"
+        "item": "subnautica:silicone_rubber"
       },
       "count": 1
     }

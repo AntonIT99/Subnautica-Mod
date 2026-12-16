@@ -27,9 +27,8 @@ Sea level is tracked per dimension rather than assumed, so depth means the same 
 ## Getting in
 
 A **Precursor Gateway**: a nether-style frame of a craftable block, lit by pouring a bucket of
-water into it rather than by fire. It is the mod's only vanilla crafting recipe - eight copper
-ingots around an amethyst shard - because everything else is made at the fabricator, which needs
-the ocean the gateway opens. The bucket is spent on lighting and pours nothing; any rectangle from
+water into it rather than by fire. Craft the frame with eight copper ingots around an amethyst
+shard. The bucket is spent on lighting and pours nothing; any rectangle from
 two by three up to twenty-one each way fills completely, and flowing water cannot wash the
 opening out. Travel works both ways; arriving where no gateway stands builds one, so nobody is
 stranded. Arriving within 128 blocks of a gateway, at any height, sends the traveller to that one
@@ -92,11 +91,19 @@ directly, and each has a per-dimension off switch.
 
 ## Resources and crafting
 
-Outcrops in three stones, which break into materials. Raw materials: titanium, copper ore,
-silver ore, gold, lead, diamond, lithium. Processed: copper wire, titanium ingot.
+Limestone, sandstone and shale supply titanium, copper, silver, gold, lead, diamond and lithium.
+Crater deposits add quartz and salt in shallower water, metal salvage around kelp and the Crash
+Zone, and magnetite, ruby, nickel, crystalline sulfur, kyanite and uraninite farther down.
+Creepvine and Bloodvine crowns drop crafting materials. Sulfur Plants, Bladderfish and Stalkers
+also have ingredient drops.
 
-The fabricator is a block with its own block entity, menu, screen and recipe type, with material
-costs declared per recipe. It is exposed to JEI through its own recipe category.
+The Fabricator starts with a crafting-table recipe made from Crater materials. Choose a blueprint
+in its tabbed menu and it pays from the player's main inventory and hotbar. The result goes to
+that player when nearby, or waits in the output slot. Jobs survive save and reload. Pre-upgrade
+Fabricators return their old input stacks when opened and keep their finished output.
+
+The recipes under `data/subnautica/recipe` include resources, electronics, existing equipment
+and tools. JEI shows the ingredients and their quantities when installed.
 
 ## Equipment
 
@@ -464,7 +471,7 @@ surface or leave. It follows the client `fog` setting. Compiled, not yet checked
 
 ## Testing
 
-`./gradlew runGameTestServer` runs 102 game tests. SonarLint runs as part of `build` but fails
+`./gradlew runGameTestServer` runs 116 game tests. SonarLint runs as part of `build` but fails
 nothing, so its output has to be read: `grep -E "^(ERROR|WARNING): \[" build.log`.
 
 ## For players

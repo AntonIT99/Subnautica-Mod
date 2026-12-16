@@ -1,12 +1,7 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
-    {
-      "ingredient": {
-        "item": "subnautica:titanium_ingot"
-      },
-      "count": 1
-    },
     {
       "ingredient": {
         "item": "subnautica:battery"
@@ -15,7 +10,7 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:diamond"
+        "item": "subnautica:glass"
       },
       "count": 1
     }

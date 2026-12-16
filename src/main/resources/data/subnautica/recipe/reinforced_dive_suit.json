@@ -1,15 +1,22 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:titanium_ingot"
+        "item": "subnautica:synthetic_fibers"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:diamond"
       },
       "count": 2
     },
     {
       "ingredient": {
-        "item": "subnautica:kelp_frond"
+        "item": "subnautica:titanium"
       },
       "count": 2
     }

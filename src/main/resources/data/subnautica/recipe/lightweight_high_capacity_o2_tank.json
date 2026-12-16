@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
@@ -9,13 +10,7 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:lithium"
-      },
-      "count": 2
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:diamond"
+        "item": "subnautica:plasteel_ingot"
       },
       "count": 1
     }

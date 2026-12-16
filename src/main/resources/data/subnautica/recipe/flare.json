@@ -1,15 +1,10 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
-        "item": "subnautica:titanium"
-      },
-      "count": 1
-    },
-    {
-      "ingredient": {
-        "item": "subnautica:copper_ore"
+        "item": "subnautica:cave_sulfur"
       },
       "count": 1
     }

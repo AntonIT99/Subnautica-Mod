@@ -1,5 +1,6 @@
 {
   "type": "subnautica:fabricating",
+  "category": "personal",
   "materials": [
     {
       "ingredient": {
@@ -9,13 +10,19 @@
     },
     {
       "ingredient": {
-        "item": "subnautica:lithium"
+        "item": "subnautica:silicone_rubber"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "subnautica:titanium"
       },
       "count": 1
     },
     {
       "ingredient": {
-        "item": "subnautica:titanium_ingot"
+        "item": "subnautica:lithium"
       },
       "count": 1
     }

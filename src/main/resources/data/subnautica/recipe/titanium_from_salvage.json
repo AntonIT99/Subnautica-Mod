@@ -1,0 +1,16 @@
+{
+  "type": "subnautica:fabricating",
+  "category": "resources",
+  "materials": [
+    {
+      "ingredient": {
+        "item": "subnautica:metal_salvage"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "subnautica:titanium",
+    "count": 4
+  }
+}

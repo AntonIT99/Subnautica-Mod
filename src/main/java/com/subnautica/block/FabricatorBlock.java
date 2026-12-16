@@ -4,8 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.subnautica.registry.ModBlockEntities;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.Container;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -56,13 +54,13 @@ public class FabricatorBlock extends BaseEntityBlock
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
-    /** Materials left inside are the player's, so breaking the machine hands them back. */
+    /** A waiting result, and a job already paid for, are the player's: breaking the machine hands them back. */
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos position, BlockState replacement, boolean moved)
     {
-        if (!state.is(replacement.getBlock()) && level.getBlockEntity(position) instanceof Container container)
+        if (!level.isClientSide() && !state.is(replacement.getBlock()) && level.getBlockEntity(position) instanceof FabricatorBlockEntity machine)
         {
-            Containers.dropContents(level, position, container);
+            machine.dropContents(level, position);
         }
         super.onRemove(state, level, position, replacement, moved);
     }
