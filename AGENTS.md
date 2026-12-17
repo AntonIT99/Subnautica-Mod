@@ -28,6 +28,8 @@ comes before every biome and creature phase. Do not reorder it to reach somethin
 - `docs/equipment.md` — the gear a diver wears and carries: the canon set of all three games, what
   is built against it, what each missing piece is blocked on, and where every icon and sound came
   from. Read it before adding a piece of equipment, and keep its tables in step.
+- `docs/block-and-flora-sources.md` — which donor every block and plant model and texture came
+  from, summarised from the import scripts that are the record. Keep it in step when adding one.
 - `docs/porting-creatures.md` — how to get a creature out of a donor and into the mod, and the
   faults that cost a day each. Read it before porting one.
 - `../Resources/Inhalt-der-Resources.md` — what each donor file contains **by name**: every mob,
