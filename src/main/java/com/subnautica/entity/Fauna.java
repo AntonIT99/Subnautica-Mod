@@ -3,6 +3,8 @@ package com.subnautica.entity;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -269,6 +271,32 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
      * a body with wings - and because a creature that is drawn a fifth larger should be a fifth
      * harder to miss.
      */
+    /**
+     * Calls out, each diver in earshot hearing the recording that suits their distance.
+     *
+     * <p>
+     * Vanilla's path plays one event into the level for everybody, which cannot do that, so the
+     * ambient sound is sent per listener by {@link CreatureVoices} instead. A species with no
+     * recordings falls back to vanilla and stays silent, which is right for the small fish: the
+     * donor pack did not record them, and they make no sound in the game either.
+     */
+    @Override
+    public void playAmbientSound()
+    {
+        ModSounds.voiceOf(BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()).ifPresentOrElse(voice -> CreatureVoices.callOut(this, voice), super::playAmbientSound);
+    }
+
+    /**
+     * How often one of these is heard from. Vanilla's eighty ticks is a barnyard; a reef is not
+     * one, and the same animal calling every four seconds stops being a creature and becomes a
+     * metronome.
+     */
+    @Override
+    public int getAmbientSoundInterval()
+    {
+        return 240;
+    }
+
     @Override
     public EntityDimensions getDefaultDimensions(Pose pose)
     {

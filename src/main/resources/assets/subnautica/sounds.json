@@ -1,39 +1,60 @@
 {
   "equipment.seaglide_loop": {
     "subtitle": "subtitles.subnautica.seaglide",
-    "sounds": [{ "name": "subnautica:equipment/seaglide_loop", "stream": false }]
+    "sounds": [
+      {
+        "name": "subnautica:equipment/seaglide_loop",
+        "stream": false
+      }
+    ]
   },
   "equipment.scanner_scan": {
     "subtitle": "subtitles.subnautica.scanner",
-    "sounds": ["subnautica:equipment/scanner_scan"]
+    "sounds": [
+      "subnautica:equipment/scanner_scan"
+    ]
   },
   "equipment.scanner_complete": {
     "subtitle": "subtitles.subnautica.scanner_complete",
-    "sounds": ["subnautica:equipment/scanner_complete"]
+    "sounds": [
+      "subnautica:equipment/scanner_complete"
+    ]
   },
   "equipment.gear_equip": {
     "subtitle": "subtitles.subnautica.gear_equip",
-    "sounds": ["subnautica:equipment/gear_equip"]
+    "sounds": [
+      "subnautica:equipment/gear_equip"
+    ]
   },
   "equipment.charge_insert": {
     "subtitle": "subtitles.subnautica.charge_insert",
-    "sounds": ["subnautica:equipment/charge_insert"]
+    "sounds": [
+      "subnautica:equipment/charge_insert"
+    ]
   },
   "equipment.switch": {
     "subtitle": "subtitles.subnautica.switch",
-    "sounds": ["subnautica:equipment/switch"]
+    "sounds": [
+      "subnautica:equipment/switch"
+    ]
   },
   "survival.oxygen_50": {
     "subtitle": "subtitles.subnautica.oxygen_warning",
-    "sounds": ["subnautica:survival/oxygen_50"]
+    "sounds": [
+      "subnautica:survival/oxygen_50"
+    ]
   },
   "survival.oxygen_25": {
     "subtitle": "subtitles.subnautica.oxygen_warning",
-    "sounds": ["subnautica:survival/oxygen_25"]
+    "sounds": [
+      "subnautica:survival/oxygen_25"
+    ]
   },
   "survival.oxygen_10": {
     "subtitle": "subtitles.subnautica.oxygen_warning",
-    "sounds": ["subnautica:survival/oxygen_10"]
+    "sounds": [
+      "subnautica:survival/oxygen_10"
+    ]
   },
   "survival.mask_breath": {
     "subtitle": "subtitles.subnautica.breathing",
@@ -42,6 +63,190 @@
       "subnautica:survival/mask_breath_2",
       "subnautica:survival/mask_breath_3",
       "subnautica:survival/mask_breath_4"
+    ]
+  },
+  "creature.ampeel.near": {
+    "subtitle": "subtitles.subnautica.creature.ampeel",
+    "sounds": [
+      "subnautica:creature/ampeel/near_a",
+      "subnautica:creature/ampeel/near_b",
+      "subnautica:creature/ampeel/near_c"
+    ]
+  },
+  "creature.ampeel.distant": {
+    "subtitle": "subtitles.subnautica.creature.ampeel.distant",
+    "sounds": [
+      "subnautica:creature/ampeel/distant_a",
+      "subnautica:creature/ampeel/distant_b",
+      "subnautica:creature/ampeel/distant_c"
+    ]
+  },
+  "creature.biter.near": {
+    "subtitle": "subtitles.subnautica.creature.biter",
+    "sounds": [
+      "subnautica:creature/biter/near_a",
+      "subnautica:creature/biter/near_b",
+      "subnautica:creature/biter/near_c"
+    ]
+  },
+  "creature.biter.distant": {
+    "subtitle": "subtitles.subnautica.creature.biter.distant",
+    "sounds": [
+      "subnautica:creature/biter/distant_a",
+      "subnautica:creature/biter/distant_b",
+      "subnautica:creature/biter/distant_c"
+    ]
+  },
+  "creature.blighter.near": {
+    "subtitle": "subtitles.subnautica.creature.blighter",
+    "sounds": [
+      "subnautica:creature/blighter/near_a",
+      "subnautica:creature/blighter/near_b",
+      "subnautica:creature/blighter/near_c",
+      "subnautica:creature/blighter/near_d"
+    ]
+  },
+  "creature.blighter.distant": {
+    "subtitle": "subtitles.subnautica.creature.blighter.distant",
+    "sounds": [
+      "subnautica:creature/blighter/distant_a",
+      "subnautica:creature/blighter/distant_b",
+      "subnautica:creature/blighter/distant_c",
+      "subnautica:creature/blighter/distant_d"
+    ]
+  },
+  "creature.bloodcrawler.near": {
+    "subtitle": "subtitles.subnautica.creature.bloodcrawler",
+    "sounds": [
+      "subnautica:creature/bloodcrawler/near_a",
+      "subnautica:creature/bloodcrawler/near_b"
+    ]
+  },
+  "creature.bloodcrawler.distant": {
+    "subtitle": "subtitles.subnautica.creature.bloodcrawler.distant",
+    "sounds": [
+      "subnautica:creature/bloodcrawler/distant_a",
+      "subnautica:creature/bloodcrawler/distant_b"
+    ]
+  },
+  "creature.boneshark.near": {
+    "subtitle": "subtitles.subnautica.creature.boneshark",
+    "sounds": [
+      "subnautica:creature/boneshark/near_a",
+      "subnautica:creature/boneshark/near_b",
+      "subnautica:creature/boneshark/near_c",
+      "subnautica:creature/boneshark/near_d"
+    ]
+  },
+  "creature.boneshark.distant": {
+    "subtitle": "subtitles.subnautica.creature.boneshark.distant",
+    "sounds": [
+      "subnautica:creature/boneshark/distant_a",
+      "subnautica:creature/boneshark/distant_b",
+      "subnautica:creature/boneshark/distant_c",
+      "subnautica:creature/boneshark/distant_d"
+    ]
+  },
+  "creature.cavecrawler.near": {
+    "subtitle": "subtitles.subnautica.creature.cavecrawler",
+    "sounds": [
+      "subnautica:creature/cavecrawler/near_a"
+    ]
+  },
+  "creature.cavecrawler.distant": {
+    "subtitle": "subtitles.subnautica.creature.cavecrawler.distant",
+    "sounds": [
+      "subnautica:creature/cavecrawler/distant_a"
+    ]
+  },
+  "creature.crabsquid.near": {
+    "subtitle": "subtitles.subnautica.creature.crabsquid",
+    "sounds": [
+      "subnautica:creature/crabsquid/near_a",
+      "subnautica:creature/crabsquid/near_b",
+      "subnautica:creature/crabsquid/near_c"
+    ]
+  },
+  "creature.crabsquid.distant": {
+    "subtitle": "subtitles.subnautica.creature.crabsquid.distant",
+    "sounds": [
+      "subnautica:creature/crabsquid/distant_a",
+      "subnautica:creature/crabsquid/distant_b",
+      "subnautica:creature/crabsquid/distant_c"
+    ]
+  },
+  "creature.crashfish.near": {
+    "subtitle": "subtitles.subnautica.creature.crashfish",
+    "sounds": [
+      "subnautica:creature/crashfish/near_a",
+      "subnautica:creature/crashfish/near_b"
+    ]
+  },
+  "creature.crashfish.distant": {
+    "subtitle": "subtitles.subnautica.creature.crashfish.distant",
+    "sounds": [
+      "subnautica:creature/crashfish/distant_a",
+      "subnautica:creature/crashfish/distant_b"
+    ]
+  },
+  "creature.lavalarva.near": {
+    "subtitle": "subtitles.subnautica.creature.lavalarva",
+    "sounds": [
+      "subnautica:creature/lavalarva/near_a"
+    ]
+  },
+  "creature.lavalarva.distant": {
+    "subtitle": "subtitles.subnautica.creature.lavalarva.distant",
+    "sounds": [
+      "subnautica:creature/lavalarva/distant_a"
+    ]
+  },
+  "creature.lavalizard.near": {
+    "subtitle": "subtitles.subnautica.creature.lavalizard",
+    "sounds": [
+      "subnautica:creature/lavalizard/near_a",
+      "subnautica:creature/lavalizard/near_b",
+      "subnautica:creature/lavalizard/near_c"
+    ]
+  },
+  "creature.lavalizard.distant": {
+    "subtitle": "subtitles.subnautica.creature.lavalizard.distant",
+    "sounds": [
+      "subnautica:creature/lavalizard/distant_a",
+      "subnautica:creature/lavalizard/distant_b",
+      "subnautica:creature/lavalizard/distant_c"
+    ]
+  },
+  "creature.sandshark.near": {
+    "subtitle": "subtitles.subnautica.creature.sandshark",
+    "sounds": [
+      "subnautica:creature/sandshark/near_a",
+      "subnautica:creature/sandshark/near_b",
+      "subnautica:creature/sandshark/near_c"
+    ]
+  },
+  "creature.sandshark.distant": {
+    "subtitle": "subtitles.subnautica.creature.sandshark.distant",
+    "sounds": [
+      "subnautica:creature/sandshark/distant_a",
+      "subnautica:creature/sandshark/distant_b",
+      "subnautica:creature/sandshark/distant_c"
+    ]
+  },
+  "creature.stalker.near": {
+    "subtitle": "subtitles.subnautica.creature.stalker",
+    "sounds": [
+      "subnautica:creature/stalker/near_a",
+      "subnautica:creature/stalker/near_b",
+      "subnautica:creature/stalker/near_c"
+    ]
+  },
+  "creature.stalker.distant": {
+    "subtitle": "subtitles.subnautica.creature.stalker.distant",
+    "sounds": [
+      "subnautica:creature/stalker/distant_a",
+      "subnautica:creature/stalker/distant_b",
+      "subnautica:creature/stalker/distant_c"
     ]
   }
 }

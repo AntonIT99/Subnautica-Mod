@@ -146,6 +146,18 @@ touching the script, and it counts what is standing through the bridge rather th
 summons. `docs/porting-creatures.md` says looking at a model beside one known to be right is not
 optional; this is how that is done.
 
+### Seeing a creature's call
+
+```powershell
+python scripts/voice-check.py --species stalker
+```
+
+Needs a bridged client. A sound cannot be listened to through the bridge, so this photographs the
+subtitle instead: it stands eight of a species at ten blocks and then at sixty, and takes a frame
+of each. The near recording's subtitle names the species, the far one says it is far off, so the
+pair of frames shows whether the distance switch is switching. `CreatureVoicesTest` covers the
+rule itself without a client.
+
 ### The client runs use a concurrent collector
 
 Every client run passes `-XX:+UseZGC -XX:+ZGenerational`. Distant Horizons asks for this on every

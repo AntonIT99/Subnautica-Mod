@@ -25,6 +25,40 @@ SOUNDS = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/as
 
 AFTERZERO = "Mods/subanuticaafterzero.jar"
 SE = "Mods/se-1.3.2-neoforge-1.21.8.jar"
+PACK_4546B = "Resource Packs and Maps/All Files.zip"
+CREATURES = "4546B Resource Pack/assets/minecraft/sounds/creatures/"
+
+# The 4546B pack records each animal twice: close to, and heard from far off. The far takes are
+# quieter and duller, which is what makes the pair worth having - a creature can be audible across
+# a reef without being as present as one at arm's length. Where a species has several takes they
+# are variants of one event, chosen per call, so a long dive beside a stalker does not loop.
+#
+# The suffixes are the pack's own. A species with one take has it alone, written "" here.
+VOICES = [
+    ("ampeel", "ampeel", ["a", "b", "c"]),
+    ("biter", "biter", ["a", "b", "c"]),
+    ("blighter", "blighter", ["a", "b", "c", "d"]),
+    ("bloodcrawler", "blood_crawler", ["a", "b"]),
+    ("boneshark", "boneshark", ["a", "b", "c", "d"]),
+    ("cavecrawler", "cave_crawler", ["a"]),
+    ("crabsquid", "crabsquid", ["a", "b", "c"]),
+    ("crashfish", "crashfish", ["a", "b"]),
+    ("lavalarva", "lava_larva", ["a"]),
+    ("lavalizard", "lava_lizard", ["a", "b", "c"]),
+    ("sandshark", "sandshark", ["a", "b", "c"]),
+    ("stalker", "stalker", ["a", "b", "c"]),
+]
+
+
+def voice_rows() -> list[tuple[str, str, str, str]]:
+    """A near and a far row per take, spelled out so the printed run lists every file."""
+    rows = []
+    for ours, theirs, takes in VOICES:
+        for take in takes:
+            tail = f"_{take}" if take else ""
+            rows.append((f"creature/{ours}/near{tail}", PACK_4546B, f"{CREATURES}{theirs}{tail}.ogg", "unrecorded"))
+            rows.append((f"creature/{ours}/distant{tail}", PACK_4546B, f"{CREATURES}{theirs}_distant{tail}.ogg", "unrecorded"))
+    return rows
 
 # ours, archive, path inside it, licence as the inventory records it
 SOUND_ROWS = [
@@ -42,7 +76,7 @@ SOUND_ROWS = [
     ("survival/mask_breath_2", AFTERZERO, "assets/subanuticaafterzero/sounds/mask_breath_2.ogg", "unrecorded"),
     ("survival/mask_breath_3", AFTERZERO, "assets/subanuticaafterzero/sounds/mask_breath_3.ogg", "unrecorded"),
     ("survival/mask_breath_4", AFTERZERO, "assets/subanuticaafterzero/sounds/mask_breath_4.ogg", "unrecorded"),
-]
+] + voice_rows()
 
 
 def vorbis_header(data: bytes) -> tuple[int, int]:

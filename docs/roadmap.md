@@ -1597,6 +1597,35 @@ scavengers → ambush predators → leviathans.
   factor of two, so each variant names the factor that brings its model to about four blocks and
   `FaunaRenderer` applies it per entity. A comparison is then between models, not between scales.
 
+- **Twelve species can be heard, and heard differently from across a reef.** The 4546B pack
+  recorded each animal twice, close to and from far off, and the far takes are quieter, duller
+  recordings rather than the same take turned down - which is what lets a creature carry across
+  open water without being as present as one at arm's length. Which of the two a diver hears is
+  decided per diver and sent to them alone, in `com.subnautica.sound.CreatureVoices`: Minecraft
+  has no way to say "this sound, but another recording for a listener further off", because a
+  sound played into the level is one event for everyone in range.
+
+  The close take carries 24 blocks and the far one 96. Those are not volumes chosen by ear: a
+  sound's reach in Minecraft is sixteen blocks per unit of volume, so the volume is the range
+  divided by sixteen, and `Carry` states it that way round so the two cannot drift apart. A near
+  recording whose volume fell short of its own switching distance would leave a ring of divers
+  who are sent a sound and hear nothing, which reads as the animal having gone quiet.
+
+  Sixty-four takes across twelve species, every one mono - a stereo file is not attenuated at all
+  and would arrive at full strength ninety blocks away. A species has a voice by being registered
+  under a name `ModSounds` knows, so no entity class says anything about sound, and the interval
+  is 240 ticks rather than vanilla's 80: the same animal calling every four seconds stops being a
+  creature and becomes a metronome.
+
+  Four tests, on the rule rather than on the sound: a game test has no players in it, so
+  `carryAt` answers in distances and volumes and is asked directly, as the mesmer's lure is. The
+  rest is seen rather than heard, by `scripts/voice-check.py`: a sound cannot be listened to
+  through the bridge, so the check photographs the subtitle. Eight biters at ten blocks wrote
+  "Biter calls"; the same eight at sixty wrote "Biter calls, far off"; a blighter left standing
+  nearby wrote its own close line in both frames, with the direction arrow Minecraft adds. The
+  two recordings carry different subtitles on purpose - a player reading them should know whether
+  the thing is beside them or across the reef - and that is also what makes the switch visible.
+
 - **The crashfish**, the first that lurks and then detonates: five donor models, a spawn egg
   each, and a blast that hurts what is near it and leaves the seafloor alone - two donors pass
   DESTROY and one passes BREAK, which carves a crater, and nothing here lets a creature edit the
@@ -1719,8 +1748,13 @@ scavengers → ambush predators → leviathans.
 
 - The peeper drops nothing when killed. Edible fish belong with P10's food and items, so the loot
   table waits for that rather than inventing an item here.
-- No sounds yet. `All Files.zip` has per-animal near and distant pairs, which is the ready-made
-  scheme for the near/far box below.
+- The event sounds are still unwired. The pack has a bite for the bleeder, a growl for the
+  crabsnake, an EMP for the crabsquid, a blast for the crashfish, fire for the lava lizard, an
+  attack for the mesmer and a discharge for the ampeel, several of them with a distant take as
+  well. Each hangs off a piece of behaviour rather than off a timer, so they go in with the
+  behaviour that fires them.
+- The nine small fish have no recordings, because the pack made none. That is probably right -
+  a holefish is silent in the game too - but it is an absence by default rather than a decision.
 - Still to come: the rest of the large predators - river prowler, warper - and the leviathans.
   The crabsquid's pulse should shut down vehicles and bases once P9 has them, and it should be
   drawn to the seaglide's and vehicles' lights as well as the flashlight's. The lava lizard should turn on warpers, which the game has it do, once
@@ -1748,7 +1782,7 @@ scavengers → ambush predators → leviathans.
 - [ ] With Overworld mob spawning enabled, configured species spawn there with mod dimensions,
       story, other Overworld content, progression gates, custom oxygen and ambient pressure off.
 - [ ] Leviathan AI is server-side and does not stutter under DH.
-- [ ] Near/distant sound switching works.
+- [x] Near/distant sound switching works.
 - [ ] Entity count at a reef stays inside the `spark` budget.
 
 ---
