@@ -13,7 +13,7 @@ the routes between listed points are ours, kept inside each cave's canon depth r
 Four cave biomes have no coordinates in the wiki, only a description: the Safe Shallows Caves
 ("multiple small cave systems found throughout"), the Grand Reef Caves ("narrow"), the Underwater
 Islands Caves (inside "some of the larger islands") and the Bone Fields Caves (in the Bone Fields'
-ceiling). Those are placed from the traced map, by a seeded choice of positions that fit the
+ceiling). Those are placed from the map, by a seeded choice of positions that fit the
 description, so the result is the same every run.
 
 The check is that every point the wiki lists inside a cave falls inside that cave and is given its
@@ -40,8 +40,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAP = ROOT / "src/main/resources/com/subnautica/world/crater"
 OUT = MAP / "caves.txt"
 HALF = 2048
-DEPTH_CELL = 32
-BIOME_CELL = 16
+DEPTH_CELL = 8
+BIOME_CELL = 4
 
 caves: list[tuple] = []
 
@@ -207,7 +207,7 @@ shaft(BK, -1320, -260, (-1310, 470, -255), 8)
 BZ = "bulb_zone_caves"
 chamber(BZ, 800, 275, 520, 70, 28, 50)
 shaft(BZ, 860, 520, (830, 255, 520), 8)
-tube(BZ, (790, 255, 540), (745, 225, 580), 9)
+tube(BZ, (790, 255, 540), (745, 250, 582), 9)
 chamber(BZ, 925, 275, 635, 40, 18, 40)
 shaft(BZ, 910, 615, (920, 270, 625), 7)
 shaft(BZ, 910, 650, (920, 270, 645), 7)
@@ -219,8 +219,9 @@ shaft(BZ, 1215, 565, (1212, 300, 580), 7)
 # the caves under the Giant Tree Mushroom at (-890, -155, 590) and (-855, -150, 575), and the
 # fissure at (-990, -190, 710).
 MF = "mushroom_forest_caves"
-chamber(MF, 720, 215, 600, 50, 22, 45)
-shaft(MF, 740, 580, (730, 210, 590), 8)
+# The seabed here is 215 m down, so this one lies lower than the wiki's entrance suggests.
+chamber(MF, 720, 255, 600, 50, 16, 45)
+shaft(MF, 740, 580, (730, 250, 590), 8)
 chamber(MF, -870, 205, 590, 40, 22, 35)
 shaft(MF, -890, 590, (-880, 190, 590), 7)
 shaft(MF, -855, 575, (-860, 190, 580), 7)
@@ -304,7 +305,8 @@ def grid(name: str) -> list[list[float]]:
 
 
 FLOOR = grid("floor.txt")
-TOP = grid("top.txt")
+ISLAND_TOP = grid("island-top.txt")
+ISLAND_THICKNESS = grid("island-thickness.txt")
 ZONES = (MAP / "biomes.txt").read_text(encoding="utf-8").splitlines()
 
 
@@ -325,8 +327,8 @@ def sample(cells, x, z):
 
 
 def zone(x, z):
-    i = min(255, max(0, int((x + HALF) // BIOME_CELL)))
-    j = min(255, max(0, int((HALF - z) // BIOME_CELL)))
+    i = min(len(ZONES) - 1, max(0, int((x + HALF) // BIOME_CELL)))
+    j = min(len(ZONES) - 1, max(0, int((HALF - z) // BIOME_CELL)))
     return ZONES[j][i]
 
 
@@ -365,11 +367,10 @@ for x, z in spots("A", 6, lambda x, z: 150 <= -sample(FLOOR, x, z) <= 380, 160, 
     tube("grand_reef_caves", (x, depth, z), (x + 50, depth + 6, z + 30), 7)
     shaft("grand_reef_caves", x, z, (x + 4, depth, z + 2), 5)
 
-# Underwater Islands Caves, 195-370 m, inside the thickest islands: a chamber 35 m under the top of
-# an island that has open water beneath it.
-for x, z in spots("U", 4, lambda x, z: sample(TOP, x, z) - sample(FLOOR, x, z) > 120 and -sample(TOP, x, z) > 160, 220, 4548):
-    depth = -sample(TOP, x, z) + 35
-    chamber("underwater_islands_caves", x, depth, z, 28, 12, 24)
+# Underwater Islands Caves, 195-370 m, inside the thickest islands: a chamber half way down one.
+for x, z in spots("U", 4, lambda x, z: min(sample(ISLAND_THICKNESS, x + a, z + b) for a in (-20, 0, 20) for b in (-18, 0, 18)) > 32, 80, 4548):
+    depth = round(-sample(ISLAND_TOP, x, z) + sample(ISLAND_THICKNESS, x, z) / 2)
+    chamber("underwater_islands_caves", x, depth, z, 20, 9, 18)
     tube("underwater_islands_caves", (x, depth, z), (x + 30, depth - 10, z + 30), 6)
 
 

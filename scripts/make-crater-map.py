@@ -1,312 +1,542 @@
-"""Builds the Crater's map from two grids traced off the Subnautica wiki, and checks it.
+"""Reads the Crater out of an installed copy of Subnautica: its ground, its biomes, its flora, its ores.
 
-The ocean dimension is not a generated world any more: it is the game's own Crater at one block to
-the metre, centred on the origin. Its layout and its depths are data, read by
-com.subnautica.world.crater.CraterMap from three files this script writes:
+    python scripts/make-crater-map.py --game "E:/SteamLibrary/steamapps/common/Subnautica"
+    python scripts/make-crater-map.py --check     # hold the shipped map against the wiki, no game needed
 
-    src/main/resources/com/subnautica/world/crater/biomes.txt   256 x 256 cells of 16 m, one letter each
-    src/main/resources/com/subnautica/world/crater/top.txt      128 x 128 cells of 32 m, metres from the sea
-    src/main/resources/com/subnautica/world/crater/floor.txt    the same, but the seabed under anything floating
+The map used to be traced off two pictures on the wiki, one height every 32 metres, with noise
+added to hide how coarse that was. The noise is what a player saw: ground that was uneven
+everywhere and flat nowhere. The game ships its own terrain as voxels of one metre, so the plateaus,
+dunes and slopes are measured now and nothing is added to them.
 
-Where the traced grids came from (2026-12-16), so that the trace can be repeated or checked:
+The game is only read. What it writes is derived data, so nobody needs the game to build the mod:
 
-- traced-biomes.txt is "Subnautica Labelled Map Zones and Textures.png" from the wiki's Crater Map
-  article, 2100 px square, classified colour by colour in the in-app browser. Prototype colours
-  were taken from the middle of each labelled zone and from the 141 coordinates the article lists
-  with a biome named; a cell is its pixels' majority vote, then smoothed twice. The pixel scale was
-  fitted against those same coordinates: 1.97 m per pixel, the origin at pixel (1050, 1060).
-- traced-elevation.txt is "Subnautica Heat Elevation Map.jpg" from the wiki's Crater article,
-  3277 px square, read through its own colour bar: -500 m to +150 m, linear, 4.853 px per metre,
-  with the blue-to-cyan half decoded by the ratio of green to blue so that the map's hill shading
-  does not move a reading. Fitted against 69 coordinates with a known depth: 1.315 m per pixel,
-  origin at (1618, 1630), median error 13 m. The map saturates at -500 m, which is why deeper
-  ground is rebuilt below from each biome's canon depth range.
+    src/main/resources/com/subnautica/world/crater/
+        biomes.txt            1024 x 1024 cells of 4 m, one letter each (the game's biomeMap.bin)
+        floor.txt             512 x 512 cells of 8 m, the seabed in metres from the sea
+        island-top.txt        the same grid: the top of what floats over the seabed
+        island-thickness.txt  and how thick it is there, 0 where nothing floats
+    scripts/crater/game-density.json
+        plants and ores per 16 x 16 m of ground in each biome, and each creature's share of the
+        biome's life, which make-crater-biomes.py plants and spawns by
 
-Both grids cover x and z from -2048 to 2048, north up, which is the game's own frame: x east, z
-north. Minecraft's z runs south, so CraterMap mirrors z when it reads them.
+All grids cover x and z from -2048 to 2048 with north up, the game's own frame: x east, z north.
+Minecraft's z runs south, so row 0 is Minecraft's most negative z and CraterMap reads it as it lies.
 
-Run without arguments to rebuild the three files; --check compares the result with the coordinates
-the local wiki copy lists and prints how many land in the biome the wiki names, and how far the
-seabed is from the depth it gives.
+The game's formats, all under StreamingAssets/SNUnmanagedData:
+
+- ``Build18/CompiledOctreesCache``: batches of 160 m, each 5 x 5 x 5 octrees of 32 m. A node is
+  type, density and a 16-bit index of its first child; children run x, y, z from the slowest. A
+  node is solid from density 126, or where density is 0 and it has a type.
+- ``Build18/biomeMap.bin``: a byte per 4 m, indexed [z][x], into ``biomes.csv``.
+- ``Build18/CellsCache``: every placed object as protobuf: a cell's root with its position, then
+  objects with a class id and a position relative to it. ``EntitySlotsPlaceholder`` objects hold the
+  slots ores and creatures spawn in, each with the kind of place it is. ``prefabs.db`` turns a class id into a prefab's path.
+- ``resources.assets``: the text ``EntityDistributions``, the chance of each ore and creature in each
+  kind of slot, and scripts/crater/game-places.json what each kind is called in the game's
+  code (its enum ``BiomeType``), which of our biomes that is, and whether it is ground, wall or water.
 """
 
 from __future__ import annotations
 
 import argparse
+import collections
+import json
 import math
+import os
 import pathlib
 import re
 import statistics
+import struct
+import sys
+from concurrent.futures import ProcessPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TRACE = ROOT / "scripts/crater"
 OUT = ROOT / "src/main/resources/com/subnautica/world/crater"
+DENSITY = ROOT / "scripts/crater/game-density.json"
+PLACES = ROOT / "scripts/crater/game-places.json"
 WIKI = ROOT.parent / "Resources/Wiki/articles"
 
-# The heat map's colour bar, as traced: index 0 is +150 m and each step is 8 m deeper.
-ALPHABET = "!#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~"
-VOID = '"'
-
 HALF = 2048
-BIOME_CELL = 16
-DEPTH_CELL = 32
+BIOME_CELL = 4
+DEPTH_CELL = 8
+CELLS = 2 * HALF // BIOME_CELL
 
-# The letters of traced-biomes.txt. 'e' is the crater's outer slope, which the zone map draws as
-# bare rock rather than as a biome; it is handed to whichever biome it borders. '.' is open ocean.
-BIOME_LETTERS = {
-    "S": "safe_shallows", "K": "kelp_forest", "G": "grassy_plateaus", "F": "mushroom_forest",
-    "P": "sparse_reef", "A": "grand_reef", "B": "blood_kelp_zone", "D": "dunes", "M": "mountains",
-    "U": "underwater_islands", "Z": "bulb_zone", "C": "crash_zone", "R": "crag_field",
-    "T": "sea_treaders_path", ".": "crater_edge",
-}
+BATCH = 160
+TREE = 32
+WORLD_BOTTOM = -3040
 
-# How deep each biome's seabed reaches, from its infobox's depth range. Used only where the heat
-# map has run out of colour at -500 m: below that, ground is lowered towards this figure the
-# further it lies inside the saturated patch.
-CANON_DEEPEST = {
-    "blood_kelp_zone": 675, "grand_reef": 620, "underwater_islands": 520, "dunes": 530,
-    "mountains": 560, "crag_field": 560, "crash_zone": 560, "bulb_zone": 540, "sparse_reef": 310,
-    "sea_treaders_path": 425, "mushroom_forest": 250, "grassy_plateaus": 200, "kelp_forest": 160,
-    "safe_shallows": 80, "crater_edge": 1200,
-}
+# biomes.csv, in its order, as the letters CraterBiome knows. The game keeps the Blood Kelp Trench
+# and the Northern Blood Kelp Zone apart; the mod has one biome for both.
+LETTERS = ["S", "K", "G", "U", "F", "Z", "A", ".", ".", ".", "C", ".", "P", "D", "B", "M", "T", "B", "R"]
 
-# The heat map is cut off on its east side by its own colour bar, which the trace read as terrain.
-EAST_EDGE = 1740
+BIOMES = {"S": "safe_shallows", "K": "kelp_forest", "G": "grassy_plateaus", "U": "underwater_islands", "F": "mushroom_forest", "Z": "bulb_zone",
+          "A": "grand_reef", "C": "crash_zone", "P": "sparse_reef", "D": "dunes", "B": "blood_kelp_zone", "M": "mountains", "T": "sea_treaders_path",
+          "R": "crag_field"}
 
-# Where the open ocean outside the Crater bottoms out. The game cuts its world off at 1 120 m
-# along most of the edge; a level floor a little below that keeps the drop a drop.
+# Past the Crater's rim the game has no ground at all and cuts its world off at 1 120 m. A level
+# floor a little below that keeps the drop a drop.
 ABYSS = -1200
-ABYSS_DROP_PER_CELL = 150
+ABYSS_DROP_PER_CELL = 37
+
+# Where the Floating Island hangs, in the game's x and z. The Underwater Islands are a biome.
+FLOATING_ISLAND = (-1050, -450, -1350, -800)
+# Ground is what reaches down this far; anything that ends above it, over this much water, floats.
+GROUND_THICKNESS = 150
+FLOATING_GAP = 24
+# An arch or a boulder on stilts: thinner than this with open water under it. As one height per
+# column it would be a wall, so the ground under it is used.
+ARCH_THICKNESS = 10
+ARCH_GAP = (5, 25)
+
+# The mod's plant for each prefab, by the name the game gives the prefab's class in its own language
+# file. Prefabs the game leaves unnamed are scenery and are not counted.
+PLANTS = {
+    "acid_mushroom": r"Coral_reef_purple_mushrooms", "blue_palm": r"coral_reef_plant_small_01", "veined_nettle": r"Coral_reef_purple_fan",
+    "ribbon_weed": r"Coral_reef_purple_tentacle_plant", "spotted_reeds": r"Coral_reef_green_reeds", "brain_coral": r"Coral_reef_brain_coral",
+    "coral_shell_plate": r"Coral_reef_shell_\d", "table_coral": r"Coral_reef_jeweled_disk_(red|purple|blue)", "green_table_coral": r"Coral_reef_jeweled_disk_green",
+    "kelp_frond": r"Coral_reef_kelp_(0|dense|young)", "membrain_tree": r"Coral_reef_MembraneTree|MembraneTree", "tiger_plant": r"Coral_reef_Spike_Plant",
+    "furled_papyrus": r"coral_reef_plant_middle_10", "redwort": r"coral_reef_plant_middle_05", "violet_beau": r"coral_reef_plant_middle_03",
+    "regress_shell": r"coral_reef_plant_middle_07", "rouge_cradle": r"coral_reef_plant_middle_04", "spiked_horn_grass": r"coral_reef_plant_middle_08",
+    "spotted_dockleaf": r"coral_reef_plant_middle_09", "cave_bush": r"coral_reef_plant_middle_12", "eye_stalk": r"coral_reef_plant_middle_01",
+    "ghost_weed": r"coral_reef_plant_middle_02_Light", "sea_crown": r"Coral_reef_sea_crown", "gabes_feather": r"Coral_reef_Gabe", "gel_sack": r"Coral_reef_jelly_plant",
+    "deep_shroom": r"coral_reef_blood_mushrooms", "bloodvine": r"Coral_reef_Kelp_blood", "bloodroot": r"Coral_reef_cave_root", "tree_leech": r"Coral_reef_barnacle_suckers",
+    "pygmy_fan": r"Coral_reef_small_blue_fans", "glow_bulb": r"Coral_reef_koosh_bush", "earthen_coral_tubes": r"coral_reef_brown_coral_tubes",
+    "jordis_tung": r"Coral_reef_blue_coral_tubes", "giant_coral_tubes": r"Coral_reef_shell_tunnel", "anchor_pods": r"floating_stones",
+    "tree_mushroom": r"Coral_reef_tree_mushrooms_0", "jellyshroom": r"Crab_snake_mushrooms", "pyrocoral": r"lost_river_pillar",
+    "brine_lily": r"lost_river_plant_02", "crab_claw_kelp": r"lost_river_plant_01", "drooping_stingers": r"coral_reef_Hanging_Stinger",
+    "speckled_rattler": r"land_plant_small_02", "voxel_shrub": r"land_plant_small_01", "pink_cap": r"land_plant_small_03", "ming_plant": r"land_plant_middle_04",
+    "fern_palm": r"land_plant_middle_03", "jaffa_cup": r"land_plant_middle_05", "bulbo_tree": r"land_plant_middle_01", "lantern_tree": r"farming_plant_03",
+    "marblemelon_plant": r"farming_plant_01",
+}
+CREATURES = {
+    "peeper": "Peeper", "bladderfish": "BladderFish", "boomerang": "Boomerang(FishSchool)?", "holefish": "HoleFish", "hoverfish": "HoverFish", "reginald": "Reginald",
+    "eyeye": "Eyeye", "rockgrub": "RockGrub", "bleeder": "Bleeder", "stalker": "Stalker", "mesmer": "Mesmer", "ampeel": "Shocker", "crabsnake": "CrabSnake",
+    "sandshark": "SandShark", "biter": "Biter", "blighter": "Biter_02", "cave_crawler": "CaveCrawler", "blood_crawler": "CaveCrawler_03", "boneshark": "BoneShark",
+    "crabsquid": "CrabSquid", "lava_larva": "LavaLarva", "lava_lizard": "LavaLizard",
+}
+ORES = {
+    "limestone_outcrop": "limestone", "sandstone_outcrop": "sandstone", "shale_outcrop": "shale", "quartz_deposit": "quartz", "salt_deposit": "salt",
+    "magnetite_deposit": "magnetite", "ruby_deposit": "ruby|aluminum.*", "nickel_ore_deposit": "nickel", "crystalline_sulfur_deposit": "sulphurcrystal",
+    "kyanite_deposit": "kyanite", "uraninite_crystal_deposit": "uraninitecrystal", "metal_salvage_scrap": r"metal\d",
+}
+# An object this close to the column's ground stands on it; the rest are in caves.
+ON_THE_GROUND = 12
 
 
-def read_biomes() -> list[list[str]]:
-    rows = (TRACE / "traced-biomes.txt").read_text(encoding="utf-8").split("\n")[:256]
-    return [list(row) for row in rows]
+# --- Reading the game ----------------------------------------------------------------------------
+
+def batch_columns(path: str):
+    """Which of a batch's columns are solid where, one column every 4 m: [x][y][z]."""
+    import numpy as np
+    data = pathlib.Path(path).read_bytes()
+    step, side = BIOME_CELL, BATCH // BIOME_CELL
+    solid = np.zeros((side, BATCH, side), bool)
+    trees, starts, at, count = [], [], 4, 0
+    for _ in range(125):
+        size = struct.unpack_from("<H", data, at)[0]
+        trees.append(np.frombuffer(data, np.uint8, 4 * size, at + 2).reshape(-1, 4))
+        starts.append(count)
+        at += 2 + 4 * size
+        count += size
+    nodes = np.concatenate(trees)
+    kind, density, child = nodes[:, 0], nodes[:, 1], nodes[:, 2].astype(int) | nodes[:, 3].astype(int) << 8
+    index = np.arange(125)
+    x, y, z = index // 25 * TREE, index // 5 % 5 * TREE, index % 5 * TREE
+    base = np.array(starts)
+    node, size = base.copy(), TREE
+
+    def first(v):
+        return -(-(v - step // 2) // step)
+
+    while len(node):
+        leaf = child[node] == 0
+        filled = leaf & np.where(density[node] == 0, kind[node] > 0, density[node] >= 126)
+        for a, b, c in zip(x[filled], y[filled], z[filled]):
+            solid[first(a):first(a + size), b:b + size, first(c):first(c + size)] = True
+        if size == 1:
+            break
+        keep, half, octant = ~leaf, size // 2, np.arange(8)
+        node = (child[node[keep]] + base[keep])[:, None] + octant
+        base = np.repeat(base[keep], 8)
+        x = (x[keep][:, None] + (octant // 4) * half).ravel()
+        y = (y[keep][:, None] + (octant // 2 % 2) * half).ravel()
+        z = (z[keep][:, None] + (octant % 2) * half).ravel()
+        node, size = node.ravel(), half
+        # Only the nodes a sampled column passes through, or a batch has millions.
+        sampled = (first(x) < first(x + size)) & (first(z) < first(z + size))
+        node, base, x, y, z = node[sampled], base[sampled], x[sampled], y[sampled], z[sampled]
+    return solid
 
 
-# The two traces were each fitted against the wiki's coordinates on their own, and came out at
-# slightly different scales: the elevation outline was 2.4 % wider than the zone map's. The zone
-# map's fit is the better one - 84 points that each name a biome against 69 that only give a
-# depth, which says little about scale - so the elevation is laid onto its outline, where the two
-# crater outlines then overlap at 95.5 % (intersection over union).
-ELEVATION_SCALE = 0.976
-ELEVATION_SHIFT = (-5, 35)
+def column_runs(job) -> list[tuple[int, int, int, int]]:
+    """Every solid stretch of the columns of one stack of batches: i, k, bottom, top."""
+    import numpy as np
+    folder, bx, bz, heights = job
+    side = BATCH // BIOME_CELL
+    stack = np.zeros((side, 20 * BATCH, side), bool)
+    for by in heights:
+        path = f"{folder}/compiled-batch-{bx}-{by}-{bz}.optoctrees"
+        # A handful outside the Crater are shorter than 125 empty trees; there is nothing in them.
+        if by < 20 and os.path.getsize(path) > 754:
+            stack[:, by * BATCH:(by + 1) * BATCH, :] = batch_columns(path)
+    runs = []
+    for i in range(side):
+        for k in range(side):
+            edges = np.diff(np.concatenate(([0], stack[i, :, k].astype(np.int8), [0])))
+            for low, high in zip(np.where(edges == 1)[0], np.where(edges == -1)[0]):
+                runs.append((bx * side + i, bz * side + k, int(low) + WORLD_BOTTOM, int(high) + WORLD_BOTTOM))
+    return runs
 
 
-def read_traced_elevation() -> list[list[float | None]]:
-    rows = (TRACE / "traced-elevation.txt").read_text(encoding="utf-8").split("\n")[:128]
-    grid: list[list[float | None]] = []
-    for row in rows:
-        out: list[float | None] = []
-        for i, ch in enumerate(row):
-            x = -HALF + i * DEPTH_CELL + DEPTH_CELL // 2
-            out.append(None if ch == VOID or x + 12 >= EAST_EDGE else 150.0 - 8 * ALPHABET.index(ch))
-        grid.append(out)
+def read_runs(build: pathlib.Path) -> dict[tuple[int, int], list[tuple[int, int]]]:
+    folder = build / "CompiledOctreesCache"
+    stacks = collections.defaultdict(list)
+    for name in os.listdir(folder):
+        found = re.fullmatch(r"compiled-batch-(\d+)-(\d+)-(\d+)\.optoctrees", name)
+        if found and int(found[1]) <= 25 and int(found[3]) <= 25:
+            stacks[int(found[1]), int(found[3])].append(int(found[2]))
+    columns = collections.defaultdict(list)
+    with ProcessPoolExecutor() as pool:
+        for runs in pool.map(column_runs, [(str(folder), bx, bz, ys) for (bx, bz), ys in sorted(stacks.items())], chunksize=4):
+            for i, k, low, high in runs:
+                if i < CELLS and k < CELLS:
+                    columns[i, k].append((low, high))
+    return columns
+
+
+ID = rb"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+XYZ = rb"\x0a\x0f\x0d(.{4})\x15(.{4})\x1d(.{4})"
+OBJECT = re.compile(rb"2\x24" + ID + rb":\x24" + ID + rb"(?:B\x24" + ID + rb")?H.{0,14}?UnityEngine\.Transform.{0,6}?" + XYZ, re.S)
+SLOT = re.compile(rb"\x08\x01\x10(.[\x00-\x7f]?)\x18.\x25.{4}\x2a\x0f\x0d(.{4})\x15(.{4})\x1d(.{4})", re.S)
+CELL_ROOT = b"55d7ab35-de97-4d95-af6c-ac8d03bb54ca"
+
+
+def floats(parts) -> list[float]:
+    return [struct.unpack("<f", p)[0] for p in parts]
+
+
+def read_objects(build: pathlib.Path):
+    """Every placed object and every ore slot: ("object", class id, x, y, z) or ("slot", kind, x, y, z)."""
+    for path in sorted((build / "CellsCache").glob("baked-batch-cells-*.bin")):
+        data = path.read_bytes()
+        found = sorted([(m.start(), False, m) for m in OBJECT.finditer(data)] + [(m.start(), True, m) for m in SLOT.finditer(data)], key=lambda f: f[0])
+        root = root_id = here = None
+        for _, slot, m in found:
+            if slot:
+                if here:
+                    raw = m[1]
+                    kind = raw[0] if raw[0] < 128 else raw[0] & 127 | raw[1] << 7
+                    yield ("slot", kind, *(a + b for a, b in zip(here, floats(m.groups()[1:]))))
+                continue
+            own, cls, parent, *where = m.groups()
+            if cls == CELL_ROOT:
+                root, root_id, here = floats(where), own, None
+            elif root and parent == root_id:
+                here = [a + b for a, b in zip(root, floats(where))]
+                yield ("object", cls.decode(), *here)
+
+
+def read_prefabs(data: bytes) -> dict[str, str]:
+    at, names = 4, {}
+
+    def text() -> str:
+        nonlocal at
+        size = shift = 0
+        while True:
+            byte = data[at]
+            at += 1
+            size |= (byte & 127) << shift
+            shift += 7
+            if byte < 128:
+                break
+        at += size
+        return data[at - size:at].decode()
+
+    for _ in range(struct.unpack_from("<i", data)[0]):
+        key = text()
+        names[key] = text()
+    return names
+
+
+def read_chances(assets: bytes, wanted: dict[str, str]) -> dict[str, dict[int, float]]:
+    """How many of each thing a slot of each kind holds on average."""
+    at = assets.index(b"EntityDistributions") + 20
+    size = struct.unpack_from("<i", assets, at)[0]
+    text = re.sub(r",(\s*[}\]])", r"\1", re.sub(r"//[^\n]*", "", assets[at + 4:at + 4 + size].decode()))
+    chances: dict[str, dict[int, float]] = collections.defaultdict(lambda: collections.defaultdict(float))
+    for entry in json.loads(text).values():
+        # The small nodes only: "drillable" deposits are another thing, taken by a Prawn Suit.
+        if "drillable" in entry["prefabPath"]:
+            continue
+        name = pathlib.PurePosixPath(entry["prefabPath"]).stem
+        for thing, pattern in wanted.items():
+            if re.fullmatch(pattern, name, re.I):
+                for row in entry["distribution"]:
+                    chances[thing][row["biome"]] += row["probability"] * row["count"]
+    return chances
+
+
+# --- Turning it into the map ---------------------------------------------------------------------
+
+def split_column(runs: list[tuple[int, int]], floats_here: bool) -> tuple[float, float, float]:
+    """A column's ground, and the top and thickness of whatever floats over it."""
+    runs = sorted(runs, key=lambda r: -r[1])
+    if floats_here:
+        for n, (low, high) in enumerate(runs):
+            if high - low >= GROUND_THICKNESS or n == len(runs) - 1:
+                if n and runs[n - 1][0] - high >= FLOATING_GAP:
+                    return high, runs[0][1], runs[0][1] - runs[n - 1][0]
+                break
+        return runs[0][1], math.nan, 0
+    for n, (low, high) in enumerate(runs[:-1]):
+        gap = low - runs[n + 1][1]
+        if high - low >= ARCH_THICKNESS or not ARCH_GAP[0] <= gap <= ARCH_GAP[1]:
+            return high, math.nan, 0
+    return runs[-1][1], math.nan, 0
+
+
+def neighbours(grid, reach=1):
+    import numpy as np
+    padded = np.pad(grid, reach, mode="edge")
+    n, m = grid.shape
+    return np.stack([padded[a:a + n, b:b + m] for a in range(2 * reach + 1) for b in range(2 * reach + 1)])
+
+
+def smooth(grid):
+    """Takes out what is smaller than a hillock and leaves edges standing: a median, then one soft blur.
+
+    The voxels carry every pebble and coral stump, and at a block to the metre those are steps
+    under a diver's feet. A median drops a lone bump outright where a mean would spread it, and
+    keeps the lip of a plateau where a mean would round it off.
+    """
+    import numpy as np
+    grid = np.median(neighbours(grid, 2), axis=0)
+    weights = np.array([1, 2, 1, 2, 4, 2, 1, 2, 1]) / 16
+    return np.tensordot(weights, neighbours(grid), axes=1)
+
+
+def level(grid):
+    """Makes plains of what is nearly one: a cell moves towards those around it that are nearly as high.
+
+    Two passes over 24 m either way. Cells more than a few metres apart barely pull on each other, so a
+    cliff, a plateau's lip and a dune's long flank stay where the game has them while the bumps
+    between them go.
+    """
+    import numpy as np
+    reach = 3
+    for _ in range(2):
+        around = neighbours(grid, reach)
+        offsets = np.array([a * a + b * b for a in range(-reach, reach + 1) for b in range(-reach, reach + 1)])
+        near = np.exp(-offsets / (2 * 2.0 ** 2))[:, None, None] * np.exp(-((around - grid) ** 2) / (2 * 4.0 ** 2))
+        near = np.where(np.isnan(around), 0, near)
+        with np.errstate(invalid="ignore"):
+            grid = np.where(np.isnan(grid), grid, (near * np.nan_to_num(around)).sum(axis=0) / near.sum(axis=0))
     return grid
 
 
-def read_elevation() -> list[list[float | None]]:
-    traced = read_traced_elevation()
-    n = len(traced)
-    grid: list[list[float | None]] = []
-    for j in range(n):
-        out: list[float | None] = []
-        for i in range(n):
-            x = -HALF + i * DEPTH_CELL + DEPTH_CELL / 2
-            z = HALF - j * DEPTH_CELL - DEPTH_CELL / 2
-            sx = (x - ELEVATION_SHIFT[0]) / ELEVATION_SCALE
-            sz = (z - ELEVATION_SHIFT[1]) / ELEVATION_SCALE
-            fx = (sx + HALF) / DEPTH_CELL - 0.5
-            fz = (HALF - sz) / DEPTH_CELL - 0.5
-            i0, j0 = math.floor(fx), math.floor(fz)
-            tx, tz = fx - i0, fz - j0
-            corners = []
-            for a, wa in ((0, 1 - tz), (1, tz)):
-                for b, wb in ((0, 1 - tx), (1, tx)):
-                    jj, ii = j0 + a, i0 + b
-                    v = traced[jj][ii] if 0 <= jj < n and 0 <= ii < n else None
-                    corners.append((v, wa * wb))
-            known = [(v, w) for v, w in corners if v is not None]
-            # Half the corners open ocean makes the cell open ocean, so the outline stays where
-            # the trace drew it rather than spreading by a cell.
-            if sum(w for _, w in known) < 0.5:
-                out.append(None)
-            else:
-                total = sum(w for _, w in known)
-                out.append(sum(v * w for v, w in known) / total)
-        grid.append(out)
+def roof_over(grid):
+    """Closes the seabed over the Deep Grand Reef and the Deep Sparse Reef.
+
+    The game has great holes there, and one height a column sees the cave's floor through them.
+    CraterCaves carves those caves itself, with a mouth at every entrance the wiki lists, and needs
+    rock to carve: so over them the ground is drawn across from round about, and kept clear of the cave.
+    """
+    import numpy as np
+    n = grid.shape[0]
+    centre = np.arange(n) * DEPTH_CELL + DEPTH_CELL / 2 - HALF
+    x, z = np.meshgrid(centre, -centre)
+    hole = np.zeros(grid.shape, bool)
+    lowest = np.full(grid.shape, -np.inf)
+    for line in (OUT / "caves.txt").read_text(encoding="utf-8").splitlines():
+        kind, biome, *rest = line.split()
+        if kind == "chamber" and biome in ("deep_grand_reef", "deep_sparse_reef"):
+            cx, depth, cz, rx, ry, rz = map(float, rest)
+            # A chamber's wall wanders by up to 0.3 of its height, at most 14 m; see CraterCaves.
+            ceiling = -(depth - ry - min(14.0, 0.3 * ry) - 10)
+            over = ((x - cx) / (rx + 16)) ** 2 + ((z - cz) / (rz + 16)) ** 2 < 1
+            lowest = np.where(over, np.maximum(lowest, ceiling), lowest)
+            hole |= over & (grid < ceiling)
+    closed = spread(np.where(hole, np.nan, grid), 24)
+    return np.where(hole, np.maximum(closed, lowest), grid)
+
+
+def fall_away(grid):
+    """Outside the Crater: the highest cone that any cell of the rim throws, down to the abyss."""
+    import numpy as np
+    reach = math.ceil((-ABYSS + 150) / ABYSS_DROP_PER_CELL)
+    rim = np.pad(np.where(np.isnan(grid), -np.inf, grid), reach, constant_values=-np.inf)
+    n, m = grid.shape
+    outside = np.full(grid.shape, float(ABYSS))
+    for a in range(-reach, reach + 1):
+        for b in range(-reach, reach + 1):
+            away = math.hypot(a, b)
+            if away <= reach:
+                np.maximum(outside, rim[reach + a:reach + a + n, reach + b:reach + b + m] - ABYSS_DROP_PER_CELL * away, out=outside)
+    return np.where(np.isnan(grid), outside, grid)
+
+
+def halve(grid):
+    return (grid[::2, ::2] + grid[1::2, ::2] + grid[::2, 1::2] + grid[1::2, 1::2]) / 4
+
+
+def spread(grid, steps):
+    """Fills unknown cells from known neighbours, a ring a step."""
+    import numpy as np
+    import warnings
+    for _ in range(steps):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            around = np.nanmean(neighbours(grid), axis=0)
+        grid = np.where(np.isnan(grid), around, grid)
     return grid
 
 
-def ring(n: int, j: int, i: int, r: int):
-    for dj in range(-r, r + 1):
-        for di in range(-r, r + 1):
-            if max(abs(dj), abs(di)) == r and 0 <= j + dj < n and 0 <= i + di < n:
-                yield j + dj, i + di
+def build_map(runs, zones):
+    """zones is the biome map with north up, as everything returned is."""
+    import numpy as np
+    ground = np.full((CELLS, CELLS), np.nan)
+    island = np.full((CELLS, CELLS), np.nan)
+    thick = np.zeros((CELLS, CELLS))
+    x0, x1, z0, z1 = FLOATING_ISLAND
+    for (i, k), column in runs.items():
+        j = CELLS - 1 - k
+        x, z = i * BIOME_CELL - HALF, k * BIOME_CELL - HALF
+        ground[j, i], island[j, i], thick[j, i] = split_column(column, zones[j, i] == "U" or x0 < x < x1 and z0 < z < z1)
+    outside = (zones == ".") | np.isnan(ground) | (ground < -1000)
+    letters = np.where(np.isnan(ground), ".", zones)
+    ground[outside] = np.nan
+
+    floor = halve(smooth(spread(ground, 6)))
+    floor[halve(outside.astype(float)) > 0.5] = np.nan
+    floor = fall_away(level(roof_over(floor)))
+
+    # The island's top runs on past its edge and the thickness falls to nothing there, so an edge
+    # tapers instead of ending in a wall down to the seabed.
+    top = np.nan_to_num(spread(island, 8), nan=0.0)
+    return letters, floor, halve(smooth(top)), halve(smooth(thick))
 
 
-def resolve_rim(cells: list[list[str]]) -> list[list[str]]:
-    """Gives every 'e' cell the biome it borders most, so the slopes belong to somebody."""
-    n = len(cells)
-    out = [row[:] for row in cells]
-    for j in range(n):
-        for i in range(n):
-            if cells[j][i] != "e":
-                continue
-            for r in range(1, 24):
-                seen = [cells[a][b] for a, b in ring(n, j, i, r) if cells[a][b] not in "e."]
-                if seen:
-                    out[j][i] = max(set(seen), key=seen.count)
-                    break
-            else:
-                out[j][i] = "."
-    return out
+def densities(build, prefabs, ores, creatures, zones, surface) -> dict:
+    """What grows, lies and lives in each biome: plants and ores per 16 x 16 m, creatures by number."""
+    places = {int(kind): place for kind, place in json.loads(PLACES.read_text(encoding="utf-8")).items()}
+    patterns = {plant: re.compile(pattern, re.I) for plant, pattern in PLANTS.items()}
+    plant_of = {}
+    for cls, path in prefabs.items():
+        name = pathlib.PurePosixPath(path).stem
+        plant_of[cls] = next((plant for plant, p in patterns.items() if p.match(name)), None)
+
+    creature_of = {cls: next((c for c, p in CREATURES.items() if re.fullmatch(p, pathlib.PurePosixPath(path).stem, re.I)), None)
+                   for cls, path in prefabs.items() if "/Creatures/" in path}
+
+    plants, slots = [], collections.Counter()
+    # Which biome the slots round a point belong to, by 16 m cubes: a cave has no map to look it up on.
+    around: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
+    for sort, what, x, y, z in read_objects(build):
+        if sort == "object":
+            thing = plant_of.get(what) or creature_of.get(what)
+            if thing:
+                plants.append((thing, x, y, z))
+        elif what in places:
+            slots[what] += 1
+            around[int(x // 16), int(y // 16), int(z // 16)][places[what][1]] += 1
+
+    grown: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for plant, x, y, z in plants:
+        i, k = int((x + HALF) // BIOME_CELL), int((z + HALF) // BIOME_CELL)
+        if not (0 <= i < CELLS and 0 <= k < CELLS):
+            continue
+        biome = BIOMES.get(str(zones[CELLS - 1 - k, i]))
+        if y > 0:
+            biome = "floating_island" if z < 0 else "mountain_island"
+        elif abs(y - surface.get((i, k), 1e9)) > ON_THE_GROUND:
+            near = collections.Counter()
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    for c in (-1, 0, 1):
+                        near.update(around.get((int(x // 16) + a, int(y // 16) + b, int(z // 16) + c), {}))
+            biome = near.most_common(1)[0][0] if near else None
+        if biome:
+            grown[biome][plant] += 1
+
+    ground = collections.Counter()
+    for kind, count in slots.items():
+        if places[kind][2] == "ground":
+            ground[places[kind][1]] += count
+    area = {biome: int((zones == letter).sum()) * BIOME_CELL ** 2 / 256 for letter, biome in BIOMES.items()}
+    # The game spreads its slots evenly, so a cave's ground can be measured by how many it holds.
+    per_chunk = sum(ground[biome] for biome in area) / sum(area.values())
+    result = {}
+    for biome in sorted({place[1] for place in places.values()}):
+        size = area.get(biome) or max(1.0, ground[biome] / per_chunk)
+        lying, living = {}, {}
+        for ore, chance in ores.items():
+            # Ours lie on the ground only. What the game hangs on walls is worth a quarter, so that
+            # an ore it puts nowhere else, as it does kyanite, is still found.
+            lying[ore] = sum(count * chance.get(kind, 0) * {"ground": 1, "wall": 0.25, "water": 0}[places[kind][2]]
+                             for kind, count in slots.items() if places[kind][1] == biome) / size
+        for creature, chance in creatures.items():
+            living[creature] = sum(count * chance.get(kind, 0) for kind, count in slots.items() if places[kind][1] == biome)
+        result[biome] = {"chunks": round(size), "plants": {n: round(c / size, 3) for n, c in sorted(grown[biome].items()) if n in PLANTS and c / size >= 0.005},
+                         "ores": {n: round(v, 3) for n, v in sorted(lying.items()) if v >= 0.005},
+                         "creatures": {n: round(v + grown[biome][n]) for n, v in sorted(living.items()) if v + grown[biome][n] >= 1}}
+    return result
 
 
-def biome_of_depth_cell(biomes: list[list[str]], j: int, i: int) -> str:
-    """The biome under a 32 m elevation cell: its four 16 m cells' majority."""
-    letters = [biomes[2 * j + a][2 * i + b] for a in (0, 1) for b in (0, 1)]
-    land = [c for c in letters if c != "."]
-    return BIOME_LETTERS[max(set(land), key=land.count)] if land else "crater_edge"
-
-
-def build() -> tuple[list[list[str]], list[list[int]], list[list[int]]]:
-    biomes = resolve_rim(read_biomes())
-    top = read_elevation()
-    n = len(top)
-    region = [[biome_of_depth_cell(biomes, j, i) for i in range(n)] for j in range(n)]
-
-    # The Aurora shows on the heat map as a yellow island in the Crash Zone. It is a ship, not
-    # ground, and belongs to P11: what is under it is the sand around it.
-    for j in range(n):
-        for i in range(n):
-            if top[j][i] is not None and top[j][i] > -8 and region[j][i] == "crash_zone":
-                around = [top[a][b] for r in (1, 2, 3) for a, b in ring(n, j, i, r) if top[a][b] is not None and top[a][b] <= -8]
-                top[j][i] = statistics.mean(around) if around else -40.0
-
-    # Where the zone map has a biome and the heat map nothing, or the other way about, the two
-    # traces disagree about the edge by a cell or two. Extend whichever is missing.
-    for j in range(n):
-        for i in range(n):
-            if top[j][i] is None and region[j][i] != "crater_edge":
-                for r in range(1, 4):
-                    around = [top[a][b] for a, b in ring(n, j, i, r) if top[a][b] is not None]
-                    if around:
-                        top[j][i] = statistics.mean(around)
-                        break
-
-    floor: list[list[float | None]] = [row[:] for row in top]
-
-    # Floating ground. The heat map draws the highest surface, so where the Underwater Islands
-    # hang over a seabed five hundred metres down it gives the islands' tops, and over the Grand
-    # Reef it gives the Floating Island above the waves. Both have open water under them.
-    for j in range(n):
-        for i in range(n):
-            t = top[j][i]
-            if t is None:
-                continue
-            z = HALF - j * DEPTH_CELL - DEPTH_CELL // 2
-            if region[j][i] == "underwater_islands" and t > -430:
-                floor[j][i] = -505.0
-            elif t > 0 and z < 0:
-                around = [top[a][b] for r in range(1, 6) for a, b in ring(n, j, i, r) if top[a][b] is not None and top[a][b] < -60]
-                floor[j][i] = statistics.mean(around) if around else -300.0
-
-    # Below the colour bar's -500 m the trace is flat. Lower it towards the biome's canon deepest
-    # point by how far inside the flat patch a cell lies, so a trench has a bottom and not a lid.
-    deepened: dict[tuple[int, int], float] = {}
-    for j in range(n):
-        for i in range(n):
-            f = floor[j][i]
-            if f is None or f > -490:
-                continue
-            for r in range(1, 12):
-                if any(floor[a][b] is not None and floor[a][b] > -490 for a, b in ring(n, j, i, r)):
-                    break
-            deepest = CANON_DEEPEST.get(region[j][i], 520)
-            deepened[(j, i)] = -min(deepest, 500 + 30 * r)
-    for (j, i), value in deepened.items():
-        if top[j][i] == floor[j][i]:
-            top[j][i] = value
-        floor[j][i] = value
-
-    # Outside the Crater the seabed falls away to the abyss.
-    for j in range(n):
-        for i in range(n):
-            if floor[j][i] is not None:
-                continue
-            for r in range(1, n):
-                edge = [floor[a][b] for a, b in ring(n, j, i, r) if region[a][b] != "crater_edge" and floor[a][b] is not None]
-                if edge:
-                    value = max(ABYSS, min(edge) - ABYSS_DROP_PER_CELL * r)
-                    break
-            else:
-                value = ABYSS
-            floor[j][i] = value
-            top[j][i] = value
-
-    return biomes, [[round(v) for v in row] for row in top], [[round(v) for v in row] for row in floor]
-
-
-def write(biomes, top, floor) -> None:
+def build(game: pathlib.Path) -> None:
+    import numpy as np
+    data = game / "Subnautica_Data/StreamingAssets/SNUnmanagedData"
+    world = data / "Build18"
+    cells = np.frombuffer((world / "biomeMap.bin").read_bytes(), np.uint8)[:CELLS * CELLS].reshape(CELLS, CELLS)
+    zones = np.array(LETTERS)[cells][::-1]
+    runs = read_runs(world)
+    letters, floor, top, thickness = build_map(runs, zones)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "biomes.txt").write_text("\n".join("".join(row) for row in biomes) + "\n", encoding="utf-8", newline="\n")
-    for name, grid in (("top.txt", top), ("floor.txt", floor)):
-        (OUT / name).write_text("\n".join(" ".join(str(v) for v in row) for row in grid) + "\n", encoding="utf-8", newline="\n")
+    (OUT / "biomes.txt").write_text("\n".join("".join(row) for row in letters) + "\n", encoding="utf-8", newline="\n")
+    for name, grid in (("floor", floor), ("island-top", top), ("island-thickness", thickness)):
+        # Half-metres: a gentle slope in whole metres is a staircase eight blocks deep.
+        rows = [" ".join(f"{v:g}" for v in np.round(row * 2) / 2 + 0.0) for row in grid]
+        (OUT / f"{name}.txt").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+    surface = {cell: max(high for _, high in column) for cell, column in runs.items()}
+    assets = (game / "Subnautica_Data/resources.assets").read_bytes()
+    measured = densities(world, read_prefabs((data / "prefabs.db").read_bytes()), read_chances(assets, ORES), read_chances(assets, CREATURES), zones, surface)
+    DENSITY.write_text(json.dumps(measured, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(runs)} columns read; {int((thickness > 1).sum())} cells float")
 
 
-def sample(grid, cell, x, z):
-    """Bilinear, as CraterMap reads it."""
-    fx = (x + HALF) / cell - 0.5
-    fz = (HALF - z) / cell - 0.5
-    i0, j0 = math.floor(fx), math.floor(fz)
-    tx, tz = fx - i0, fz - j0
-    n = len(grid)
+# --- The check -----------------------------------------------------------------------------------
 
-    def at(j, i):
-        return grid[min(n - 1, max(0, j))][min(n - 1, max(0, i))]
-
-    a = at(j0, i0) * (1 - tx) + at(j0, i0 + 1) * tx
-    b = at(j0 + 1, i0) * (1 - tx) + at(j0 + 1, i0 + 1) * tx
-    return a * (1 - tz) + b * tz
-
-
-def check(biomes, floor) -> None:
+def check() -> None:
+    biomes = (OUT / "biomes.txt").read_text(encoding="utf-8").splitlines()
+    floor = [[float(v) for v in row.split()] for row in (OUT / "floor.txt").read_text(encoding="utf-8").splitlines()]
     names = {"Dunes": "D", "Blood Kelp Zone": "B", "Mountains": "M", "Underwater Islands": "U", "Mushroom Forest": "F", "Bulb Zone": "Z",
              "Grassy Plateaus": "G", "Safe Shallows": "S", "Kelp Forest": "K", "Crash Zone": "C", "Crag Field": "R", "Grand Reef": "A",
              "Sparse Reef": "P", "Sea Treader's Path": "T"}
     text = (WIKI / "Crater Map.wiki").read_text(encoding="utf-8")
-    hits = misses = 0
+    hits = total = 0
     errors = []
     for x, y, z, site in re.findall(r"<nowiki>(-?\d+) (-?\d+) (-?\d+)</nowiki>\s*\n\|(.*)", text):
         x, y, z = int(x), int(y), int(z)
-        wanted = [names[l] for l in re.findall(r"\[\[([^\]|]+)", site) if l in names]
+        wanted = [names[name] for name in re.findall(r"\[\[([^\]|]+)", site) if name in names]
         if not wanted or re.search("cave", site, re.I):
             continue
-        j, i = int((HALF - z) // BIOME_CELL), int((x + HALF) // BIOME_CELL)
-        if biomes[j][i] == wanted[-1]:
-            hits += 1
-        else:
-            misses += 1
-        errors.append(abs(sample(floor, DEPTH_CELL, x, z) - y))
+        total += 1
+        hits += biomes[int((HALF - z) // BIOME_CELL)][int((x + HALF) // BIOME_CELL)] == wanted[-1]
+        errors.append(abs(floor[int((HALF - z) // DEPTH_CELL)][int((x + HALF) // DEPTH_CELL)] - y))
     errors.sort()
-    print(f"biome at {hits} of {hits + misses} listed coordinates matches the wiki")
+    print(f"biome at {hits} of {total} listed coordinates matches the wiki")
     print(f"seabed against the same coordinates' depth: median {statistics.median(errors):.0f} m, 80th percentile {errors[int(len(errors) * 0.8)]:.0f} m")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--check", action="store_true", help="compare with the wiki's coordinates instead of writing")
+    parser.add_argument("--game", type=pathlib.Path, help="the folder Subnautica is installed in")
+    parser.add_argument("--check", action="store_true", help="only compare the shipped map with the wiki's coordinates")
     args = parser.parse_args()
-    biomes, top, floor = build()
-    if args.check:
-        check(biomes, floor)
-        return
-    write(biomes, top, floor)
-    land = sum(1 for row in top for v in row if v > 0)
-    floating = sum(1 for a, b in zip(top, floor) for t, f in zip(a, b) if t - f > 40)
-    print(f"wrote {OUT.relative_to(ROOT)}: {land} land cells, {floating} cells with open water under them")
-    check(biomes, floor)
+    if not args.check:
+        if args.game is None:
+            sys.exit("--game is needed to read the map; --check works without it")
+        build(args.game)
+    check()
 
 
 if __name__ == "__main__":

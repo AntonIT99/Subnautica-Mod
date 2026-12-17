@@ -1,0 +1,853 @@
+{
+ "blood_kelp_caves": {
+  "chunks": 295,
+  "plants": {
+   "bloodroot": 0.427,
+   "bloodvine": 2.366,
+   "deep_shroom": 0.922,
+   "gabes_feather": 0.058,
+   "ghost_weed": 0.078,
+   "regress_shell": 0.071,
+   "rouge_cradle": 0.037
+  },
+  "ores": {
+   "magnetite_deposit": 2.618,
+   "shale_outcrop": 5.236,
+   "uraninite_crystal_deposit": 10.031
+  },
+  "creatures": {
+   "blighter": 1697,
+   "blood_crawler": 1980
+  }
+ },
+ "blood_kelp_zone": {
+  "chunks": 2712,
+  "plants": {
+   "bloodroot": 0.033,
+   "bloodvine": 1.087,
+   "cave_bush": 0.007,
+   "deep_shroom": 0.858,
+   "gabes_feather": 0.031,
+   "ghost_weed": 0.041,
+   "rouge_cradle": 0.006,
+   "tree_mushroom": 0.018,
+   "violet_beau": 0.012
+  },
+  "ores": {
+   "magnetite_deposit": 0.206,
+   "quartz_deposit": 3.987,
+   "ruby_deposit": 0.612,
+   "salt_deposit": 0.051,
+   "shale_outcrop": 1.011,
+   "uraninite_crystal_deposit": 0.512
+  },
+  "creatures": {
+   "ampeel": 14,
+   "blighter": 467,
+   "crabsquid": 12
+  }
+ },
+ "bone_fields_caves": {
+  "chunks": 91,
+  "plants": {
+   "crab_claw_kelp": 0.044
+  },
+  "ores": {
+   "magnetite_deposit": 2.008,
+   "nickel_ore_deposit": 2.51
+  },
+  "creatures": {}
+ },
+ "bulb_zone": {
+  "chunks": 2345,
+  "plants": {
+   "cave_bush": 0.012,
+   "coral_shell_plate": 0.012,
+   "glow_bulb": 2.961,
+   "spotted_dockleaf": 0.026,
+   "spotted_reeds": 0.013,
+   "table_coral": 0.018,
+   "tree_leech": 0.012
+  },
+  "ores": {
+   "metal_salvage_scrap": 1.074,
+   "ruby_deposit": 0.205,
+   "salt_deposit": 5.779,
+   "sandstone_outcrop": 1.112,
+   "shale_outcrop": 0.492
+  },
+  "creatures": {
+   "ampeel": 638,
+   "boneshark": 2607,
+   "boomerang": 65176,
+   "eyeye": 34670,
+   "mesmer": 5218,
+   "peeper": 9830
+  }
+ },
+ "bulb_zone_caves": {
+  "chunks": 35,
+  "plants": {
+   "earthen_coral_tubes": 2.603,
+   "eye_stalk": 0.029,
+   "spiked_horn_grass": 0.145,
+   "spotted_dockleaf": 4.078,
+   "tree_leech": 4.338
+  },
+  "ores": {
+   "ruby_deposit": 5.363,
+   "shale_outcrop": 7.15,
+   "uraninite_crystal_deposit": 3.575
+  },
+  "creatures": {
+   "eyeye": 1175,
+   "mesmer": 27,
+   "rockgrub": 989
+  }
+ },
+ "crag_field": {
+  "chunks": 2111,
+  "plants": {
+   "eye_stalk": 0.015,
+   "tiger_plant": 0.11,
+   "voxel_shrub": 0.006
+  },
+  "ores": {
+   "limestone_outcrop": 6.559,
+   "metal_salvage_scrap": 3.006,
+   "quartz_deposit": 1.608,
+   "salt_deposit": 1.789,
+   "sandstone_outcrop": 0.693,
+   "shale_outcrop": 4.591
+  },
+  "creatures": {
+   "boneshark": 3055,
+   "boomerang": 29223,
+   "mesmer": 301,
+   "reginald": 878
+  }
+ },
+ "crash_zone": {
+  "chunks": 8563,
+  "plants": {
+   "acid_mushroom": 0.026,
+   "coral_shell_plate": 0.02,
+   "green_table_coral": 0.017,
+   "redwort": 0.005,
+   "table_coral": 0.009
+  },
+  "ores": {
+   "limestone_outcrop": 2.89,
+   "metal_salvage_scrap": 4.07,
+   "quartz_deposit": 0.928,
+   "ruby_deposit": 0.061,
+   "salt_deposit": 1.314,
+   "sandstone_outcrop": 0.927,
+   "shale_outcrop": 0.058
+  },
+  "creatures": {
+   "biter": 357,
+   "bladderfish": 650,
+   "bleeder": 3,
+   "boneshark": 306,
+   "boomerang": 46399,
+   "holefish": 18748,
+   "hoverfish": 23444,
+   "peeper": 1300,
+   "sandshark": 2250,
+   "stalker": 3718
+  }
+ },
+ "deep_grand_reef": {
+  "chunks": 1084,
+  "plants": {},
+  "ores": {
+   "uraninite_crystal_deposit": 1.068
+  },
+  "creatures": {
+   "boomerang": 24683,
+   "crabsquid": 111,
+   "reginald": 9598
+  }
+ },
+ "deep_sparse_reef": {
+  "chunks": 62,
+  "plants": {
+   "eye_stalk": 1.039,
+   "furled_papyrus": 0.178,
+   "gabes_feather": 0.487,
+   "regress_shell": 0.211,
+   "table_coral": 0.065,
+   "tiger_plant": 0.081,
+   "violet_beau": 0.86
+  },
+  "ores": {
+   "quartz_deposit": 3.521,
+   "ruby_deposit": 3.301,
+   "sandstone_outcrop": 4.308,
+   "shale_outcrop": 4.402
+  },
+  "creatures": {
+   "bleeder": 1302,
+   "reginald": 3255,
+   "rockgrub": 2170
+  }
+ },
+ "dunes": {
+  "chunks": 5027,
+  "plants": {
+   "acid_mushroom": 0.07,
+   "drooping_stingers": 0.006,
+   "furled_papyrus": 0.01,
+   "redwort": 0.093,
+   "ribbon_weed": 0.009,
+   "violet_beau": 0.073
+  },
+  "ores": {
+   "limestone_outcrop": 6.169,
+   "metal_salvage_scrap": 1.136,
+   "quartz_deposit": 1.313,
+   "ruby_deposit": 0.769,
+   "salt_deposit": 2.368,
+   "sandstone_outcrop": 6.272
+  },
+  "creatures": {
+   "bladderfish": 1917,
+   "boomerang": 30651,
+   "cave_crawler": 12924,
+   "eyeye": 17589,
+   "peeper": 14916,
+   "rockgrub": 22742,
+   "sandshark": 4549
+  }
+ },
+ "dunes_caves": {
+  "chunks": 17,
+  "plants": {
+   "acid_mushroom": 1.626,
+   "drooping_stingers": 0.361,
+   "furled_papyrus": 0.06,
+   "redwort": 0.301,
+   "regress_shell": 0.12,
+   "ribbon_weed": 0.241,
+   "rouge_cradle": 0.12,
+   "sea_crown": 0.12,
+   "violet_beau": 0.722
+  },
+  "ores": {
+   "limestone_outcrop": 2.384,
+   "quartz_deposit": 11.018,
+   "sandstone_outcrop": 2.384
+  },
+  "creatures": {
+   "cave_crawler": 92,
+   "rockgrub": 1022
+  }
+ },
+ "floating_island": {
+  "chunks": 1,
+  "plants": {
+   "bulbo_tree": 105.0,
+   "fern_palm": 3.0,
+   "jaffa_cup": 73.0,
+   "lantern_tree": 5.0,
+   "marblemelon_plant": 22.0,
+   "ming_plant": 180.0,
+   "pink_cap": 158.0,
+   "speckled_rattler": 77.0,
+   "voxel_shrub": 180.0
+  },
+  "ores": {},
+  "creatures": {
+   "cave_crawler": 6
+  }
+ },
+ "grand_reef": {
+  "chunks": 4395,
+  "plants": {
+   "membrain_tree": 0.08
+  },
+  "ores": {
+   "limestone_outcrop": 0.687,
+   "quartz_deposit": 1.959,
+   "ruby_deposit": 0.947,
+   "salt_deposit": 0.863,
+   "sandstone_outcrop": 1.252,
+   "shale_outcrop": 0.28
+  },
+  "creatures": {
+   "bladderfish": 15588,
+   "eyeye": 12972,
+   "peeper": 1227
+  }
+ },
+ "grand_reef_caves": {
+  "chunks": 1,
+  "plants": {
+   "membrain_tree": 8.0
+  },
+  "ores": {
+   "ruby_deposit": 813.0,
+   "shale_outcrop": 2032.5,
+   "uraninite_crystal_deposit": 2710.0
+  },
+  "creatures": {
+   "reginald": 32520
+  }
+ },
+ "grassy_plateaus": {
+  "chunks": 2886,
+  "plants": {
+   "acid_mushroom": 2.0,
+   "coral_shell_plate": 0.106,
+   "drooping_stingers": 0.03,
+   "furled_papyrus": 0.015,
+   "jellyshroom": 0.026,
+   "kelp_frond": 0.011,
+   "redwort": 0.033,
+   "ribbon_weed": 0.185,
+   "tiger_plant": 0.038,
+   "tree_leech": 0.021,
+   "veined_nettle": 0.062,
+   "violet_beau": 0.106
+  },
+  "ores": {
+   "limestone_outcrop": 0.967,
+   "quartz_deposit": 3.214,
+   "salt_deposit": 1.584,
+   "sandstone_outcrop": 2.695
+  },
+  "creatures": {
+   "biter": 9276,
+   "boomerang": 60236,
+   "peeper": 1855,
+   "reginald": 36198,
+   "sandshark": 1143
+  }
+ },
+ "grassy_plateaus_caves": {
+  "chunks": 52,
+  "plants": {
+   "acid_mushroom": 7.358,
+   "coral_shell_plate": 1.83,
+   "drooping_stingers": 3.431,
+   "redwort": 1.048,
+   "regress_shell": 0.114,
+   "ribbon_weed": 1.201,
+   "rouge_cradle": 0.152,
+   "sea_crown": 0.114,
+   "tiger_plant": 0.057,
+   "violet_beau": 0.934
+  },
+  "ores": {
+   "limestone_outcrop": 3.247,
+   "quartz_deposit": 21.236,
+   "salt_deposit": 5.309,
+   "sandstone_outcrop": 15.386
+  },
+  "creatures": {
+   "biter": 557,
+   "rockgrub": 1337
+  }
+ },
+ "inactive_lava_zone_corridor": {
+  "chunks": 77,
+  "plants": {
+   "deep_shroom": 3.824
+  },
+  "ores": {},
+  "creatures": {
+   "lava_larva": 1202
+  }
+ },
+ "jellyshroom_cave": {
+  "chunks": 83,
+  "plants": {
+   "cave_bush": 0.421,
+   "drooping_stingers": 0.313,
+   "furled_papyrus": 0.132,
+   "jellyshroom": 9.176,
+   "redwort": 0.506,
+   "regress_shell": 0.072,
+   "rouge_cradle": 0.048,
+   "violet_beau": 1.951
+  },
+  "ores": {
+   "magnetite_deposit": 6.686,
+   "shale_outcrop": 12.715
+  },
+  "creatures": {
+   "biter": 442,
+   "eyeye": 52315
+  }
+ },
+ "kelp_forest": {
+  "chunks": 2040,
+  "plants": {
+   "acid_mushroom": 0.018,
+   "drooping_stingers": 0.168,
+   "kelp_frond": 1.068
+  },
+  "ores": {
+   "limestone_outcrop": 2.591,
+   "metal_salvage_scrap": 3.792,
+   "salt_deposit": 3.745,
+   "sandstone_outcrop": 1.225
+  },
+  "creatures": {
+   "bladderfish": 3844,
+   "boomerang": 34746,
+   "eyeye": 1904,
+   "hoverfish": 8132,
+   "mesmer": 4,
+   "peeper": 6128,
+   "stalker": 129
+  }
+ },
+ "kelp_forest_caves": {
+  "chunks": 47,
+  "plants": {
+   "drooping_stingers": 2.839,
+   "eye_stalk": 0.148,
+   "kelp_frond": 0.021
+  },
+  "ores": {
+   "limestone_outcrop": 42.292,
+   "quartz_deposit": 21.146,
+   "sandstone_outcrop": 23.329
+  },
+  "creatures": {
+   "mesmer": 4
+  }
+ },
+ "lava_castle": {
+  "chunks": 21,
+  "plants": {},
+  "ores": {
+   "crystalline_sulfur_deposit": 1.296,
+   "kyanite_deposit": 2.235,
+   "magnetite_deposit": 1.434
+  },
+  "creatures": {
+   "lava_lizard": 41
+  }
+ },
+ "lava_lakes": {
+  "chunks": 286,
+  "plants": {
+   "cave_bush": 0.01
+  },
+  "ores": {
+   "crystalline_sulfur_deposit": 1.342
+  },
+  "creatures": {
+   "lava_larva": 1978,
+   "lava_lizard": 1083
+  }
+ },
+ "lava_zone": {
+  "chunks": 1925,
+  "plants": {
+   "deep_shroom": 0.447
+  },
+  "ores": {
+   "crystalline_sulfur_deposit": 0.633,
+   "magnetite_deposit": 0.348,
+   "nickel_ore_deposit": 0.333,
+   "quartz_deposit": 0.046,
+   "ruby_deposit": 1.295,
+   "shale_outcrop": 0.832
+  },
+  "creatures": {
+   "lava_larva": 5445,
+   "lava_lizard": 2358
+  }
+ },
+ "lost_river": {
+  "chunks": 26,
+  "plants": {
+   "brine_lily": 0.038,
+   "crab_claw_kelp": 0.305
+  },
+  "ores": {
+   "nickel_ore_deposit": 4.148,
+   "quartz_deposit": 5.819,
+   "ruby_deposit": 7.491
+  },
+  "creatures": {
+   "blood_crawler": 2,
+   "crabsquid": 7,
+   "reginald": 109
+  }
+ },
+ "lost_river_bone_fields": {
+  "chunks": 781,
+  "plants": {
+   "brine_lily": 0.192,
+   "crab_claw_kelp": 0.16,
+   "ghost_weed": 0.241,
+   "green_table_coral": 0.146,
+   "pyrocoral": 0.128
+  },
+  "ores": {
+   "crystalline_sulfur_deposit": 1.238,
+   "limestone_outcrop": 0.784,
+   "nickel_ore_deposit": 0.544,
+   "quartz_deposit": 1.854,
+   "ruby_deposit": 2.622,
+   "sandstone_outcrop": 0.98,
+   "shale_outcrop": 0.214
+  },
+  "creatures": {
+   "bleeder": 732,
+   "crabsquid": 9,
+   "mesmer": 287
+  }
+ },
+ "lost_river_corridor": {
+  "chunks": 167,
+  "plants": {
+   "acid_mushroom": 0.281,
+   "cave_bush": 0.293,
+   "ghost_weed": 0.227,
+   "jordis_tung": 0.024,
+   "pyrocoral": 0.64,
+   "rouge_cradle": 0.084,
+   "spotted_dockleaf": 0.108,
+   "table_coral": 0.149,
+   "veined_nettle": 0.084,
+   "violet_beau": 0.389
+  },
+  "ores": {
+   "quartz_deposit": 3.271,
+   "ruby_deposit": 1.494,
+   "sandstone_outcrop": 3.271,
+   "shale_outcrop": 1.17,
+   "uraninite_crystal_deposit": 5.679
+  },
+  "creatures": {
+   "reginald": 2102
+  }
+ },
+ "lost_river_ghost_canyon": {
+  "chunks": 39,
+  "plants": {},
+  "ores": {
+   "nickel_ore_deposit": 4.769,
+   "quartz_deposit": 10.618,
+   "ruby_deposit": 5.441
+  },
+  "creatures": {
+   "blood_crawler": 2,
+   "reginald": 285
+  }
+ },
+ "lost_river_ghost_forest": {
+  "chunks": 263,
+  "plants": {
+   "ghost_weed": 0.156
+  },
+  "ores": {
+   "crystalline_sulfur_deposit": 0.856,
+   "magnetite_deposit": 0.642,
+   "nickel_ore_deposit": 1.053,
+   "quartz_deposit": 1.657,
+   "ruby_deposit": 0.702,
+   "sandstone_outcrop": 1.988,
+   "shale_outcrop": 0.702
+  },
+  "creatures": {
+   "bleeder": 113,
+   "blood_crawler": 281,
+   "reginald": 509
+  }
+ },
+ "lost_river_junction": {
+  "chunks": 311,
+  "plants": {
+   "bloodvine": 0.193,
+   "green_table_coral": 0.113,
+   "pyrocoral": 0.058
+  },
+  "ores": {
+   "limestone_outcrop": 2.957,
+   "quartz_deposit": 3.9,
+   "ruby_deposit": 1.734,
+   "shale_outcrop": 1.364,
+   "uraninite_crystal_deposit": 0.272
+  },
+  "creatures": {
+   "reginald": 4483
+  }
+ },
+ "lost_river_tree_cove": {
+  "chunks": 304,
+  "plants": {
+   "deep_shroom": 5.725
+  },
+  "ores": {
+   "magnetite_deposit": 0.666,
+   "nickel_ore_deposit": 1.78,
+   "ruby_deposit": 0.547,
+   "sandstone_outcrop": 2.329,
+   "uraninite_crystal_deposit": 1.472
+  },
+  "creatures": {
+   "bladderfish": 315
+  }
+ },
+ "mountain_island": {
+  "chunks": 87,
+  "plants": {
+   "bulbo_tree": 0.437,
+   "pink_cap": 0.242,
+   "speckled_rattler": 0.081,
+   "tree_leech": 0.058
+  },
+  "ores": {
+   "salt_deposit": 0.252
+  },
+  "creatures": {
+   "cave_crawler": 40
+  }
+ },
+ "mountains": {
+  "chunks": 4597,
+  "plants": {
+   "blue_palm": 0.005,
+   "cave_bush": 0.033,
+   "spotted_reeds": 0.189,
+   "violet_beau": 0.035
+  },
+  "ores": {
+   "magnetite_deposit": 1.177,
+   "sandstone_outcrop": 2.644,
+   "shale_outcrop": 3.426,
+   "uraninite_crystal_deposit": 0.449
+  },
+  "creatures": {
+   "biter": 13975,
+   "peeper": 40644,
+   "reginald": 5826
+  }
+ },
+ "mountains_caves": {
+  "chunks": 161,
+  "plants": {
+   "blue_palm": 1.871,
+   "cave_bush": 0.789,
+   "coral_shell_plate": 0.012,
+   "drooping_stingers": 0.59,
+   "eye_stalk": 0.025,
+   "furled_papyrus": 0.112,
+   "redwort": 0.193,
+   "regress_shell": 0.081,
+   "spiked_horn_grass": 0.031,
+   "spotted_dockleaf": 1.056,
+   "spotted_reeds": 7.507,
+   "tree_leech": 1.585,
+   "violet_beau": 0.733
+  },
+  "ores": {
+   "magnetite_deposit": 1.156,
+   "ruby_deposit": 0.69,
+   "shale_outcrop": 2.56,
+   "uraninite_crystal_deposit": 1.92
+  },
+  "creatures": {
+   "biter": 318,
+   "boomerang": 496,
+   "rockgrub": 1480
+  }
+ },
+ "mushroom_forest": {
+  "chunks": 2662,
+  "plants": {
+   "acid_mushroom": 0.21,
+   "jordis_tung": 0.023,
+   "ribbon_weed": 0.026,
+   "table_coral": 0.024,
+   "tree_leech": 3.848,
+   "tree_mushroom": 8.344,
+   "veined_nettle": 0.008
+  },
+  "ores": {
+   "limestone_outcrop": 0.823,
+   "salt_deposit": 2.47,
+   "sandstone_outcrop": 0.168,
+   "shale_outcrop": 0.269
+  },
+  "creatures": {
+   "bladderfish": 6,
+   "boneshark": 6,
+   "boomerang": 13285,
+   "holefish": 820,
+   "mesmer": 6,
+   "peeper": 12107,
+   "rockgrub": 6
+  }
+ },
+ "mushroom_forest_caves": {
+  "chunks": 9,
+  "plants": {
+   "coral_shell_plate": 0.535,
+   "ribbon_weed": 0.321,
+   "tree_leech": 10.697
+  },
+  "ores": {
+   "shale_outcrop": 21.073
+  },
+  "creatures": {
+   "holefish": 788
+  }
+ },
+ "safe_shallows": {
+  "chunks": 1451,
+  "plants": {
+   "acid_mushroom": 5.749,
+   "blue_palm": 0.108,
+   "coral_shell_plate": 0.026,
+   "drooping_stingers": 0.007,
+   "giant_coral_tubes": 0.088,
+   "kelp_frond": 0.01,
+   "ribbon_weed": 0.64,
+   "spotted_reeds": 0.028,
+   "table_coral": 1.776,
+   "veined_nettle": 0.183
+  },
+  "ores": {
+   "limestone_outcrop": 2.796,
+   "metal_salvage_scrap": 1.314,
+   "quartz_deposit": 0.56
+  },
+  "creatures": {
+   "bladderfish": 3258,
+   "boomerang": 7659,
+   "peeper": 21150
+  }
+ },
+ "safe_shallows_caves": {
+  "chunks": 48,
+  "plants": {
+   "acid_mushroom": 2.057,
+   "giant_coral_tubes": 0.063,
+   "ribbon_weed": 0.126,
+   "veined_nettle": 0.189
+  },
+  "ores": {
+   "limestone_outcrop": 13.946,
+   "quartz_deposit": 16.69,
+   "sandstone_outcrop": 3.904
+  },
+  "creatures": {
+   "holefish": 2658,
+   "rockgrub": 62
+  }
+ },
+ "sea_treaders_path": {
+  "chunks": 1650,
+  "plants": {
+   "cave_bush": 0.183,
+   "deep_shroom": 0.325,
+   "membrain_tree": 0.015,
+   "spiked_horn_grass": 0.439,
+   "violet_beau": 0.05
+  },
+  "ores": {
+   "limestone_outcrop": 4.465,
+   "magnetite_deposit": 1.339,
+   "quartz_deposit": 0.747,
+   "salt_deposit": 3.149,
+   "sandstone_outcrop": 2.519,
+   "shale_outcrop": 2.679
+  },
+  "creatures": {
+   "boomerang": 22960,
+   "eyeye": 17202,
+   "peeper": 5197,
+   "reginald": 2465
+  }
+ },
+ "sea_treaders_tunnel_caves": {
+  "chunks": 160,
+  "plants": {
+   "cave_bush": 0.974,
+   "deep_shroom": 7.414,
+   "furled_papyrus": 0.3,
+   "gabes_feather": 0.306,
+   "regress_shell": 0.175,
+   "spiked_horn_grass": 0.05,
+   "violet_beau": 2.324
+  },
+  "ores": {
+   "limestone_outcrop": 2.656,
+   "quartz_deposit": 3.305,
+   "ruby_deposit": 2.656,
+   "salt_deposit": 11.018,
+   "shale_outcrop": 2.656
+  },
+  "creatures": {
+   "boomerang": 882
+  }
+ },
+ "sparse_reef": {
+  "chunks": 1211,
+  "plants": {
+   "brain_coral": 0.012,
+   "eye_stalk": 0.064,
+   "redwort": 0.09,
+   "spiked_horn_grass": 0.023,
+   "table_coral": 0.035,
+   "violet_beau": 0.021
+  },
+  "ores": {
+   "limestone_outcrop": 0.737,
+   "salt_deposit": 1.714,
+   "shale_outcrop": 0.461
+  },
+  "creatures": {
+   "bleeder": 194,
+   "boomerang": 432,
+   "peeper": 432,
+   "reginald": 1382
+  }
+ },
+ "underwater_islands": {
+  "chunks": 1433,
+  "plants": {
+   "bloodvine": 0.008,
+   "deep_shroom": 0.008,
+   "drooping_stingers": 0.104,
+   "earthen_coral_tubes": 2.686,
+   "redwort": 0.414,
+   "spotted_dockleaf": 0.035,
+   "violet_beau": 0.142
+  },
+  "ores": {
+   "limestone_outcrop": 1.94,
+   "quartz_deposit": 1.351,
+   "salt_deposit": 1.299,
+   "sandstone_outcrop": 1.082,
+   "shale_outcrop": 1.082
+  },
+  "creatures": {
+   "bladderfish": 41682,
+   "boneshark": 4747,
+   "boomerang": 11474,
+   "peeper": 13894
+  }
+ },
+ "underwater_islands_caves": {
+  "chunks": 29,
+  "plants": {
+   "spotted_dockleaf": 2.349
+  },
+  "ores": {
+   "ruby_deposit": 15.543,
+   "shale_outcrop": 10.47
+  },
+  "creatures": {
+   "cave_crawler": 5750
+  }
+ }
+}

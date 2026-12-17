@@ -12,12 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Crater as the wiki maps it: which biome is where, and how deep the seabed is.
+ * The Crater as the game has it: which biome is where, how deep the seabed is and what floats over it.
  *
  * <p>
- * Read once from {@code biomes.txt}, {@code top.txt} and {@code floor.txt} beside this class, which
- * {@code scripts/make-crater-map.py} builds from two maps traced off the Subnautica wiki and checks
- * against the coordinates the wiki lists. One block is one metre and the game's origin is ours, so
+ * Read once from the grids beside this class, which {@code scripts/make-crater-map.py} takes out of
+ * an installed copy of Subnautica and checks against the coordinates the wiki lists. One block is one metre and the game's origin is ours, so
  * a coordinate read off the wiki is a coordinate to teleport to - with z negated, because the game
  * counts z northwards and Minecraft southwards.
  *
@@ -33,32 +32,21 @@ public final class CraterMap
     /** Width of one copy of the map, in blocks. */
     public static final int SPAN = 4096;
     private static final int HALF = SPAN / 2;
-    private static final int BIOME_CELL = 16;
-    private static final int DEPTH_CELL = 32;
 
     private static final CraterMap INSTANCE = new CraterMap();
 
+    /** A zone per cell of 4 m, the size Minecraft stores biomes in, so a border here is a border there. */
     private final CraterBiome[][] biomes;
-    private final int biomeCells;
-    private final float[][] top;
     private final float[][] floor;
-    private final int depthCells;
+    private final float[][] islandTop;
+    private final float[][] islandThickness;
 
     private CraterMap()
     {
-        List<String> rows = lines("biomes.txt");
-        biomeCells = rows.size();
-        biomes = new CraterBiome[biomeCells][biomeCells];
-        for (int j = 0; j < biomeCells; j++)
-        {
-            for (int i = 0; i < biomeCells; i++)
-            {
-                biomes[j][i] = CraterBiome.ofLetter(rows.get(j).charAt(i));
-            }
-        }
-        top = numbers("top.txt");
+        biomes = zones();
         floor = numbers("floor.txt");
-        depthCells = top.length;
+        islandTop = numbers("island-top.txt");
+        islandThickness = numbers("island-thickness.txt");
     }
 
     public static CraterMap get()
@@ -77,24 +65,29 @@ public final class CraterMap
         return coordinate - SPAN * Math.floor((coordinate + HALF) / SPAN);
     }
 
-    /** The zone at a block position, as the wiki draws it. */
+    /** The zone at a block position. */
     public CraterBiome zoneAt(double x, double z)
     {
-        int i = Mth.clamp((int) Math.floor((wrap(x) + HALF) / BIOME_CELL), 0, biomeCells - 1);
-        int j = Mth.clamp((int) Math.floor((wrap(z) + HALF) / BIOME_CELL), 0, biomeCells - 1);
-        return biomes[j][i];
+        double cell = (double) SPAN / biomes.length;
+        return biomes[Mth.floor((wrap(z) + HALF) / cell)][Mth.floor((wrap(x) + HALF) / cell)];
     }
 
-    /** The highest ground at a position, in metres from the sea: up for islands, down for the seabed. */
-    public double topAt(double x, double z)
-    {
-        return bilinear(top, x, z);
-    }
-
-    /** The seabed, which is the top except where something floats over open water. */
+    /** The seabed, in metres from the sea: up for the Mountain Island, down for everything else. */
     public double floorAt(double x, double z)
     {
         return bilinear(floor, x, z);
+    }
+
+    /** The top of what floats over the seabed. Means something only where {@link #islandThicknessAt} is positive. */
+    public double islandTopAt(double x, double z)
+    {
+        return bilinear(islandTop, x, z);
+    }
+
+    /** How thick the ground floating at a position is, thinning to 0 at its edge and past it. */
+    public double islandThicknessAt(double x, double z)
+    {
+        return bilinear(islandThickness, x, z);
     }
 
     /**
@@ -102,10 +95,11 @@ public final class CraterMap
      * way the rows run - row 0 is the game's north, which is Minecraft's negative z - so it needs
      * no mirroring here.
      */
-    private double bilinear(float[][] grid, double x, double z)
+    private static double bilinear(float[][] grid, double x, double z)
     {
-        double fx = (wrap(x) + HALF) / DEPTH_CELL - 0.5;
-        double fz = (wrap(z) + HALF) / DEPTH_CELL - 0.5;
+        double cell = (double) SPAN / grid.length;
+        double fx = (wrap(x) + HALF) / cell - 0.5;
+        double fz = (wrap(z) + HALF) / cell - 0.5;
         int i0 = Mth.floor(fx);
         int j0 = Mth.floor(fz);
         double tx = fx - i0;
@@ -116,9 +110,9 @@ public final class CraterMap
     }
 
     /** Past either edge the neighbouring copy begins, so the grid wraps as the world does. */
-    private float cell(float[][] grid, int j, int i)
+    private static float cell(float[][] grid, int j, int i)
     {
-        return grid[Math.floorMod(j, depthCells)][Math.floorMod(i, depthCells)];
+        return grid[Math.floorMod(j, grid.length)][Math.floorMod(i, grid.length)];
     }
 
     /** Beside this class in the jar: a relative name resolves against its package already. */
@@ -145,6 +139,27 @@ public final class CraterMap
         {
             throw new UncheckedIOException(exception);
         }
+    }
+
+    private static CraterBiome[][] zones()
+    {
+        List<String> rows = lines("biomes.txt");
+        // Looked up once a letter: the map has a million cells.
+        CraterBiome[] letters = new CraterBiome[128];
+        for (char letter = 0; letter < letters.length; letter++)
+        {
+            letters[letter] = CraterBiome.ofLetter(letter);
+        }
+        CraterBiome[][] grid = new CraterBiome[rows.size()][rows.size()];
+        for (int j = 0; j < grid.length; j++)
+        {
+            String row = rows.get(j);
+            for (int i = 0; i < grid.length; i++)
+            {
+                grid[j][i] = letters[row.charAt(i)];
+            }
+        }
+        return grid;
     }
 
     private static float[][] numbers(String name)

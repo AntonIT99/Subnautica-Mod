@@ -90,15 +90,15 @@ chamber blood_kelp_caves -1310 475 -255 40 20 35
 shaft blood_kelp_caves -1320 -260 -1310 470 -255 8
 chamber bulb_zone_caves 800 275 520 70 28 50
 shaft bulb_zone_caves 860 520 830 255 520 8
-tube bulb_zone_caves 790 255 540 745 225 580 9
+tube bulb_zone_caves 790 255 540 745 250 582 9
 chamber bulb_zone_caves 925 275 635 40 18 40
 shaft bulb_zone_caves 910 615 920 270 625 7
 shaft bulb_zone_caves 910 650 920 270 645 7
 chamber bulb_zone_caves 1205 305 585 45 20 40
 shaft bulb_zone_caves 1205 560 1205 300 575 7
 shaft bulb_zone_caves 1215 565 1212 300 580 7
-chamber mushroom_forest_caves 720 215 600 50 22 45
-shaft mushroom_forest_caves 740 580 730 210 590 8
+chamber mushroom_forest_caves 720 255 600 50 16 45
+shaft mushroom_forest_caves 740 580 730 250 590 8
 chamber mushroom_forest_caves -870 205 590 40 22 35
 shaft mushroom_forest_caves -890 590 -880 190 590 7
 shaft mushroom_forest_caves -855 575 -860 190 580 7
@@ -156,45 +156,41 @@ shaft sea_treaders_tunnel_caves -1200 -830 -1215 290 -805 7
 chamber deep_sparse_reef -850 285 -820 90 30 75
 chamber deep_sparse_reef -740 298 -735 40 22 40
 tube deep_sparse_reef -790 282 -790 -750 280 -745 16
-chamber safe_shallows_caves 105 49.8 -187 18 6 14
-shaft safe_shallows_caves 91 -187 99 49.8 -187 4
-chamber safe_shallows_caves 101 68.6 191 18 6 14
-shaft safe_shallows_caves 87 191 95 68.6 191 4
-chamber safe_shallows_caves -176 66.0 158 18 6 14
-shaft safe_shallows_caves -190 158 -182 66.0 158 4
-chamber safe_shallows_caves 158 72.1 19 18 6 14
-shaft safe_shallows_caves 144 19 152 72.1 19 4
-chamber safe_shallows_caves -631 44.4 224 18 6 14
-shaft safe_shallows_caves -645 224 -637 44.4 224 4
-chamber safe_shallows_caves -30 49.7 -386 18 6 14
-shaft safe_shallows_caves -44 -386 -36 49.7 -386 4
-chamber safe_shallows_caves -198 59.3 26 18 6 14
-shaft safe_shallows_caves -212 26 -204 59.3 26 4
-chamber safe_shallows_caves 335 56.0 -254 18 6 14
-shaft safe_shallows_caves 321 -254 329 56.0 -254 4
-chamber safe_shallows_caves 422 54.9 -69 18 6 14
-shaft safe_shallows_caves 408 -69 416 54.9 -69 4
-chamber safe_shallows_caves -417 64.0 178 18 6 14
-shaft safe_shallows_caves -431 178 -423 64.0 178 4
+chamber safe_shallows_caves 105 61.3 -187 18 6 14
+shaft safe_shallows_caves 91 -187 99 61.3 -187 4
+chamber safe_shallows_caves 101 94.0 191 18 6 14
+shaft safe_shallows_caves 87 191 95 94.0 191 4
+chamber safe_shallows_caves -87 56.7 -481 18 6 14
+shaft safe_shallows_caves -101 -481 -93 56.7 -481 4
+chamber safe_shallows_caves -176 71.0 158 18 6 14
+shaft safe_shallows_caves -190 158 -182 71.0 158 4
+chamber safe_shallows_caves -631 56.4 224 18 6 14
+shaft safe_shallows_caves -645 224 -637 56.4 224 4
+chamber safe_shallows_caves 91 72.0 -354 18 6 14
+shaft safe_shallows_caves 77 -354 85 72.0 -354 4
+chamber safe_shallows_caves -411 57.9 214 18 6 14
+shaft safe_shallows_caves -425 214 -417 57.9 214 4
+chamber safe_shallows_caves 335 51.7 -254 18 6 14
+shaft safe_shallows_caves 321 -254 329 51.7 -254 4
+chamber safe_shallows_caves 422 62.1 -69 18 6 14
+shaft safe_shallows_caves 408 -69 416 62.1 -69 4
+chamber safe_shallows_caves 158 88.9 -37 18 6 14
+shaft safe_shallows_caves 144 -37 152 88.9 -37 4
 tube grand_reef_caves -800 440 -1480 -720 445 -1420 8
 shaft grand_reef_caves -800 -1480 -795 435 -1475 6
-tube grand_reef_caves -611 372.6 -1429 -561 378.6 -1399 7
-shaft grand_reef_caves -611 -1429 -607 372.6 -1427 5
-tube grand_reef_caves -957 257.7 -995 -907 263.7 -965 7
-shaft grand_reef_caves -957 -995 -953 257.7 -993 5
-tube grand_reef_caves -547 381.2 -995 -497 387.2 -965 7
-shaft grand_reef_caves -547 -995 -543 381.2 -993 5
-tube grand_reef_caves -179 328.6 -1361 -129 334.6 -1331 7
-shaft grand_reef_caves -179 -1361 -175 328.6 -1359 5
-tube grand_reef_caves -1351 394.6 -1436 -1301 400.6 -1406 7
-shaft grand_reef_caves -1351 -1436 -1347 394.6 -1434 5
-tube grand_reef_caves -839 441.9 -1580 -789 447.9 -1550 7
-shaft grand_reef_caves -839 -1580 -835 441.9 -1578 5
-chamber underwater_islands_caves -285 413.8 1033 28 12 24
-tube underwater_islands_caves -285 413.8 1033 -255 403.8 1063 6
-chamber underwater_islands_caves -161 358.8 1229 28 12 24
-tube underwater_islands_caves -161 358.8 1229 -131 348.8 1259 6
-chamber underwater_islands_caves 61 230.3 885 28 12 24
-tube underwater_islands_caves 61 230.3 885 91 220.3 915 6
-chamber underwater_islands_caves -632 217.7 979 28 12 24
-tube underwater_islands_caves -632 217.7 979 -602 207.7 1009 6
+tube grand_reef_caves -611 374.0 -1429 -561 380.0 -1399 7
+shaft grand_reef_caves -611 -1429 -607 374.0 -1427 5
+tube grand_reef_caves -957 257.4 -995 -907 263.4 -965 7
+shaft grand_reef_caves -957 -995 -953 257.4 -993 5
+tube grand_reef_caves -547 388.0 -995 -497 394.0 -965 7
+shaft grand_reef_caves -547 -995 -543 388.0 -993 5
+tube grand_reef_caves -1351 387.1 -1436 -1301 393.1 -1406 7
+shaft grand_reef_caves -1351 -1436 -1347 387.1 -1434 5
+tube grand_reef_caves -839 420.9 -1580 -789 426.9 -1550 7
+shaft grand_reef_caves -839 -1580 -835 420.9 -1578 5
+tube grand_reef_caves -714 423.4 -1013 -664 429.4 -983 7
+shaft grand_reef_caves -714 -1013 -710 423.4 -1011 5
+chamber underwater_islands_caves -102 296 981 20 9 18
+tube underwater_islands_caves -102 296 981 -72 286 1011 6
+chamber underwater_islands_caves -47 210 622 20 9 18
+tube underwater_islands_caves -47 210 622 -17 200 652 6
