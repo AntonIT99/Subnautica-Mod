@@ -4,7 +4,9 @@
     python scripts/voice-check.py --species stalker --near 8 --far 70
 
 A sound cannot be listened to through the test bridge, so this reads the one thing Minecraft
-writes down about a sound it is playing: the subtitle. The near and far recordings carry different
+writes down about a sound it is playing: the subtitle. **It therefore needs `showSubtitles:true`
+in `run/bridge/options.txt`**, which the bridged client ships with off - without it every frame
+comes back empty and the check looks like a creature that never called. The near and far recordings carry different
 subtitles on purpose - "Biter calls" against "Biter calls, far off" - which is worth having for a
 player reading them and is also what makes the switch visible here.
 
@@ -22,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import pathlib
 import sys
 import time
 import urllib.error
@@ -101,6 +104,11 @@ def main() -> None:
         call("POST", f"wait?ticks={LISTEN_TICKS}")
         call("POST", f"screenshot?name=voice-{arguments.species}-{label}.png")
         print(f"{label:4s} {distance:5.1f} blocks: voice-{arguments.species}-{label}.png")
+
+    options = pathlib.Path(__file__).resolve().parent.parent / "run/bridge/options.txt"
+    if options.exists() and "showSubtitles:true" not in options.read_text(encoding="utf-8", errors="ignore"):
+        print(f"\nWARNING: {options} does not say showSubtitles:true, so the frames will carry no", file=sys.stderr)
+        print("subtitle whatever the creatures do, and this check cannot tell you anything.", file=sys.stderr)
 
     print("\nRead the subtitle in the bottom right of each frame. The near one should name the")
     print("species alone and the far one should say it is far off; the same line in both means")
