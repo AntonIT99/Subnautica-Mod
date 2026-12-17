@@ -24,7 +24,7 @@
     "water_ambient": [
       {
         "type": "subnautica:reginald",
-        "weight": 6,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       }
@@ -43,13 +43,17 @@
     [],
     [],
     [
-      "subnautica:crater/lava_vent_lost_river_junction_one_in_4"
+      "subnautica:crater/lava_vent_lost_river_junction_0_2"
     ],
     [
-      "subnautica:crater/crystalline_sulfur_deposit_lost_river_junction_one_in_4",
-      "subnautica:crater/green_table_coral_lost_river_junction_1",
-      "subnautica:crater/limestone_outcrop_lost_river_junction_1",
-      "subnautica:crater/shale_outcrop_lost_river_junction_1"
+      "subnautica:crater/bloodvine_lost_river_junction_0_4",
+      "subnautica:crater/green_table_coral_lost_river_junction_0_1",
+      "subnautica:crater/limestone_outcrop_lost_river_junction_1_45",
+      "subnautica:crater/pyrocoral_lost_river_junction_0_06",
+      "subnautica:crater/quartz_deposit_lost_river_junction_1_9",
+      "subnautica:crater/ruby_deposit_lost_river_junction_0_5",
+      "subnautica:crater/shale_outcrop_lost_river_junction_0_4",
+      "subnautica:crater/uraninite_crystal_deposit_lost_river_junction_0_2"
     ],
     []
   ]

@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.HashSet;
 import java.util.List;
@@ -106,6 +107,25 @@ public final class ResourceTests
 
         helper.assertTrue(placed > 0, "sixteen attempts over a flooded floor placed nothing");
         helper.assertTrue(countOutcrops(helper) > 0, "nothing was placed where it could be seen");
+        helper.succeed();
+    }
+
+    /**
+     * An outcrop is a model lying on the seabed: it keeps the water it stands in, offers no top for
+     * a second one, and goes when the ground under it does.
+     */
+    @GameTest(template = "empty")
+    public static void outcropsLieInTheWaterOnTheGround(GameTestHelper helper)
+    {
+        flood(helper);
+        BlockPos position = new BlockPos(1, 1, 1);
+        helper.setBlock(position, ModBlocks.QUARTZ_DEPOSIT.get());
+
+        helper.assertTrue(helper.getBlockState(position).getFluidState().is(Fluids.WATER), "an outcrop left a dry hole in the sea");
+        helper.assertFalse(ModBlocks.QUARTZ_DEPOSIT.get().defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(position.above())), "an outcrop can stand on another");
+
+        helper.setBlock(position.below(), Blocks.WATER);
+        helper.assertFalse(helper.getBlockState(position).is(ModBlocks.QUARTZ_DEPOSIT.get()), "an outcrop hangs in the water with its ground gone");
         helper.succeed();
     }
 

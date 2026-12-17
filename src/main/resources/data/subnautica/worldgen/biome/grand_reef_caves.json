@@ -24,7 +24,7 @@
     "water_ambient": [
       {
         "type": "subnautica:reginald",
-        "weight": 8,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       }
@@ -44,8 +44,10 @@
     [],
     [],
     [
-      "subnautica:crater/membrain_tree_grand_reef_caves_one_in_3",
-      "subnautica:crater/shale_outcrop_grand_reef_caves_1"
+      "subnautica:crater/membrain_tree_grand_reef_caves_0_2",
+      "subnautica:crater/ruby_deposit_grand_reef_caves_6",
+      "subnautica:crater/shale_outcrop_grand_reef_caves_6",
+      "subnautica:crater/uraninite_crystal_deposit_grand_reef_caves_6"
     ],
     []
   ]

@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:biter",
-        "weight": 4,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 3
       }
@@ -31,7 +31,7 @@
     "water_ambient": [
       {
         "type": "subnautica:rockgrub",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       }
@@ -51,18 +51,20 @@
     [],
     [],
     [
-      "subnautica:crater/acid_mushroom_grassy_plateaus_caves_1",
-      "subnautica:crater/coral_shell_plate_grassy_plateaus_caves_1",
-      "subnautica:crater/drooping_stingers_grassy_plateaus_caves_3",
-      "subnautica:crater/quartz_deposit_grassy_plateaus_caves_one_in_2",
-      "subnautica:crater/redwort_grassy_plateaus_caves_1",
-      "subnautica:crater/regress_shell_grassy_plateaus_caves_1",
-      "subnautica:crater/ribbon_weed_grassy_plateaus_caves_1",
-      "subnautica:crater/rouge_cradle_grassy_plateaus_caves_1",
-      "subnautica:crater/sandstone_outcrop_grassy_plateaus_caves_1",
-      "subnautica:crater/sea_crown_grassy_plateaus_caves_1",
-      "subnautica:crater/tiger_plant_grassy_plateaus_caves_1",
-      "subnautica:crater/violet_beau_grassy_plateaus_caves_1"
+      "subnautica:crater/acid_mushroom_grassy_plateaus_caves_8_35",
+      "subnautica:crater/coral_shell_plate_grassy_plateaus_caves_2_05",
+      "subnautica:crater/drooping_stingers_grassy_plateaus_caves_3_9",
+      "subnautica:crater/limestone_outcrop_grassy_plateaus_caves_0_5",
+      "subnautica:crater/quartz_deposit_grassy_plateaus_caves_6",
+      "subnautica:crater/redwort_grassy_plateaus_caves_1_2",
+      "subnautica:crater/regress_shell_grassy_plateaus_caves_0_1",
+      "subnautica:crater/ribbon_weed_grassy_plateaus_caves_1_35",
+      "subnautica:crater/rouge_cradle_grassy_plateaus_caves_0_2",
+      "subnautica:crater/salt_deposit_grassy_plateaus_caves_2_05",
+      "subnautica:crater/sandstone_outcrop_grassy_plateaus_caves_1_65",
+      "subnautica:crater/sea_crown_grassy_plateaus_caves_0_1",
+      "subnautica:crater/tiger_plant_grassy_plateaus_caves_0_08",
+      "subnautica:crater/violet_beau_grassy_plateaus_caves_1_05"
     ],
     []
   ]

@@ -206,8 +206,15 @@ public final class FloraTests
         helper.assertTrue(kelp.height().getMaxValue() > 1, "the creepvine feature grows it one segment tall, which is weed with a longer name");
         helper.assertTrue(kelp.attempts() > 0, "the creepvine feature tries to place nothing");
 
-        helper.assertTrue(SeafloorFloraFeature.grow(helper.getLevel(), RandomSource.create(9), helper.absolutePos(new BlockPos(1, 1, 1)), kelp) > 0,
-            "the configured kelp bed grew nothing on a seabed");
+        // Several clumps, because one is three plants over a wider square than this seabed, and all
+        // three may land past its edge.
+        RandomSource random = RandomSource.create(9);
+        int grown = 0;
+        for (int clump = 0; clump < 8; clump++)
+        {
+            grown += SeafloorFloraFeature.grow(helper.getLevel(), random, helper.absolutePos(new BlockPos(1, 1, 1)), kelp);
+        }
+        helper.assertTrue(grown > 0, "the configured kelp grew nothing on a seabed in eight clumps");
         helper.succeed();
     }
 

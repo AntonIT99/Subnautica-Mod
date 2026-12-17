@@ -107,7 +107,7 @@ python scripts/crater-survey.py
 puts it and counts the creatures that spawned there.
 
 The Crater is data, each part written by a script rather than edited by hand:
-`scripts/make-crater-map.py` (the traced biome and depth map), `scripts/make-crater-caves.py` (every
+`scripts/make-crater-map.py` (the biome and depth map, read from an installed copy of Subnautica), `scripts/make-crater-caves.py` (every
 cave, at the wiki's coordinates), `scripts/make-crater-biomes.py` (fauna, flora and colours per
 biome), `scripts/make-crater-noise.py` (the dimension's height and surface rules) and
 `scripts/import-donor-flora.py` (the plants and ground blocks). Each checks its result against the

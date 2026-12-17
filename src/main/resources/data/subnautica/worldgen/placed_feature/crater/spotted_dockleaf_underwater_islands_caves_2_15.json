@@ -1,0 +1,44 @@
+{
+  "feature": "subnautica:flora/spotted_dockleaf",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 2,
+            "weight": 85
+          },
+          {
+            "data": 3,
+            "weight": 15
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": -234
+        },
+        "max_inclusive": {
+          "absolute": -209
+        }
+      }
+    },
+    {
+      "type": "subnautica:cave_scan",
+      "up": false,
+      "max_steps": 256
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/magnetite_deposit"
-    }
+    "": [
+      {
+        "model": "subnautica:block/magnetite_deposit"
+      },
+      {
+        "model": "subnautica:block/magnetite_deposit",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/magnetite_deposit",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/magnetite_deposit",
+        "y": 270
+      }
+    ]
   }
 }

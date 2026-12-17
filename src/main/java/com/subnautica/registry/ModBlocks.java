@@ -46,25 +46,28 @@ public final class ModBlocks
     /** The lit opening. It has no item: like a nether portal, it is made, not placed. */
     public static final DeferredBlock<PrecursorGatewayBlock> PRECURSOR_GATEWAY = REGISTER.register("precursor_gateway", PrecursorGatewayBlock::new);
 
+    // An outcrop's numbers are its model's width and height in sixteenths, then the light it gives:
+    // scripts/import-donor-ores.py prints the first two when it writes the models.
+
     /** Titanium and copper: the first two materials a diver meets, and the ones P4 needs first. */
-    public static final DeferredBlock<OutcropBlock> LIMESTONE_OUTCROP = REGISTER.register("limestone_outcrop", () -> new OutcropBlock(MapColor.SAND));
+    public static final DeferredBlock<OutcropBlock> LIMESTONE_OUTCROP = REGISTER.register("limestone_outcrop", () -> new OutcropBlock(MapColor.SAND, 14, 10, 0));
 
     /** Lead, silver and gold: the middle tier, for tools and electronics. */
-    public static final DeferredBlock<OutcropBlock> SANDSTONE_OUTCROP = REGISTER.register("sandstone_outcrop", () -> new OutcropBlock(MapColor.TERRACOTTA_ORANGE));
+    public static final DeferredBlock<OutcropBlock> SANDSTONE_OUTCROP = REGISTER.register("sandstone_outcrop", () -> new OutcropBlock(MapColor.TERRACOTTA_ORANGE, 12, 7, 0));
 
     /** Diamond, lithium and gold: the deep tier, worth the dive that reaches it. */
-    public static final DeferredBlock<OutcropBlock> SHALE_OUTCROP = REGISTER.register("shale_outcrop", () -> new OutcropBlock(MapColor.DEEPSLATE));
+    public static final DeferredBlock<OutcropBlock> SHALE_OUTCROP = REGISTER.register("shale_outcrop", () -> new OutcropBlock(MapColor.DEEPSLATE, 12, 7, 0));
 
     // These deposits have guaranteed drops so depth and location determine what a diver can find.
-    public static final DeferredBlock<OutcropBlock> QUARTZ_DEPOSIT = REGISTER.register("quartz_deposit", () -> new OutcropBlock(MapColor.QUARTZ));
-    public static final DeferredBlock<OutcropBlock> SALT_DEPOSIT = REGISTER.register("salt_deposit", () -> new OutcropBlock(MapColor.TERRACOTTA_WHITE));
-    public static final DeferredBlock<OutcropBlock> MAGNETITE_DEPOSIT = REGISTER.register("magnetite_deposit", () -> new OutcropBlock(MapColor.COLOR_PURPLE));
-    public static final DeferredBlock<OutcropBlock> RUBY_DEPOSIT = REGISTER.register("ruby_deposit", () -> new OutcropBlock(MapColor.COLOR_RED));
-    public static final DeferredBlock<OutcropBlock> NICKEL_ORE_DEPOSIT = REGISTER.register("nickel_ore_deposit", () -> new OutcropBlock(MapColor.TERRACOTTA_GREEN));
-    public static final DeferredBlock<OutcropBlock> CRYSTALLINE_SULFUR_DEPOSIT = REGISTER.register("crystalline_sulfur_deposit", () -> new OutcropBlock(MapColor.COLOR_YELLOW));
-    public static final DeferredBlock<OutcropBlock> KYANITE_DEPOSIT = REGISTER.register("kyanite_deposit", () -> new OutcropBlock(MapColor.COLOR_BLUE));
-    public static final DeferredBlock<OutcropBlock> URANINITE_CRYSTAL_DEPOSIT = REGISTER.register("uraninite_crystal_deposit", () -> new OutcropBlock(MapColor.COLOR_LIGHT_GREEN));
-    public static final DeferredBlock<OutcropBlock> METAL_SALVAGE_SCRAP = REGISTER.register("metal_salvage_scrap", () -> new OutcropBlock(MapColor.METAL));
+    public static final DeferredBlock<OutcropBlock> QUARTZ_DEPOSIT = REGISTER.register("quartz_deposit", () -> new OutcropBlock(MapColor.QUARTZ, 8, 12, 0));
+    public static final DeferredBlock<OutcropBlock> SALT_DEPOSIT = REGISTER.register("salt_deposit", () -> new OutcropBlock(MapColor.TERRACOTTA_WHITE, 12, 5, 0));
+    public static final DeferredBlock<OutcropBlock> MAGNETITE_DEPOSIT = REGISTER.register("magnetite_deposit", () -> new OutcropBlock(MapColor.COLOR_PURPLE, 10, 9, 0));
+    public static final DeferredBlock<OutcropBlock> RUBY_DEPOSIT = REGISTER.register("ruby_deposit", () -> new OutcropBlock(MapColor.COLOR_RED, 8, 12, 0));
+    public static final DeferredBlock<OutcropBlock> NICKEL_ORE_DEPOSIT = REGISTER.register("nickel_ore_deposit", () -> new OutcropBlock(MapColor.TERRACOTTA_GREEN, 11, 7, 0));
+    public static final DeferredBlock<OutcropBlock> CRYSTALLINE_SULFUR_DEPOSIT = REGISTER.register("crystalline_sulfur_deposit", () -> new OutcropBlock(MapColor.COLOR_YELLOW, 7, 10, 0));
+    public static final DeferredBlock<OutcropBlock> KYANITE_DEPOSIT = REGISTER.register("kyanite_deposit", () -> new OutcropBlock(MapColor.COLOR_BLUE, 8, 14, 5));
+    public static final DeferredBlock<OutcropBlock> URANINITE_CRYSTAL_DEPOSIT = REGISTER.register("uraninite_crystal_deposit", () -> new OutcropBlock(MapColor.COLOR_LIGHT_GREEN, 10, 7, 6));
+    public static final DeferredBlock<OutcropBlock> METAL_SALVAGE_SCRAP = REGISTER.register("metal_salvage_scrap", () -> new OutcropBlock(MapColor.METAL, 12, 3, 0));
 
     /**
      * The fabricator. Harder than a rock and quiet about it: a machine a diver carries to a base

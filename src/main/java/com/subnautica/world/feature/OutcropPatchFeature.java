@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 /**
- * Scatters a handful of outcrops across the seafloor around one origin.
+ * Lays an outcrop on the seafloor at an origin.
  *
  * <p>
  * Two things make this a class rather than a vanilla {@code random_patch} in data. The first is
@@ -30,13 +30,12 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 public class OutcropPatchFeature extends Feature<SimpleBlockConfiguration>
 {
     /**
-     * Attempts per origin, and how far they scatter. Deliberately a loose scatter rather than a
-     * tight cluster: a seafloor dotted with single rocks reads as something to swim out and find,
-     * and a pile of them reads as a quarry.
+     * One node to an origin, where the placement put it. How many a chunk holds is then exactly
+     * what the placed feature says, which is the figure the game's own spawn tables give. It used
+     * to be fourteen scattered over a few blocks, and a seabed paved with ore.
      */
-    private static final int ATTEMPTS = 14;
-    private static final int SPREAD = 6;
-    /** How far below the origin a floor is still worth looking for. */
+    private static final int ATTEMPTS = 1;
+    private static final int SPREAD = 0;
 
     public OutcropPatchFeature()
     {

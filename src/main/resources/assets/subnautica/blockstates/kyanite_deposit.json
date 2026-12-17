@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/kyanite_deposit"
-    }
+    "": [
+      {
+        "model": "subnautica:block/kyanite_deposit"
+      },
+      {
+        "model": "subnautica:block/kyanite_deposit",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/kyanite_deposit",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/kyanite_deposit",
+        "y": 270
+      }
+    ]
   }
 }

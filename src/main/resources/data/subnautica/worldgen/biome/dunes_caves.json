@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:cave_crawler",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 2
       }
@@ -31,7 +31,7 @@
     "water_ambient": [
       {
         "type": "subnautica:rockgrub",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       }
@@ -51,17 +51,18 @@
     [],
     [],
     [
-      "subnautica:crater/acid_mushroom_dunes_caves_1",
-      "subnautica:crater/drooping_stingers_dunes_caves_3",
-      "subnautica:crater/furled_papyrus_dunes_caves_1",
-      "subnautica:crater/limestone_outcrop_dunes_caves_1",
-      "subnautica:crater/redwort_dunes_caves_1",
-      "subnautica:crater/regress_shell_dunes_caves_1",
-      "subnautica:crater/ribbon_weed_dunes_caves_1",
-      "subnautica:crater/rouge_cradle_dunes_caves_1",
-      "subnautica:crater/sandstone_outcrop_dunes_caves_1",
-      "subnautica:crater/sea_crown_dunes_caves_1",
-      "subnautica:crater/violet_beau_dunes_caves_1"
+      "subnautica:crater/acid_mushroom_dunes_caves_1_15",
+      "subnautica:crater/drooping_stingers_dunes_caves_0_3",
+      "subnautica:crater/furled_papyrus_dunes_caves_0_08",
+      "subnautica:crater/limestone_outcrop_dunes_caves_1_4",
+      "subnautica:crater/quartz_deposit_dunes_caves_4_9",
+      "subnautica:crater/redwort_dunes_caves_0_2",
+      "subnautica:crater/regress_shell_dunes_caves_0_09",
+      "subnautica:crater/ribbon_weed_dunes_caves_0_2",
+      "subnautica:crater/rouge_cradle_dunes_caves_0_09",
+      "subnautica:crater/sandstone_outcrop_dunes_caves_1_4",
+      "subnautica:crater/sea_crown_dunes_caves_0_09",
+      "subnautica:crater/violet_beau_dunes_caves_0_5"
     ],
     []
   ]

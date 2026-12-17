@@ -18,19 +18,19 @@
     "monster": [
       {
         "type": "subnautica:ampeel",
-        "weight": 3,
+        "weight": 8,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "subnautica:mesmer",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 2
       },
       {
         "type": "subnautica:boneshark",
-        "weight": 3,
+        "weight": 14,
         "minCount": 1,
         "maxCount": 1
       }
@@ -49,13 +49,13 @@
       },
       {
         "type": "subnautica:boomerang",
-        "weight": 8,
+        "weight": 20,
         "minCount": 3,
         "maxCount": 6
       },
       {
         "type": "subnautica:eyeye",
-        "weight": 5,
+        "weight": 14,
         "minCount": 1,
         "maxCount": 3
       }
@@ -74,24 +74,28 @@
     [],
     [],
     [
-      "subnautica:crater/lava_vent_seabed_one_in_6"
+      "subnautica:crater/lava_vent_seabed_0_2"
     ],
     [
-      "subnautica:crater/brain_coral_seabed_1",
-      "subnautica:crater/cave_bush_seabed_1",
-      "subnautica:crater/coral_shell_plate_seabed_1",
-      "subnautica:crater/ghost_weed_seabed_1",
-      "subnautica:crater/glow_bulb_seabed_3",
-      "subnautica:crater/pygmy_fan_seabed_3",
-      "subnautica:crater/redwort_seabed_1",
-      "subnautica:crater/ribbon_weed_seabed_1",
-      "subnautica:crater/rouge_cradle_seabed_1",
-      "subnautica:crater/sandstone_outcrop_seabed_2",
-      "subnautica:crater/sea_crown_seabed_1",
-      "subnautica:crater/spotted_dockleaf_seabed_3",
-      "subnautica:crater/spotted_reeds_seabed_1",
-      "subnautica:crater/table_coral_seabed_1",
-      "subnautica:crater/violet_beau_seabed_1"
+      "subnautica:crater/brain_coral_seabed_0_04",
+      "subnautica:crater/cave_bush_seabed_0_02",
+      "subnautica:crater/coral_shell_plate_seabed_0_02",
+      "subnautica:crater/ghost_weed_seabed_0_04",
+      "subnautica:crater/glow_bulb_seabed_1",
+      "subnautica:crater/metal_salvage_scrap_seabed_0_2",
+      "subnautica:crater/pygmy_fan_seabed_0_5",
+      "subnautica:crater/redwort_seabed_0_04",
+      "subnautica:crater/ribbon_weed_seabed_0_04",
+      "subnautica:crater/rouge_cradle_seabed_0_04",
+      "subnautica:crater/ruby_deposit_seabed_0_05",
+      "subnautica:crater/salt_deposit_seabed_0_7",
+      "subnautica:crater/sandstone_outcrop_seabed_0_1",
+      "subnautica:crater/sea_crown_seabed_0_04",
+      "subnautica:crater/shale_outcrop_seabed_0_06",
+      "subnautica:crater/spotted_dockleaf_seabed_0_02",
+      "subnautica:crater/spotted_reeds_seabed_0_02",
+      "subnautica:crater/table_coral_seabed_0_02",
+      "subnautica:crater/violet_beau_seabed_0_04"
     ],
     []
   ]

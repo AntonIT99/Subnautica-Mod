@@ -30,7 +30,7 @@
     "water_creature": [
       {
         "type": "subnautica:lava_larva",
-        "weight": 4,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       }
@@ -53,8 +53,7 @@
       "subnautica:crater/lava_vent_inactive_lava_zone_corridor_2"
     ],
     [
-      "subnautica:crater/deep_shroom_inactive_lava_zone_corridor_1",
-      "subnautica:crater/shale_outcrop_inactive_lava_zone_corridor_1"
+      "subnautica:crater/deep_shroom_inactive_lava_zone_corridor_2_65"
     ],
     []
   ]

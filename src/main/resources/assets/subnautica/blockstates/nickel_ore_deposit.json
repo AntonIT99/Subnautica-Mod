@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/nickel_ore_deposit"
-    }
+    "": [
+      {
+        "model": "subnautica:block/nickel_ore_deposit"
+      },
+      {
+        "model": "subnautica:block/nickel_ore_deposit",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/nickel_ore_deposit",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/nickel_ore_deposit",
+        "y": 270
+      }
+    ]
   }
 }

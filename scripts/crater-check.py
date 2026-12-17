@@ -29,7 +29,7 @@ SEA_LEVEL = 63
 # bands under one column; its biomes are places now, so each check goes to its own.
 PLACES = [
     (65, -85, 5, "subnautica:safe_shallows"),
-    (-110, 450, 30, "subnautica:kelp_forest"),
+    (70, 490, 30, "subnautica:kelp_forest"),
     (-650, -1100, 200, "subnautica:grand_reef"),
     (85, -356, 250, "subnautica:jellyshroom_cave"),
     (200, -222, 1400, "subnautica:lava_lakes"),

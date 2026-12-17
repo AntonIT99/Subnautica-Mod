@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/quartz_deposit"
-    }
+    "": [
+      {
+        "model": "subnautica:block/quartz_deposit"
+      },
+      {
+        "model": "subnautica:block/quartz_deposit",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/quartz_deposit",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/quartz_deposit",
+        "y": 270
+      }
+    ]
   }
 }

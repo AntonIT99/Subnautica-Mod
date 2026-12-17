@@ -1,0 +1,44 @@
+{
+  "feature": "subnautica:flora/deep_shroom",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 5,
+            "weight": 80
+          },
+          {
+            "data": 6,
+            "weight": 20
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": -935
+        },
+        "max_inclusive": {
+          "absolute": -765
+        }
+      }
+    },
+    {
+      "type": "subnautica:cave_scan",
+      "up": false,
+      "max_steps": 256
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

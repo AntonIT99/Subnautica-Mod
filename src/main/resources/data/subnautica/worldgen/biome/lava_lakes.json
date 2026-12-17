@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:lava_lizard",
-        "weight": 5,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 1
       }
@@ -30,7 +30,7 @@
     "water_creature": [
       {
         "type": "subnautica:lava_larva",
-        "weight": 6,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       }
@@ -53,7 +53,7 @@
       "subnautica:crater/lava_vent_lava_lakes_6"
     ],
     [
-      "subnautica:crater/kyanite_deposit_lava_lakes_one_in_4"
+      "subnautica:crater/crystalline_sulfur_deposit_lava_lakes_0_6"
     ],
     []
   ]

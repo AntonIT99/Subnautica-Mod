@@ -24,7 +24,7 @@
     "water_ambient": [
       {
         "type": "subnautica:boomerang",
-        "weight": 8,
+        "weight": 20,
         "minCount": 3,
         "maxCount": 6
       }
@@ -44,14 +44,19 @@
     [],
     [],
     [
-      "subnautica:crater/cave_bush_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/deep_shroom_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/furled_papyrus_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/gabes_feather_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/gel_sack_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/regress_shell_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/sandstone_outcrop_sea_treaders_tunnel_caves_1",
-      "subnautica:crater/violet_beau_sea_treaders_tunnel_caves_1"
+      "subnautica:crater/cave_bush_sea_treaders_tunnel_caves_1_6",
+      "subnautica:crater/deep_shroom_sea_treaders_tunnel_caves_9_35",
+      "subnautica:crater/furled_papyrus_sea_treaders_tunnel_caves_0_5",
+      "subnautica:crater/gabes_feather_sea_treaders_tunnel_caves_0_5",
+      "subnautica:crater/gel_sack_sea_treaders_tunnel_caves_0_5",
+      "subnautica:crater/limestone_outcrop_sea_treaders_tunnel_caves_1_05",
+      "subnautica:crater/quartz_deposit_sea_treaders_tunnel_caves_1_45",
+      "subnautica:crater/regress_shell_sea_treaders_tunnel_caves_0_3",
+      "subnautica:crater/ruby_deposit_sea_treaders_tunnel_caves_1_05",
+      "subnautica:crater/salt_deposit_sea_treaders_tunnel_caves_4_9",
+      "subnautica:crater/shale_outcrop_sea_treaders_tunnel_caves_1_05",
+      "subnautica:crater/spiked_horn_grass_sea_treaders_tunnel_caves_0_08",
+      "subnautica:crater/violet_beau_sea_treaders_tunnel_caves_3_75"
     ],
     []
   ]

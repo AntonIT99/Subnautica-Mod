@@ -15,7 +15,14 @@
     }
   },
   "spawners": {
-    "monster": [],
+    "monster": [
+      {
+        "type": "subnautica:mesmer",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "creature": [],
     "ambient": [],
     "axolotls": [],
@@ -24,19 +31,19 @@
     "water_ambient": [
       {
         "type": "subnautica:eyeye",
-        "weight": 6,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       },
       {
         "type": "subnautica:holefish",
-        "weight": 5,
+        "weight": 2,
         "minCount": 1,
         "maxCount": 2
       },
       {
         "type": "subnautica:rockgrub",
-        "weight": 4,
+        "weight": 17,
         "minCount": 1,
         "maxCount": 3
       }
@@ -56,13 +63,15 @@
     [],
     [],
     [
-      "subnautica:crater/brain_coral_bulb_zone_caves_1",
-      "subnautica:crater/earthen_coral_tubes_bulb_zone_caves_1",
-      "subnautica:crater/eye_stalk_bulb_zone_caves_1",
-      "subnautica:crater/shale_outcrop_bulb_zone_caves_1",
-      "subnautica:crater/spiked_horn_grass_bulb_zone_caves_1",
-      "subnautica:crater/spotted_dockleaf_bulb_zone_caves_3",
-      "subnautica:crater/tree_leech_bulb_zone_caves_1"
+      "subnautica:crater/brain_coral_bulb_zone_caves_0_5",
+      "subnautica:crater/earthen_coral_tubes_bulb_zone_caves_1_5",
+      "subnautica:crater/eye_stalk_bulb_zone_caves_0_08",
+      "subnautica:crater/ruby_deposit_bulb_zone_caves_1_05",
+      "subnautica:crater/shale_outcrop_bulb_zone_caves_1_4",
+      "subnautica:crater/spiked_horn_grass_bulb_zone_caves_0_08",
+      "subnautica:crater/spotted_dockleaf_bulb_zone_caves_2_35",
+      "subnautica:crater/tree_leech_bulb_zone_caves_2_5",
+      "subnautica:crater/uraninite_crystal_deposit_bulb_zone_caves_0_7"
     ],
     []
   ]

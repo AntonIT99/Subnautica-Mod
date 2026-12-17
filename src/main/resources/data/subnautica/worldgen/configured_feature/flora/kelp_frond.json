@@ -12,7 +12,7 @@
       "min_inclusive": 8,
       "max_inclusive": 30
     },
-    "attempts": 10,
-    "spread": 6
+    "attempts": 3,
+    "spread": 2
   }
 }

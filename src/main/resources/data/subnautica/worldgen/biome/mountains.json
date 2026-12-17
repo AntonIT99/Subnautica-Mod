@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:biter",
-        "weight": 5,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 3
       }
@@ -31,19 +31,19 @@
     "water_ambient": [
       {
         "type": "subnautica:peeper",
-        "weight": 8,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 5
       },
       {
         "type": "subnautica:boomerang",
-        "weight": 8,
+        "weight": 2,
         "minCount": 3,
         "maxCount": 6
       },
       {
         "type": "subnautica:reginald",
-        "weight": 6,
+        "weight": 10,
         "minCount": 2,
         "maxCount": 4
       }
@@ -63,13 +63,15 @@
     [],
     [],
     [
-      "subnautica:crater/cave_bush_seabed_1",
-      "subnautica:crater/gel_sack_seabed_1",
-      "subnautica:crater/ghost_weed_seabed_1",
-      "subnautica:crater/sandstone_outcrop_seabed_1",
-      "subnautica:crater/shale_outcrop_seabed_2",
-      "subnautica:crater/spotted_reeds_seabed_1",
-      "subnautica:crater/violet_beau_seabed_1"
+      "subnautica:crater/cave_bush_seabed_0_02",
+      "subnautica:crater/gel_sack_seabed_0_04",
+      "subnautica:crater/ghost_weed_seabed_0_04",
+      "subnautica:crater/magnetite_deposit_seabed_0_09",
+      "subnautica:crater/sandstone_outcrop_seabed_0_2",
+      "subnautica:crater/shale_outcrop_seabed_0_2",
+      "subnautica:crater/spotted_reeds_seabed_0_06",
+      "subnautica:crater/uraninite_crystal_deposit_seabed_0_05",
+      "subnautica:crater/violet_beau_seabed_0_02"
     ],
     []
   ]

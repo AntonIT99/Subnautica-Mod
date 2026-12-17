@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:bleeder",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       }
@@ -31,19 +31,19 @@
     "water_ambient": [
       {
         "type": "subnautica:peeper",
-        "weight": 6,
+        "weight": 2,
         "minCount": 2,
         "maxCount": 5
       },
       {
         "type": "subnautica:reginald",
-        "weight": 6,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "subnautica:rockgrub",
-        "weight": 4,
+        "weight": 16,
         "minCount": 1,
         "maxCount": 3
       }
@@ -64,16 +64,17 @@
     [],
     [
       "subnautica:crater/eye_stalk_deep_sparse_reef_1",
-      "subnautica:crater/furled_papyrus_deep_sparse_reef_1",
-      "subnautica:crater/gabes_feather_deep_sparse_reef_1",
-      "subnautica:crater/gel_sack_deep_sparse_reef_1",
-      "subnautica:crater/regress_shell_deep_sparse_reef_1",
-      "subnautica:crater/ruby_deposit_deep_sparse_reef_one_in_4",
-      "subnautica:crater/sandstone_outcrop_deep_sparse_reef_1",
+      "subnautica:crater/furled_papyrus_deep_sparse_reef_0_2",
+      "subnautica:crater/gabes_feather_deep_sparse_reef_0_5",
+      "subnautica:crater/gel_sack_deep_sparse_reef_0_5",
+      "subnautica:crater/quartz_deposit_deep_sparse_reef_0_8",
+      "subnautica:crater/regress_shell_deep_sparse_reef_0_2",
+      "subnautica:crater/ruby_deposit_deep_sparse_reef_0_7",
+      "subnautica:crater/sandstone_outcrop_deep_sparse_reef_1_65",
       "subnautica:crater/shale_outcrop_deep_sparse_reef_1",
-      "subnautica:crater/table_coral_deep_sparse_reef_1",
-      "subnautica:crater/tiger_plant_deep_sparse_reef_1",
-      "subnautica:crater/violet_beau_deep_sparse_reef_1"
+      "subnautica:crater/table_coral_deep_sparse_reef_0_08",
+      "subnautica:crater/tiger_plant_deep_sparse_reef_0_08",
+      "subnautica:crater/violet_beau_deep_sparse_reef_0_8"
     ],
     []
   ]

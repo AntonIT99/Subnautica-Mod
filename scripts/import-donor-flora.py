@@ -129,7 +129,9 @@ SE_FLORA = [
 # Ground and the bodies of the giant growths. The game names none of the ground, so those names are
 # ours. id, name, se block model, shape ("cube" or "pillar"), texture override
 SE_TERRAIN = [
-    ("safe_shallows_sand", "Safe Shallows Sand", "safe_shallows_sand", "cube", None),
+    # se tops this one with a purple crust whose border repeats every block. Across a plain with few
+    # plants on it that is a grid, so it wears the plain sand se gives its sides.
+    ("safe_shallows_sand", "Safe Shallows Sand", "safe_shallows_sand", "cube", "sesand"),
     ("grassy_plateaus_sand", "Grassy Plateaus Sand", "grassy_plateau_sand", "cube", None),
     ("grassy_plateaus_rock", "Grassy Plateaus Rock", "grassy_plateau_stone", "cube", None),
     ("kelp_moss", "Kelp Moss", "kelp_moss", "cube", None),
@@ -277,12 +279,16 @@ def rotations(model: str) -> list[dict]:
 FEATURE_TYPES = {"land": "subnautica:land_flora", "hanging": "subnautica:hanging_flora"}
 
 
+CARPETS = {"blood_grass": (17, 5)}
+
+
 def feature(block_id: str, kind: str, heights: tuple[int, int] | None) -> dict:
     config: dict = {"plant": {"type": "minecraft:simple_state_provider", "state": {"Name": f"subnautica:{block_id}"}}}
     if heights:
         config["height"] = {"type": "minecraft:uniform", "min_inclusive": heights[0], "max_inclusive": heights[1]}
-    config["attempts"] = 10 if kind == "tall" else 16
-    config["spread"] = 6
+    # A clump, not a bed: make-crater-biomes.py counts on three to a clump when it turns the game's
+    # plants per chunk into clumps per chunk. Blood Grass alone is a carpet.
+    config["attempts"], config["spread"] = CARPETS.get(block_id, (3, 2))
     return {"type": FEATURE_TYPES.get(kind, "subnautica:seafloor_flora"), "config": config}
 
 

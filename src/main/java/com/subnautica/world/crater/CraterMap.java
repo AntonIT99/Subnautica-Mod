@@ -116,13 +116,13 @@ public final class CraterMap
     }
 
     /** Beside this class in the jar: a relative name resolves against its package already. */
-    private static List<String> lines(String name)
+    static List<String> lines(String name)
     {
         try (InputStream stream = CraterMap.class.getResourceAsStream(name))
         {
             if (stream == null)
             {
-                throw new IllegalStateException("The Crater's map is missing " + name + "; run scripts/make-crater-map.py");
+                throw new IllegalStateException("The Crater's map is missing " + name + "; run the scripts/make-crater-*.py that writes it");
             }
             List<String> rows = new ArrayList<>();
             BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));

@@ -58,9 +58,9 @@ public final class SeafloorTests
         Generator generator = Generator.of(helper);
         // Safe Shallows, 0-80 m: a wreck at (65, -10, -85).
         generator.seabed(helper, 65, -85, 0, 80, CraterBiome.SAFE_SHALLOWS);
-        // Kelp Forest, 0-160 m: Wreck 18's entrance at (-320, -75, 255). Not (-110, -55, 450), which
+        // Kelp Forest, 0-160 m, where it is dense: Wreck 18's entrance at (-320, -75, 255). Not (-110, -55, 450), which
         // is an entrance to the Kelp Forest Caves, so the first ground under it is the cave floor.
-        generator.seabed(helper, -320, 255, 20, 160, CraterBiome.KELP_FOREST);
+        generator.seabed(helper, -320, 255, 20, 160, CraterBiome.DENSE_KELP_FOREST);
         // Grassy Plateaus, 40-200 m: a wreck at (-665, -80, -15).
         generator.seabed(helper, -665, -15, 40, 200, CraterBiome.GRASSY_PLATEAUS);
         // Grand Reef, 90-620 m: (-900, -420, -1430). Not the wiki's (-650, -390, -1100), which is
@@ -72,8 +72,12 @@ public final class SeafloorTests
         generator.seabed(helper, 1145, 555, 140, 540, CraterBiome.BULB_ZONE);
         // Mountains, 0-560 m: (840, -330, 1260).
         generator.seabed(helper, 840, 1260, 150, 560, CraterBiome.MOUNTAINS);
-        // Blood Kelp Zone, 100-675 m: Wreck 8's entrance at (-1215, -350, -380).
-        generator.seabed(helper, -1215, -380, 250, 675, CraterBiome.BLOOD_KELP_ZONE);
+        // Blood Kelp Trench, to 675 m: Wreck 8's entrance at (-1215, -350, -380).
+        generator.seabed(helper, -1215, -380, 250, 675, CraterBiome.BLOOD_KELP_TRENCH);
+        // The Northern Blood Kelp Zone, over the Ghost Forest's entrance.
+        generator.seabed(helper, -620, 1200, 100, 675, CraterBiome.BLOOD_KELP_ZONE);
+        // Mesa 3 of the Crash Zone Mesas, (640, -240, -1130).
+        generator.seabed(helper, 640, -1130, 180, 320, CraterBiome.CRASH_ZONE_MESAS);
         // Past the Crater's rim the seabed falls away to the abyss the game cuts its world off at.
         generator.seabed(helper, 2040, 0, 1000, 1300, CraterBiome.CRATER_EDGE);
         helper.succeed();
@@ -93,6 +97,10 @@ public final class SeafloorTests
         NoiseColumn under = generator.column(-662, -1050);
         int below = CraterTerrain.SEA_LEVEL - 60;
         helper.assertTrue(under.getBlock(below).getFluidState().is(Fluids.WATER), "the Floating Island does not float: y " + below + " under it is " + under.getBlock(below));
+        // The Crash Zone Spit, the land the Aurora pushed up along its eastern side.
+        int spit = generator.surface(1236, -340);
+        helper.assertTrue(spit > CraterTerrain.SEA_LEVEL, "the Crash Zone Spit's ground is at y " + spit + ", under the sea");
+        helper.assertValueEqual(generator.biome(1236, spit + 1, -340), CraterBiome.CRASH_ZONE_SPIT, "the biome on the Crash Zone Spit");
         helper.assertValueEqual(generator.biome(-662, CraterTerrain.SEA_LEVEL + 5, -1050), CraterBiome.FLOATING_ISLAND, "the biome on the Floating Island");
         helper.succeed();
     }

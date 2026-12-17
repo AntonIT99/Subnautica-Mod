@@ -1149,6 +1149,23 @@ Built before P2 it would be rebuilt after it.
   map was read from the wrong resource path, and the Inactive Lava Zone's tube, wider than the Lost
   River's, claimed the Lost River's own listed point at the junction.
 
+- **The Crater is read out of the game, not traced** (2026-12-17). Playing the traced map showed what
+  was wrong with it: one height every 32 m had noise laid over it, with wavelengths of 12 to 64
+  blocks, so every biome was bumpy and none was flat, and the flora tiers planted about 140 things
+  on a chunk where the game has ten. `make-crater-map.py` now reads an installed copy: the octrees for the
+  ground, `biomeMap.bin` for the zones, `CellsCache` for every placed plant, and the slots with
+  `EntityDistributions` for ores and creatures. Its docstring describes each format. Three things
+  cost time and are worth knowing. A slot's chance is divided by its density, and leaving that out
+  gives ten times the ore. One height a column sees through the holes over the Deep Grand Reef down
+  to the cave floor, so the script closes them and `CraterCaves` opens the listed entrances. And a
+  biome with no row in `make-crater-noise.py`'s `GROUND` generates as bare stone; the script now
+  refuses that. Arches and overhangs are lost, because the map is still one height a column: the
+  voxels are there to be read if the terrain ever becomes fully three-dimensional.
+
+  Five places the wiki describes and the 44 biomes had folded into others are biomes now: the Dense
+  Kelp Forest, the Blood Kelp Trench, and the Crash Zone's Mesas, Trench and Spit. That covers every
+  biome and named part of one in the first game.
+
 - **The flora is the game's, from one donor.** The three plants of our own gave way to 39 from the
   4546B resource pack in `All Files.zip`, imported by `scripts/import-donor-flora.py` with one row
   each: the two kept ids are the Creepvine (`kelp_frond`) and Writhing Weed (`ribbon_weed`), and the
@@ -1248,7 +1265,7 @@ Built before P2 it would be rebuilt after it.
       against a 30 fps floor, with Distant Horizons and a shader pack loaded.
 
 **Hand-off.** The dimension is `subnautica:crater`: sea level 63, floor −1520, bedrock below that,
-and the Crater's 44 biomes where the game has them - `com.subnautica.world.crater` holds the map,
+and the Crater's 49 biomes where the game has them - `com.subnautica.world.crater` holds the map,
 the caves and the biome source. A coordinate in the mod is the game's x and the negative of its z.
 A creature belongs to the biomes the wiki's fauna tab puts it in, and its row in
 `scripts/make-crater-biomes.py` is where it goes; re-run the script rather than editing

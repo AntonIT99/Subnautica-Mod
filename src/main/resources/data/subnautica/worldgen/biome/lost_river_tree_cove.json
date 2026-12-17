@@ -24,7 +24,7 @@
     "water_ambient": [
       {
         "type": "subnautica:bladderfish",
-        "weight": 6,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 4
       }
@@ -44,10 +44,14 @@
     [],
     [],
     [
-      "subnautica:crater/deep_shroom_lost_river_tree_cove_3",
-      "subnautica:crater/gel_sack_lost_river_tree_cove_1",
+      "subnautica:crater/deep_shroom_lost_river_tree_cove_5_2",
+      "subnautica:crater/gel_sack_lost_river_tree_cove_0_2",
       "subnautica:crater/giant_cove_tree",
-      "subnautica:crater/shale_outcrop_lost_river_tree_cove_1"
+      "subnautica:crater/magnetite_deposit_lost_river_tree_cove_0_3",
+      "subnautica:crater/nickel_ore_deposit_lost_river_tree_cove_0_6",
+      "subnautica:crater/ruby_deposit_lost_river_tree_cove_0_2",
+      "subnautica:crater/sandstone_outcrop_lost_river_tree_cove_0_8",
+      "subnautica:crater/uraninite_crystal_deposit_lost_river_tree_cove_0_6"
     ],
     []
   ]

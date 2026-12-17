@@ -18,25 +18,25 @@
     "monster": [
       {
         "type": "subnautica:ampeel",
-        "weight": 3,
+        "weight": 8,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "subnautica:blighter",
-        "weight": 5,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "subnautica:blood_crawler",
-        "weight": 4,
+        "weight": 2,
         "minCount": 2,
         "maxCount": 3
       },
       {
         "type": "subnautica:crabsquid",
-        "weight": 3,
+        "weight": 9,
         "minCount": 1,
         "maxCount": 1
       }
@@ -62,15 +62,20 @@
     [],
     [],
     [
-      "subnautica:crater/bloodroot_seabed_3",
-      "subnautica:crater/bloodvine_seabed_6",
-      "subnautica:crater/deep_shroom_seabed_3",
-      "subnautica:crater/gabes_feather_seabed_1",
-      "subnautica:crater/gel_sack_seabed_1",
-      "subnautica:crater/ghost_weed_seabed_3",
-      "subnautica:crater/regress_shell_seabed_1",
-      "subnautica:crater/rouge_cradle_seabed_1",
-      "subnautica:crater/shale_outcrop_seabed_2"
+      "subnautica:crater/bloodroot_seabed_0_02",
+      "subnautica:crater/bloodvine_seabed_0_7",
+      "subnautica:crater/deep_shroom_seabed_0_3",
+      "subnautica:crater/gabes_feather_seabed_0_02",
+      "subnautica:crater/gel_sack_seabed_0_04",
+      "subnautica:crater/ghost_weed_seabed_0_02",
+      "subnautica:crater/magnetite_deposit_seabed_0_05",
+      "subnautica:crater/quartz_deposit_seabed_0_5",
+      "subnautica:crater/regress_shell_seabed_0_04",
+      "subnautica:crater/rouge_cradle_seabed_0_02",
+      "subnautica:crater/ruby_deposit_seabed_0_05",
+      "subnautica:crater/salt_deposit_seabed_0_05",
+      "subnautica:crater/shale_outcrop_seabed_0_09",
+      "subnautica:crater/uraninite_crystal_deposit_seabed_0_05"
     ],
     []
   ]

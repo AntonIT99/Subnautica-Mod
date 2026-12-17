@@ -7,7 +7,7 @@
         "Name": "subnautica:voxel_shrub"
       }
     },
-    "attempts": 16,
-    "spread": 6
+    "attempts": 3,
+    "spread": 2
   }
 }

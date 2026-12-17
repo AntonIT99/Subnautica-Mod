@@ -18,9 +18,15 @@
     "monster": [
       {
         "type": "subnautica:crabsquid",
-        "weight": 3,
+        "weight": 2,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "subnautica:blood_crawler",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 3
       }
     ],
     "creature": [],
@@ -31,7 +37,7 @@
     "water_ambient": [
       {
         "type": "subnautica:reginald",
-        "weight": 6,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       }
@@ -51,9 +57,11 @@
     [],
     [],
     [
-      "subnautica:crater/crab_claw_kelp_lost_river_ghost_canyon_3",
-      "subnautica:crater/gel_sack_lost_river_ghost_canyon_1",
-      "subnautica:crater/shale_outcrop_lost_river_ghost_canyon_2"
+      "subnautica:crater/crab_claw_kelp_lost_river_ghost_canyon_2",
+      "subnautica:crater/gel_sack_lost_river_ghost_canyon_0_5",
+      "subnautica:crater/nickel_ore_deposit_lost_river_ghost_canyon_1_1",
+      "subnautica:crater/quartz_deposit_lost_river_ghost_canyon_2_25",
+      "subnautica:crater/ruby_deposit_lost_river_ghost_canyon_0_7"
     ],
     []
   ]

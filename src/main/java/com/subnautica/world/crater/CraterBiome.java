@@ -10,8 +10,9 @@ import net.minecraft.world.level.biome.Biome;
  * Every biome the Crater has, with the letter that marks it in {@code biomes.txt}.
  *
  * <p>
- * The first fifteen are the zones of the wiki's labelled map and are found by where you are; the
- * caves are found by where you are and how deep, from {@code caves.txt}; the two islands by standing
+ * The first nineteen are the zones of the game's biome map, and of the three places it leaves
+ * undrawn, and are found by where you are; the
+ * caves are found by where you are and how deep, from {@code caves.txt}; the two islands and the Crash Zone Spit by standing
  * above the sea. The caves are the wiki's list of the game's cave biomes, and the Lost River is
  * split into the seven sub-biomes the game itself keeps apart - {@code lost_river} stays for the
  * passages between them. Ids
@@ -20,16 +21,19 @@ import net.minecraft.world.level.biome.Biome;
  */
 public enum CraterBiome
 {
-    SAFE_SHALLOWS("safe_shallows", 'S'), KELP_FOREST("kelp_forest", 'K'), GRASSY_PLATEAUS("grassy_plateaus", 'G'), MUSHROOM_FOREST("mushroom_forest", 'F'), SPARSE_REEF("sparse_reef", 'P'), GRAND_REEF("grand_reef", 'A'), BLOOD_KELP_ZONE("blood_kelp_zone", 'B'), DUNES("dunes", 'D'), MOUNTAINS("mountains", 'M'), UNDERWATER_ISLANDS("underwater_islands", 'U'), BULB_ZONE("bulb_zone", 'Z'), CRASH_ZONE("crash_zone",
-                'C'), CRAG_FIELD("crag_field", 'R'), SEA_TREADERS_PATH("sea_treaders_path", 'T'), CRATER_EDGE("crater_edge", '.'), JELLYSHROOM_CAVE("jellyshroom_cave"), LOST_RIVER("lost_river"), INACTIVE_LAVA_ZONE("lava_zone"), LAVA_LAKES("lava_lakes"), FLOATING_ISLAND(
+    SAFE_SHALLOWS("safe_shallows", 'S'), KELP_FOREST("kelp_forest", 'K'), GRASSY_PLATEAUS("grassy_plateaus", 'G'), MUSHROOM_FOREST("mushroom_forest", 'F'), SPARSE_REEF("sparse_reef", 'P'), GRAND_REEF(
+        "grand_reef", 'A'), BLOOD_KELP_ZONE("blood_kelp_zone", 'B'), DUNES("dunes", 'D'), MOUNTAINS("mountains", 'M'), UNDERWATER_ISLANDS("underwater_islands", 'U'), BULB_ZONE("bulb_zone",
+            'Z'), CRASH_ZONE("crash_zone", 'C'), CRAG_FIELD("crag_field", 'R'), SEA_TREADERS_PATH("sea_treaders_path", 'T'), BLOOD_KELP_TRENCH("blood_kelp_trench",
+                'N'), DENSE_KELP_FOREST("dense_kelp_forest", 'Q'), CRASH_ZONE_MESAS("crash_zone_mesas", 'E'), CRASH_ZONE_TRENCH("crash_zone_trench", 'H'), CRATER_EDGE("crater_edge",
+                    '.'), JELLYSHROOM_CAVE("jellyshroom_cave"), LOST_RIVER("lost_river"), INACTIVE_LAVA_ZONE("lava_zone"), LAVA_LAKES("lava_lakes"), FLOATING_ISLAND(
                         "floating_island"), MOUNTAIN_ISLAND("mountain_island"), BLOOD_KELP_CAVES("blood_kelp_caves"), BONE_FIELDS_CAVES("bone_fields_caves"), BULB_ZONE_CAVES(
                             "bulb_zone_caves"), DEEP_GRAND_REEF("deep_grand_reef"), DEEP_SPARSE_REEF("deep_sparse_reef"), DUNES_CAVES("dunes_caves"), GRAND_REEF_CAVES(
-                                "grand_reef_caves"), GRASSY_PLATEAUS_CAVES("grassy_plateaus_caves"), KELP_FOREST_CAVES("kelp_forest_caves"), MOUNTAINS_CAVES(
-                                    "mountains_caves"), MUSHROOM_FOREST_CAVES("mushroom_forest_caves"), SAFE_SHALLOWS_CAVES("safe_shallows_caves"), SEA_TREADERS_TUNNEL_CAVES(
-                                        "sea_treaders_tunnel_caves"), UNDERWATER_ISLANDS_CAVES("underwater_islands_caves"), LOST_RIVER_BONE_FIELDS("lost_river_bone_fields"), LOST_RIVER_CORRIDOR(
-                                            "lost_river_corridor"), LOST_RIVER_GHOST_CANYON("lost_river_ghost_canyon"), LOST_RIVER_GHOST_FOREST("lost_river_ghost_forest"), LOST_RIVER_JUNCTION(
-                                                "lost_river_junction"), LOST_RIVER_TREE_COVE("lost_river_tree_cove"), LOST_RIVER_MOUNTAINS_CORRIDOR(
-                                                    "lost_river_mountains_corridor"), INACTIVE_LAVA_ZONE_CORRIDOR("inactive_lava_zone_corridor"), LAVA_CASTLE("lava_castle");
+                                "grand_reef_caves"), GRASSY_PLATEAUS_CAVES("grassy_plateaus_caves"), KELP_FOREST_CAVES("kelp_forest_caves"), MOUNTAINS_CAVES("mountains_caves"), MUSHROOM_FOREST_CAVES(
+                                    "mushroom_forest_caves"), SAFE_SHALLOWS_CAVES("safe_shallows_caves"), SEA_TREADERS_TUNNEL_CAVES("sea_treaders_tunnel_caves"), UNDERWATER_ISLANDS_CAVES(
+                                        "underwater_islands_caves"), LOST_RIVER_BONE_FIELDS("lost_river_bone_fields"), LOST_RIVER_CORRIDOR("lost_river_corridor"), LOST_RIVER_GHOST_CANYON(
+                                            "lost_river_ghost_canyon"), LOST_RIVER_GHOST_FOREST("lost_river_ghost_forest"), LOST_RIVER_JUNCTION("lost_river_junction"), LOST_RIVER_TREE_COVE(
+                                                "lost_river_tree_cove"), LOST_RIVER_MOUNTAINS_CORRIDOR("lost_river_mountains_corridor"), INACTIVE_LAVA_ZONE_CORRIDOR(
+                                                    "inactive_lava_zone_corridor"), LAVA_CASTLE("lava_castle"), CRASH_ZONE_SPIT("crash_zone_spit");
 
     private final String id;
     private final ResourceKey<Biome> key;

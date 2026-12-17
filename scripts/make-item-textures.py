@@ -255,26 +255,9 @@ COMPONENTS = {
 
 # base, light, dark, accent - the accent is the mineral showing through the rock.
 ROCKS = {
-    "limestone_outcrop": ((0xCB, 0xC3, 0xA6), (0xE0, 0xD9, 0xBE), (0xA3, 0x9B, 0x80), (0xB6, 0xC2, 0xC8)),
-    "sandstone_outcrop": ((0xC8, 0x9E, 0x6A), (0xDF, 0xB9, 0x8A), (0x9B, 0x76, 0x4A), (0xD8, 0xC0, 0x7A)),
-    "shale_outcrop": ((0x4C, 0x4F, 0x58), (0x63, 0x67, 0x72), (0x33, 0x35, 0x3C), (0x8E, 0xE8, 0xE0)),
-    # The lava zone's floor. Appended rather than inserted: the seed each rock is drawn from is its
-    # position in this table, so a new entry in the middle would redraw the three above it.
+    # The lava zone's floor. The outcrops and deposits were drawn here too until they got models of
+    # their own from the donors; import-donor-ores.py writes those.
     "volcanic_rock": ((0x2B, 0x27, 0x29), (0x3B, 0x36, 0x38), (0x1A, 0x17, 0x18), (0x6E, 0x3B, 0x27)),
-    **{
-        name: (MATERIALS[material][2], MATERIALS[material][1], MATERIALS[material][3], MATERIALS[material][0])
-        for name, material in (
-            ("quartz_deposit", "quartz"),
-            ("salt_deposit", "salt"),
-            ("magnetite_deposit", "magnetite"),
-            ("ruby_deposit", "ruby"),
-            ("nickel_ore_deposit", "nickel_ore"),
-            ("crystalline_sulfur_deposit", "crystalline_sulfur"),
-            ("kyanite_deposit", "kyanite"),
-            ("uraninite_crystal_deposit", "uraninite_crystal"),
-            ("metal_salvage_scrap", "metal_salvage"),
-        )
-    },
 }
 
 # What shows through a vent's cracks. Dark basalt with heat in it, and the heat is the point: see

@@ -3,13 +3,18 @@ package com.subnautica.world;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.subnautica.world.crater.CaveGround;
 
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * Vanilla's noise generator, except that open space under the sea is the sea all the way down.
@@ -23,7 +28,7 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
  * the surface sit at 63 like the Overworld's, with the full depth below it.
  *
  * <p>
- * Everything else is the vanilla generator, so Distant Horizons, which builds its LODs from real
+ * The other difference is the ground of flooded caves. Everything else is the vanilla generator, so Distant Horizons, which builds its LODs from real
  * chunks, and anything that asks for a {@code NoiseBasedChunkGenerator} still see one.
  */
 public class OceanChunkGenerator extends NoiseBasedChunkGenerator
@@ -44,6 +49,14 @@ public class OceanChunkGenerator extends NoiseBasedChunkGenerator
     {
         Aquifer.FluidStatus sea = new Aquifer.FluidStatus(settings.seaLevel(), settings.defaultFluid());
         return (x, y, z) -> sea;
+    }
+
+    /** The surface rules, and then the floors they cannot see: see {@link CaveGround}. */
+    @Override
+    public void buildSurface(WorldGenRegion level, StructureManager structures, RandomState random, ChunkAccess chunk)
+    {
+        super.buildSurface(level, structures, random, chunk);
+        CaveGround.lay(chunk);
     }
 
     @Override

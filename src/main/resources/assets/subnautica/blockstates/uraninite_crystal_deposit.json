@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/uraninite_crystal_deposit"
-    }
+    "": [
+      {
+        "model": "subnautica:block/uraninite_crystal_deposit"
+      },
+      {
+        "model": "subnautica:block/uraninite_crystal_deposit",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/uraninite_crystal_deposit",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/uraninite_crystal_deposit",
+        "y": 270
+      }
+    ]
   }
 }

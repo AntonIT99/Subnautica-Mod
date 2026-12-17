@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:crabsquid",
-        "weight": 3,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 1
       }
@@ -31,13 +31,13 @@
     "water_ambient": [
       {
         "type": "subnautica:boomerang",
-        "weight": 6,
+        "weight": 20,
         "minCount": 3,
         "maxCount": 6
       },
       {
         "type": "subnautica:reginald",
-        "weight": 6,
+        "weight": 13,
         "minCount": 2,
         "maxCount": 4
       }
@@ -56,14 +56,13 @@
     [],
     [],
     [
-      "subnautica:crater/lava_vent_deep_grand_reef_one_in_4"
+      "subnautica:crater/lava_vent_deep_grand_reef_0_2"
     ],
     [
-      "subnautica:crater/anchor_pods_deep_grand_reef_3",
-      "subnautica:crater/gel_sack_deep_grand_reef_3",
-      "subnautica:crater/purple_pinecone_deep_grand_reef_1",
-      "subnautica:crater/shale_outcrop_deep_grand_reef_2",
-      "subnautica:crater/uraninite_crystal_deposit_deep_grand_reef_one_in_4"
+      "subnautica:crater/anchor_pods_deep_grand_reef_2",
+      "subnautica:crater/gel_sack_deep_grand_reef_2",
+      "subnautica:crater/purple_pinecone_deep_grand_reef_0_2",
+      "subnautica:crater/uraninite_crystal_deposit_deep_grand_reef_0_4"
     ],
     []
   ]

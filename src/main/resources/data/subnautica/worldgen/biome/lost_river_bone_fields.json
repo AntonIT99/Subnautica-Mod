@@ -18,15 +18,21 @@
     "monster": [
       {
         "type": "subnautica:bleeder",
-        "weight": 5,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       },
       {
         "type": "subnautica:mesmer",
-        "weight": 3,
+        "weight": 13,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "subnautica:crabsquid",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],
@@ -49,15 +55,22 @@
     [],
     [],
     [
-      "subnautica:crater/lava_vent_lost_river_bone_fields_one_in_4"
+      "subnautica:crater/lava_vent_lost_river_bone_fields_0_2"
     ],
     [
-      "subnautica:crater/crab_claw_kelp_lost_river_bone_fields_3",
-      "subnautica:crater/gel_sack_lost_river_bone_fields_1",
-      "subnautica:crater/ghost_weed_lost_river_bone_fields_1",
-      "subnautica:crater/green_table_coral_lost_river_bone_fields_1",
-      "subnautica:crater/nickel_ore_deposit_lost_river_bone_fields_one_in_4",
-      "subnautica:crater/shale_outcrop_lost_river_bone_fields_2"
+      "subnautica:crater/brine_lily_lost_river_bone_fields_0_2",
+      "subnautica:crater/crab_claw_kelp_lost_river_bone_fields_0_2",
+      "subnautica:crater/crystalline_sulfur_deposit_lost_river_bone_fields_0_5",
+      "subnautica:crater/gel_sack_lost_river_bone_fields_0_2",
+      "subnautica:crater/ghost_weed_lost_river_bone_fields_0_3",
+      "subnautica:crater/green_table_coral_lost_river_bone_fields_0_2",
+      "subnautica:crater/limestone_outcrop_lost_river_bone_fields_0_4",
+      "subnautica:crater/nickel_ore_deposit_lost_river_bone_fields_0_2",
+      "subnautica:crater/pyrocoral_lost_river_bone_fields_0_2",
+      "subnautica:crater/quartz_deposit_lost_river_bone_fields_1",
+      "subnautica:crater/ruby_deposit_lost_river_bone_fields_0_3",
+      "subnautica:crater/sandstone_outcrop_lost_river_bone_fields_0_6",
+      "subnautica:crater/shale_outcrop_lost_river_bone_fields_0_2"
     ],
     []
   ]

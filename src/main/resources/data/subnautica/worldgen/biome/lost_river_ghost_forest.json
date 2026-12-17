@@ -18,8 +18,14 @@
     "monster": [
       {
         "type": "subnautica:blood_crawler",
-        "weight": 3,
+        "weight": 20,
         "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:bleeder",
+        "weight": 13,
+        "minCount": 1,
         "maxCount": 3
       }
     ],
@@ -31,7 +37,7 @@
     "water_ambient": [
       {
         "type": "subnautica:reginald",
-        "weight": 6,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 4
       }
@@ -51,10 +57,15 @@
     [],
     [],
     [
-      "subnautica:crater/crystalline_sulfur_deposit_lost_river_ghost_forest_one_in_4",
-      "subnautica:crater/gel_sack_lost_river_ghost_forest_1",
-      "subnautica:crater/ghost_weed_lost_river_ghost_forest_3",
-      "subnautica:crater/shale_outcrop_lost_river_ghost_forest_1"
+      "subnautica:crater/crystalline_sulfur_deposit_lost_river_ghost_forest_0_4",
+      "subnautica:crater/gel_sack_lost_river_ghost_forest_0_2",
+      "subnautica:crater/ghost_weed_lost_river_ghost_forest_0_2",
+      "subnautica:crater/magnetite_deposit_lost_river_ghost_forest_0_3",
+      "subnautica:crater/nickel_ore_deposit_lost_river_ghost_forest_0_4",
+      "subnautica:crater/quartz_deposit_lost_river_ghost_forest_0_7",
+      "subnautica:crater/ruby_deposit_lost_river_ghost_forest_0_2",
+      "subnautica:crater/sandstone_outcrop_lost_river_ghost_forest_0_8",
+      "subnautica:crater/shale_outcrop_lost_river_ghost_forest_0_2"
     ],
     []
   ]

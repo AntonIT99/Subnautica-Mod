@@ -85,10 +85,21 @@ public final class CraterTerrain
         }
         if (column.top() > SEA_LEVEL && y >= SEA_LEVEL - 3)
         {
-            // The game's z runs north, ours south: the Floating Island is in the south of the map.
-            return wz > 0 ? CraterBiome.FLOATING_ISLAND : CraterBiome.MOUNTAIN_ISLAND;
+            return dryLand(map.zoneAt(x, z), wz);
         }
         return map.zoneAt(x, z);
+    }
+
+    /** Which piece of land a column above the sea belongs to. */
+    private static CraterBiome dryLand(CraterBiome zone, double z)
+    {
+        return switch (zone)
+        {
+            // Seabed the Aurora pushed out of the water when it came down, along its eastern side.
+            case CRASH_ZONE, CRASH_ZONE_TRENCH -> CraterBiome.CRASH_ZONE_SPIT;
+            // The game's z runs north, ours south: the Floating Island is in the south of the map.
+            default -> z > 0 ? CraterBiome.FLOATING_ISLAND : CraterBiome.MOUNTAIN_ISLAND;
+        };
     }
 
     /** The seabed's height at a column, in blocks, which is what the noise settings' tests measure. */

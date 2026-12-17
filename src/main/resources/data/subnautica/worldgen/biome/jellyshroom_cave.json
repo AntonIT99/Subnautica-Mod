@@ -18,13 +18,13 @@
     "monster": [
       {
         "type": "subnautica:crabsnake",
-        "weight": 4,
+        "weight": 2,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "subnautica:biter",
-        "weight": 4,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 3
       }
@@ -37,7 +37,7 @@
     "water_ambient": [
       {
         "type": "subnautica:eyeye",
-        "weight": 6,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       }
@@ -57,15 +57,16 @@
     [],
     [],
     [
-      "subnautica:crater/cave_bush_jellyshroom_cave_3",
-      "subnautica:crater/furled_papyrus_jellyshroom_cave_1",
-      "subnautica:crater/jellyshroom_jellyshroom_cave_3",
-      "subnautica:crater/magnetite_deposit_jellyshroom_cave_one_in_4",
-      "subnautica:crater/redwort_jellyshroom_cave_1",
-      "subnautica:crater/regress_shell_jellyshroom_cave_1",
-      "subnautica:crater/rouge_cradle_jellyshroom_cave_1",
-      "subnautica:crater/sandstone_outcrop_jellyshroom_cave_2",
-      "subnautica:crater/violet_beau_jellyshroom_cave_1"
+      "subnautica:crater/cave_bush_jellyshroom_cave_0_2",
+      "subnautica:crater/drooping_stingers_jellyshroom_cave_0_1",
+      "subnautica:crater/furled_papyrus_jellyshroom_cave_0_08",
+      "subnautica:crater/jellyshroom_jellyshroom_cave_3_65",
+      "subnautica:crater/magnetite_deposit_jellyshroom_cave_2_85",
+      "subnautica:crater/redwort_jellyshroom_cave_0_2",
+      "subnautica:crater/regress_shell_jellyshroom_cave_0_08",
+      "subnautica:crater/rouge_cradle_jellyshroom_cave_0_08",
+      "subnautica:crater/shale_outcrop_jellyshroom_cave_3_25",
+      "subnautica:crater/violet_beau_jellyshroom_cave_0_8"
     ],
     []
   ]

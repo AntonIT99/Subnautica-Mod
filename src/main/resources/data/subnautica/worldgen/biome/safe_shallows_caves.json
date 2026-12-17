@@ -31,15 +31,21 @@
     "water_ambient": [
       {
         "type": "subnautica:boomerang",
-        "weight": 6,
+        "weight": 2,
         "minCount": 3,
         "maxCount": 6
       },
       {
         "type": "subnautica:holefish",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "subnautica:rockgrub",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
       }
     ],
     "misc": []
@@ -57,13 +63,15 @@
     [],
     [],
     [
-      "subnautica:crater/acid_mushroom_safe_shallows_caves_1",
-      "subnautica:crater/brain_coral_safe_shallows_caves_1",
-      "subnautica:crater/giant_coral_tubes_safe_shallows_caves_one_in_3",
-      "subnautica:crater/limestone_outcrop_safe_shallows_caves_1",
-      "subnautica:crater/ribbon_weed_safe_shallows_caves_1",
-      "subnautica:crater/sulfur_plant_safe_shallows_caves_1",
-      "subnautica:crater/veined_nettle_safe_shallows_caves_1"
+      "subnautica:crater/acid_mushroom_safe_shallows_caves_0_9",
+      "subnautica:crater/brain_coral_safe_shallows_caves_0_5",
+      "subnautica:crater/giant_coral_tubes_safe_shallows_caves_0_03",
+      "subnautica:crater/limestone_outcrop_safe_shallows_caves_2_6",
+      "subnautica:crater/quartz_deposit_safe_shallows_caves_5_45",
+      "subnautica:crater/ribbon_weed_safe_shallows_caves_0_08",
+      "subnautica:crater/sandstone_outcrop_safe_shallows_caves_2_3",
+      "subnautica:crater/sulfur_plant_safe_shallows_caves_0_5",
+      "subnautica:crater/veined_nettle_safe_shallows_caves_0_09"
     ],
     []
   ]

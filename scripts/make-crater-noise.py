@@ -16,6 +16,8 @@ import pathlib
 DATA = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources/data/subnautica"
 PATH = DATA / "worldgen/noise_settings/crater.json"
 DIMENSION_TYPE = DATA / "dimension_type/crater.json"
+# The same grounds for CaveGround, which lays them in flooded caves: the surface rules cannot.
+CAVE_GROUND = DATA.parent.parent / "com/subnautica/world/crater/ground.txt"
 DIMENSION = DATA / "dimension/crater.json"
 
 # The sea sits at 63, where the Overworld's does and where shader packs expect one. It sat at
@@ -58,17 +60,22 @@ WORLD_HEIGHT = section_ceil(SEA_LEVEL + HEADROOM - WORLD_FLOOR)
 GROUND = {
     "safe_shallows": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
     "kelp_forest": ("subnautica:kelp_moss", "minecraft:sand"),
+    "dense_kelp_forest": ("subnautica:kelp_moss", "minecraft:sand"),
     "grassy_plateaus": ("subnautica:grassy_plateaus_sand", "subnautica:grassy_plateaus_rock"),
     "mushroom_forest": ("minecraft:clay", "minecraft:clay"),
     "jellyshroom_cave": ("minecraft:mycelium", "minecraft:dirt"),
     "sparse_reef": ("minecraft:gravel", "minecraft:andesite"),
     "grand_reef": ("minecraft:sand", "minecraft:sandstone"),
     "blood_kelp_zone": ("minecraft:mud", "minecraft:packed_mud"),
+    "blood_kelp_trench": ("minecraft:mud", "minecraft:packed_mud"),
     "dunes": ("minecraft:sand", "minecraft:sandstone"),
     "mountains": ("minecraft:gravel", "minecraft:andesite"),
     "underwater_islands": ("minecraft:gravel", "minecraft:tuff"),
     "bulb_zone": ("minecraft:clay", "minecraft:clay"),
     "crash_zone": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
+    "crash_zone_mesas": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
+    "crash_zone_trench": ("minecraft:sand", "minecraft:sandstone"),
+    "crash_zone_spit": ("subnautica:safe_shallows_sand", "minecraft:sandstone"),
     "crag_field": ("minecraft:red_sand", "minecraft:red_sandstone"),
     "sea_treaders_path": ("subnautica:grassy_plateaus_sand", "minecraft:sandstone"),
     "crater_edge": ("minecraft:gravel", "minecraft:stone"),
@@ -139,6 +146,10 @@ def main() -> None:
     if WORLD_FLOOR < WORLD_BOTTOM_LIMIT or WORLD_FLOOR + WORLD_HEIGHT > WORLD_CEILING:
         raise SystemExit(f"a {DEPTH}-block ocean does not fit between {WORLD_BOTTOM_LIMIT} and {WORLD_CEILING}")
 
+    bare = {path.stem for path in (DATA / "worldgen/biome").glob("*.json")} - set(GROUND) - set(ISLANDS)
+    if bare:
+        raise SystemExit(f"biomes with no ground of their own, which would be bare stone: {sorted(bare)}")
+
     settings = json.loads(PATH.read_text(encoding="utf-8"))
     # Inline, by type: a bare "subnautica:crater" would name a density_function data file, and
     # there is none - the function is code, registered as a type.
@@ -153,6 +164,8 @@ def main() -> None:
     router["depth"] = 0
     settings["surface_rule"] = surface_rule()
     PATH.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+
+    CAVE_GROUND.write_text("".join(f"subnautica:{biome} {top} {under}\n" for biome, (top, under) in sorted(GROUND.items())), encoding="utf-8", newline="\n")
 
     dimension_type = json.loads(DIMENSION_TYPE.read_text(encoding="utf-8"))
     dimension_type["min_y"] = WORLD_FLOOR

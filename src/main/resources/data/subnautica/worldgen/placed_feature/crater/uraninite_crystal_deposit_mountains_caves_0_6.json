@@ -1,0 +1,44 @@
+{
+  "feature": "subnautica:uraninite_crystal_deposit_patch",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 0,
+            "weight": 40
+          },
+          {
+            "data": 1,
+            "weight": 60
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": -326
+        },
+        "max_inclusive": {
+          "absolute": 78
+        }
+      }
+    },
+    {
+      "type": "subnautica:cave_scan",
+      "up": false,
+      "max_steps": 256
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

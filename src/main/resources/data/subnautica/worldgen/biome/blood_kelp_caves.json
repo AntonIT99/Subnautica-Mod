@@ -18,19 +18,19 @@
     "monster": [
       {
         "type": "subnautica:ampeel",
-        "weight": 3,
+        "weight": 2,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "subnautica:blighter",
-        "weight": 5,
+        "weight": 19,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "subnautica:blood_crawler",
-        "weight": 4,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 3
       },
@@ -62,15 +62,16 @@
     [],
     [],
     [
-      "subnautica:crater/bloodroot_blood_kelp_caves_3",
-      "subnautica:crater/bloodvine_blood_kelp_caves_3",
-      "subnautica:crater/deep_shroom_blood_kelp_caves_3",
-      "subnautica:crater/gabes_feather_blood_kelp_caves_1",
-      "subnautica:crater/ghost_weed_blood_kelp_caves_1",
-      "subnautica:crater/regress_shell_blood_kelp_caves_1",
-      "subnautica:crater/rouge_cradle_blood_kelp_caves_1",
-      "subnautica:crater/shale_outcrop_blood_kelp_caves_2",
-      "subnautica:crater/uraninite_crystal_deposit_blood_kelp_caves_one_in_4"
+      "subnautica:crater/bloodroot_blood_kelp_caves_0_5",
+      "subnautica:crater/bloodvine_blood_kelp_caves_5_7",
+      "subnautica:crater/deep_shroom_blood_kelp_caves_1_1",
+      "subnautica:crater/gabes_feather_blood_kelp_caves_0_08",
+      "subnautica:crater/ghost_weed_blood_kelp_caves_0_09",
+      "subnautica:crater/magnetite_deposit_blood_kelp_caves_0_6",
+      "subnautica:crater/regress_shell_blood_kelp_caves_0_09",
+      "subnautica:crater/rouge_cradle_blood_kelp_caves_0_08",
+      "subnautica:crater/shale_outcrop_blood_kelp_caves_1_15",
+      "subnautica:crater/uraninite_crystal_deposit_blood_kelp_caves_3_05"
     ],
     []
   ]

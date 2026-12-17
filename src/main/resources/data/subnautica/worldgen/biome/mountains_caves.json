@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:biter",
-        "weight": 4,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 3
       }
@@ -31,19 +31,19 @@
     "water_ambient": [
       {
         "type": "subnautica:boomerang",
-        "weight": 6,
+        "weight": 16,
         "minCount": 3,
         "maxCount": 6
       },
       {
         "type": "subnautica:reginald",
-        "weight": 5,
+        "weight": 2,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "subnautica:rockgrub",
-        "weight": 4,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 3
       }
@@ -63,21 +63,23 @@
     [],
     [],
     [
-      "subnautica:crater/blue_palm_mountains_caves_1",
-      "subnautica:crater/brain_coral_mountains_caves_1",
-      "subnautica:crater/cave_bush_mountains_caves_1",
-      "subnautica:crater/drooping_stingers_mountains_caves_3",
-      "subnautica:crater/eye_stalk_mountains_caves_1",
-      "subnautica:crater/furled_papyrus_mountains_caves_1",
-      "subnautica:crater/magnetite_deposit_mountains_caves_one_in_4",
-      "subnautica:crater/regress_shell_mountains_caves_1",
-      "subnautica:crater/sandstone_outcrop_mountains_caves_1",
-      "subnautica:crater/shale_outcrop_mountains_caves_1",
-      "subnautica:crater/spiked_horn_grass_mountains_caves_1",
-      "subnautica:crater/spotted_dockleaf_mountains_caves_1",
-      "subnautica:crater/spotted_reeds_mountains_caves_1",
-      "subnautica:crater/tree_leech_mountains_caves_1",
-      "subnautica:crater/violet_beau_mountains_caves_1"
+      "subnautica:crater/blue_palm_mountains_caves_1_45",
+      "subnautica:crater/brain_coral_mountains_caves_0_2",
+      "subnautica:crater/cave_bush_mountains_caves_0_6",
+      "subnautica:crater/drooping_stingers_mountains_caves_0_5",
+      "subnautica:crater/eye_stalk_mountains_caves_0_08",
+      "subnautica:crater/furled_papyrus_mountains_caves_0_09",
+      "subnautica:crater/magnetite_deposit_mountains_caves_0_5",
+      "subnautica:crater/redwort_mountains_caves_0_2",
+      "subnautica:crater/regress_shell_mountains_caves_0_08",
+      "subnautica:crater/ruby_deposit_mountains_caves_0_2",
+      "subnautica:crater/shale_outcrop_mountains_caves_0_8",
+      "subnautica:crater/spiked_horn_grass_mountains_caves_0_08",
+      "subnautica:crater/spotted_dockleaf_mountains_caves_0_8",
+      "subnautica:crater/spotted_reeds_mountains_caves_5_9",
+      "subnautica:crater/tree_leech_mountains_caves_1_25",
+      "subnautica:crater/uraninite_crystal_deposit_mountains_caves_0_6",
+      "subnautica:crater/violet_beau_mountains_caves_0_6"
     ],
     []
   ]

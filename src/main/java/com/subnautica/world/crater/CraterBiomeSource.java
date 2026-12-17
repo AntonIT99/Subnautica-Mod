@@ -18,13 +18,13 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * Biomes by place, as the wiki's map lays them out, instead of by climate.
+ * Biomes by place, as the game's map lays them out, instead of by climate.
  *
  * <p>
  * The ocean first chose its biomes by depth alone, a ladder from the shallows to the lava zone
  * that held everywhere. That is not how the game is built: its biomes are regions, each with a
  * range of depths, and the Grand Reef is four hundred metres down in one place and two hundred in
- * the next. This asks {@link CraterTerrain}, which reads the traced map, and ignores the climate
+ * the next. This asks {@link CraterTerrain}, which reads that map, and ignores the climate
  * sampler entirely.
  */
 public final class CraterBiomeSource extends BiomeSource

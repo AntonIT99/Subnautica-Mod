@@ -1,0 +1,75 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 1317936,
+    "water_fog_color": 659230,
+    "fog_color": 659230,
+    "sky_color": 5934256,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:ampeel",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:blighter",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:blood_crawler",
+        "weight": 2,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/bloodroot_seabed_0_02",
+      "subnautica:crater/bloodvine_seabed_0_9",
+      "subnautica:crater/cave_bush_seabed_0_01",
+      "subnautica:crater/deep_shroom_seabed_0_3",
+      "subnautica:crater/gabes_feather_seabed_0_04",
+      "subnautica:crater/gel_sack_seabed_0_04",
+      "subnautica:crater/ghost_weed_seabed_0_02",
+      "subnautica:crater/magnetite_deposit_seabed_0_05",
+      "subnautica:crater/quartz_deposit_seabed_0_8",
+      "subnautica:crater/ruby_deposit_seabed_0_1",
+      "subnautica:crater/shale_outcrop_seabed_0_2",
+      "subnautica:crater/uraninite_crystal_deposit_seabed_0_09",
+      "subnautica:crater/violet_beau_seabed_0_02"
+    ],
+    []
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": 3837078,
+    "water_fog_color": 3044992,
+    "fog_color": 3044992,
+    "sky_color": 8965360,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "offset": 2.0,
+      "block_search_extent": 8
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "subnautica:boneshark",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "subnautica:biter",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [
+      {
+        "type": "subnautica:peeper",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "subnautica:bladderfish",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "subnautica:hoverfish",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "subnautica:reginald",
+        "weight": 2,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "subnautica:boomerang",
+        "weight": 18,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "subnautica:crater/brain_coral_seabed_0_04",
+      "subnautica:crater/coral_shell_plate_seabed_0_2",
+      "subnautica:crater/green_table_coral_seabed_0_1",
+      "subnautica:crater/limestone_outcrop_seabed_0_2",
+      "subnautica:crater/quartz_deposit_seabed_0_2",
+      "subnautica:crater/redwort_seabed_0_04",
+      "subnautica:crater/ruby_deposit_seabed_0_3",
+      "subnautica:crater/sandstone_outcrop_seabed_0_2",
+      "subnautica:crater/shale_outcrop_seabed_0_2",
+      "subnautica:crater/spiked_horn_grass_seabed_0_02",
+      "subnautica:crater/tree_leech_seabed_0_04",
+      "subnautica:crater/violet_beau_seabed_0_02"
+    ],
+    []
+  ]
+}

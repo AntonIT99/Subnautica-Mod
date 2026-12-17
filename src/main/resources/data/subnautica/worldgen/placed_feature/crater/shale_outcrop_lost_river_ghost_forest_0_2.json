@@ -1,0 +1,32 @@
+{
+  "feature": "subnautica:shale_outcrop_patch",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 5
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": -592
+        },
+        "max_inclusive": {
+          "absolute": -482
+        }
+      }
+    },
+    {
+      "type": "subnautica:cave_scan",
+      "up": false,
+      "max_steps": 256
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -18,7 +18,7 @@
     "monster": [
       {
         "type": "subnautica:lava_lizard",
-        "weight": 3,
+        "weight": 20,
         "minCount": 1,
         "maxCount": 1
       }
@@ -52,7 +52,11 @@
     [
       "subnautica:crater/lava_vent_lava_castle_2"
     ],
-    [],
+    [
+      "subnautica:crater/crystalline_sulfur_deposit_lava_castle_0_4",
+      "subnautica:crater/kyanite_deposit_lava_castle_0_5",
+      "subnautica:crater/magnetite_deposit_lava_castle_0_4"
+    ],
     []
   ]
 }

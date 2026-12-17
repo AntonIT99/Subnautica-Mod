@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/crystalline_sulfur_deposit"
-    }
+    "": [
+      {
+        "model": "subnautica:block/crystalline_sulfur_deposit"
+      },
+      {
+        "model": "subnautica:block/crystalline_sulfur_deposit",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/crystalline_sulfur_deposit",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/crystalline_sulfur_deposit",
+        "y": 270
+      }
+    ]
   }
 }

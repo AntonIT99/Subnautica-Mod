@@ -8,19 +8,21 @@ script disagree, the script is right and this page is stale.
 | --- | --- |
 | `scripts/import-donor-flora.py` | every plant, the seabed and land blocks, and the giant growths |
 | `scripts/import-donor-model.py` (`BLOCK_IMPORTS`) | the precursor gateway, and the mesmer's hypnosis screen |
-| `scripts/make-item-textures.py` | what is drawn here: rocks, deposits, the fabricator, the Bulb Bush |
+| `scripts/import-donor-ores.py` | the twelve outcrops and deposits |
+| `scripts/make-item-textures.py` | what is drawn here: volcanic rock, the fabricator, the Bulb Bush |
 | `scripts/import-donor-item-textures.py` | equipment icons (not blocks; see `docs/equipment.md`) |
 
 Creatures have their own page, `docs/donor-models.md`. Licences as the donors declare them are in
 `docs/resource-inventory.md`.
 
-## The three sources
+## The sources
 
 | Source | Archive | Licence | Lands in |
 | --- | --- | --- | --- |
 | The 4546B resource pack | `Resource Packs and Maps/All Files.zip` | unrecorded | `textures/block/flora/`, `textures/block/blocks/` |
 | Subnautica Ember | `Mods/se-1.3.2-neoforge-1.21.8.jar` | All Rights Reserved | `textures/block/se/` |
-| mcnautica | `Mods/mcnautica-1.0.0-neoforge-26.3.jar` | MIT | `textures/block/` |
+| mcnautica | `Mods/mcnautica-1.0.0-neoforge-26.3.jar` | MIT | `textures/block/`, `textures/block/ore/` |
+| Descent into Silence | `Mods/Descent into Silence-1.0.0.jar` | not specified | `textures/block/ore/` |
 | Drawn here | `scripts/make-item-textures.py` | ours | `textures/block/` |
 
 The folders are kept apart on purpose: where a PNG sits says which donor it came from.
@@ -70,14 +72,17 @@ is not.
 
 Both halves from one donor, so they match and carry one licence (MIT).
 
+Also from mcnautica: the models of Sandstone and Shale Outcrop and of the Quartz, Salt, Magnetite,
+Ruby, Nickel Ore, Crystalline Sulfur, Kyanite, Uraninite Crystal and Metal Salvage deposits. The
+Limestone Outcrop is Descent into Silence's, whose boulder is nearer the game's than mcnautica's
+yellow mound.
+
 ## Drawn here
 
 No donor draws these the way the mod needs them, so `make-item-textures.py` draws them from maps
 and palettes in code:
 
-- **Rock:** Limestone, Sandstone and Shale Outcrop, Volcanic Rock, Molten Rock.
-- **Deposits:** Quartz, Salt, Magnetite, Ruby, Nickel Ore, Crystalline Sulfur, Kyanite,
-  Uraninite Crystal, Metal Salvage Scrap — each in the colours of the material it drops.
+- **Rock:** Volcanic Rock, Molten Rock.
 - **Fabricator** — the block's face and its screen.
 - **Bulb Bush** (`glow_bulb`) — the 4546B pack has a model but has lost its texture.
 
@@ -88,7 +93,8 @@ from Ember (see `import-donor-item-textures.py`).
 
 ```
 python scripts/import-donor-flora.py --check
+python scripts/import-donor-ores.py --check
 ```
 
-says whether every shipped flora texture still matches its donor byte for byte. What is not here
+say whether every shipped flora and ore texture still matches its donor byte for byte. What is not here
 yet, and why, is in `docs/roadmap.md` under P7's flora.

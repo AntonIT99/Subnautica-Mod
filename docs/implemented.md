@@ -49,26 +49,32 @@ y 63, where the Overworld's does and where shader packs expect one, with 1 583 b
 rock under it and the world's floor at -1520. `OceanChunkGenerator` is vanilla's noise generator
 except that open space below y -54 is water rather than lava.
 
-**The ocean is the Crater**, traced from the wiki's biome and elevation maps
-(`scripts/crater/`, built by `scripts/make-crater-map.py`): the biome is right at 139 of the 141
-coordinates the wiki lists, and the seabed is within 24 m of their depth at the median. A density
-function of our own (`CraterDensity`) draws the traced floor with a relief per biome, and a biome
-source of our own reads the same map. The map is the same in every world and repeats every 4 096
+**The ocean is the Crater**, taken from an installed copy of the game by
+`scripts/make-crater-map.py --game <folder>`, which reads the game's own terrain voxels, biome map,
+placed objects and spawn tables and writes what the mod ships: biomes at 4 m, the seabed and what
+floats over it at 8 m, and how much grows, lies and lives in each biome
+(`scripts/crater/game-density.json`). The biome is right at 140 of the 141 coordinates the wiki
+lists, and the seabed is within 18 m of their depth at the median. `CraterDensity` draws those
+heights and adds no noise, so plains, plateaus, dunes and long slopes are the game's; only bumps of
+a few blocks are levelled out by the script. A biome source of our own reads the same map.
+The map is the same in every world and repeats every 4 096
 blocks; a block's x is the game's x and its z the game's negative z. The caves are laid out at the
 wiki's coordinates and depths (`CraterCaves`, from `caves.txt`, which
 `scripts/make-crater-caves.py` writes and checks against the 44 points the wiki lists inside a
-cave). 44 biomes:
+cave). 49 biomes:
 
 | Where | Biomes |
 | --- | --- |
-| Open water | Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef, Blood Kelp Zone, Dunes, Mountains, Underwater Islands, Bulb Zone, Crash Zone, Crag Field, Sea Treader's Path, Crater Edge (the abyss past the rim, to 1 200 m) |
+| Open water | Safe Shallows, Kelp Forest, Dense Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef, Blood Kelp Zone, Blood Kelp Trench, Dunes, Mountains, Underwater Islands, Bulb Zone, Crash Zone, Crash Zone Mesas, Crash Zone Trench, Crag Field, Sea Treader's Path, Crater Edge (the abyss past the rim, to 1 200 m) |
 | Caves | Jellyshroom Cave (135-305 m); the Lost River (525-1 065 m) as its Corridor, Ghost Canyon, Bone Fields, Junction, Tree Cove, Ghost Forest and Mountains Corridor, with the rest of the river between them; the Inactive Lava Zone (`lava_zone`, 960-1 390 m), its Corridor and the Lava Castle, a hollow cone of rock; the Lava Lakes (1 280-1 470 m); the Deep Grand Reef and Deep Sparse Reef |
 | Cave systems under open biomes | Blood Kelp, Bone Fields, Bulb Zone, Dunes, Grand Reef, Grassy Plateaus, Kelp Forest, Mountains, Mushroom Forest, Safe Shallows, Sea Treader's Tunnel and Underwater Islands Caves |
-| Above the sea | Mountain Island, Floating Island |
+| Above the sea | Mountain Island, Floating Island, Crash Zone Spit |
 
-Each biome has the wiki's fauna and flora, its own water and fog colours, and the P3 outcrops; the
-two lava zones are floored with volcanic rock and have lava vents. All of it is written by
-`scripts/make-crater-biomes.py`, one row per biome.
+Each biome has the wiki's fauna and flora and its own water and fog colours; the two lava zones are
+floored with volcanic rock and have lava vents. How many of each plant and ore a chunk holds, and
+the weight each creature spawns with, follow the game's own counts. A chunk of the Safe Shallows
+holds about 8 plants and outcrops where it held 140, one of the Dunes 4 where it held 100. All of it is
+written by `scripts/make-crater-biomes.py`, one row per biome.
 
 **Flora**: 53 plants (`scripts/import-donor-flora.py`). 39 come from the 4546B resource pack's
 models, among them the Creepvine and Bloodvine, which grow as segmented stacks up to 30 blocks
@@ -85,6 +91,10 @@ Tubes, Giant Cove Tree and Cove Tree Gel Sack, all textured from Subnautica Embe
 and Giant Coral Tubes grow as features in their biomes; the Giant Cove Tree grows once, at the
 game's position in the Tree Cove.
 
+Every biome has ground of its own, caves included: `CaveGround` lays it on the floors of flooded
+caves, which vanilla's surface rules do not recognise as floors because only air, not water, starts
+their depth count again.
+
 World features: outcrop patches, seafloor, cave-floor, cave-roof and land flora, the giant
 growths, and lava vents. Cave features find their floor or roof with `subnautica:cave_scan`, which
 scans further than vanilla's 32 steps. **The Overworld is
@@ -92,6 +102,11 @@ untouched by default** - every automatic rule is asked of `FeatureSettings`, nev
 directly, and each has a per-dimension off switch.
 
 ## Resources and crafting
+
+Outcrops and deposits are 3D models lying on the seabed or a cave's floor (`OutcropBlock`), twelve
+shapes told apart at a glance: waterlogged, never stacked, and broken off when the ground under
+them goes. `scripts/import-donor-ores.py` brings them in, eleven from mcnautica and the limestone
+from Descent into Silence.
 
 Limestone, sandstone and shale supply titanium, copper, silver, gold, lead, diamond and lithium.
 Crater deposits add quartz and salt in shallower water, metal salvage around kelp and the Crash

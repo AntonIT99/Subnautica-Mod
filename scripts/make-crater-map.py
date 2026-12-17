@@ -65,13 +65,22 @@ BATCH = 160
 TREE = 32
 WORLD_BOTTOM = -3040
 
-# biomes.csv, in its order, as the letters CraterBiome knows. The game keeps the Blood Kelp Trench
-# and the Northern Blood Kelp Zone apart; the mod has one biome for both.
-LETTERS = ["S", "K", "G", "U", "F", "Z", "A", ".", ".", ".", "C", ".", "P", "D", "B", "M", "T", "B", "R"]
+# biomes.csv, in its order, as the letters CraterBiome knows.
+LETTERS = ["S", "K", "G", "U", "F", "Z", "A", ".", ".", ".", "C", ".", "P", "D", "N", "M", "T", "B", "R"]
+# Places the wiki describes and the game's slots name, but its biome map does not draw: the letter
+# each gets, the one it is cut out of, and how much of the slots round a spot must be its own.
+WITHIN = {"crash_zone_mesas": ("E", "C", 0.4), "crash_zone_trench": ("H", "C", 0.5)}
+
+# The Dense Kelp Forest has no slots of its own. It is where the game's thickets of creepvine stand
+# closest: this many in 80 x 80 m, which is the densest fifth of the forest.
+DENSE_KELP = re.compile(r"Coral_reef_kelp_dense", re.I)
+DENSE_KELP_COUNT = 20
+
+PART_OF = {"dense_kelp_forest": "kelp_forest", "blood_kelp_trench": "blood_kelp_zone"}
 
 BIOMES = {"S": "safe_shallows", "K": "kelp_forest", "G": "grassy_plateaus", "U": "underwater_islands", "F": "mushroom_forest", "Z": "bulb_zone",
           "A": "grand_reef", "C": "crash_zone", "P": "sparse_reef", "D": "dunes", "B": "blood_kelp_zone", "M": "mountains", "T": "sea_treaders_path",
-          "R": "crag_field"}
+          "R": "crag_field", "N": "blood_kelp_trench", "Q": "dense_kelp_forest", "E": "crash_zone_mesas", "H": "crash_zone_trench"}
 
 # Past the Crater's rim the game has no ground at all and cuts its world off at 1 120 m. A level
 # floor a little below that keeps the drop a drop.
@@ -80,9 +89,11 @@ ABYSS_DROP_PER_CELL = 37
 
 # Where the Floating Island hangs, in the game's x and z. The Underwater Islands are a biome.
 FLOATING_ISLAND = (-1050, -450, -1350, -800)
-# Ground is what reaches down this far; anything that ends above it, over this much water, floats.
-GROUND_THICKNESS = 150
+# What ends over this much open water floats, unless it is as thick as only the ground is, or lies as
+# deep as the seabed does round there: then the water under it is a cave.
 FLOATING_GAP = 24
+GROUND_THICKNESS = 150
+LOWEST_ISLAND_TOP = {"U": -430, "floating": -30}
 # An arch or a boulder on stilts: thinner than this with open water under it. As one height per
 # column it would be a wall, so the ground under it is used.
 ARCH_THICKNESS = 10
@@ -207,7 +218,7 @@ def read_runs(build: pathlib.Path) -> dict[tuple[int, int], list[tuple[int, int]
 ID = rb"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
 XYZ = rb"\x0a\x0f\x0d(.{4})\x15(.{4})\x1d(.{4})"
 OBJECT = re.compile(rb"2\x24" + ID + rb":\x24" + ID + rb"(?:B\x24" + ID + rb")?H.{0,14}?UnityEngine\.Transform.{0,6}?" + XYZ, re.S)
-SLOT = re.compile(rb"\x08\x01\x10(.[\x00-\x7f]?)\x18.\x25.{4}\x2a\x0f\x0d(.{4})\x15(.{4})\x1d(.{4})", re.S)
+SLOT = re.compile(rb"\x08\x01\x10(.[\x00-\x7f]?)\x18.\x25(.{4})\x2a\x0f\x0d(.{4})\x15(.{4})\x1d(.{4})", re.S)
 CELL_ROOT = b"55d7ab35-de97-4d95-af6c-ac8d03bb54ca"
 
 
@@ -216,7 +227,10 @@ def floats(parts) -> list[float]:
 
 
 def read_objects(build: pathlib.Path):
-    """Every placed object and every ore slot: ("object", class id, x, y, z) or ("slot", kind, x, y, z)."""
+    """Every placed object and every slot: ("object", class id, 1, x, y, z) or ("slot", kind, weight, x, y, z).
+
+    A slot's weight is one over its density: the game divides every chance by it, so that a spot with
+    ten slots close together holds no more than a spot with one."""
     for path in sorted((build / "CellsCache").glob("baked-batch-cells-*.bin")):
         data = path.read_bytes()
         found = sorted([(m.start(), False, m) for m in OBJECT.finditer(data)] + [(m.start(), True, m) for m in SLOT.finditer(data)], key=lambda f: f[0])
@@ -226,14 +240,15 @@ def read_objects(build: pathlib.Path):
                 if here:
                     raw = m[1]
                     kind = raw[0] if raw[0] < 128 else raw[0] & 127 | raw[1] << 7
-                    yield ("slot", kind, *(a + b for a, b in zip(here, floats(m.groups()[1:]))))
+                    density, *offset = floats(m.groups()[1:])
+                    yield ("slot", kind, 1 / max(density, 1.0), *(a + b for a, b in zip(here, offset)))
                 continue
             own, cls, parent, *where = m.groups()
             if cls == CELL_ROOT:
                 root, root_id, here = floats(where), own, None
             elif root and parent == root_id:
                 here = [a + b for a, b in zip(root, floats(where))]
-                yield ("object", cls.decode(), *here)
+                yield ("object", cls.decode(), 1, *here)
 
 
 def read_prefabs(data: bytes) -> dict[str, str]:
@@ -278,16 +293,17 @@ def read_chances(assets: bytes, wanted: dict[str, str]) -> dict[str, dict[int, f
 
 # --- Turning it into the map ---------------------------------------------------------------------
 
-def split_column(runs: list[tuple[int, int]], floats_here: bool) -> tuple[float, float, float]:
+def split_column(runs: list[tuple[int, int]], lowest_island: float) -> tuple[float, float, float]:
     """A column's ground, and the top and thickness of whatever floats over it."""
     runs = sorted(runs, key=lambda r: -r[1])
-    if floats_here:
-        for n, (low, high) in enumerate(runs):
-            if high - low >= GROUND_THICKNESS or n == len(runs) - 1:
-                if n and runs[n - 1][0] - high >= FLOATING_GAP:
-                    return high, runs[0][1], runs[0][1] - runs[n - 1][0]
+    top = runs[0][1]
+    if top > lowest_island:
+        for (low, high), (_, below) in zip(runs, runs[1:]):
+            if high - low >= GROUND_THICKNESS:
                 break
-        return runs[0][1], math.nan, 0
+            if low - below >= FLOATING_GAP:
+                return below, top, top - low
+        return top, math.nan, 0
     for n, (low, high) in enumerate(runs[:-1]):
         gap = low - runs[n + 1][1]
         if high - low >= ARCH_THICKNESS or not ARCH_GAP[0] <= gap <= ARCH_GAP[1]:
@@ -401,7 +417,8 @@ def build_map(runs, zones):
     for (i, k), column in runs.items():
         j = CELLS - 1 - k
         x, z = i * BIOME_CELL - HALF, k * BIOME_CELL - HALF
-        ground[j, i], island[j, i], thick[j, i] = split_column(column, zones[j, i] == "U" or x0 < x < x1 and z0 < z < z1)
+        ground[j, i], island[j, i], thick[j, i] = split_column(
+            column, LOWEST_ISLAND_TOP["U"] if zones[j, i] == "U" else LOWEST_ISLAND_TOP["floating"] if x0 < x < x1 and z0 < z < z1 else math.inf)
     outside = (zones == ".") | np.isnan(ground) | (ground < -1000)
     letters = np.where(np.isnan(ground), ".", zones)
     ground[outside] = np.nan
@@ -416,9 +433,40 @@ def build_map(runs, zones):
     return letters, floor, halve(smooth(top)), halve(smooth(thick))
 
 
-def densities(build, prefabs, ores, creatures, zones, surface) -> dict:
+def draw_within(objects, places, prefabs, zones) -> None:
+    """Cuts the places the biome map leaves out of the zones they lie in, by the slots found there."""
+    import numpy as np
+    block = 16
+    n = 2 * HALF // block
+    total = np.zeros((n, n))
+    own = {biome: np.zeros((n, n)) for biome in WITHIN}
+    thickets = np.zeros((n, n))
+    open_water = set(BIOMES.values())
+    for sort, what, _, x, _, z in objects:
+        i, j = int((x + HALF) // block), n - 1 - int((z + HALF) // block)
+        if sort == "object" and 0 <= i < n and 0 <= j < n and DENSE_KELP.match(pathlib.PurePosixPath(prefabs.get(what, "")).stem):
+            thickets[j, i] += 1
+        if sort == "slot" and what in places and places[what][1] in open_water and places[what][2] != "water" and 0 <= i < n and 0 <= j < n:
+            total[j, i] += 1
+            if places[what][1] in own:
+                own[places[what][1]][j, i] += 1
+
+    def cut(inside, letter: str, around: str) -> None:
+        cells = np.kron(inside, np.ones((block // BIOME_CELL, block // BIOME_CELL), bool))
+        zones[cells & (zones == around)] = letter
+
+    # Counted over 80 m, or a place is as ragged as its slots are scattered.
+    for biome, (letter, around, share) in WITHIN.items():
+        cut(neighbours(own[biome], 2).sum(axis=0) > share * np.maximum(1, neighbours(total, 2).sum(axis=0)), letter, around)
+    cut(neighbours(thickets, 2).sum(axis=0) >= DENSE_KELP_COUNT, "Q", "K")
+
+
+def densities(objects, places, prefabs, ores, creatures, zones, surface) -> dict:
     """What grows, lies and lives in each biome: plants and ores per 16 x 16 m, creatures by number."""
-    places = {int(kind): place for kind, place in json.loads(PLACES.read_text(encoding="utf-8")).items()}
+    def zone(x: float, z: float) -> str | None:
+        i, k = int((x + HALF) // BIOME_CELL), int((z + HALF) // BIOME_CELL)
+        return BIOMES.get(str(zones[CELLS - 1 - k, i])) if 0 <= i < CELLS and 0 <= k < CELLS else None
+
     patterns = {plant: re.compile(pattern, re.I) for plant, pattern in PLANTS.items()}
     plant_of = {}
     for cls, path in prefabs.items():
@@ -431,23 +479,29 @@ def densities(build, prefabs, ores, creatures, zones, surface) -> dict:
     plants, slots = [], collections.Counter()
     # Which biome the slots round a point belong to, by 16 m cubes: a cave has no map to look it up on.
     around: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
-    for sort, what, x, y, z in read_objects(build):
+    for sort, what, weight, x, y, z in objects:
         if sort == "object":
             thing = plant_of.get(what) or creature_of.get(what)
             if thing:
                 plants.append((thing, x, y, z))
         elif what in places:
-            slots[what] += 1
-            around[int(x // 16), int(y // 16), int(z // 16)][places[what][1]] += 1
+            # A slot's kind names its biome, and better than the map does: along a border the map would
+            # put a neighbour's hunters into the Safe Shallows. Only the parts the kinds leave out
+            # are told apart by where they are.
+            biome = places[what][1]
+            if PART_OF.get(zone(x, z)) == biome:
+                biome = zone(x, z)
+            slots[biome, what] += weight
+            around[int(x // 16), int(y // 16), int(z // 16)][biome] += 1
 
     grown: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for plant, x, y, z in plants:
         i, k = int((x + HALF) // BIOME_CELL), int((z + HALF) // BIOME_CELL)
         if not (0 <= i < CELLS and 0 <= k < CELLS):
             continue
-        biome = BIOMES.get(str(zones[CELLS - 1 - k, i]))
+        biome = zone(x, z)
         if y > 0:
-            biome = "floating_island" if z < 0 else "mountain_island"
+            biome = "crash_zone_spit" if biome in ("crash_zone", "crash_zone_trench") else "floating_island" if z < 0 else "mountain_island"
         elif abs(y - surface.get((i, k), 1e9)) > ON_THE_GROUND:
             near = collections.Counter()
             for a in (-1, 0, 1):
@@ -459,23 +513,23 @@ def densities(build, prefabs, ores, creatures, zones, surface) -> dict:
             grown[biome][plant] += 1
 
     ground = collections.Counter()
-    for kind, count in slots.items():
+    for (biome, kind), count in slots.items():
         if places[kind][2] == "ground":
-            ground[places[kind][1]] += count
+            ground[biome] += count
     area = {biome: int((zones == letter).sum()) * BIOME_CELL ** 2 / 256 for letter, biome in BIOMES.items()}
     # The game spreads its slots evenly, so a cave's ground can be measured by how many it holds.
     per_chunk = sum(ground[biome] for biome in area) / sum(area.values())
     result = {}
-    for biome in sorted({place[1] for place in places.values()}):
+    for biome in sorted({biome for biome, _ in slots}):
         size = area.get(biome) or max(1.0, ground[biome] / per_chunk)
         lying, living = {}, {}
         for ore, chance in ores.items():
             # Ours lie on the ground only. What the game hangs on walls is worth a quarter, so that
             # an ore it puts nowhere else, as it does kyanite, is still found.
             lying[ore] = sum(count * chance.get(kind, 0) * {"ground": 1, "wall": 0.25, "water": 0}[places[kind][2]]
-                             for kind, count in slots.items() if places[kind][1] == biome) / size
+                             for (where, kind), count in slots.items() if where == biome) / size
         for creature, chance in creatures.items():
-            living[creature] = sum(count * chance.get(kind, 0) for kind, count in slots.items() if places[kind][1] == biome)
+            living[creature] = sum(count * chance.get(kind, 0) for (where, kind), count in slots.items() if where == biome)
         result[biome] = {"chunks": round(size), "plants": {n: round(c / size, 3) for n, c in sorted(grown[biome].items()) if n in PLANTS and c / size >= 0.005},
                          "ores": {n: round(v, 3) for n, v in sorted(lying.items()) if v >= 0.005},
                          "creatures": {n: round(v + grown[biome][n]) for n, v in sorted(living.items()) if v + grown[biome][n] >= 1}}
@@ -487,7 +541,11 @@ def build(game: pathlib.Path) -> None:
     data = game / "Subnautica_Data/StreamingAssets/SNUnmanagedData"
     world = data / "Build18"
     cells = np.frombuffer((world / "biomeMap.bin").read_bytes(), np.uint8)[:CELLS * CELLS].reshape(CELLS, CELLS)
-    zones = np.array(LETTERS)[cells][::-1]
+    zones = np.array(LETTERS)[cells][::-1].copy()
+    places = {int(kind): place for kind, place in json.loads(PLACES.read_text(encoding="utf-8")).items()}
+    objects = list(read_objects(world))
+    prefabs = read_prefabs((data / "prefabs.db").read_bytes())
+    draw_within(objects, places, prefabs, zones)
     runs = read_runs(world)
     letters, floor, top, thickness = build_map(runs, zones)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -498,7 +556,7 @@ def build(game: pathlib.Path) -> None:
         (OUT / f"{name}.txt").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     surface = {cell: max(high for _, high in column) for cell, column in runs.items()}
     assets = (game / "Subnautica_Data/resources.assets").read_bytes()
-    measured = densities(world, read_prefabs((data / "prefabs.db").read_bytes()), read_chances(assets, ORES), read_chances(assets, CREATURES), zones, surface)
+    measured = densities(objects, places, prefabs, read_chances(assets, ORES), read_chances(assets, CREATURES), zones, surface)
     DENSITY.write_text(json.dumps(measured, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(runs)} columns read; {int((thickness > 1).sum())} cells float")
 
@@ -520,7 +578,9 @@ def check() -> None:
         if not wanted or re.search("cave", site, re.I):
             continue
         total += 1
-        hits += biomes[int((HALF - z) // BIOME_CELL)][int((x + HALF) // BIOME_CELL)] == wanted[-1]
+        here = biomes[int((HALF - z) // BIOME_CELL)][int((x + HALF) // BIOME_CELL)]
+        # The article files a spot under the main biome; a part of one is in it.
+        hits += {"N": "B", "Q": "K", "E": "C", "H": "C"}.get(here, here) == wanted[-1]
         errors.append(abs(floor[int((HALF - z) // DEPTH_CELL)][int((x + HALF) // DEPTH_CELL)] - y))
     errors.sort()
     print(f"biome at {hits} of {total} listed coordinates matches the wiki")

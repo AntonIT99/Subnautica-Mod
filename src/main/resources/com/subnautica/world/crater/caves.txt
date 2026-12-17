@@ -180,17 +180,15 @@ tube grand_reef_caves -800 440 -1480 -720 445 -1420 8
 shaft grand_reef_caves -800 -1480 -795 435 -1475 6
 tube grand_reef_caves -611 374.0 -1429 -561 380.0 -1399 7
 shaft grand_reef_caves -611 -1429 -607 374.0 -1427 5
-tube grand_reef_caves -957 257.4 -995 -907 263.4 -965 7
-shaft grand_reef_caves -957 -995 -953 257.4 -993 5
-tube grand_reef_caves -547 388.0 -995 -497 394.0 -965 7
-shaft grand_reef_caves -547 -995 -543 388.0 -993 5
+tube grand_reef_caves -957 257.3 -995 -907 263.3 -965 7
+shaft grand_reef_caves -957 -995 -953 257.3 -993 5
+tube grand_reef_caves -547 370.0 -995 -497 376.0 -965 7
+shaft grand_reef_caves -547 -995 -543 370.0 -993 5
 tube grand_reef_caves -1351 387.1 -1436 -1301 393.1 -1406 7
 shaft grand_reef_caves -1351 -1436 -1347 387.1 -1434 5
 tube grand_reef_caves -839 420.9 -1580 -789 426.9 -1550 7
 shaft grand_reef_caves -839 -1580 -835 420.9 -1578 5
-tube grand_reef_caves -714 423.4 -1013 -664 429.4 -983 7
-shaft grand_reef_caves -714 -1013 -710 423.4 -1011 5
-chamber underwater_islands_caves -102 296 981 20 9 18
-tube underwater_islands_caves -102 296 981 -72 286 1011 6
-chamber underwater_islands_caves -47 210 622 20 9 18
-tube underwater_islands_caves -47 210 622 -17 200 652 6
+tube grand_reef_caves -714 310.3 -1013 -664 316.3 -983 7
+shaft grand_reef_caves -714 -1013 -710 310.3 -1011 5
+chamber underwater_islands_caves -102 288 981 20 9 18
+tube underwater_islands_caves -102 288 981 -72 278 1011 6

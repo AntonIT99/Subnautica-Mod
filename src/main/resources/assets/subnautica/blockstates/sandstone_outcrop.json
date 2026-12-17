@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "subnautica:block/sandstone_outcrop"
-    }
+    "": [
+      {
+        "model": "subnautica:block/sandstone_outcrop"
+      },
+      {
+        "model": "subnautica:block/sandstone_outcrop",
+        "y": 90
+      },
+      {
+        "model": "subnautica:block/sandstone_outcrop",
+        "y": 180
+      },
+      {
+        "model": "subnautica:block/sandstone_outcrop",
+        "y": 270
+      }
+    ]
   }
 }

@@ -1,6 +1,97 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "all": "subnautica:block/metal_salvage_scrap"
-  }
+    "0": "subnautica:block/ore/metal_salvage",
+    "particle": "subnautica:block/ore/metal_salvage"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 3],
+      "to": [12, 1, 13],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [8, 0, 8]
+      },
+      "faces": {
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "down": {
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [6, 0.5, 5],
+      "to": [14, 2.5, 10],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [10, 0.5, 8]
+      },
+      "faces": {
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "down": {
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [3, 1, 9],
+      "to": [8, 3, 14],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [5, 1, 11]
+      },
+      "faces": {
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "down": {
+          "texture": "#0"
+        }
+      }
+    }
+  ]
 }

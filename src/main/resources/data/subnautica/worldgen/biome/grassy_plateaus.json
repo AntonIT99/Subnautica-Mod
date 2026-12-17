@@ -18,13 +18,13 @@
     "monster": [
       {
         "type": "subnautica:sandshark",
-        "weight": 4,
+        "weight": 7,
         "minCount": 1,
         "maxCount": 2
       },
       {
         "type": "subnautica:biter",
-        "weight": 6,
+        "weight": 20,
         "minCount": 2,
         "maxCount": 3
       }
@@ -37,19 +37,19 @@
     "water_ambient": [
       {
         "type": "subnautica:peeper",
-        "weight": 10,
+        "weight": 4,
         "minCount": 2,
         "maxCount": 5
       },
       {
         "type": "subnautica:boomerang",
-        "weight": 8,
+        "weight": 20,
         "minCount": 3,
         "maxCount": 6
       },
       {
         "type": "subnautica:reginald",
-        "weight": 8,
+        "weight": 12,
         "minCount": 2,
         "maxCount": 4
       }
@@ -69,24 +69,27 @@
     [],
     [],
     [
-      "subnautica:crater/acid_mushroom_seabed_1",
-      "subnautica:crater/blood_grass_seabed_6",
-      "subnautica:crater/brain_coral_seabed_1",
-      "subnautica:crater/coral_shell_plate_seabed_1",
-      "subnautica:crater/earthen_coral_tubes_seabed_1",
-      "subnautica:crater/furled_papyrus_seabed_3",
-      "subnautica:crater/giant_coral_tubes_seabed_one_in_3",
-      "subnautica:crater/jordis_tung_seabed_one_in_3",
-      "subnautica:crater/limestone_outcrop_seabed_2",
-      "subnautica:crater/redwort_seabed_3",
-      "subnautica:crater/ribbon_weed_seabed_1",
-      "subnautica:crater/salt_deposit_seabed_one_in_2",
-      "subnautica:crater/sandstone_outcrop_seabed_2",
-      "subnautica:crater/table_coral_seabed_1",
-      "subnautica:crater/tiger_plant_seabed_1",
-      "subnautica:crater/tree_leech_seabed_one_in_3",
-      "subnautica:crater/veined_nettle_seabed_1",
-      "subnautica:crater/violet_beau_seabed_1"
+      "subnautica:crater/acid_mushroom_seabed_0_7",
+      "subnautica:crater/blood_grass_seabed_2",
+      "subnautica:crater/brain_coral_seabed_0_04",
+      "subnautica:crater/coral_shell_plate_seabed_0_04",
+      "subnautica:crater/earthen_coral_tubes_seabed_0_04",
+      "subnautica:crater/furled_papyrus_seabed_0_02",
+      "subnautica:crater/giant_coral_tubes_seabed_0_03",
+      "subnautica:crater/jellyshroom_seabed_0_01",
+      "subnautica:crater/jordis_tung_seabed_0_04",
+      "subnautica:crater/kelp_frond_seabed_0_02",
+      "subnautica:crater/limestone_outcrop_seabed_0_1",
+      "subnautica:crater/quartz_deposit_seabed_0_4",
+      "subnautica:crater/redwort_seabed_0_02",
+      "subnautica:crater/ribbon_weed_seabed_0_06",
+      "subnautica:crater/salt_deposit_seabed_0_2",
+      "subnautica:crater/sandstone_outcrop_seabed_0_2",
+      "subnautica:crater/table_coral_seabed_0_04",
+      "subnautica:crater/tiger_plant_seabed_0_02",
+      "subnautica:crater/tree_leech_seabed_0_02",
+      "subnautica:crater/veined_nettle_seabed_0_02",
+      "subnautica:crater/violet_beau_seabed_0_04"
     ],
     []
   ]
