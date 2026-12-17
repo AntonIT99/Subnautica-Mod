@@ -4,7 +4,7 @@
   "package": "com.subnautica.mixin",
   "compatibilityLevel": "JAVA_21",
   "refmap": "subnautica.refmap.json",
-  "mixins": [],
+  "mixins": ["FoodDataMixin", "PlayerMixin"],
   "client": [],
   "server": [],
   "injectors": {

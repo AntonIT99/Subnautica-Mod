@@ -9,6 +9,8 @@ import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 
+import java.util.function.Consumer;
+
 /**
  * The oxygen readout: remaining breath, the worn tank's charge below it, and the seconds left.
  *
@@ -33,6 +35,13 @@ public final class OxygenHudLayer implements LayeredDraw.Layer
     /** Below this share of a lungful, counting the tank, the bar turns to the warning colour. */
     private static final float LOW_AIR = 0.25F;
 
+    private final Consumer<OxygenDisplay.Reading> observeFrame;
+
+    public OxygenHudLayer(Consumer<OxygenDisplay.Reading> observeFrame)
+    {
+        this.observeFrame = observeFrame;
+    }
+
     @Override
     public void render(GuiGraphics graphics, DeltaTracker deltaTracker)
     {
@@ -48,7 +57,11 @@ public final class OxygenHudLayer implements LayeredDraw.Layer
             return;
         }
 
-        OxygenDisplay.read(player, deltaTracker).ifPresent(reading -> draw(graphics, minecraft, reading));
+        OxygenDisplay.read(player, deltaTracker).ifPresent(reading ->
+        {
+            draw(graphics, minecraft, reading);
+            observeFrame.accept(reading);
+        });
     }
 
     private void draw(GuiGraphics graphics, Minecraft minecraft, OxygenDisplay.Reading reading)

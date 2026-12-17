@@ -187,6 +187,21 @@ public final class SurvivalTicker
     }
 
     /**
+     * Peaceful regeneration and saturated food can together heal faster than suffocation harms.
+     * Suppress passive healing while the custom loop has no air. Direct healing still works.
+     */
+    public static boolean blocksNaturalHealing(Player player)
+    {
+        if (!(player instanceof ServerPlayer diver) || !FeatureSettings.isEnabled(Feature.CUSTOM_OXYGEN, diver.level()) || canBreathe(diver))
+        {
+            return false;
+        }
+        SurvivalTuning tuning = SubnauticaConfig.survivalTuning();
+        int capacity = tuning.capacity(Respiration.level(diver));
+        return tuning.drowningDamagePerSecond() > 0.0F && diver.getData(ModAttachments.OXYGEN.get()).breath(capacity) <= 0.0F && AirSources.active(diver).map(AirSource::charge).orElse(0) <= 0;
+    }
+
+    /**
      * Whether there is air to breathe. Existing ways of breathing underwater are honoured rather
      * than replaced: a potion, a conduit or a mob that breathes water keeps working, and creative
      * flight is not a survival puzzle.

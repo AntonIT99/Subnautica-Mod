@@ -1,24 +1,34 @@
 package com.subnautica.client;
 
+import com.subnautica.client.hud.OxygenDisplay;
+import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.render.UnderwaterRendering;
 import com.subnautica.client.screen.DatabankScreen;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.entity.Fauna;
+import com.subnautica.equipment.DiveGear;
+import com.subnautica.item.OxygenTankItem;
 import com.subnautica.pda.Knowledge;
 import com.subnautica.pda.ScanEntries;
 import com.subnautica.pda.ScanEntry;
 import com.subnautica.pda.ScanProgress;
 import com.subnautica.pda.VoiceLines;
 import com.subnautica.registry.ModAttachments;
+import com.subnautica.registry.ModItems;
 import com.subnautica.survival.AirSource;
 import com.subnautica.survival.AirSources;
+import com.subnautica.survival.OxygenState;
 import com.subnautica.survival.Respiration;
 import com.subnautica.survival.SurvivalTuning;
 import com.subnautica.world.Depths;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -27,9 +37,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.PrimaryLevelData;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.lang.ref.WeakReference;
+import java.net.InetAddress;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
@@ -52,6 +69,7 @@ import dev.testbridge.api.TestBridge;
 final class SubnauticaBridgeHooks
 {
     private static final String SCREEN = "screen";
+    private static final String BREATH = "breath";
     /**
      * How far under the player to look for a seabed before reporting none: the whole of this
      * ocean, because a seabed here can be eight hundred blocks under a floating player and a
@@ -60,9 +78,27 @@ final class SubnauticaBridgeHooks
      */
     private static final int FLOOR_SEARCH = 1024;
     private static final String ERROR = "error";
+    private static final String HUD_FIXTURE = "subnautica-p1-hud-fixture";
+    private static OxygenDisplay.Reading hudFrame;
+    private static WeakReference<LocalPlayer> hudFramePlayer = new WeakReference<>(null);
+    private static int hudFrameTick;
 
     private SubnauticaBridgeHooks()
     {}
+
+    static OxygenHudLayer observedOxygenLayer()
+    {
+        return new OxygenHudLayer(reading ->
+        {
+            hudFrame = reading;
+            LocalPlayer player = Minecraft.getInstance().player;
+            if (hudFramePlayer.get() != player)
+            {
+                hudFramePlayer = new WeakReference<>(player);
+            }
+            hudFrameTick = player.tickCount;
+        });
+    }
 
     static void register()
     {
@@ -81,6 +117,17 @@ final class SubnauticaBridgeHooks
                 return;
             }
             writeOxygen(state, player);
+            if (hudFramePlayer.get() == player && player.tickCount - hudFrameTick < 4)
+            {
+                state.object("oxygenHud", hud ->
+                {
+                    hud.put(BREATH, hudFrame.breath());
+                    hud.put("capacity", hudFrame.capacity());
+                    hud.put("tankCharge", hudFrame.sourceCharge());
+                    hud.put("tankCapacity", hudFrame.sourceCapacity());
+                    hud.put("seconds", hudFrame.secondsLeft());
+                });
+            }
             writeWater(state, player);
             writeDatabank(state, player);
             writeVoice(state, player);
@@ -88,6 +135,119 @@ final class SubnauticaBridgeHooks
         });
 
         registerActions();
+        registerHudFixtureActions();
+    }
+
+    private static void registerHudFixtureActions()
+    {
+        TestBridge.registerAction("hud_fixture_listen", (request, result) ->
+        {
+            MinecraftServer server = hudFixtureServer();
+            int port = request.integer("port", 25576);
+            server.submit(() ->
+            {
+                // Two local development identities need TCP but do not have signing keys.
+                server.setUsesAuthentication(false);
+                try
+                {
+                    server.getConnection().startTcpServerListener(InetAddress.getByName("127.0.0.1"), port);
+                }
+                catch (IOException failure)
+                {
+                    throw new UncheckedIOException(failure);
+                }
+            }).join();
+            result.put("port", port);
+        });
+
+        TestBridge.registerAction("hud_fixture_join", (request, result) ->
+        {
+            Minecraft minecraft = Minecraft.getInstance();
+            if (minecraft.player != null)
+            {
+                throw new IllegalArgumentException("The guest must be at the title screen");
+            }
+            String address = "127.0.0.1:" + request.integer("port", 25576);
+            ConnectScreen.startConnecting(new TitleScreen(), minecraft, ServerAddress.parseString(address), new ServerData("HUD check", address, ServerData.Type.OTHER), false, null);
+            result.put("connecting", true);
+        });
+
+        TestBridge.registerAction("hud_fixture_seed", (request, result) ->
+        {
+            MinecraftServer server = hudFixtureServer();
+            String name = request.require("player");
+            server.submit(() ->
+            {
+                ServerPlayer player = hudFixturePlayer(server, name);
+                player.setData(ModAttachments.OXYGEN.get(), new OxygenState(request.integer(BREATH, 900)));
+                int charge = request.integer("charge", -1);
+                if (charge >= 0)
+                {
+                    setFixtureTank(player, charge, request.flag("gear", true));
+                }
+            }).join();
+            result.put("seeded", name);
+        });
+
+        TestBridge.registerAction("hud_fixture_server_state", (request, result) ->
+        {
+            MinecraftServer server = hudFixtureServer();
+            String name = request.require("player");
+            server.submit(() -> writeOxygen(result, hudFixturePlayer(server, name))).join();
+        });
+
+        TestBridge.registerAction("hud_fixture_desync", (request, result) ->
+        {
+            LocalPlayer player = Minecraft.getInstance().player;
+            if (player == null || !player.getName().getString().equals("Player1"))
+            {
+                throw new IllegalArgumentException("Desync is applied to the fixture host only");
+            }
+            hudFixtureServer();
+            ItemStack stale = DiveGear.of(player).get(DiveGear.TANK).copy();
+            if (!(stale.getItem() instanceof OxygenTankItem))
+            {
+                throw new IllegalArgumentException("The fixture host needs a tank in the dive gear slot");
+            }
+            player.setData(ModAttachments.OXYGEN.get(), new OxygenState(60));
+            OxygenTankItem.setCharge(stale, 7);
+            DiveGear.set(player, DiveGear.of(player).with(DiveGear.TANK, stale));
+            writeOxygen(result, player);
+        });
+    }
+
+    private static void setFixtureTank(ServerPlayer player, int charge, boolean gear)
+    {
+        ItemStack stack = ModItems.OXYGEN_TANK.toStack();
+        OxygenTankItem.setCharge(stack, charge);
+        if (gear)
+        {
+            DiveGear.set(player, DiveGear.of(player).with(DiveGear.TANK, stack));
+        }
+        else
+        {
+            player.setItemSlot(EquipmentSlot.CHEST, stack);
+        }
+    }
+
+    private static MinecraftServer hudFixtureServer()
+    {
+        MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+        if (server == null || !server.getWorldData().getLevelName().equals(HUD_FIXTURE))
+        {
+            throw new IllegalArgumentException("Expected the dedicated HUD test fixture");
+        }
+        return server;
+    }
+
+    private static ServerPlayer hudFixturePlayer(MinecraftServer server, String name)
+    {
+        ServerPlayer player = server.getPlayerList().getPlayerByName(name);
+        if (player == null)
+        {
+            throw new IllegalArgumentException("No fixture player named " + name);
+        }
+        return player;
     }
 
     /**
@@ -145,6 +305,8 @@ final class SubnauticaBridgeHooks
             result.put("previous", SubnauticaConfig.OXYGEN_VIGNETTE.getAsBoolean());
             SubnauticaConfig.OXYGEN_VIGNETTE.set(request.flag("enabled", true));
         });
+
+
 
         // How many of this mod's creatures are alive near the player, by species. Natural spawning
         // is the one rule no game test can drive - the test server has no Crater to spawn into -
@@ -306,7 +468,7 @@ final class SubnauticaBridgeHooks
         });
     }
 
-    private static void writeOxygen(StateBuilder state, LocalPlayer player)
+    private static void writeOxygen(StateBuilder state, Player player)
     {
         SurvivalTuning tuning = SubnauticaConfig.survivalTuning();
         int capacity = tuning.capacity(Respiration.level(player));
@@ -317,7 +479,7 @@ final class SubnauticaBridgeHooks
         {
             oxygen.put("customOxygen", FeatureSettings.isEnabled(Feature.CUSTOM_OXYGEN, player.level()));
             oxygen.put("ambientPressure", FeatureSettings.isEnabled(Feature.AMBIENT_PRESSURE, player.level()));
-            oxygen.put("breath", breath);
+            oxygen.put(BREATH, breath);
             oxygen.put("capacity", capacity);
             oxygen.put("secondsLeft", breath / 20.0);
             oxygen.put("tankCharge", tank.map(AirSource::charge).orElse(0));

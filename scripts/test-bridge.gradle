@@ -12,10 +12,10 @@
 //
 //  - The API goes on the compile classpath only (compileOnly), so the bridge can never end up in
 //    this project's own jar, and never on a server or datagen classpath.
-//  - At runtime the bridge is added to exactly ONE run, by pointing FML at the local Maven
+//  - At runtime the bridge is added to the bridge runs by pointing FML at the local Maven
 //    repository and naming the artifact. It is not copied into any mods folder, so no other run of
 //    this project — not the normal client, not a server — can pick it up by accident.
-//  - Only this run sets testbridge.port, which is the bridge's on switch. Without it the mod loads
+//  - Only those runs set testbridge.port, which is the bridge's on switch. Without it the mod loads
 //    and does nothing.
 
 String testBridgeVersion = test_bridge_version
@@ -40,19 +40,19 @@ dependencies {
 }
 
 File bridgeRunDirectory = file('run/bridge')
+File secondBridgeRunDirectory = file('run/bridge-second')
 
-neoForge.runs.create('clientBridge') {
-    client()
-    programArguments.addAll('--username', 'Player1')
+def registerBridgeRun = { String name, File directory, String username, String port ->
+    neoForge.runs.create(name) {
+        client()
+        gameDirectory = directory
+        programArguments.addAll('--username', username, '--width', '1280', '--height', '800')
+        programArguments.addAll('--fml.mavenRoots', mavenLocalPath, '--fml.mods', testBridgeCoordinate)
+        systemProperty 'testbridge.port', port
+        if (!bridgeToken.isEmpty())
+            systemProperty 'testbridge.token', bridgeToken
+    }
 }
 
-neoForge.runs.named('clientBridge') { run ->
-    // Its own game directory, so a driven run cannot disturb the world and options a developer
-    // keeps in the normal client's run folder.
-    run.gameDirectory = bridgeRunDirectory
-    run.programArguments.addAll('--width', '1280', '--height', '800')
-    run.programArguments.addAll('--fml.mavenRoots', mavenLocalPath, '--fml.mods', testBridgeCoordinate)
-    run.systemProperty 'testbridge.port', bridgePort
-    if (!bridgeToken.isEmpty())
-        run.systemProperty 'testbridge.token', bridgeToken
-}
+registerBridgeRun('clientBridge', bridgeRunDirectory, 'Player1', bridgePort)
+registerBridgeRun('clientBridge2', secondBridgeRunDirectory, 'Player2', providers.gradleProperty('bridgePort2').getOrElse('9877'))

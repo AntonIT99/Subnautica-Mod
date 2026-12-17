@@ -197,7 +197,11 @@ public class SubnauticaClient
 
     private static void registerGuiLayers(final RegisterGuiLayersEvent event)
     {
-        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Subnautica.id("oxygen"), new OxygenHudLayer());
+        var oxygenLayer = OptionalMods.isLoaded("testbridge") ? SubnauticaBridgeHooks.observedOxygenLayer() : new OxygenHudLayer(reading ->
+        {
+            // Frame observations belong to bridged development clients.
+        });
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Subnautica.id("oxygen"), oxygenLayer);
         // Above the hotbar rather than over everything: it is a readout, and it should be hidden
         // by a screen like the rest of the HUD is.
         event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Subnautica.id("compass"), new CompassHudLayer());
