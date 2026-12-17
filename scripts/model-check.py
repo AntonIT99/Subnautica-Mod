@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import pathlib
 import re
 import sys
@@ -46,6 +47,10 @@ WORLD = "subnautica-models"
 # bridge leaves it open after running a command. So every frame closes it first and then waits the
 # fade out; without the close the first run's errors sat in the picture through the whole session.
 CHAT_FADE = 220
+# A teleport puts the camera's FEET where it is told; the eye is this much higher. Aiming without
+# it shoots every subject from 1.62 blocks too high with the view level, which drops a small fish
+# to the bottom of the frame and points the middle of the picture at the wall behind it.
+EYE_HEIGHT = 1.62
 
 # The ones the roadmap records as built while the bridge was down, in the order they were built.
 UNSEEN = ["biter", "blighter", "boomerang", "holefish", "reginald", "eyeye"]
@@ -71,6 +76,13 @@ def call(method: str, path: str, body: str | None = None, timeout: int = 600):
 
 def command(line: str):
     return call("POST", "command", line)
+
+
+def aim(at_x: float, at_y: float, at_z: float, distance: float):
+    """Put the camera `distance` south of a point and tilt it onto that point."""
+    eye = STAGE[1] + 1.0
+    pitch = math.degrees(math.atan2(eye - at_y, distance))
+    command(f"tp @s {at_x} {eye - EYE_HEIGHT} {at_z + distance} 180 {pitch:.1f}")
 
 
 def shoot(name: str, settle: int):
@@ -140,7 +152,14 @@ def clear():
     selector run from the console matches nothing here while a type selector works."""
     for name in species_names():
         command(f"kill @e[type=subnautica:{name}]")
-    call("POST", "wait?ticks=10")
+    # Waited for rather than assumed: a killed creature plays a twenty-tick death animation and
+    # is still counted while it does, so a fixed ten-tick pause read the stage as occupied and
+    # stopped the run on a stage that was in fact clearing normally.
+    for _ in range(20):
+        call("POST", "wait?ticks=10")
+        if not total_standing():
+            return
+    sys.exit("the stage will not clear; something is still standing in it")
 
 
 def species_names() -> list[str]:
@@ -178,6 +197,12 @@ def stage(length: float, count: int, spacing: float):
     return post
 
 
+def total_standing() -> int:
+    """Every creature of ours the server can see, of any species."""
+    answer = call("POST", "action?name=fauna_census&radius=128")
+    return int((answer.get("result") or {}).get("faunaTotal", 0))
+
+
 def census(species: str) -> int:
     """How many of the species the server can see, counted by the bridge rather than assumed.
 
@@ -197,8 +222,6 @@ def look(species: str) -> dict:
         print(f"  {v['name']:<12} {v['donor']:<34} {v['scale']:>6.3f} {v['width']:>5.2f} x {v['height']:<4.2f}  {v['licence']}")
 
     clear()
-    if census(species):
-        sys.exit(f"{species}: the stage did not clear; something is still standing in it")
     gap = spacing_for(length)
     post = stage(length, len(found), gap)
     x, y, z = STAGE
@@ -221,14 +244,12 @@ def look(species: str) -> dict:
     # The row, from far enough back that the whole species is in one frame and scales compare.
     # The field of view is 70 degrees, so a run of w blocks needs about w / 1.4 to fit.
     run = gap * (len(found) - 1)
-    middle = x + run / 2
-    command(f"tp @s {middle} {y + 1 + post / 2} {z + max(5.0, run / 1.4 + 2)} 180 0")
+    aim(x + run / 2, y + post / 2.0, z, max(5.0, run / 1.4 + 2))
     shoot(f"models-{species}-row", CHAT_FADE)
 
     for v in found:
         at = x + gap * v["ordinal"]
-        distance = max(2.5, max(v["width"], v["height"]) * 2.0)
-        command(f"tp @s {at} {y + 0.5 + v['height'] / 2} {z + distance} 180 0")
+        aim(at, y + v["height"] / 2.0, z, max(2.0, max(v["width"], v["height"]) * 2.0))
         shoot(f"models-{species}-{v['ordinal']}-{v['name'].lower()}", 20)
 
     return {"species": species, "models": found, "standing": standing, "passed": ok}

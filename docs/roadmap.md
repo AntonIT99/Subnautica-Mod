@@ -1366,11 +1366,18 @@ scavengers → ambush predators → leviathans.
   they measure the behaviour and not the pool. The sight ranges key on a player and are
   not game-testable. **Looked at since** (2026-12-17), with `scripts/model-check.py`: all fourteen
   models - seven each, not twelve, two having been added since this was written - stand, face the
-  same way and carry their donor's skin. One fault, in both species: the 4546B dress hangs about a
-  block and a half above the floor while the other six rest on it, its own shadow underneath it.
-  It is the only variant of the two that is an item model worn on a zombie rather than a body, so
-  it is the renderer's lift for a dress that is wrong, not the model. A pack has still not been
-  watched against a diver.
+  same way and carry their donor's skin.
+
+  One fault, in both species, **found and fixed**: zoli2D's model was drawn from 0.90 to 1.80
+  blocks above the creature, while its box ends at 0.62 and every other model of the two starts at
+  0. It swam a body's length above what a diver could hit. Its lowest cube sits at 6 of 16 units
+  and its render scale is 2.4, so a lift of -0.9 puts it on the box floor where its five
+  neighbours are, and the frames agree. This was first written up as the 4546B dress floating,
+  with an explanation about dresses to match; **that was wrong on both counts** - the close frame
+  centred on the dress shows it resting on the floor, and the floater one place to its left is
+  zoli's. The row frame alone did not say which model was which.
+
+  A pack has still not been watched against a diver.
 
   Also fixed: the egg tests checked the first seven species only, so the eleven added since had
   never had their egg contents or tooltips tested. All eighteen are in both now.
