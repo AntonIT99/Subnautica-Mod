@@ -127,6 +127,14 @@ Actions and state sources are **called on the client thread**. Handing work to
 client in this project once, with `/health` still answering and the tick count stuck. Do client work
 directly, and hop threads only for server state.
 
+### The client runs use a concurrent collector
+
+Every client run passes `-XX:+UseZGC -XX:+ZGenerational`. Distant Horizons asks for this on every
+start, and measuring it agreed: over a minute of the same underwater scene, G1 stopped the world
+47 times for 22.9 ms each while generational ZGC stopped it 15 times for 0.01 ms. Mean frame rate
+is the same either way. ModDevGradle passes VM arguments in an argfile, so they are not visible in
+the process command line - ask the JVM with `jcmd <pid> VM.flags` rather than reading `ps` output.
+
 ### Shaders are always available
 
 **Sodium and Iris load in every client run, with no flag.** Shader compatibility is a requirement

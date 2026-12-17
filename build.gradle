@@ -93,6 +93,20 @@ File gameTestServerRunDirectory = file('run/gametest')
 String dataOutputPath = layout.buildDirectory.dir('datagen').get().asFile.absolutePath
 String mainResourcesPath = file('src/main/resources/').absolutePath
 
+// Distant Horizons says on every client start that a G1 collector will stutter, and it has a
+// point here: the LOD renderer allocates hard in the background while the client draws, and
+// P2's frame-rate pass measured a far wider spread under Distant Horizons than under any other
+// stack. Generational ZGC and not Shenandoah, because the toolchain JDK has none - 21.0.13
+// refuses to start with it - and because what is wanted is the pause target, not throughput.
+//
+// Client runs only. A dedicated server that stalls is the same complaint from the other side,
+// but nothing here has measured one, and a collector swap is not a thing to apply unmeasured.
+// scripts/test-bridge.gradle gives the bridged clients the same arguments.
+ext.concurrentCollector = { run ->
+    run.jvmArgument '-XX:+UseZGC'
+    run.jvmArgument '-XX:+ZGenerational'
+}
+
 neoForge {
     version = neo_version
 
@@ -117,6 +131,7 @@ neoForge {
             client()
             programArguments.addAll('--username', 'Player1')
             systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+            project.concurrentCollector(it)
         }
 
         // A separate identity and game directory let this run alongside the primary client,
@@ -126,12 +141,14 @@ neoForge {
             gameDirectory = secondClientRunDirectory
             programArguments.addAll('--username', 'Player2')
             systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
+            project.concurrentCollector(it)
         }
 
         clientDebug {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
             logLevel = org.slf4j.event.Level.DEBUG
+            project.concurrentCollector(it)
         }
 
         // Debug timings plus a Flight Recorder profile of the first three minutes,
@@ -141,6 +158,7 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', mainModId
             logLevel = org.slf4j.event.Level.DEBUG
             jvmArgument '-XX:StartFlightRecording=duration=180s,settings=profile,filename=startup.jfr'
+            project.concurrentCollector(it)
         }
 
         // Both server runs get their own game directory. The client runs share run/, and

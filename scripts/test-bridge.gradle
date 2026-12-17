@@ -48,6 +48,8 @@ def registerBridgeRun = { String name, File directory, String username, String p
         gameDirectory = directory
         programArguments.addAll('--username', username, '--width', '1280', '--height', '800')
         programArguments.addAll('--fml.mavenRoots', mavenLocalPath, '--fml.mods', testBridgeCoordinate)
+        // The same concurrent collector the other client runs get; build.gradle says why.
+        project.concurrentCollector(it)
         systemProperty 'testbridge.port', port
         if (!bridgeToken.isEmpty())
             systemProperty 'testbridge.token', bridgeToken
