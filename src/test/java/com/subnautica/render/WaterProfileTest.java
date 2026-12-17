@@ -49,9 +49,18 @@ class WaterProfileTest
     @Test
     void mostOfTheLightGoesInTheFirstQuarter()
     {
-        // The curve is absorption-shaped, not linear. Half the light should be gone well before
-        // half the darkness depth, because that is how water behaves and how the deep should feel.
-        assertTrue(PROFILE.brightnessAt(PROFILE.darknessDepth() / 4.0) < 0.55F, "a quarter of the way down should already be dim");
+        // The curve is absorption-shaped, not linear: more than half of the light there is to lose
+        // should be gone a quarter of the way down, because that is how water behaves and how the
+        // deep should feel.
+        //
+        // Asked as a share of the range between full light and the floor, rather than as a
+        // brightness. The first version of this asserted brightness < 0.55, which measured the
+        // floor as much as the shape and failed the moment the floor was raised from 8 per cent to
+        // 25 - a retune that did not change the shape at all. Both profiles lose 53 per cent of
+        // the range by a quarter depth, which is the thing worth holding onto.
+        float range = 1.0F - PROFILE.deepBrightness();
+        float lost = (1.0F - PROFILE.brightnessAt(PROFILE.darknessDepth() / 4.0)) / range;
+        assertTrue(lost > 0.5F, "a quarter of the way down should already have lost half the light it can lose, lost " + lost);
     }
 
     @Test

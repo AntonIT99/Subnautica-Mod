@@ -339,8 +339,10 @@ control. A mixin into any shared path can break two of three.
 
 - `com.subnautica.render.WaterProfile` — the model, and the hand-off. Colour, view distance and
   remaining light at a depth, from one set of absorption-shaped curves, so the three cannot drift
-  apart and leave bright water you cannot see through. P7 configures a profile per biome; no biome
-  writes rendering code.
+  apart and leave bright water you cannot see through. The hue is the biome's own
+  `water_fog_color`, read at the camera and eased over about 1.5 seconds at a border, so a biome
+  colours its water by authoring data and no biome writes rendering code. The profile owns the
+  curve, not the colour.
 - **Light attenuation goes through the fog model, not the light texture.** Iris owns lighting
   outright once a shader pack is loaded and Sodium feeds its own uniforms, so a mixin into the
   lightmap would break two of the three stacks — the risk this phase names. Darkening the fog
@@ -409,16 +411,29 @@ Four things came out of it that were not known before.
   is misleading here: 11.8 % of a vanilla frame and 1.4 % of a Complementary one are the same two
   hundred microseconds. Against the target configuration — Distant Horizons and a pack together,
   which is the only one that matters for a budget — it is 0.125 ms of a 6.9 ms frame.
-- **Distant Horizons warns about the garbage collector**, not about us: it asks for ZGC or
-  Shenandoah and says G1 will stutter. The frame rate under it does swing more than under any other
-  stack (97 to 171 against Complementary's 312 to 333). Worth a JVM argument in the run
-  configuration before P8 measures creature counts against it.
+- **Distant Horizons warns about the garbage collector**, not about us, and it was right. Measured
+  from the JVM's own counters over a minute of the same scene: G1 stopped the world 47 times for
+  22.9 ms each, 1.8 per cent of the minute; generational ZGC stopped it 15 times for 0.01 ms each.
+  A 23 ms pause at 220 fps is a frame five times its neighbours' length. The client runs now pass
+  `-XX:+UseZGC -XX:+ZGenerational`, which costs nothing in mean frame rate. P8 can measure
+  creature counts against Distant Horizons without that noise underneath.
 
-The numbers in `WaterProfile.DEFAULT` are still a first pass by eye rather than tuned: a bright
-green-blue surface going to near-black at 320 blocks, visibility closing from 44 blocks to 9. They
-are now photographed on seven stacks and nothing in those frames says they are wrong, but nobody
-has sat in that water and played. Expect the sway amplitude to be the first thing someone wants
-changed.
+**The curve has since been tuned, and the hue taken from the biome.** Both came out of looking at
+the frames rather than at the model, and the second forced the first. Every one of the Crater's 44
+biomes authors a `water_fog_color` — 37 distinct values — and the renderer was drawing all of them
+in the Safe Shallows' teal. Reading the biome fixed that and immediately broke something else: the
+authored hues are already dark, because they were written for the depth each biome sits at, so the
+curve darkened them a second time and everything below about 90 blocks came out the same black.
+The Mushroom Forest at its own depth was a void with a lit seabed in it.
+
+So `DEFAULT` now falls over 600 blocks rather than 320 and floors at 25 per cent of surface light
+rather than 8. A biome keeps its hue down to where it lives, the bottom of the Crater is still
+black, and the cost is paid by the same curve's other job: the view closes more slowly, 21 blocks
+at 220 down where it used to be 13. `docs/test-bridge-baseline.md` has the numbers and the trap
+that cost the most time — the colour arriving on the fog event is the biome's hue normalised to
+full brightness, so building on it would have thrown the authored darkness away.
+
+What is still untuned is the sway amplitude, and nobody has yet sat in this water and played.
 
 **Hand-off.** `WaterProfile` is the fog and light model P7 biomes configure rather than
 reimplement, and the synced sea level is how any client-side depth is answered. P8 creature

@@ -56,13 +56,18 @@ SEED = 4546
 # WaterProfile.DEFAULT, mirrored so the check predicts the numbers from the model rather than
 # reading them back from the same code that produced them. When these two disagree, either the
 # profile was retuned and this line was not, or the renderer is not being handed the model.
+#
+# The surface colour is the Safe Shallows', and it is only the fallback now: the hue comes from
+# whichever biome the camera is in, so the prediction below is made from the colour the renderer
+# reports receiving rather than from this constant. The deep colour is still read from here,
+# as the ratio the profile re-hues by.
 SURFACE_COLOUR = 0x2E8FA8
 DEEP_COLOUR = 0x05121E
-DARKNESS_DEPTH = 320
+DARKNESS_DEPTH = 600
 NEAR_DISTANCE = 0.25
 SURFACE_VISIBILITY = 44.0
 DEEP_VISIBILITY = 9.0
-DEEP_BRIGHTNESS = 0.08
+DEEP_BRIGHTNESS = 0.25
 
 # One column for the whole ladder, so it stays inside chunks the server has already built. The
 # Grand Reef point from crater-survey.py, converted the way that script converts the wiki's
@@ -163,16 +168,30 @@ def visibility_at(depth: float) -> float:
     return DEEP_VISIBILITY + (SURFACE_VISIBILITY - DEEP_VISIBILITY) * remaining(depth_fraction(depth))
 
 
-def colour_at(depth: float) -> tuple[float, float, float]:
-    """The three channels the fog events are given, 0 to 1, truncated exactly as the record is."""
+def colour_at(depth: float, surface: int = SURFACE_COLOUR) -> tuple[float, float, float]:
+    """The three channels the fog events are given, 0 to 1, truncated exactly as the record is.
+
+    `surface` is the biome's own water fog colour, which is where the hue comes from; the profile
+    supplies only the curve. The deep end is the surface colour scaled by the ratio DEFAULT holds
+    between its two colours, which is what WaterProfile.withSurfaceColour does, so a biome keeps
+    its hue into the dark instead of turning into the Safe Shallows' blue.
+    """
     fraction = depth_fraction(depth)
     bright = brightness_at(depth)
     channels = []
     for shift in (16, 8, 0):
-        start = SURFACE_COLOUR >> shift & 0xFF
-        end = DEEP_COLOUR >> shift & 0xFF
+        start = surface >> shift & 0xFF
+        reference = SURFACE_COLOUR >> shift & 0xFF
+        ratio = 0.0 if reference == 0 else (DEEP_COLOUR >> shift & 0xFF) / reference
+        end = min(max(round(start * ratio), 0), 255)
         channels.append(min(max(int((start + (end - start) * fraction) * bright), 0), 255) / 255.0)
     return channels[0], channels[1], channels[2]
+
+
+def biome_colour(water: dict) -> int:
+    """The hue the renderer says it was handed, as an integer."""
+    text = str(water.get("biomeColour") or "#000000").lstrip("#")
+    return int(text, 16)
 
 
 # --- getting there ---------------------------------------------------------------------------
@@ -276,7 +295,7 @@ def check_ladder(label: str) -> list[dict]:
         actual_depth = water.get("fogDepth", 0.0)
         rows.append({"depth": actual_depth, "red": red, "green": green, "blue": blue, "near": near, "far": far})
         print(f"  {actual_depth:7.2f} down   {round(red * 255):3d},{round(green * 255):3d},{round(blue * 255):3d}"
-              f"   near {near:.2f}  far {far:6.2f}")
+              f"   near {near:.2f}  far {far:6.2f}   biome {water.get('biomeColour')} {(water.get('biome') or '').split(':')[-1]}")
 
         # Our water also applies in the Overworld in this profile, so a cross-dimension teleport
         # that silently failed would hand back a plausible table measured in the wrong place.
@@ -285,7 +304,7 @@ def check_ladder(label: str) -> list[dict]:
         if not check(water.get("fogApplied") is True, f"our fog is applied at {depth:.0f} blocks down",
                      f"eyeDepth {water.get('eyeDepth')}, biome {water.get('biome')}"):
             continue
-        wanted = colour_at(actual_depth)
+        wanted = colour_at(actual_depth, biome_colour(water))
         # One channel step of tolerance: the state is sampled a frame after the depth was read, and
         # both sides truncate a float to a byte.
         close = all(abs(a - b) <= 2.5 / 255.0 for a, b in zip((red, green, blue), wanted))
@@ -377,7 +396,7 @@ def check_switches(label: str, pack_in_use: bool) -> dict:
     feature("lighting", False)
     wait(10)
     off = water_of(sample()[0])
-    surface = colour_at(0.0)
+    surface = colour_at(0.0, biome_colour(off))
     unlit = off.get("fogColour", {})
     check(all(abs(unlit.get(name, 0) - wanted) <= 2.5 / 255.0 for name, wanted in zip(("red", "green", "blue"), surface)),
           "lighting off holds the surface colour at depth",

@@ -556,6 +556,11 @@ final class SubnauticaBridgeHooks
             });
             water.put("fogNear", fog.near());
             water.put("fogFar", fog.far());
+            // What the biome asked for, before our curve darkened it. Reported as the renderer
+            // received it so a check can assert the relationship between the two rather than an
+            // absolute colour: vanilla blends this value for several seconds after a biome change,
+            // so an absolute assertion taken straight after a teleport would be measuring a blend.
+            water.put("biomeColour", String.format("#%06X", fog.biomeColour()));
             water.put("cameraRoll", UnderwaterRendering.appliedRoll());
             water.object("switches", switches ->
             {

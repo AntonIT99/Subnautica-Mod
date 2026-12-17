@@ -433,7 +433,9 @@ that reasoning, and `scripts/import-donor-sounds.py` prints each file's channel 
 
 ## Rendering
 
-Underwater rendering and a water profile per biome, an oxygen HUD layer, a vignette layer and
+Underwater rendering in every biome's own colour - the hue is the biome's authored
+`water_fog_color`, read at the camera and eased over about 1.5 seconds at a border, with one
+absorption curve darkening it and closing the view as the diver descends - an oxygen HUD layer, a vignette layer and
 the mesmer's hypnosis overlay, and the compass tape a chip asks for — all in the GUI pass, which is why they behave the same with
 shaders, with Sodium alone and with neither. A lit flashlight is part of this rather than part of
 the world: it opens the fog out and lifts the water's colour through the same viewport events, so

@@ -198,19 +198,44 @@ fluid is what both read.
 Identical on all seven stacks, to the digit: these are what our events handed the renderer, and a
 pack overriding the picture does not change them.
 
+**These numbers are the Grand Reef's**, not every biome's. The ladder is measured in one column,
+and since 2026-12-17 the hue is the biome's own — the Grand Reef's `#0B2E3C` here. Read the shape
+of the table rather than its absolute values, and compare a later run in the same column.
+
 | `fogDepth` | Fog colour 0–255 | Hex | `fogNear` | `fogFar` |
 | --- | --- | --- | --- | --- |
-| 0.50 | 45, 142, 167 | `#2D8EA7` | 0.25 | 43.84 |
-| 4.00 | 43, 136, 160 | `#2B88A0` | 0.25 | 42.71 |
-| 20.00 | 36, 113, 134 | `#247186` | 0.25 | 38.02 |
-| 50.00 | 25, 80, 96 | `#195060` | 0.25 | 30.90 |
-| 116.00 | 12, 38, 46 | `#0C262E` | 0.25 | 20.80 |
-| 220.00 | 3, 11, 14 | `#030B0E` | 0.25 | 13.45 |
-| 320.00 | 0, 2, 3 | `#000203` | 0.25 | 10.74 |
+| 0.50 | 10, 45, 59 | `#0A2D3B` | 0.25 | 43.91 |
+| 4.00 | 10, 45, 58 | `#0A2D3A` | 0.25 | 43.31 |
+| 20.00 | 9, 41, 54 | `#092936` | 0.25 | 40.67 |
+| 50.00 | 8, 35, 46 | `#08232E` | 0.25 | 36.26 |
+| 116.00 | 6, 25, 33 | `#061921` | 0.25 | 28.60 |
+| 220.00 | 3, 15, 21 | `#030F15` | 0.25 | 20.65 |
+| 320.00 | 2, 9, 13 | `#02090D` | 0.25 | 16.07 |
 
-They agree with the 2026-12-10 table above wherever the depths line up — 116 down reads 12, 38, 46
-here against 12, 38, 45 there, one blue step apart because the two runs sampled 116.00 and 116.26.
-`fogNear` is still constant at 0.25 at every depth.
+`fogNear` is still constant at 0.25 at every depth. The earlier run of this ladder, before the hue
+came from the biome and before the curve was retuned, read 45, 142, 167 at the surface and 0, 2, 3
+at 320 with the view closing from 43.8 to 10.7 blocks; it was the Safe Shallows' colour drawn in
+the Grand Reef, which is the bug the per-biome hue fixed.
+
+### The hue is the biome's, and it is read from the biome
+
+Every Crater biome authors `water_fog_color`, 37 distinct values across 44 biomes, and until
+2026-12-17 the renderer drew all of them in the Safe Shallows' teal. It now reads the biome at the
+camera and eases between them over about 1.5 seconds.
+
+**It does not take the colour the fog event arrives carrying**, which was the first attempt and is
+a trap worth recording: that colour is the biome's hue normalised to full brightness. Measured, in
+four biomes at once —
+
+| Biome | `water_fog_color` | What the event carried | Ratio |
+| --- | --- | --- | --- |
+| Safe Shallows | `#2E8FA8` | `#46D9FF` | ×1.52 |
+| Mushroom Forest | `#144868` | `#31B1FF` | ×2.45 |
+| Grand Reef | `#0B2E3C` | `#2FC4FF` | ×4.26 |
+| Blood Kelp Zone | `#0E1424` | `#638EFF` | ×7.08 |
+
+— each biome's brightest channel arrives at 255 exactly. Building on that would have thrown away
+the difference between a bright shallow and a dark deep, which is the part P7 authored.
 
 ### Frame time, by stack
 
@@ -248,9 +273,31 @@ A spark profile of the target configuration — Distant Horizons and Complementa
 saved locally under `run/bridge/config/spark/`, with `--save-to-file` rather than the upload spark
 would otherwise do to its web service.
 
-Distant Horizons also warns in chat that a G1 garbage collector will stutter and asks for ZGC or
-Shenandoah. The frame rate under it does swing more than under any other stack, 97 to 171 fps
-against Complementary's 312 to 333, so the warning is probably earned.
+### The garbage collector, measured rather than taken on trust
+
+Distant Horizons warns in chat on every start that a G1 collector will stutter and asks for ZGC or
+Shenandoah. It is right, and the frame rate is the wrong instrument to see it with: a collection
+is one long frame, which a mean over sixty samples hides. The JVM's own counters
+(`jcmd <pid> PerfCounter.print`, `sun.gc.collector.*`) show it directly. Same scene, 20 blocks down
+in the Safe Shallows, Distant Horizons and Complementary loaded, one minute each, back to back:
+
+| Collector | Collections | Total pause | Each | Share of the minute |
+| --- | --- | --- | --- | --- |
+| G1 | 47 | 1 077 ms | 22.9 ms | 1.80 % |
+| Generational ZGC | 15 | 0.2 ms | 0.01 ms | 0.0004 % |
+
+A 23 ms pause at 220 fps is a frame that takes five times as long as its neighbours, which is
+exactly the stutter being complained about. The client runs now pass `-XX:+UseZGC
+-XX:+ZGenerational`; `build.gradle` says why, and the toolchain JDK has no Shenandoah to offer.
+
+Mean frame rate is unchanged within the noise — 221.6 fps against G1's 215.2 over the same thirty
+seconds, with ZGC slightly ahead on the minimum as well. The point is the pauses, not the mean.
+
+**Check the flag reached the JVM, do not assume it.** ModDevGradle passes VM arguments in an
+argfile, so they do not appear in the process command line and a check that reads the command line
+reports them missing; one did, and sent this measurement down a false trail for a while. Ask the
+JVM: `jcmd <pid> VM.flags`. An earlier attempt to set them through `runs { configureEach { ... } }`
+configured without complaint and reached no JVM at all.
 
 ### What the packs do to the picture
 

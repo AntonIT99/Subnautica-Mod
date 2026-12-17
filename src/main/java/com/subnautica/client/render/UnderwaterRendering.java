@@ -12,6 +12,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.FogType;
 
@@ -67,13 +68,22 @@ public final class UnderwaterRendering
     private static final float TORCH_LIFT = 0.22F;
 
     /**
+     * How long the water takes to finish changing colour when a diver crosses a biome border, as
+     * the time constant of an exponential approach rather than a hard cut. The Crater has 44
+     * biomes and the shelf has borders every few hundred blocks, so the cut is the thing that
+     * would be noticed. Vanilla blends its own water fog over five seconds, linearly; this is
+     * faster because our hues differ more from each other than vanilla's do.
+     */
+    private static final float COLOUR_BLEND_SECONDS = 1.5F;
+
+    /**
      * What the fog events last handed to the renderer. Kept so a test run can assert the numbers
      * the frame was actually drawn with, instead of recomputing them and proving only that the
      * model agrees with itself. A screenshot says the water looks wrong; this says by how much.
      */
-    public record AppliedFog(boolean colour, boolean distance, double depth, float red, float green, float blue, float near, float far)
+    public record AppliedFog(boolean colour, boolean distance, double depth, float red, float green, float blue, float near, float far, int biomeColour)
     {
-        public static final AppliedFog NONE = new AppliedFog(false, false, 0.0, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+        public static final AppliedFog NONE = new AppliedFog(false, false, 0.0, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0);
 
         /** True when either half of our fog reached the renderer on the last frame that drew one. */
         public boolean applied()
@@ -84,13 +94,13 @@ public final class UnderwaterRendering
         /** The same frame with our colour withdrawn, for the frame after the water switch goes off. */
         AppliedFog withoutColour()
         {
-            return new AppliedFog(false, distance, depth, 0.0F, 0.0F, 0.0F, near, far);
+            return new AppliedFog(false, distance, depth, 0.0F, 0.0F, 0.0F, near, far, 0);
         }
 
         /** The same frame with our view distance withdrawn, for the frame after the fog switch goes off. */
         AppliedFog withoutDistance()
         {
-            return new AppliedFog(colour, false, depth, red, green, blue, 0.0F, 0.0F);
+            return new AppliedFog(colour, false, depth, red, green, blue, 0.0F, 0.0F, biomeColour);
         }
     }
 
@@ -102,6 +112,11 @@ public final class UnderwaterRendering
      * look at could only assert that the switch does not crash.
      */
     private static volatile float appliedRoll;
+
+    /** The hue being drawn, partway between the biome left behind and the one being entered. */
+    private static int blendedColour;
+    /** When that was last moved, as a nanosecond clock; zero means "no water behind us". */
+    private static long blendedAt;
 
     private UnderwaterRendering()
     {}
@@ -139,18 +154,20 @@ public final class UnderwaterRendering
         if (depth.isEmpty())
         {
             applied = AppliedFog.NONE;
+            blendedAt = 0L;
             return;
         }
 
         double lit = SubnauticaConfig.LIGHTING.getAsBoolean() ? depth.getAsDouble() : 0.0;
-        WaterProfile profile = WaterProfile.DEFAULT;
+        int biomeColour = waterColour(event.getCamera());
+        WaterProfile profile = WaterProfile.DEFAULT.withSurfaceColour(biomeColour);
         float lift = torchLit() ? TORCH_LIFT : 0.0F;
         event.setRed(Mth.lerp(lift, profile.redAt(lit), 1.0F));
         event.setGreen(Mth.lerp(lift, profile.greenAt(lit), 1.0F));
         event.setBlue(Mth.lerp(lift, profile.blueAt(lit), 1.0F));
 
         AppliedFog previous = applied;
-        applied = new AppliedFog(true, previous.distance(), depth.getAsDouble(), event.getRed(), event.getGreen(), event.getBlue(), previous.near(), previous.far());
+        applied = new AppliedFog(true, previous.distance(), depth.getAsDouble(), event.getRed(), event.getGreen(), event.getBlue(), previous.near(), previous.far(), biomeColour);
     }
 
     private static void onFogDistance(final ViewportEvent.RenderFog event)
@@ -179,7 +196,8 @@ public final class UnderwaterRendering
             event.setCanceled(true);
 
             AppliedFog previous = applied;
-            applied = new AppliedFog(previous.colour(), true, depth, previous.red(), previous.green(), previous.blue(), event.getNearPlaneDistance(), event.getFarPlaneDistance());
+            applied = new AppliedFog(previous.colour(), true, depth, previous.red(), previous.green(), previous.blue(), event.getNearPlaneDistance(), event.getFarPlaneDistance(),
+                previous.biomeColour());
         });
     }
 
@@ -216,6 +234,53 @@ public final class UnderwaterRendering
     private static boolean torchLit()
     {
         return Minecraft.getInstance().player != null && FlashlightItem.inHandOf(Minecraft.getInstance().player);
+    }
+
+    /**
+     * The biome's own water colour at the camera, eased towards as the diver crosses a border.
+     *
+     * <p>
+     * Read from the biome rather than from what the fog event arrives carrying, which was the
+     * first attempt and is wrong in a way that is easy to miss: the colour on the event is the
+     * biome's hue <em>normalised to full brightness</em> - every biome arrives with its brightest
+     * channel at 255, so the Blood Kelp Zone's near-black {@code #0E1424} reads as {@code #638EFF}
+     * and the Grand Reef's {@code #0B2E3C} as {@code #2FC4FF}. Building on that would throw away
+     * exactly the part P7 authored, the difference between a bright shallow and a dark deep, and
+     * leave every biome starting from the same brightness.
+     */
+    private static int waterColour(Camera camera)
+    {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null)
+        {
+            return WaterProfile.DEFAULT.surfaceColour();
+        }
+
+        int target = level.getBiome(BlockPos.containing(camera.getPosition())).value().getWaterFogColor();
+        long now = System.nanoTime();
+        long previous = blendedAt;
+        blendedAt = now;
+        if (previous == 0L)
+        {
+            blendedColour = target;
+            return target;
+        }
+
+        // Frame-rate independent on purpose: a per-frame fraction would blend four times as fast
+        // at 240 fps as at 60, and this is a duration a player feels rather than a number.
+        float elapsed = Math.min((now - previous) / 1.0E9F, 1.0F);
+        blendedColour = blend(blendedColour, target, 1.0F - (float) Math.exp(-elapsed / COLOUR_BLEND_SECONDS));
+        return blendedColour;
+    }
+
+    private static int blend(int from, int to, float fraction)
+    {
+        int blended = 0;
+        for (int shift = 16; shift >= 0; shift -= 8)
+        {
+            blended |= Mth.clamp(Math.round(Mth.lerp(fraction, from >> shift & 0xFF, to >> shift & 0xFF)), 0, 255) << shift;
+        }
+        return blended;
     }
 
     /**
