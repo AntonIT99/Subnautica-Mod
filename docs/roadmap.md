@@ -1364,9 +1364,13 @@ scavengers → ambush predators → leviathans.
   a bite is followed by a break, a wound drives one off for longer. The rally and the break were
   run once with each behaviour switched off as a control, and failed with their own messages, so
   they measure the behaviour and not the pool. The sight ranges key on a player and are
-  not game-testable. **Not yet looked at in a client**: the bridge was down for this work, so the
-  twelve models have not been compared side by side and a pack has not been watched against a
-  diver. Both are the next thing to do with these two.
+  not game-testable. **Looked at since** (2026-12-17), with `scripts/model-check.py`: all fourteen
+  models - seven each, not twelve, two having been added since this was written - stand, face the
+  same way and carry their donor's skin. One fault, in both species: the 4546B dress hangs about a
+  block and a half above the floor while the other six rest on it, its own shadow underneath it.
+  It is the only variant of the two that is an item model worn on a zombie rather than a body, so
+  it is the renderer's lift for a dress that is wrong, not the model. A pack has still not been
+  watched against a diver.
 
   Also fixed: the egg tests checked the first seven species only, so the eleven added since had
   never had their egg contents or tooltips tested. All eighteen are in both now.
@@ -1458,8 +1462,18 @@ scavengers → ambush predators → leviathans.
   four blocks of their leader. It was run once with the goal switched off as a control and failed
   at 6.7 blocks, so it is measuring the shoal and not the size of the pool. The eyeye's watching
   cannot be game-tested - a mock player never joins the level - and has **not yet been checked in
-  a client**: the bridge was down for this work. Nor have the twenty-four models been looked at
-  side by side, which `docs/porting-creatures.md` says is not optional.
+  a client**.
+
+  **The models have been looked at since** (2026-12-17), all twenty-nine of them - not
+  twenty-four - with `scripts/model-check.py`. The boomerangs are the best of the four: nine
+  models, one size, all on the floor. The holefish and the reginalds are sound, though the
+  reginalds are worth knowing about - their bodies run from 0.40 to 0.87 blocks deep at the same
+  0.6 m length, so Ember's and flow's read as a different, slighter animal beside the other
+  three. That is the donors disagreeing, not a fault. One fault: **`mcnautica`'s eyeye comes
+  apart**, its body and a blue piece of it standing a visible gap away from each other, which is
+  the detached-bone fault `docs/porting-creatures.md` describes. `mcnautica`'s holefish is also
+  worth a second look - three boxes abutting rather than one fish - though that one may be the
+  donor's own crudeness.
 
   Two things found on the way. zoli2D's models are in its renderers as inner classes, and convert
   like any other Java model: one bone each, still, because the only motion they compute is the

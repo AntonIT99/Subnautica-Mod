@@ -127,6 +127,25 @@ Actions and state sources are **called on the client thread**. Handing work to
 client in this project once, with `/health` still answering and the tick count stuck. Do client work
 directly, and hop threads only for server state.
 
+### Comparing a creature's donor models
+
+```powershell
+python scripts/model-check.py                  # the species never looked at
+python scripts/model-check.py --species biter  # one species
+python scripts/model-check.py --species all    # all 24
+```
+
+Needs a bridged client (`./gradlew runClientBridge`). It builds a white stage high above a flat
+world, stands every model a species declares in a row facing the same way, and photographs the
+row and each model on its own into `run/bridge/screenshots/models-*.png`. The floor is striped one
+block per metre, so a frame says how long a model is and not only which is longer, and a post as
+tall as the species is long stands at the left. The models hold still and cannot drown.
+
+It reads each species' variant enum for the list, so a model added there is photographed without
+touching the script, and it counts what is standing through the bridge rather than trusting the
+summons. `docs/porting-creatures.md` says looking at a model beside one known to be right is not
+optional; this is how that is done.
+
 ### The client runs use a concurrent collector
 
 Every client run passes `-XX:+UseZGC -XX:+ZGenerational`. Distant Horizons asks for this on every
