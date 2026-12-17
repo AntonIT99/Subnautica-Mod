@@ -486,6 +486,12 @@ Distant Horizons' far fog opaque in the water colour and keeps its LODs out of t
 distance, through the API's overrides, so the player's own settings come back the moment they
 surface or leave. It follows the client `fog` setting. Compiled, not yet checked in a client.
 
+In the Crater it also switches Distant Horizons' cave culling off, above the water as well as under
+it. That option leaves out whatever lies below a set height without light from the sky, and under
+a sea that is the water beneath anything: the Floating Island was drawn as a pillar down to the
+seabed, each Tree Mushroom as a solid drum, an arch filled in. Seen right with Distant Horizons
+3.4.1 at its own defaults.
+
 ## Tooling
 
 | Tool | Purpose |

@@ -1101,6 +1101,14 @@ Built before P2 it would be rebuilt after it.
   P2 has already made the water's) and its overdraw prevention at the whole vanilla render
   distance; leaving the water clears the overrides, which hands back the player's own values.
   That hides the tear rather than fixing it, which is the most a mod can do from outside.
+
+  **The far terrain itself was wrong under anything that has water beneath it** (2026-12-17, seen
+  while checking the arches). The generator was right - every column of the Floating Island has
+  water under its rock - and the LODs still drew it as a pillar to the seabed, and every Tree
+  Mushroom as a drum. Raising `verticalQuality` changed nothing. `enableCaveCulling` was the cause:
+  it drops what is below `caveCullingHeight` and unlit by the sky, which under a sea is all the
+  water under an island, a cap or an arch. `DistantHorizonsCompat` holds it off while the camera is
+  in the Crater. The holes past the loaded chunks under water are still there and still upstream.
   **Built and compiled, not yet seen:** re-run `scripts/lod-check.py` with `-PwithDistantHorizons`
   before ticking the box. Watch for holes past the loaded chunks from the overdraw radius.
 

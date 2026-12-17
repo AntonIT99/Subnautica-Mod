@@ -8,6 +8,7 @@ import com.seibel.distanthorizons.api.interfaces.config.client.IDhApiFarFogConfi
 import com.seibel.distanthorizons.api.interfaces.config.client.IDhApiGraphicsConfig;
 import com.subnautica.Subnautica;
 import com.subnautica.client.render.UnderwaterRendering;
+import com.subnautica.world.CraterDimension;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
@@ -32,6 +33,13 @@ import java.util.List;
  * clips LODs out of the vanilla render distance so they cannot stripe real terrain.
  *
  * <p>
+ * The second thing it does holds for the whole Crater, above the water as well as under it. Distant
+ * Horizons leaves out what lies below a set height and gets no light from the sky, which it takes
+ * for a cave. Under the sea that is the water beneath anything at all: the Floating Island came out
+ * as a pillar of rock down to the seabed, every Tree Mushroom as a solid drum, and an arch filled
+ * in. So its cave culling is off while the camera is in the Crater.
+ *
+ * <p>
  * Every change is an API override, not a write to the player's config: clearing it hands back
  * exactly what they had, and Distant Horizons' menu names us as the mod holding the option.
  */
@@ -39,6 +47,7 @@ public final class DistantHorizonsCompat
 {
     /** Shown in Distant Horizons' menu beside each option we hold. */
     private static final String DISPLAY_NAME = "Subnautica (underwater)";
+    private static final String CRATER_DISPLAY_NAME = "Subnautica (the Crater)";
     /** Fully opaque: anything Distant Horizons draws is past our fog's far plane. */
     private static final float OPAQUE = 1.0F;
     /** The whole vanilla render distance, measured as Distant Horizons measures it. */
@@ -47,6 +56,9 @@ public final class DistantHorizonsCompat
     /** Options we currently hold, so leaving the water clears exactly those and no others. */
     private static final List<IDhApiConfigValue<?>> held = new ArrayList<>();
     private static boolean overriding;
+    /** The same for the Crater, kept apart because the two come and go on their own. */
+    private static final List<IDhApiConfigValue<?>> heldInCrater = new ArrayList<>();
+    private static boolean inCrater;
 
     private DistantHorizonsCompat()
     {}
@@ -63,8 +75,9 @@ public final class DistantHorizonsCompat
     private static void update()
     {
         Minecraft minecraft = Minecraft.getInstance();
-        boolean wanted = minecraft.level != null && UnderwaterRendering.isFogActive(minecraft.gameRenderer.getMainCamera());
-        if (wanted == overriding)
+        boolean underwater = minecraft.level != null && UnderwaterRendering.isFogActive(minecraft.gameRenderer.getMainCamera());
+        boolean crater = minecraft.level != null && minecraft.level.dimension() == CraterDimension.CRATER;
+        if (underwater == overriding && crater == inCrater)
         {
             return;
         }
@@ -77,46 +90,61 @@ public final class DistantHorizonsCompat
             return;
         }
 
-        if (wanted)
+        if (underwater != overriding)
         {
-            hold(configs.graphics());
+            if (underwater)
+            {
+                hold(configs.graphics());
+            }
+            else
+            {
+                release(held);
+            }
+            overriding = underwater;
         }
-        else
+        if (crater != inCrater)
         {
-            release();
+            if (crater)
+            {
+                set(configs.graphics().caveCullingEnabled(), Boolean.FALSE, CRATER_DISPLAY_NAME, heldInCrater);
+            }
+            else
+            {
+                release(heldInCrater);
+            }
+            inCrater = crater;
         }
-        overriding = wanted;
     }
 
     private static void hold(IDhApiGraphicsConfig graphics)
     {
         IDhApiFarFogConfig farFog = graphics.fog().farFog();
-        set(graphics.fog().enableDhFog(), Boolean.TRUE);
-        set(graphics.fog().color(), EDhApiFogColorMode.USE_WORLD_FOG_COLOR);
-        set(farFog.farFogMinThickness(), OPAQUE);
-        set(farFog.farFogMaxThickness(), OPAQUE);
-        set(graphics.overdrawPreventionRadius(), clamp(graphics.overdrawPreventionRadius(), WHOLE_RENDER_DISTANCE));
+        set(graphics.fog().enableDhFog(), Boolean.TRUE, DISPLAY_NAME, held);
+        set(graphics.fog().color(), EDhApiFogColorMode.USE_WORLD_FOG_COLOR, DISPLAY_NAME, held);
+        set(farFog.farFogMinThickness(), OPAQUE, DISPLAY_NAME, held);
+        set(farFog.farFogMaxThickness(), OPAQUE, DISPLAY_NAME, held);
+        set(graphics.overdrawPreventionRadius(), clamp(graphics.overdrawPreventionRadius(), WHOLE_RENDER_DISTANCE), DISPLAY_NAME, held);
     }
 
-    private static <T> void set(IDhApiConfigValue<T> option, T value)
+    private static <T> void set(IDhApiConfigValue<T> option, T value, String holder, List<IDhApiConfigValue<?>> into)
     {
-        if (option.setValue(value, DISPLAY_NAME))
+        if (option.setValue(value, holder))
         {
-            held.add(option);
+            into.add(option);
         }
         else
         {
-            Subnautica.LOGGER.debug("Distant Horizons refused an API override; its underwater far terrain may show through");
+            Subnautica.LOGGER.debug("Distant Horizons refused an API override; its far terrain may not match the near");
         }
     }
 
-    private static void release()
+    private static void release(List<IDhApiConfigValue<?>> options)
     {
-        for (IDhApiConfigValue<?> option : held)
+        for (IDhApiConfigValue<?> option : options)
         {
             option.clearValue();
         }
-        held.clear();
+        options.clear();
     }
 
     /** Distant Horizons publishes a range for this option; stay inside it rather than be refused. */
