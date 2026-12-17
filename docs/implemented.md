@@ -444,8 +444,10 @@ Checked on seven rendering stacks, from plain vanilla to Distant Horizons with a
 and the view distance the renderer is handed are the model's at every depth on every one of them,
 each of the four client switches withdraws its own half and nothing else, and our rendering costs
 between 0.04 and 0.33 ms a frame. `scripts/render-check.py` is the pass and
-`docs/test-bridge-baseline.md` the numbers. A pack still owns the picture: Complementary and
-Sildur's keep our water, SEUS PTGI replaces it with its own.
+`docs/test-bridge-baseline.md` the numbers. A pack still owns the picture, and most of them own it
+outright: of the four tried, only Sildur's carries our water into the frame, while Complementary
+and both SEUS variants draw their own. Measured by differencing the frame with our water on and
+off, not by looking at it.
 
 ## Configuration
 

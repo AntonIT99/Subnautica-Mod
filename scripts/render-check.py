@@ -38,6 +38,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+try:
+    from PIL import Image, ImageChops
+except ImportError:  # The frames are still written; only the comparison below needs it.
+    Image = None
+
 BASE = "http://127.0.0.1:9876"
 OCEAN = "subnautica:crater"
 SEA_LEVEL = 63
@@ -120,6 +125,24 @@ def check(passed: bool, description: str, detail: object = "") -> bool:
 
 def shot(name: str) -> str:
     return str(call("POST", f"screenshot?name={urllib.parse.quote(name)}").get("file", ""))
+
+
+def frame_difference(first: str, second: str) -> float | None:
+    """How far apart two frames are, 0 to 255, as a mean over the pixels.
+
+    This is the only thing in this file that looks at the picture rather than at what the renderer
+    was handed, and it is here because reading a frame by eye got it wrong: Complementary's water
+    was called "ours, kept" from a screenshot that looked like our teal, when switching our colour
+    off moves that frame by 1.5 of 255 - which is nothing. A pack's own water can resemble ours
+    closely enough to fool anyone; two frames differenced cannot be fooled.
+    """
+    if Image is None or not (first and second):
+        return None
+    with Image.open(first) as a, Image.open(second) as b:
+        small_a = a.convert("RGB").resize((320, 200))
+        small_b = b.convert("RGB").resize((320, 200))
+    pixels = list(ImageChops.difference(small_a, small_b).getdata())
+    return sum(sum(pixel) / 3 for pixel in pixels) / len(pixels)
 
 
 # --- the model, as WaterProfile computes it -------------------------------------------------
@@ -318,13 +341,20 @@ def check_surface(label: str) -> None:
     shot(f"{label}-waterline.png")
 
 
-def check_switches(label: str) -> None:
-    """Each switch withdraws its own half of the effect, and leaves the others alone."""
+def check_switches(label: str, pack_in_use: bool) -> dict:
+    """Each switch withdraws its own half of the effect, and leaves the others alone.
+
+    Twice over: in the numbers the renderer was handed, and in the frame it drew. The second is
+    what says whether any of this reaches the player, and under a shader pack the answer is often
+    no - which is the pack's right and not a failure, so it is only asserted when no pack is in
+    use. Without a pack, a frame our switches cannot move is a renderer that is not running.
+    """
     print("\nThe four client switches")
     all_features(True)
     enter_column(LIT_COLUMN, SWITCH_DEPTH)
     on = dive(SWITCH_DEPTH, column=LIT_COLUMN, look=(0, 0))
-    shot(f"{label}-switches-all-on.png")
+    reference = shot(f"{label}-switches-all-on.png")
+    frames: dict[str, float] = {}
     check(on.get("fogApplied") is True and on.get("fogFar", 0) > 0, "with everything on, our colour and our distance are both applied", on.get("fogFar"))
 
     feature("water", False)
@@ -333,7 +363,7 @@ def check_switches(label: str) -> None:
     check(off.get("fogColour", {}).get("red", 1) == 0 and off.get("fogColour", {}).get("blue", 1) == 0,
           "water off withdraws our colour", off.get("fogColour"))
     check(off.get("fogFar", 0) > 0, "and leaves the view distance alone", off.get("fogFar"))
-    shot(f"{label}-switch-water-off.png")
+    frames["water"] = frame_difference(reference, shot(f"{label}-switch-water-off.png"))
     feature("water", True)
 
     feature("fog", False)
@@ -341,7 +371,7 @@ def check_switches(label: str) -> None:
     off = water_of(sample()[0])
     check(off.get("fogFar") == 0 and off.get("fogNear") == 0, "fog off withdraws our view distance", off.get("fogFar"))
     check(off.get("fogColour", {}).get("blue", 0) > 0, "and leaves the colour alone", off.get("fogColour"))
-    shot(f"{label}-switch-fog-off.png")
+    frames["fog"] = frame_difference(reference, shot(f"{label}-switch-fog-off.png"))
     feature("fog", True)
 
     feature("lighting", False)
@@ -354,7 +384,7 @@ def check_switches(label: str) -> None:
           f"{round(unlit.get('red', 0) * 255)},{round(unlit.get('green', 0) * 255)},{round(unlit.get('blue', 0) * 255)}"
           f" against {round(surface[0] * 255)},{round(surface[1] * 255)},{round(surface[2] * 255)}")
     check(off.get("fogFar", 0) > 0, "and still closes the view with depth", off.get("fogFar"))
-    shot(f"{label}-switch-lighting-off.png")
+    frames["lighting"] = frame_difference(reference, shot(f"{label}-switch-lighting-off.png"))
     feature("lighting", True)
 
     # The sway is half a degree and invisible in a still frame, so the roll the event applied is
@@ -375,6 +405,21 @@ def check_switches(label: str) -> None:
 
     switches = water_of(sample()[0]).get("switches") or {}
     check(all(switches.get(name) for name in ("water", "fog", "lighting", "camera")), "every switch is back on afterwards", switches)
+
+    if any(value is None for value in frames.values()):
+        print("\n  Pillow is not installed, so the frames were written but not compared.")
+        return frames
+    print("\nWhat reaches the picture, as a mean pixel difference out of 255")
+    for name, value in frames.items():
+        print(f"  {name + ' off':16s} moves the frame by {value:5.1f}")
+    if pack_in_use:
+        # No assertion: a pack owns its own water, and three of the four tried make ours invisible.
+        # The number is the finding, and the finding belongs in the report rather than in a verdict.
+        print("  a pack is in use, so these are reported and not judged")
+    else:
+        check(frames["water"] > 10.0, "without a pack, our colour visibly changes the frame", f"{frames['water']:.1f} of 255")
+        check(frames["fog"] > 5.0, "without a pack, our view distance visibly changes the frame", f"{frames['fog']:.1f} of 255")
+    return frames
 
 
 def measure_frames(label: str, seconds: int, profiler: bool = False) -> dict:
@@ -491,8 +536,8 @@ def main() -> int:
 
     rows = check_ladder(label)
     check_surface(label)
-    check_switches(label)
-    frames = {} if arguments.skip_frames else measure_frames(label, arguments.seconds, arguments.spark)
+    frames = check_switches(label, bool(stack.get("shaderPackInUse")))
+    frame_rates = {} if arguments.skip_frames else measure_frames(label, arguments.seconds, arguments.spark)
 
     # One frame as a player sees it, hand and HUD included, since everything above is a spectator's
     # view. Taken last because creative sinks and nothing after it needs the camera to stay put.
@@ -501,7 +546,7 @@ def main() -> int:
     print(f"\nPlayer's-eye frame: {shot(f'{label}-players-eye.png')}")
 
     SCREENSHOTS.mkdir(parents=True, exist_ok=True)
-    report = {"label": label, "stack": stack, "ladder": rows, "frames": frames,
+    report = {"label": label, "stack": stack, "ladder": rows, "switchFrameDifference": frames, "frames": frame_rates,
               "checks": [{"passed": passed, "description": description, "detail": detail} for passed, description, detail in checks]}
     path = SCREENSHOTS / f"{label}-render-report.json"
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")

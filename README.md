@@ -81,6 +81,12 @@ if Iris reports no pack, which is how a pack that silently failed to load is cau
 passed. `--spark` saves a profile locally, `--frames-only` re-measures a stack whose checks have
 already passed, and `--recreate` throws the saved world away.
 
+It also switches our water off and differences the two frames, which is the only part of the pass
+that looks at the picture rather than at what the renderer was handed. Without a pack that
+difference has to be large, and it is asserted; under a pack it is reported and not judged,
+because a pack owning its own water is the normal outcome rather than a fault. Of the four packs
+tried, only Sildur's carries our water into the frame at all.
+
 The frame numbers need an uncapped client: `run/bridge/options.txt` had `enableVsync:true` and
 `maxFps:120`, which held every reading at 118 whatever the rendering did. The check says so when a
 run comes back flat. `docs/test-bridge-baseline.md` holds the values seven stacks reported.

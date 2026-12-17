@@ -254,12 +254,35 @@ against Complementary's 312 to 333, so the warning is probably earned.
 
 ### What the packs do to the picture
 
-The numbers above are identical everywhere; the frames are not, and this is the part no assertion
-can settle. The frames are in `run/bridge/screenshots/<stack>-*.png` and are reproducible rather
-than committed, like every other image named in this file.
+The numbers above are identical everywhere; the frames are not. The frames are in
+`run/bridge/screenshots/<stack>-*.png` and are reproducible rather than committed, like every other
+image named in this file.
 
-- **Complementary Unbound** keeps our colour and our murk and adds godrays over them.
-- **Sildur's Vibrant High** keeps them too, desaturated towards grey-green.
-- **SEUS PTGI HRR Test 2.1** replaces the water more or less wholly: a bright cyan with little of
-  the murk, though our numbers still reach it. A path-traced pack owning its own water is expected,
-  not a fault, and `com.subnautica.compat.IrisCompat` is where a policy for it would go.
+How much of our water reaches the picture is measured rather than looked at: each switch is turned
+off, the frame is taken again, and the two are differenced. A mean pixel difference out of 255,
+which `render-check.py` now prints on every run:
+
+| Stack | Water off | Fog off | Lighting off |
+| --- | --- | --- | --- |
+| vanilla | 44.2 | 13.6 | 7.7 |
+| Sodium + Iris, no pack | 58.0 | 19.3 | 10.6 |
+| `-PwithDistantHorizons`, no pack | 51.8 | 16.2 | 9.1 |
+| Sildur's Vibrant High | 46.7 | 18.6 | 19.0 |
+| Complementary Unbound | 1.5 | 1.4 | 2.6 |
+| Complementary with Distant Horizons | 1.7 | 1.3 | 0.8 |
+| SEUS PTGI HRR Test 2.1 | 1.2 | 1.6 | 1.8 |
+| SEUS PTGI GFME 1.22 | 1.6 | 2.2 | 2.7 |
+
+**Only Sildur's carries our water into the frame.** Under the other three packs, turning our
+rendering off moves the picture by one to three parts in 255, which is the frame-to-frame noise of
+waving plants and caustics — our water is not there at all. Without a pack it moves it by 44 to 58.
+
+This table replaces an earlier claim in this file that Complementary kept our colour and only SEUS
+replaced it. That was read off a pair of screenshots, and Complementary's own water is a close
+enough teal to pass for ours by eye. Reading the pack's source said the same wrong thing a second
+time — Complementary really does take `fogColor` in, as `pow(fogColor, vec3(0.33, 0.21, 0.26))`,
+and those exponents flatten any input so far towards white that ours stops mattering. **Difference
+the frames; do not judge them.**
+
+A pack owning its own water is expected rather than a fault, and
+`com.subnautica.compat.IrisCompat` holds the decision not to fight it, with the reasons.

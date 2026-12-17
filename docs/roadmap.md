@@ -363,8 +363,12 @@ control. A mixin into any shared path can break two of three.
   two players in one world may disagree about it.
 - `com.subnautica.compat.IrisCompat` compiles against Iris's stable v0 API and is entered only
   behind a presence check. It answers whether a pack is in use, which every rendering report should
-  say, and it is where a pack-specific policy goes **if** the visual pass finds one is needed. It
-  deliberately holds none yet.
+  say, and that is all it will ever do: the visual pass asked whether a pack-specific policy was
+  needed and found there is no lever to write one with. The whole of Iris's v0 API — the only one
+  its jar ships — is a pack-in-use flag, a revision, the sun path, a text vertex sink and a switch
+  that turns shaders off. Nothing sets a uniform or names the loaded pack. The only policy it makes
+  possible is turning a player's pack off when they swim under, which is worse than what it fixes.
+  The class javadoc carries the measurement behind that.
 
 **What the dive check proved.** The fog the renderer was handed matches the model exactly at two
 depths: at the surface 0x2E8FA8 with a 44-block view, at 117 blocks down (11, 37, 45) with a
@@ -394,12 +398,13 @@ Four things came out of it that were not known before.
   as under none, with the LOD renderer present as without. The fog is applied on exactly the frames
   the camera is under water, and out of the water it leaves no numbers behind: the surface
   transition was crossed a step at a time rather than waited at, in both directions.
-- **A pack owns the picture, and the three differ in how much.** Complementary keeps our colour and
-  our murk and adds its godrays. Sildur's keeps them, desaturated. **SEUS PTGI replaces our water
-  more or less wholly** — the frame is its own bright cyan with little of the murk, though our
-  numbers still reach it. That is the "pack-specific policy" `IrisCompat` was left open for, and it
-  is now a known case rather than a guess. It is not a defect: nothing crashes and nothing reads
-  wrong, the pack simply wins.
+- **A pack owns the picture, and most of them own it completely.** Measured by switching our water
+  off and differencing the two frames, as a mean pixel difference out of 255: no pack 58, Sildur's
+  Vibrant High 47, Complementary Unbound 2, SEUS PTGI 1, SEUS PTGI GFME 2. **Only Sildur's carries
+  our water into the frame.** The first version of this entry said Complementary kept our colour
+  and only SEUS replaced it; that was read off a screenshot, and it was wrong — Complementary's own
+  water simply resembles ours. It is not a defect either way: nothing crashes, our numbers reach
+  the renderer unchanged underneath, and a pack owning its water is what a pack is for.
 - **The cost is a fifth of a millisecond, not a percentage.** The per-cent column people reach for
   is misleading here: 11.8 % of a vanilla frame and 1.4 % of a Complementary one are the same two
   hundred microseconds. Against the target configuration — Distant Horizons and a pack together,
