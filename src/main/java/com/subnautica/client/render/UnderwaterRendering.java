@@ -71,12 +71,37 @@ public final class UnderwaterRendering
      * the frame was actually drawn with, instead of recomputing them and proving only that the
      * model agrees with itself. A screenshot says the water looks wrong; this says by how much.
      */
-    public record AppliedFog(boolean applied, double depth, float red, float green, float blue, float near, float far)
+    public record AppliedFog(boolean colour, boolean distance, double depth, float red, float green, float blue, float near, float far)
     {
-        public static final AppliedFog NONE = new AppliedFog(false, 0.0, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+        public static final AppliedFog NONE = new AppliedFog(false, false, 0.0, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+
+        /** True when either half of our fog reached the renderer on the last frame that drew one. */
+        public boolean applied()
+        {
+            return colour || distance;
+        }
+
+        /** The same frame with our colour withdrawn, for the frame after the water switch goes off. */
+        AppliedFog withoutColour()
+        {
+            return new AppliedFog(false, distance, depth, 0.0F, 0.0F, 0.0F, near, far);
+        }
+
+        /** The same frame with our view distance withdrawn, for the frame after the fog switch goes off. */
+        AppliedFog withoutDistance()
+        {
+            return new AppliedFog(colour, false, depth, red, green, blue, 0.0F, 0.0F);
+        }
     }
 
     private static volatile AppliedFog applied = AppliedFog.NONE;
+
+    /**
+     * The roll the camera event last added, in degrees, for the same reason {@link AppliedFog} is
+     * kept. A sway of half a degree does not read in a still frame, so a check with no number to
+     * look at could only assert that the switch does not crash.
+     */
+    private static volatile float appliedRoll;
 
     private UnderwaterRendering()
     {}
@@ -85,6 +110,12 @@ public final class UnderwaterRendering
     public static AppliedFog applied()
     {
         return applied;
+    }
+
+    /** The roll our camera event last added, in degrees, or zero when it did not apply. */
+    public static float appliedRoll()
+    {
+        return appliedRoll;
     }
 
     public static void register(IEventBus gameEventBus)
@@ -98,6 +129,9 @@ public final class UnderwaterRendering
     {
         if (!SubnauticaConfig.WATER.getAsBoolean())
         {
+            // Withdrawn rather than left as it was: a switch a check cannot see turn off is a
+            // switch a check cannot prove works, and P2 is asked to prove exactly that.
+            applied = applied.withoutColour();
             return;
         }
 
@@ -116,14 +150,21 @@ public final class UnderwaterRendering
         event.setBlue(Mth.lerp(lift, profile.blueAt(lit), 1.0F));
 
         AppliedFog previous = applied;
-        applied = new AppliedFog(true, depth.getAsDouble(), event.getRed(), event.getGreen(), event.getBlue(), previous.near(), previous.far());
+        applied = new AppliedFog(true, previous.distance(), depth.getAsDouble(), event.getRed(), event.getGreen(), event.getBlue(), previous.near(), previous.far());
     }
 
     private static void onFogDistance(final ViewportEvent.RenderFog event)
     {
+        if (!SubnauticaConfig.FOG.getAsBoolean())
+        {
+            applied = applied.withoutDistance();
+            return;
+        }
+
         // Terrain fog only. Sky fog feeds the horizon blend, and taking that over as well makes the
-        // surface transition flicker when the camera crosses the waterline.
-        if (!SubnauticaConfig.FOG.getAsBoolean() || event.getMode() != FogRenderer.FogMode.FOG_TERRAIN)
+        // surface transition flicker when the camera crosses the waterline. This mode is not our
+        // switch being off, so it withdraws nothing: the same frame fires this event several times.
+        if (event.getMode() != FogRenderer.FogMode.FOG_TERRAIN)
         {
             return;
         }
@@ -138,7 +179,7 @@ public final class UnderwaterRendering
             event.setCanceled(true);
 
             AppliedFog previous = applied;
-            applied = new AppliedFog(true, depth, previous.red(), previous.green(), previous.blue(), event.getNearPlaneDistance(), event.getFarPlaneDistance());
+            applied = new AppliedFog(previous.colour(), true, depth, previous.red(), previous.green(), previous.blue(), event.getNearPlaneDistance(), event.getFarPlaneDistance());
         });
     }
 
@@ -146,18 +187,21 @@ public final class UnderwaterRendering
     {
         if (!SubnauticaConfig.CAMERA.getAsBoolean())
         {
+            appliedRoll = 0.0F;
             return;
         }
 
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || underwaterDepth(event.getCamera()).isEmpty())
         {
+            appliedRoll = 0.0F;
             return;
         }
 
         double time = level.getGameTime() + event.getPartialTick();
         float sway = (float) Math.sin(time / SWAY_PERIOD_TICKS * 2.0 * Math.PI) * SWAY_DEGREES;
         event.setRoll(event.getRoll() + sway);
+        appliedRoll = sway;
     }
 
     /**

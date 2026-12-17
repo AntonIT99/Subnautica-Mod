@@ -1,6 +1,7 @@
 # Test Bridge baseline
 
-The numbers a bridged client reported for P1 and P2 on **2026-12-10**, against commit `a956627`.
+The numbers a bridged client reported for P1 and P2 on **2026-12-10**, against commit `a956627`,
+and for P2's rendering pass on **2026-12-17**, which is a section of its own at the end.
 This is the reference a later rendering or survival change gets compared against: when a water,
 fog or oxygen change moves one of these values, either the change is wrong or this file is out of
 date, and the commit that moves it says which.
@@ -167,13 +168,98 @@ believing a reading, and recreate the world (`recreate=true`) rather than rejoin
 taken in creative is only a "full" reference and proves nothing about consumption. The fog table
 above is deliberately creative, the oxygen tables deliberately survival.
 
-## What this baseline does not cover
+## What the 2026-12-10 run does not cover
 
-- **Shaders, Sodium, Iris, Distant Horizons.** The bridged run is deliberately vanilla. `AGENTS.md`
-  requires a rendering change to be checked under a shader pack and with `-PwithDistantHorizons`
-  as well; none of that is in these numbers.
-- **The low-air vignette**, which has still never been seen. It needs under 30 % of total air
+- **The low-air vignette**, which had still never been seen then. It needs under 30 % of total air
   including the tank, so a dive without a tank and a tight polling loop is the way to catch it.
-- **Frame time.** No spark measurement was taken against this scene.
-- **Any dimension but the Overworld.** The P7 ocean puts sea level at 640, and no bridged run has
-  entered it yet.
+- **Any dimension but the Overworld.** The section below is the one that dives the Crater.
+
+Shaders, Sodium, Iris, Distant Horizons and frame time were open here too. They are the subject of
+the section below.
+
+## P2's rendering pass, 2026-12-17
+
+Produced by `python scripts/render-check.py --name <stack>`, one run per rendering stack, each
+against its own client. Unlike everything above, these are **not** vanilla-rendering numbers: the
+whole point is that five of the seven runs have Sodium, Iris, a pack or Distant Horizons in them.
+
+The scene is the Crater rather than a built column: the Grand Reef at x −900, z 1430, which has 459
+blocks of open water over its floor and is the only kind of place the bottom of the profile can be
+read in. Shallow, lit frames come from the Safe Shallows at x 65, z 85. Both are
+`crater-survey.py`'s stops with the wiki's z negated, which is the conversion that script makes.
+
+Everything is measured in **spectator** mode. A player in creative sinks, and the first version of
+this check waited out a sixty-second chunk load while the body fell seventy blocks past the depth
+it meant to measure. Our fog applies to a spectator exactly as it does to a diver — the camera's
+fluid is what both read.
+
+### Applied fog by depth
+
+Identical on all seven stacks, to the digit: these are what our events handed the renderer, and a
+pack overriding the picture does not change them.
+
+| `fogDepth` | Fog colour 0–255 | Hex | `fogNear` | `fogFar` |
+| --- | --- | --- | --- | --- |
+| 0.50 | 45, 142, 167 | `#2D8EA7` | 0.25 | 43.84 |
+| 4.00 | 43, 136, 160 | `#2B88A0` | 0.25 | 42.71 |
+| 20.00 | 36, 113, 134 | `#247186` | 0.25 | 38.02 |
+| 50.00 | 25, 80, 96 | `#195060` | 0.25 | 30.90 |
+| 116.00 | 12, 38, 46 | `#0C262E` | 0.25 | 20.80 |
+| 220.00 | 3, 11, 14 | `#030B0E` | 0.25 | 13.45 |
+| 320.00 | 0, 2, 3 | `#000203` | 0.25 | 10.74 |
+
+They agree with the 2026-12-10 table above wherever the depths line up — 116 down reads 12, 38, 46
+here against 12, 38, 45 there, one blue step apart because the two runs sampled 116.00 and 116.26.
+`fogNear` is still constant at 0.25 at every depth.
+
+### Frame time, by stack
+
+The frame the scene costs **without** our rendering — all four switches off, which is as close as a
+development run gets to "without the mod" — and what turning them on adds. Twenty samples a second
+apart in each state, at 20 blocks down in the Safe Shallows, render distance 12.
+
+| Stack | Pack in use | Frame without ours | Ours costs | Per cent |
+| --- | --- | --- | --- | --- |
+| vanilla (`-PwithoutIris`) | — | 1.498 ms | +0.200 ms | 11.8 % |
+| Sodium + Iris, no pack | no | 0.635 ms | +0.038 ms | 5.6 % |
+| Complementary Unbound r5.10.1 | yes | 3.034 ms | +0.042 ms | 1.4 % |
+| SEUS PTGI HRR Test 2.1 | yes | 5.721 ms | +0.284 ms | 4.7 % |
+| Sildur's Vibrant High 2.02 | yes | 2.353 ms | +0.211 ms | 8.2 % |
+| `-PwithDistantHorizons`, no pack | no | 2.552 ms | +0.326 ms | 11.3 % |
+| Distant Horizons **and** Complementary | yes | 6.928 ms | +0.125 ms | 1.8 % |
+
+**Read the milliseconds, not the per cent.** 11.8 % of a vanilla frame and 1.4 % of a Complementary
+one are the same two hundred microseconds; the percentage only says how fast the frame already was.
+The spread between stacks, 0.04 to 0.33 ms, is as much sampling noise as it is real difference —
+twenty samples cannot separate a tenth of a millisecond from the weather.
+
+Measured, not argued: the Sodium + Iris row was taken twice on the same machine on the same day,
+once at 0.635 ms a frame with ours costing +0.038 ms and once at 0.507 ms with ours costing
+−0.002 ms. The second is a negative cost, which nothing can be. **Treat any single row's cost as
+"under a third of a millisecond" and nothing finer**, and re-measure before believing that one
+stack is dearer than another.
+
+**The client has to be uncapped for any of this to mean anything.** `run/bridge/options.txt`
+shipped with `enableVsync:true` and `maxFps:120`, and every reading sat at 118 whatever the
+rendering did. It is now `false` and `260`. The check prints a warning when a run comes back flat,
+because that reading is a cap and not a budget.
+
+A spark profile of the target configuration — Distant Horizons and Complementary together — is
+saved locally under `run/bridge/config/spark/`, with `--save-to-file` rather than the upload spark
+would otherwise do to its web service.
+
+Distant Horizons also warns in chat that a G1 garbage collector will stutter and asks for ZGC or
+Shenandoah. The frame rate under it does swing more than under any other stack, 97 to 171 fps
+against Complementary's 312 to 333, so the warning is probably earned.
+
+### What the packs do to the picture
+
+The numbers above are identical everywhere; the frames are not, and this is the part no assertion
+can settle. The frames are in `run/bridge/screenshots/<stack>-*.png` and are reproducible rather
+than committed, like every other image named in this file.
+
+- **Complementary Unbound** keeps our colour and our murk and adds godrays over them.
+- **Sildur's Vibrant High** keeps them too, desaturated towards grey-green.
+- **SEUS PTGI HRR Test 2.1** replaces the water more or less wholly: a bright cyan with little of
+  the murk, though our numbers still reach it. A path-traced pack owning its own water is expected,
+  not a fault, and `com.subnautica.compat.IrisCompat` is where a policy for it would go.

@@ -21,6 +21,7 @@ Last reviewed against the code: 2026-12-12.
 | Tank handoff | Air moves from a tank into the lungs in gulps, so surfacing does not hand back what was taken. |
 | Vanilla air | In dimensions using vanilla air, the worn tank starts supplying air when the vanilla meter empties. |
 | Drowning | Its own damage type, separate from vanilla's. |
+| Recovery | Food and Peaceful healing pause during custom suffocation. Breathing again restores normal regeneration. |
 | Respiration | Raises capacity rather than skipping ticks, which keeps the bar readable. |
 
 Sea level is tracked per dimension rather than assumed, so depth means the same thing everywhere.
@@ -439,6 +440,12 @@ the world: it opens the fog out and lifts the water's colour through the same vi
 there is no moving light block for Sodium and Distant Horizons to fight over.
 **No rendering mixins** - the package holds only a `package-info`. Iris is reached through a
 compat class behind a presence check.
+Checked on seven rendering stacks, from plain vanilla to Distant Horizons with a pack: the colour
+and the view distance the renderer is handed are the model's at every depth on every one of them,
+each of the four client switches withdraws its own half and nothing else, and our rendering costs
+between 0.04 and 0.33 ms a frame. `scripts/render-check.py` is the pass and
+`docs/test-bridge-baseline.md` the numbers. A pack still owns the picture: Complementary and
+Sildur's keep our water, SEUS PTGI replaces it with its own.
 
 ## Configuration
 

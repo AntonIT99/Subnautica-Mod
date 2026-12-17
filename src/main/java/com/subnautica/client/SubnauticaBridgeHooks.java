@@ -4,6 +4,8 @@ import com.subnautica.client.hud.OxygenDisplay;
 import com.subnautica.client.hud.OxygenHudLayer;
 import com.subnautica.client.render.UnderwaterRendering;
 import com.subnautica.client.screen.DatabankScreen;
+import com.subnautica.compat.IrisCompat;
+import com.subnautica.compat.OptionalMods;
 import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
@@ -23,6 +25,7 @@ import com.subnautica.survival.OxygenState;
 import com.subnautica.survival.Respiration;
 import com.subnautica.survival.SurvivalTuning;
 import com.subnautica.world.Depths;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -78,6 +81,8 @@ final class SubnauticaBridgeHooks
      */
     private static final int FLOOR_SEARCH = 1024;
     private static final String ERROR = "error";
+    private static final String ENABLED = "enabled";
+    private static final String WATER = "water";
     private static final String HUD_FIXTURE = "subnautica-p1-hud-fixture";
     private static OxygenDisplay.Reading hudFrame;
     private static WeakReference<LocalPlayer> hudFramePlayer = new WeakReference<>(null);
@@ -296,17 +301,46 @@ final class SubnauticaBridgeHooks
         // reach it. Setting it here is the same value the watcher reads, not a second switch.
         TestBridge.registerAction("set_voice", (request, result) ->
         {
-            SubnauticaConfig.VOICE_LINES.set(request.flag("enabled", true));
+            SubnauticaConfig.VOICE_LINES.set(request.flag(ENABLED, true));
             result.put("voiceEnabled", SubnauticaConfig.VOICE_LINES.get());
         });
 
         TestBridge.registerAction("set_oxygen_vignette", (request, result) ->
         {
             result.put("previous", SubnauticaConfig.OXYGEN_VIGNETTE.getAsBoolean());
-            SubnauticaConfig.OXYGEN_VIGNETTE.set(request.flag("enabled", true));
+            SubnauticaConfig.OXYGEN_VIGNETTE.set(request.flag(ENABLED, true));
         });
 
+        // A world holding our dimension is a world "using experimental settings", so reopening one
+        // stops at Minecraft's backup dialog, which a bridged client has no mouse to answer. The
+        // dive fixture solves that for its own save by name; this does it for whichever world is
+        // open, so a check that wants to build an expensive world once and come back to it can.
+        TestBridge.registerAction("confirm_world_warning", (request, result) ->
+        {
+            MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+            if (server == null || !(server.getWorldData() instanceof PrimaryLevelData world))
+            {
+                result.put(ERROR, "no single player world");
+                return;
+            }
+            server.submit(() -> world.withConfirmedWarning(true)).join();
+            result.put("world", world.getLevelName());
+            result.put("confirmed", true);
+        });
 
+        // P2's first done-when box is that a player can switch each part of our water off. The
+        // viewport events read these values every frame, so setting one here is what a player
+        // changing it in the settings screen does, not a second switch a check could pass against
+        // while the real one stayed broken. Named as the config file names them.
+        TestBridge.registerAction("set_render_feature", (request, result) ->
+        {
+            String feature = request.require("feature");
+            ModConfigSpec.BooleanValue value = renderSwitch(feature);
+            result.put("feature", feature);
+            result.put("previous", value.getAsBoolean());
+            value.set(request.flag(ENABLED, true));
+            result.put(ENABLED, value.getAsBoolean());
+        });
 
         // How many of this mod's creatures are alive near the player, by species. Natural spawning
         // is the one rule no game test can drive - the test server has no Crater to spawn into -
@@ -491,10 +525,24 @@ final class SubnauticaBridgeHooks
         });
     }
 
+    /** The rendering switch a check names, or a refusal that names the ones there are. */
+    private static ModConfigSpec.BooleanValue renderSwitch(String feature)
+    {
+        return switch (feature)
+        {
+            case WATER -> SubnauticaConfig.WATER;
+            case "fog" -> SubnauticaConfig.FOG;
+            case "lighting" -> SubnauticaConfig.LIGHTING;
+            case "camera" -> SubnauticaConfig.CAMERA;
+            case "apply_outside_mod_dimensions" -> SubnauticaConfig.APPLY_OUTSIDE_MOD_DIMENSIONS;
+            default -> throw new IllegalArgumentException("Unknown rendering switch: " + feature + ". Expected water, fog, lighting, camera or apply_outside_mod_dimensions");
+        };
+    }
+
     private static void writeWater(StateBuilder state, LocalPlayer player)
     {
         UnderwaterRendering.AppliedFog fog = UnderwaterRendering.applied();
-        state.object("water", water ->
+        state.object(WATER, water ->
         {
             water.put("seaLevel", Depths.seaLevel(player.level()));
             water.put("eyeDepth", Depths.below(player.level(), player.getEyeY()));
@@ -508,6 +556,27 @@ final class SubnauticaBridgeHooks
             });
             water.put("fogNear", fog.near());
             water.put("fogFar", fog.far());
+            water.put("cameraRoll", UnderwaterRendering.appliedRoll());
+            water.object("switches", switches ->
+            {
+                switches.put(WATER, SubnauticaConfig.WATER.getAsBoolean());
+                switches.put("fog", SubnauticaConfig.FOG.getAsBoolean());
+                switches.put("lighting", SubnauticaConfig.LIGHTING.getAsBoolean());
+                switches.put("camera", SubnauticaConfig.CAMERA.getAsBoolean());
+                switches.put("apply_outside_mod_dimensions", SubnauticaConfig.APPLY_OUTSIDE_MOD_DIMENSIONS.getAsBoolean());
+            });
+            water.object("stack", stack ->
+            {
+                stack.put("rendering", OptionalMods.describeRenderingStack());
+                boolean iris = OptionalMods.isLoaded(OptionalMods.IRIS);
+                stack.put("iris", iris);
+                stack.put("sodium", OptionalMods.isLoaded(OptionalMods.SODIUM));
+                stack.put("distantHorizons", OptionalMods.isLoaded(OptionalMods.DISTANT_HORIZONS));
+                // Only ever asked once Iris is known to be there: IrisCompat resolves Iris's API
+                // the moment it is first touched, and a run without Iris would fail on it.
+                stack.put("shaderPackInUse", iris && IrisCompat.isShaderPackInUse());
+                stack.put("irisApiRevision", iris ? IrisCompat.apiRevision() : -1);
+            });
         });
     }
 }

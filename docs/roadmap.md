@@ -54,8 +54,8 @@ These hold in every phase. `../AGENTS.md` states them as rules; here is why they
 | ID | Phase | Status | Blocked by | Size |
 | --- | --- | --- | --- | --- |
 | P0 | Decisions and skeleton hardening | done | — | S |
-| P1 | Survival core: oxygen, depth, drowning | in progress | P0 | M |
-| P2 | Rendering foundation: water, fog, light | in progress | P0 | L |
+| P1 | Survival core: oxygen, depth, drowning | done | P0 | M |
+| P2 | Rendering foundation: water, fog, light | done | P0 | L |
 | P3 | Resource layer: outcrops and ores | done | P0 | M |
 | P4 | Fabricator and crafting progression | done | P3 | M |
 | P5 | Equipment tiers and tools | done | P1, P4 | M |
@@ -176,7 +176,7 @@ P1, P2 and P3 are unblocked and can run in parallel; P2 before any rendered cont
 
 ## P1 — Survival core: oxygen, depth, drowning
 
-**Status:** in progress · **Blocked by:** P0 · **Size:** M
+**Status:** done · **Blocked by:** P0 · **Size:** M
 
 **Goal.** Support diving gear that extends time underwater, plus configurable oxygen and depth
 rules for worlds that want the full survival loop.
@@ -224,7 +224,8 @@ its own death message.
 - [x] With automatic oxygen and ambient pressure disabled, players without diving gear use
       vanilla air and drowning rules and receive no ambient pressure penalties. An equipped tank
       can still extend breath.
-- [ ] The HUD matches the server value after a desync test (two clients, `runClient` + `runClient2`).
+- [x] Both HUDs match the server after a two-client desync test with `runClientBridge` and
+      `runClientBridge2`.
 - [x] The vignette plays and can be turned off while a shader pack is active.
 - [x] A dedicated server runs the mod with no client classes touched.
 
@@ -258,6 +259,8 @@ its own death message.
 - Ambient pressure is its own rule with its own damage type, applied only to a submerged player, so
   a dry air pocket at any depth is safe. Its depth and rate are configured, not invented in code,
   because this is the one number in P1 with no donor behind it.
+- When custom suffocation damage is enabled and no breathable air remains, passive healing from
+  food and Peaceful difficulty pauses. Potions and First Aid Kits keep their own healing paths.
 
 **Live verification.** `scripts/dive-check.py` drives a disposable Test Bridge save with its own
 server config. It checks vanilla air and tank handover in the Overworld, then the custom reserve
@@ -269,6 +272,13 @@ tank's charge. The live run compared the low-air vignette enabled and disabled w
 Reimagined and Distant Horizons active. The original measurements remain in
 `test-bridge-baseline.md`.
 
+`scripts/hud-sync-check.py` compares both rendered HUDs with the integrated server. The host
+recovered from deliberately stale breath and tank data when the server sent a real tank transfer.
+The guest kept its own values and tracked consumption from a chest-slot tank. The check passed
+with vanilla rendering and with Complementary Reimagined and Distant Horizons. It also checks
+that a diver can heal naturally while breathing and still dies with an empty tank and lungs
+on Peaceful with saturation active.
+
 **Hand-off.** `AirSource` for tank selection in P5 and breathable cabins in P9 — add slots to
 `AirSources.SLOTS` and sources to the interface, not conditions to the loop. `SurvivalTuning` for
 anything that needs a number out of the survival config. P2 must not reintroduce a second depth
@@ -279,7 +289,7 @@ scale: `Depths` is the one, and a client that needs a depth has to be sent one, 
 
 ## P2 — Rendering foundation: water, fog, light
 
-**Status:** in progress · **Blocked by:** P0 · **Size:** L
+**Status:** done · **Blocked by:** P0 · **Size:** L
 
 **Goal.** Water that looks like Subnautica and still works under Sodium, Iris with a shader pack,
 and Distant Horizons — in every combination, including none of them.
@@ -311,12 +321,17 @@ control. A mixin into any shared path can break two of three.
 
 **Done when**
 
-- [ ] Players can disable the mod's water, fog, lighting and camera effects in client settings.
-- [ ] Looks correct and does not crash in all four combinations: vanilla, `-PwithoutIris`,
-      shader pack active, `-PwithDistantHorizons`.
-- [ ] Verified with at least three structurally different packs — one Complementary, one SEUS,
-      one Sildur's variant — because they drive water differently.
-- [ ] `spark` shows no regression beyond an agreed budget against the same scene without the mod.
+- [x] Players can disable the mod's water, fog, lighting and camera effects in client settings.
+      Each switch withdraws its own half and leaves the others alone, asserted per stack.
+- [x] Looks correct and does not crash in all four combinations: vanilla, `-PwithoutIris`,
+      shader pack active, `-PwithDistantHorizons`. Seven stacks in all, the target configuration
+      — Distant Horizons *and* a pack together — included.
+- [x] Verified with at least three structurally different packs — one Complementary, one SEUS,
+      one Sildur's variant — because they drive water differently. They do, and the difference is
+      recorded below rather than averaged away.
+- [x] `spark` shows no regression beyond an agreed budget against the same scene without the mod.
+      Between 0.04 and 0.33 ms a frame, measured on every stack; the profile for the target
+      configuration is saved locally.
 - [x] Every mixin added here documents its tested combinations. Vacuously: there are none, and the
       phase was built so there would be none.
 
@@ -358,21 +373,55 @@ the server correctly in two different generators (63 in a normal world, −63 in
 which is the value vanilla's own method would never have given). Depth clamps to zero above the
 surface. All of it under plain vanilla rendering, with no Sodium, Iris or Distant Horizons present.
 
-**What is still to check.** Everything visual, which is all five boxes above. The code runs only
-with a camera underwater in a world, so a build cannot reach it: `runClient` for a dive, then
-`-PwithoutIris`, then `-PwithDistantHorizons`, then at least three structurally different packs —
-one Complementary, one SEUS, one Sildur's — and `spark` for the frame-time budget. What has been
-checked is that the mod loads and reaches the title screen in all three mod combinations, and that
-with Iris absent the compat class is never touched, so the presence check holds.
+**What the visual pass found.** `scripts/render-check.py` dives the Crater on one rendering stack
+per run and writes its frames and its numbers into `run/bridge/screenshots`. Seven stacks, 49 to 50
+checks each, all passed:
 
-The numbers in `WaterProfile.DEFAULT` are a first pass by eye, not measured: a bright green-blue
-surface going to near-black at 320 blocks, visibility closing from 44 blocks to 9. Expect to tune
-them, and expect the camera sway amplitude to be the first thing someone wants changed.
+| Stack | Pack in use | Frame without ours | Ours costs |
+| --- | --- | --- | --- |
+| vanilla (`-PwithoutIris`) | — | 1.498 ms | +0.200 ms |
+| Sodium + Iris, no pack | no | 0.635 ms | +0.038 ms |
+| Complementary Unbound r5.10.1 | yes | 3.034 ms | +0.042 ms |
+| SEUS PTGI HRR Test 2.1 | yes | 5.721 ms | +0.284 ms |
+| Sildur's Vibrant High 2.02 | yes | 2.353 ms | +0.211 ms |
+| `-PwithDistantHorizons`, no pack | no | 2.552 ms | +0.326 ms |
+| Distant Horizons **and** Complementary | yes | 6.928 ms | +0.125 ms |
+
+Four things came out of it that were not known before.
+
+- **The events survive every stack.** The colour and the view distance the renderer is handed match
+  `WaterProfile` to within a channel step at all seven depths from 0.5 to 320 blocks, under a pack
+  as under none, with the LOD renderer present as without. The fog is applied on exactly the frames
+  the camera is under water, and out of the water it leaves no numbers behind: the surface
+  transition was crossed a step at a time rather than waited at, in both directions.
+- **A pack owns the picture, and the three differ in how much.** Complementary keeps our colour and
+  our murk and adds its godrays. Sildur's keeps them, desaturated. **SEUS PTGI replaces our water
+  more or less wholly** — the frame is its own bright cyan with little of the murk, though our
+  numbers still reach it. That is the "pack-specific policy" `IrisCompat` was left open for, and it
+  is now a known case rather than a guess. It is not a defect: nothing crashes and nothing reads
+  wrong, the pack simply wins.
+- **The cost is a fifth of a millisecond, not a percentage.** The per-cent column people reach for
+  is misleading here: 11.8 % of a vanilla frame and 1.4 % of a Complementary one are the same two
+  hundred microseconds. Against the target configuration — Distant Horizons and a pack together,
+  which is the only one that matters for a budget — it is 0.125 ms of a 6.9 ms frame.
+- **Distant Horizons warns about the garbage collector**, not about us: it asks for ZGC or
+  Shenandoah and says G1 will stutter. The frame rate under it does swing more than under any other
+  stack (97 to 171 against Complementary's 312 to 333). Worth a JVM argument in the run
+  configuration before P8 measures creature counts against it.
+
+The numbers in `WaterProfile.DEFAULT` are still a first pass by eye rather than tuned: a bright
+green-blue surface going to near-black at 320 blocks, visibility closing from 44 blocks to 9. They
+are now photographed on seven stacks and nothing in those frames says they are wrong, but nobody
+has sat in that water and played. Expect the sway amplitude to be the first thing someone wants
+changed.
 
 **Hand-off.** `WaterProfile` is the fog and light model P7 biomes configure rather than
 reimplement, and the synced sea level is how any client-side depth is answered. P8 creature
 rendering inherits the same rule: prefer an event, and if a mixin is unavoidable, say in its javadoc
-which of the three stacks were tested and how.
+which of the three stacks were tested and how. It also inherits the harness: `render-check.py` takes
+a `--name` per stack and a `--spark`, and the `set_render_feature` and `confirm_world_warning`
+bridge actions are there to be reused. A creature that is lit wrongly under one pack and right
+under another is the same shape of problem as SEUS's water, and the same seven runs will show it.
 
 ---
 

@@ -36,6 +36,7 @@ Produces `build/libs/subnautica-1.21.1-<version>.jar`.
 | `runClientProfile` | DEBUG plus a 3-minute JFR recording written to `startup.jfr` |
 | `runClientMcp` | Client with the pinned Minecraft MCP mod, so an agent can drive and screenshot it |
 | `runClientBridge` | Client with our own test bridge in `run/bridge`, driven over loopback HTTP |
+| `runClientBridge2` | Second bridged client in `run/bridge-second`, username `Player2`, HTTP port 9877 |
 | `runServer` | Dedicated server, no GUI, in `run/server` |
 | `runGameTestServer` | GameTest server for the `subnautica` namespace, in `run/gametest`. Runs the dedicated-server smoke check |
 | `runData` | Data generation into `build/datagen`, run directory `run-data` |
@@ -56,6 +57,33 @@ python scripts/dive-check.py
 The dive check creates its own save and server settings for vanilla air in the Overworld and
 custom oxygen in the Crater. It checks reserve air, pressure, and persistence across travel,
 reload and respawn. Vignette samples go to `run/bridge/screenshots`.
+
+For the multiplayer oxygen HUD check, start `runClientBridge` and then `runClientBridge2` in
+separate terminals with both clients at their title screens. Run `python scripts/hud-sync-check.py`.
+The script creates a disposable save and connects the guest over loopback. It compares both
+rendered HUDs with the server, injects stale breath and tank data into the host client, and checks
+that a real tank transfer corrects the HUD. It also checks that a diver with natural regeneration
+and full saturation can heal while breathing and still drowns after both air reserves run out.
+Both bridge profiles get a screenshot.
+
+```powershell
+python scripts/render-check.py --name sodium-iris
+```
+
+`render-check.py` is P2's pass: it dives the Crater, asserts that the colour and the view distance
+our fog events hand the renderer are the ones `WaterProfile` predicts at every depth, crosses the
+waterline a step at a time in both directions, turns each of the four client switches off and
+checks that it withdraws its own half and nothing else, and measures what our rendering costs a
+frame with all four switches off against all four on. One run covers one rendering stack, because
+Iris reads its pack from `run/bridge/config/iris.properties` at startup: set `shaderPack=` there,
+launch, and pass `--name` so the frames and the report are labelled. `--expect-pack` fails the run
+if Iris reports no pack, which is how a pack that silently failed to load is caught rather than
+passed. `--spark` saves a profile locally, `--frames-only` re-measures a stack whose checks have
+already passed, and `--recreate` throws the saved world away.
+
+The frame numbers need an uncapped client: `run/bridge/options.txt` had `enableVsync:true` and
+`maxFps:120`, which held every reading at 118 whatever the rendering did. The check says so when a
+run comes back flat. `docs/test-bridge-baseline.md` holds the values seven stacks reported.
 
 ```powershell
 python scripts/databank-check.py
