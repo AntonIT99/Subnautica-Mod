@@ -17,15 +17,22 @@ import com.subnautica.entity.Crawler;
 import com.subnautica.entity.Cuddlefish;
 import com.subnautica.entity.Eyeye;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.GhostLeviathan;
 import com.subnautica.entity.Holefish;
 import com.subnautica.entity.Hoverfish;
 import com.subnautica.entity.LavaLarva;
 import com.subnautica.entity.LavaLizard;
 import com.subnautica.entity.Mesmer;
 import com.subnautica.entity.Peeper;
+import com.subnautica.entity.ReaperLeviathan;
+import com.subnautica.entity.ReefbackLeviathan;
 import com.subnautica.entity.Reginald;
 import com.subnautica.entity.Rockgrub;
 import com.subnautica.entity.Sandshark;
+import com.subnautica.entity.SeaDragonLeviathan;
+import com.subnautica.entity.SeaEmperorBaby;
+import com.subnautica.entity.SeaEmperorLeviathan;
+import com.subnautica.entity.SeaTreaderLeviathan;
 import com.subnautica.entity.Stalker;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -172,6 +179,34 @@ public final class ModEntities
     public static final Supplier<EntityType<Crabsquid>> CRABSQUID = REGISTER.register("crabsquid",
         () -> EntityType.Builder.of(Crabsquid::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(12).build("crabsquid"));
 
+    /** Fifty-five metres. The box is the cap and sits amidships; the rest of the body is parts. Tracked from as far as a client tracks anything. */
+    public static final Supplier<EntityType<ReaperLeviathan>> REAPER_LEVIATHAN = REGISTER.register("reaper_leviathan",
+        () -> EntityType.Builder.of(ReaperLeviathan::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(20).build("reaper_leviathan"));
+
+    /** A hundred and seven metres grown, sixty-seven juvenile, on one type. */
+    public static final Supplier<EntityType<GhostLeviathan>> GHOST_LEVIATHAN = REGISTER.register("ghost_leviathan",
+        () -> EntityType.Builder.of(GhostLeviathan::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(20).build("ghost_leviathan"));
+
+    /** A hundred and twelve metres, and at home in the lava zones: fire is nothing to it. */
+    public static final Supplier<EntityType<SeaDragonLeviathan>> SEA_DRAGON_LEVIATHAN = REGISTER.register("sea_dragon_leviathan",
+        () -> EntityType.Builder.of(SeaDragonLeviathan::new, MobCategory.MONSTER).sized(4.0F, 4.0F).fireImmune().clientTrackingRange(20).build("sea_dragon_leviathan"));
+
+    /** Seventy metres grown and a quarter of that young, on one type. A creature rather than a monster: it attacks nothing. */
+    public static final Supplier<EntityType<ReefbackLeviathan>> REEFBACK_LEVIATHAN = REGISTER.register("reefback_leviathan",
+        () -> EntityType.Builder.of(ReefbackLeviathan::new, MobCategory.WATER_CREATURE).sized(4.0F, 4.0F).clientTrackingRange(20).build("reefback_leviathan"));
+
+    /** Twenty metres tall, and a walker. A creature rather than a monster. */
+    public static final Supplier<EntityType<SeaTreaderLeviathan>> SEA_TREADER_LEVIATHAN = REGISTER.register("sea_treader_leviathan",
+        () -> EntityType.Builder.of(SeaTreaderLeviathan::new, MobCategory.WATER_CREATURE).sized(4.0F, 4.0F).clientTrackingRange(20).build("sea_treader_leviathan"));
+
+    /** A hundred and eighty metres, and harmless. */
+    public static final Supplier<EntityType<SeaEmperorLeviathan>> SEA_EMPEROR_LEVIATHAN = REGISTER.register("sea_emperor_leviathan",
+        () -> EntityType.Builder.of(SeaEmperorLeviathan::new, MobCategory.WATER_CREATURE).sized(4.0F, 4.0F).clientTrackingRange(20).build("sea_emperor_leviathan"));
+
+    /** Five metres, so at the cap across and as tall as Flow draws it. */
+    public static final Supplier<EntityType<SeaEmperorBaby>> SEA_EMPEROR_BABY = REGISTER.register("sea_emperor_baby",
+        () -> EntityType.Builder.of(SeaEmperorBaby::new, MobCategory.WATER_CREATURE).sized(4.0F, 1.9F).clientTrackingRange(10).build("sea_emperor_baby"));
+
     private ModEntities()
     {}
 
@@ -201,6 +236,13 @@ public final class ModEntities
         event.put(LAVA_LIZARD.get(), LavaLizard.attributes().build());
         event.put(BONESHARK.get(), Boneshark.attributes().build());
         event.put(CRABSQUID.get(), Crabsquid.attributes().build());
+        event.put(REAPER_LEVIATHAN.get(), ReaperLeviathan.attributes().build());
+        event.put(GHOST_LEVIATHAN.get(), GhostLeviathan.attributes().build());
+        event.put(SEA_DRAGON_LEVIATHAN.get(), SeaDragonLeviathan.attributes().build());
+        event.put(REEFBACK_LEVIATHAN.get(), ReefbackLeviathan.attributes().build());
+        event.put(SEA_TREADER_LEVIATHAN.get(), SeaTreaderLeviathan.attributes().build());
+        event.put(SEA_EMPEROR_LEVIATHAN.get(), SeaEmperorLeviathan.attributes().build());
+        event.put(SEA_EMPEROR_BABY.get(), SeaEmperorBaby.attributes().build());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event)

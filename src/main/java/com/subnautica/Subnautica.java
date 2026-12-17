@@ -25,6 +25,7 @@ import com.subnautica.registry.ModRecipes;
 import com.subnautica.registry.ModSounds;
 import com.subnautica.survival.SurvivalTicker;
 import com.subnautica.world.FirstDescent;
+import com.subnautica.world.LeviathanSpawner;
 import com.subnautica.world.SeaLevelTracker;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -87,6 +88,7 @@ public class Subnautica
         // Gear is items, so it obeys Minecraft's rules about dying rather than an attachment flag.
         GearDrops.register(NeoForge.EVENT_BUS);
         FirstDescent.register(NeoForge.EVENT_BUS);
+        LeviathanSpawner.register(NeoForge.EVENT_BUS);
     }
 
     /** Namespaced identifier helper, so no call site repeats the mod id. */

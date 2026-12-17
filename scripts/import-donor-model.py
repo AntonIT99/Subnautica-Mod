@@ -558,6 +558,60 @@ IMPORTS = [
     Import(target="peeper_4546b", archive="All Files.zip", creature="peeper",
            licence="unrecorded", texture_only=True,
            texture="4546B Resource Pack/assets/minecraft/textures/creatures/peeper_e.png"),
+
+    # The leviathans. Only donors that ship a model as a file are here, taken as they come:
+    # `subnautica_flow` has five of the six species and zoli2D four. Ember drew a Reaper, a Ghost, a
+    # Sea Dragon, a Reefback and a Sea Emperor as well, but in Java and some as several entities, and
+    # `minenautica-1.0.0.jar` holds the game's own meshes; neither is taken. zoli2D's first Sea
+    # Dragon and its grown Reefback are older drafts of the two models that are.
+    Import(target="reaper_leviathan_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="reaper",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/reaper.geo.json",
+           texture="assets/subnautica_flow/textures/entities/reaper.png", no_glow=True,
+           animation="assets/subnautica_flow/animations/reaper.animation.json"),
+    Import(target="reaper_leviathan_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="newreaperleviathan",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newreaperleviathan.geo.json",
+           texture="assets/subnautica/textures/entities/newreaperleviathan2.png", no_glow=True,
+           animation="assets/subnautica/animations/newreaperleviathan.animation.json"),
+    Import(target="ghost_leviathan_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="ghostleviathan",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/ghostleviathan.geo.json",
+           texture="assets/subnautica_flow/textures/entities/ghostleviathan.png",
+           glow="assets/subnautica_flow/textures/entities/ghostleviathanglow.png",
+           animation="assets/subnautica_flow/animations/ghostleviathan.animation.json"),
+    Import(target="ghost_leviathan_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="newghostleviathan",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newghostleviathan.geo.json",
+           texture="assets/subnautica/textures/entities/newghostleviathan.png", no_glow=True,
+           animation="assets/subnautica/animations/newghostleviathan.animation.json"),
+    Import(target="sea_dragon_leviathan_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="seadragon",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/seadragon.geo.json",
+           texture="assets/subnautica_flow/textures/entities/seadragon.png",
+           glow="assets/subnautica_flow/textures/entities/seadragonglow.png",
+           animation="assets/subnautica_flow/animations/seadragon.animation.json"),
+    Import(target="sea_dragon_leviathan_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="newseadragon",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newseadragon.geo.json",
+           texture="assets/subnautica/textures/entities/newseadragon.png", no_glow=True,
+           animation="assets/subnautica/animations/newseadragon.animation.json"),
+    Import(target="reefback_leviathan_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="reefback",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/reefback.geo.json",
+           texture="assets/subnautica_flow/textures/entities/reefback.png", no_glow=True,
+           animation="assets/subnautica_flow/animations/reefback.animation.json"),
+    Import(target="reefback_leviathan_zoli", archive="zoli2D's Subnautica 0.5.1 - 1.16.5.jar", creature="newreefback",
+           licence="All Rights Reserved",
+           geo="assets/subnautica/geo/newreefback.geo.json",
+           texture="assets/subnautica/textures/entities/newreefback.png", no_glow=True,
+           animation="assets/subnautica/animations/newreefback.animation.json"),
+    Import(target="sea_emperor_baby_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="babyseaemperor",
+           licence="Academic Free License v3.0",
+           geo="assets/subnautica_flow/geo/babyseaemperor.geo.json",
+           texture="assets/subnautica_flow/textures/entities/babyseaemperor.png",
+           glow="assets/subnautica_flow/textures/entities/glowbabyseaemperor.png",
+           animation="assets/subnautica_flow/animations/babyseaemperor.animation.json"),
 ] + [
     # A Bedrock add-on by "dinomaster", built with Addons Maker, which states no licence. Bedrock
     # entity geometry is the format GeckoLib's comes from, so its files load as they are; only
@@ -800,6 +854,14 @@ WORN_IMPORTS = [
     Worn("boneshark_4546b", "zombie", 7.0, (("mainhand", "boneshark_body"), ("head", "boneshark_head"))),
     # The map's item is crabsquid_leg in either hand; the model it draws is crabsquid_legs.
     Worn("crabsquid_4546b", "zombie", 15.0, (("head", "crabsquid_top"), ("mainhand", "crabsquid_legs"), ("offhand", "crabsquid_legs"))),
+    # The leviathans, which the map drew on a giant: its body in the off hand and its head in the
+    # main hand, or all of it in one. The host here is the zombie every other row uses; the length
+    # says how big it is drawn. The Sea Treader is the one species only this pack has as a file.
+    Worn("reaper_leviathan_4546b", "zombie", 55.0, (("offhand", "reaper_body"), ("mainhand", "reaper_head"))),
+    Worn("sea_dragon_leviathan_4546b", "zombie", 112.0, (("offhand", "sea_dragon_body"), ("mainhand", "sea_dragon_head"))),
+    Worn("reefback_leviathan_4546b", "zombie", 70.0, (("mainhand", "reefback"),)),
+    Worn("sea_treader_leviathan_4546b", "zombie", 20.0, (("mainhand", "sea_treader"),)),
+    Worn("sea_emperor_leviathan_4546b", "zombie", 180.0, (("mainhand", "sea_emperor_body"), ("offhand", "sea_emperor_head"))),
 ]
 
 # Which face of a zero-thickness element looks out the other way, and which texture axis turns

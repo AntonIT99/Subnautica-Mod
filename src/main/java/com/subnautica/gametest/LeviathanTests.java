@@ -1,0 +1,222 @@
+package com.subnautica.gametest;
+
+import com.subnautica.Subnautica;
+import com.subnautica.entity.GhostLeviathan;
+import com.subnautica.entity.Leviathan;
+import com.subnautica.entity.ReaperLeviathan;
+import com.subnautica.entity.ReefbackLeviathan;
+import com.subnautica.entity.SeaDragonLeviathan;
+import com.subnautica.registry.ModEntities;
+import com.subnautica.world.crater.LeviathanPlacements;
+import com.subnautica.world.crater.LeviathanPlacements.Placement;
+import net.neoforged.neoforge.entity.PartEntity;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
+/**
+ * The leviathans, checked on the server: where the game puts them, how their bodies are laid out,
+ * and what each does to something in its reach.
+ *
+ * <p>
+ * Every one here is shrunk to a quarter, as {@code docs/porting-creatures.md} says to for an animal
+ * longer than the arena, and stood still with its AI off: what is tested is the arithmetic of a
+ * body and a bite, which is the same at any size. An iron golem stands in for a diver, since a
+ * game test has no player to give one, and it has the hundred health to take a bite and show it.
+ * What a leviathan looks like is not tested here and cannot be: that is a look in a client.
+ */
+@GameTestHolder(Subnautica.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class LeviathanTests
+{
+    private static final float QUARTER = 0.25F;
+    private static final double CLOSE_ENOUGH = 0.01D;
+
+    private LeviathanTests()
+    {}
+
+    /** The game places 121 leviathans, and every one of them is an animal this mod has. */
+    @GameTest(template = "empty")
+    public static void everyPlacementIsALeviathanOfOurs(GameTestHelper helper)
+    {
+        Map<String, Integer> count = new HashMap<>();
+        for (Placement placement : LeviathanPlacements.all())
+        {
+            count.merge(placement.species(), 1, Integer::sum);
+            String id = placement.species().replace("_juvenile", "").replace("_baby", "");
+            EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(Subnautica.id(id));
+            helper.assertTrue(type.create(helper.getLevel()) instanceof Leviathan, placement.species() + " is placed and is not a leviathan of ours");
+        }
+        helper.assertValueEqual(count.get("reaper_leviathan"), 25, "Reaper Leviathans placed");
+        helper.assertValueEqual(count.get("ghost_leviathan"), 3, "grown Ghost Leviathans placed");
+        helper.assertValueEqual(count.get("ghost_leviathan_juvenile"), 3, "juvenile Ghost Leviathans placed");
+        helper.assertValueEqual(count.get("sea_dragon_leviathan"), 3, "Sea Dragon Leviathans placed");
+        helper.assertValueEqual(count.get("sea_treader_leviathan"), 34, "Sea Treader Leviathans placed");
+        helper.assertValueEqual(count.get("reefback_leviathan"), 30, "grown Reefback Leviathans placed");
+        helper.assertValueEqual(count.get("reefback_leviathan_baby"), 23, "young Reefback Leviathans placed");
+        helper.succeed();
+    }
+
+    /**
+     * A placement is in the game's coordinates turned into ours, and each copy of the map has its
+     * own: the same animal 4 096 blocks on is another animal, with another key.
+     */
+    @GameTest(template = "empty")
+    public static void aPlacementRepeatsWithTheMap(GameTestHelper helper)
+    {
+        Placement first = LeviathanPlacements.all().get(0);
+        BlockPos here = first.in(0, 0);
+        BlockPos next = first.in(1, -1);
+        helper.assertValueEqual(next.getX() - here.getX(), 4096, "a copy east");
+        helper.assertValueEqual(next.getZ() - here.getZ(), -4096, "a copy north");
+        helper.assertTrue(first.key(0, 0) != first.key(1, -1), "two copies of one placement share a key, so one would never be put down");
+        helper.assertValueEqual(LeviathanPlacements.copyOf(here.getX()), 0, "the copy a placement of the first map is in");
+        helper.assertValueEqual(LeviathanPlacements.copyOf(2048), 1, "the copy just past the first map's edge");
+        helper.succeed();
+    }
+
+    /** The body is a row of parts along the heading, as long as the animal, and a blow to one is a blow to it. */
+    @GameTest(template = "empty")
+    public static void aLeviathansBodyIsAsLongAsItIs(GameTestHelper helper)
+    {
+        ReaperLeviathan reaper = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 3.0, 4.5));
+        reaper.tick();
+        PartEntity<?>[] parts = reaper.getParts();
+        helper.assertTrue(reaper.isMultipartEntity() && parts.length >= 2, "a Reaper Leviathan is one box");
+        double spanned = parts[0].position().distanceTo(parts[parts.length - 1].position());
+        double expected = reaper.length() * (parts.length - 1) / parts.length;
+        helper.assertTrue(Math.abs(spanned - expected) < CLOSE_ENOUGH, "its parts span " + spanned + " blocks of a body " + reaper.length() + " long");
+        helper.assertTrue(Math.abs(reaper.length() - 55.0 * QUARTER) < CLOSE_ENOUGH, "a Reaper Leviathan at a quarter is " + reaper.length() + " blocks long");
+
+        float before = reaper.getHealth();
+        parts[0].hurt(helper.getLevel().damageSources().generic(), 5.0F);
+        helper.assertTrue(reaper.getHealth() < before, "a blow to its tail did nothing to it");
+        helper.succeed();
+    }
+
+    /** A Reaper bites what is at its mouth for the game's eighty of a hundred, and not what is at its middle. */
+    @GameTest(template = "empty")
+    public static void aReaperBitesWithItsHead(GameTestHelper helper)
+    {
+        ReaperLeviathan reaper = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 3.0, 1.5));
+        IronGolem atMouth = golemAt(helper, reaper.head());
+        helper.assertTrue(reaper.reaches(atMouth), "what is at a Reaper's mouth is out of its reach");
+
+        IronGolem astern = golemAt(helper, reaper.position().subtract(reaper.heading().scale(reaper.length() / 2.0)));
+        helper.assertFalse(reaper.reaches(astern), "a Reaper bites with its tail");
+
+        float before = atMouth.getHealth();
+        helper.assertTrue(reaper.strike(atMouth), "the bite did not land");
+        helper.assertValueEqual(before - atMouth.getHealth(), 16.0F, "what a Reaper's bite takes");
+        helper.succeed();
+    }
+
+    /** A juvenile Ghost is the game's 67 metres of a grown one's 107, and bites for 55 of a hundred rather than 84. */
+    @GameTest(template = "empty")
+    public static void aJuvenileGhostIsSmallerAndBitesLess(GameTestHelper helper)
+    {
+        GhostLeviathan grown = still(helper, ModEntities.GHOST_LEVIATHAN, new Vec3(2.5, 3.0, 1.5));
+        GhostLeviathan juvenile = still(helper, ModEntities.GHOST_LEVIATHAN, new Vec3(6.5, 3.0, 1.5));
+        // Measured at full size: a creature has a smallest size, and a quarter is it.
+        grown.setSize(1.0F);
+        juvenile.setSize(1.0F);
+        juvenile.setJuvenile();
+        helper.assertTrue(Math.abs(juvenile.length() / grown.length() - 67.0 / 107.0) < CLOSE_ENOUGH, "a juvenile is " + juvenile.length() + " to a grown one's " + grown.length());
+        grown.setSize(QUARTER);
+        juvenile.setSize(QUARTER);
+
+        IronGolem bitten = golemAt(helper, grown.head());
+        float before = bitten.getHealth();
+        grown.strike(bitten);
+        helper.assertValueEqual(before - bitten.getHealth(), 17.0F, "what a grown Ghost's bite takes");
+
+        IronGolem nipped = golemAt(helper, juvenile.head());
+        before = nipped.getHealth();
+        juvenile.strike(nipped);
+        helper.assertValueEqual(before - nipped.getHealth(), 11.0F, "what a juvenile Ghost's bite takes");
+        helper.assertTrue(juvenile.isJuvenile() && !grown.isJuvenile(), "the wrong one is the juvenile");
+        helper.succeed();
+    }
+
+    /** A Sea Dragon swallows what is at its mouth and swats what is beside it; the two are different places. */
+    @GameTest(template = "empty")
+    public static void aSeaDragonSwallowsAtItsMouthAndSwatsAtItsFlank(GameTestHelper helper)
+    {
+        SeaDragonLeviathan dragon = still(helper, ModEntities.SEA_DRAGON_LEVIATHAN, new Vec3(4.5, 3.0, 1.5));
+        IronGolem beside = golemAt(helper, dragon.position().add(3.0, 1.0, 0.0));
+        helper.assertTrue(dragon.isBesideBody(beside), "something against a Sea Dragon's flank is not beside it");
+        float before = beside.getHealth();
+        dragon.swat(beside);
+        helper.assertValueEqual(before - beside.getHealth(), 8.0F, "what a Sea Dragon's swat takes");
+
+        IronGolem atMouth = golemAt(helper, dragon.head());
+        helper.assertFalse(dragon.isBesideBody(atMouth), "what is in a Sea Dragon's mouth is also swatted");
+        dragon.strike(atMouth);
+        helper.assertFalse(atMouth.isAlive(), "something lived through being swallowed by a Sea Dragon");
+        helper.succeed();
+    }
+
+    /** A young Reefback is a quarter of a grown one, and a Reefback's mouth harms nothing. */
+    @GameTest(template = "empty")
+    public static void aReefbackHarmsNothing(GameTestHelper helper)
+    {
+        ReefbackLeviathan grown = still(helper, ModEntities.REEFBACK_LEVIATHAN, new Vec3(2.5, 3.0, 1.5));
+        ReefbackLeviathan young = still(helper, ModEntities.REEFBACK_LEVIATHAN, new Vec3(6.5, 3.0, 1.5));
+        grown.setSize(1.0F);
+        young.setYoung();
+        helper.assertTrue(Math.abs(young.length() / grown.length() - 0.25) < CLOSE_ENOUGH, "a young Reefback is " + young.length() + " to a grown one's " + grown.length());
+
+        IronGolem nearby = golemAt(helper, young.head());
+        float before = nearby.getHealth();
+        young.strike(nearby);
+        helper.assertValueEqual(nearby.getHealth(), before, "the health of something a Reefback bumped");
+        helper.succeed();
+    }
+
+    /**
+     * A variant is only as good as its files. Until a leviathan's model has been imported it is
+     * not put down in the world, and this is the question the spawner asks.
+     */
+    @GameTest(template = "empty")
+    public static void aVariantKnowsWhetherItsModelIsThere(GameTestHelper helper)
+    {
+        helper.assertTrue(Leviathan.isImported(com.subnautica.entity.BonesharkVariant.FLOW), "the boneshark's model, which is in the mod, reads as missing");
+        helper.assertFalse(Leviathan.isImported(null), "no variant at all reads as imported");
+        helper.succeed();
+    }
+
+    /** A leviathan at a quarter of its size, heading south, standing where it is put. */
+    private static <T extends Leviathan> T still(GameTestHelper helper, Supplier<EntityType<T>> type, Vec3 at)
+    {
+        T leviathan = type.get().create(helper.getLevel());
+        Vec3 absolute = helper.absoluteVec(at);
+        leviathan.moveTo(absolute.x, absolute.y, absolute.z, 0.0F, 0.0F);
+        leviathan.setNoAi(true);
+        leviathan.setNoGravity(true);
+        leviathan.setSize(QUARTER);
+        helper.getLevel().addFreshEntity(leviathan);
+        return leviathan;
+    }
+
+    /** An iron golem with its middle at a point, standing still. */
+    private static IronGolem golemAt(GameTestHelper helper, Vec3 middle)
+    {
+        IronGolem golem = EntityType.IRON_GOLEM.create(helper.getLevel());
+        golem.moveTo(middle.x, middle.y - golem.getBbHeight() / 2.0, middle.z, 0.0F, 0.0F);
+        golem.setNoAi(true);
+        golem.setNoGravity(true);
+        helper.getLevel().addFreshEntity(golem);
+        return golem;
+    }
+}

@@ -17,15 +17,22 @@ import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.EyeyeVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
+import com.subnautica.entity.GhostLeviathanVariant;
 import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
 import com.subnautica.entity.LavaLarvaVariant;
 import com.subnautica.entity.LavaLizardVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.ReaperLeviathanVariant;
+import com.subnautica.entity.ReefbackLeviathanVariant;
 import com.subnautica.entity.ReginaldVariant;
 import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
+import com.subnautica.entity.SeaDragonLeviathanVariant;
+import com.subnautica.entity.SeaEmperorBabyVariant;
+import com.subnautica.entity.SeaEmperorLeviathanVariant;
+import com.subnautica.entity.SeaTreaderLeviathanVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.item.AirBladderItem;
 import com.subnautica.item.BatteryItem;
@@ -299,6 +306,27 @@ public final class ModItems
     public static final Map<CrabsquidVariant, DeferredItem<Item>> CRABSQUID_SPAWN_EGGS = registerVariantEggs("crabsquid", ModEntities.CRABSQUID, CrabsquidVariant.values(), CrabsquidVariant.class);
 
     public static final Map<AmpeelVariant, DeferredItem<Item>> AMPEEL_SPAWN_EGGS = registerVariantEggs("ampeel", ModEntities.AMPEEL, AmpeelVariant.values(), AmpeelVariant.class);
+
+    public static final Map<ReaperLeviathanVariant, DeferredItem<Item>> REAPER_LEVIATHAN_SPAWN_EGGS = registerVariantEggs("reaper_leviathan", ModEntities.REAPER_LEVIATHAN,
+        ReaperLeviathanVariant.values(), ReaperLeviathanVariant.class);
+
+    public static final Map<GhostLeviathanVariant, DeferredItem<Item>> GHOST_LEVIATHAN_SPAWN_EGGS = registerVariantEggs("ghost_leviathan", ModEntities.GHOST_LEVIATHAN, GhostLeviathanVariant.values(),
+        GhostLeviathanVariant.class);
+
+    public static final Map<SeaDragonLeviathanVariant, DeferredItem<Item>> SEA_DRAGON_LEVIATHAN_SPAWN_EGGS = registerVariantEggs("sea_dragon_leviathan", ModEntities.SEA_DRAGON_LEVIATHAN,
+        SeaDragonLeviathanVariant.values(), SeaDragonLeviathanVariant.class);
+
+    public static final Map<ReefbackLeviathanVariant, DeferredItem<Item>> REEFBACK_LEVIATHAN_SPAWN_EGGS = registerVariantEggs("reefback_leviathan", ModEntities.REEFBACK_LEVIATHAN,
+        ReefbackLeviathanVariant.values(), ReefbackLeviathanVariant.class);
+
+    public static final Map<SeaTreaderLeviathanVariant, DeferredItem<Item>> SEA_TREADER_LEVIATHAN_SPAWN_EGGS = registerVariantEggs("sea_treader_leviathan", ModEntities.SEA_TREADER_LEVIATHAN,
+        SeaTreaderLeviathanVariant.values(), SeaTreaderLeviathanVariant.class);
+
+    public static final Map<SeaEmperorLeviathanVariant, DeferredItem<Item>> SEA_EMPEROR_LEVIATHAN_SPAWN_EGGS = registerVariantEggs("sea_emperor_leviathan", ModEntities.SEA_EMPEROR_LEVIATHAN,
+        SeaEmperorLeviathanVariant.values(), SeaEmperorLeviathanVariant.class);
+
+    public static final Map<SeaEmperorBabyVariant, DeferredItem<Item>> SEA_EMPEROR_BABY_SPAWN_EGGS = registerVariantEggs("sea_emperor_baby", ModEntities.SEA_EMPEROR_BABY,
+        SeaEmperorBabyVariant.values(), SeaEmperorBabyVariant.class);
 
     /**
      * One spawn egg per donor model of a species whose model is still being chosen, so all of

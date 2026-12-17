@@ -8,6 +8,7 @@ import com.subnautica.entity.FaunaVariant;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
+import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
@@ -48,6 +49,12 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         Dress dress = variant != null ? DressBook.forModel(variant.model()) : null;
         if (dress == null)
         {
+            // A variant declared in code whose files were never imported has no model to bake.
+            // GeckoLib throws on that, every frame, so it is left undrawn instead.
+            if (!GeckoLibCache.getBakedModels().containsKey(getGeoModel().getModelResource(entity)))
+            {
+                return;
+            }
             super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
             return;
         }

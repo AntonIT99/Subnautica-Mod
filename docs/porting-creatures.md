@@ -227,6 +227,18 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 | | | Holefish | 0.8 m * |
 | | | Blighter | 1.5 m * |
 
+The leviathans are far past every figure above, and the box rule does not stretch to them: each has
+the capped box amidships and a row of parts along the rest of its body (`Leviathan`).
+
+| Species | Length | Species | Length |
+| --- | --- | --- | --- |
+| Reaper Leviathan | 55 m | Ghost Leviathan | 107 m, juvenile 67 m |
+| Sea Dragon Leviathan | 112 m | Sea Emperor Leviathan | 180 m (the wiki: 160-200) |
+| Reefback Leviathan | 70 m *, young a quarter | Sea Treader Leviathan | 20 m tall * |
+| Sea Emperor Leviathan Baby | 5 m * | | |
+
+The three marked are estimates too: the wiki's pages give them no length.
+
 \* The table and the species' own pages give no length for these, so they are estimates set
 against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
 size, the reginald a hoverfish's, the holefish as long as the cuddlefish, the lava larva a metre - mid-sized, as the wiki has

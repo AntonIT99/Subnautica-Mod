@@ -123,6 +123,13 @@ public class SubnauticaClient
         event.registerEntityRenderer(ModEntities.LAVA_LIZARD.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.BONESHARK.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.CRABSQUID.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.REAPER_LEVIATHAN.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.GHOST_LEVIATHAN.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SEA_DRAGON_LEVIATHAN.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.REEFBACK_LEVIATHAN.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SEA_TREADER_LEVIATHAN.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SEA_EMPEROR_LEVIATHAN.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SEA_EMPEROR_BABY.get(), FaunaRenderer::new);
     }
 
     private void clientSetup(final FMLClientSetupEvent event)

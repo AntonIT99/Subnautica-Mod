@@ -16,6 +16,7 @@ The game is only read. What it writes is derived data, so nobody needs the game 
         island-top.txt        the same grid: the top of what floats over the seabed
         island-thickness.txt  and how thick it is there, 0 where nothing floats
         overhangs.txt         columns of 4 m that one height cannot describe: arches, ledges, grottoes
+        leviathans.txt        where the game puts each leviathan: it places them by hand, one by one
     scripts/crater/game-density.json
         plants and ores per 16 x 16 m of ground in each biome, and each creature's share of the
         biome's life, which make-crater-biomes.py plants and spawns by
@@ -149,6 +150,12 @@ ORES = {
     "magnetite_deposit": "magnetite", "ruby_deposit": "ruby|aluminum.*", "nickel_ore_deposit": "nickel", "crystalline_sulfur_deposit": "sulphurcrystal",
     "kyanite_deposit": "kyanite", "uraninite_crystal_deposit": "uraninitecrystal", "metal_salvage_scrap": r"metal\d",
 }
+# The leviathans, by the name of the prefab the game places. They are put down one at a time, not
+# spawned from slots, and one that is killed does not come back.
+LEVIATHANS = {"ReaperLeviathan": "reaper_leviathan", "GhostLeviathan": "ghost_leviathan", "GhostLeviathanJuvenile": "ghost_leviathan_juvenile",
+              "SeaDragon": "sea_dragon_leviathan", "SeaTreader": "sea_treader_leviathan", "Reefback": "reefback_leviathan",
+              "ReefbackBaby": "reefback_leviathan_baby"}
+
 # An object this close to the column's ground stands on it; the rest are in caves.
 ON_THE_GROUND = 12
 
@@ -699,11 +706,15 @@ def build(game: pathlib.Path) -> None:
         (OUT / f"{name}.txt").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     lines = [f"{i} {CELLS - 1 - k} {share:.2g} " + " ".join(map(str, ends)) for (i, k), (share, ends) in sorted(overhangs.items())]
     (OUT / "overhangs.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    placed = sorted((LEVIATHANS[name], round(x), round(-y), round(z)) for sort, cls, _, x, y, z in objects
+                    if sort == "object" and (name := pathlib.PurePosixPath(prefabs.get(cls, "")).stem) in LEVIATHANS and abs(x) < HALF and abs(z) < HALF)
+    header = "# Where the game places each leviathan, written by scripts/make-crater-map.py.\n# species, then the game's x east, depth down and z north.\n"
+    (OUT / "leviathans.txt").write_text(header + "".join(f"{species} {x} {depth} {z}\n" for species, x, depth, z in placed), encoding="utf-8", newline="\n")
     surface = {cell: max(high for _, high in column) for cell, column in runs.items()}
     assets = (game / "Subnautica_Data/resources.assets").read_bytes()
     measured = densities(objects, places, prefabs, read_chances(assets, ORES), read_chances(assets, CREATURES), zones, surface)
     DENSITY.write_text(json.dumps(measured, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(runs)} columns read; {int((thickness > 1).sum())} cells float; {sum(len(ends) > 1 for _, ends in overhangs.values())} columns overhang, {len(overhangs)} in all are shaped")
+    print(f"{len(runs)} columns read; {int((thickness > 1).sum())} cells float; {sum(len(ends) > 1 for _, ends in overhangs.values())} columns overhang, {len(overhangs)} in all are shaped; {len(placed)} leviathans placed")
 
 
 # --- The check -----------------------------------------------------------------------------------

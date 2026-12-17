@@ -14,15 +14,22 @@ import com.subnautica.entity.CrabsquidVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.EyeyeVariant;
+import com.subnautica.entity.GhostLeviathanVariant;
 import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
 import com.subnautica.entity.LavaLarvaVariant;
 import com.subnautica.entity.LavaLizardVariant;
 import com.subnautica.entity.MesmerVariant;
 import com.subnautica.entity.PeeperVariant;
+import com.subnautica.entity.ReaperLeviathanVariant;
+import com.subnautica.entity.ReefbackLeviathanVariant;
 import com.subnautica.entity.ReginaldVariant;
 import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
+import com.subnautica.entity.SeaDragonLeviathanVariant;
+import com.subnautica.entity.SeaEmperorBabyVariant;
+import com.subnautica.entity.SeaEmperorLeviathanVariant;
+import com.subnautica.entity.SeaTreaderLeviathanVariant;
 import com.subnautica.entity.StalkerVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
@@ -111,6 +118,13 @@ public final class SubnauticaConfig
     private static final NaturalModels<LavaLarvaVariant> NATURAL_LAVA_LARVA_MODELS;
     private static final NaturalModels<LavaLizardVariant> NATURAL_LAVA_LIZARD_MODELS;
     private static final NaturalModels<BonesharkVariant> NATURAL_BONESHARK_MODELS;
+    private static final NaturalModels<ReaperLeviathanVariant> NATURAL_REAPER_LEVIATHAN_MODELS;
+    private static final NaturalModels<GhostLeviathanVariant> NATURAL_GHOST_LEVIATHAN_MODELS;
+    private static final NaturalModels<SeaDragonLeviathanVariant> NATURAL_SEA_DRAGON_LEVIATHAN_MODELS;
+    private static final NaturalModels<ReefbackLeviathanVariant> NATURAL_REEFBACK_LEVIATHAN_MODELS;
+    private static final NaturalModels<SeaTreaderLeviathanVariant> NATURAL_SEA_TREADER_LEVIATHAN_MODELS;
+    private static final NaturalModels<SeaEmperorLeviathanVariant> NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS;
+    private static final NaturalModels<SeaEmperorBabyVariant> NATURAL_SEA_EMPEROR_BABY_MODELS;
     private static final NaturalModels<CrabsquidVariant> NATURAL_CRABSQUID_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
 
@@ -212,6 +226,14 @@ public final class SubnauticaConfig
         NATURAL_LAVA_LARVA_MODELS = new NaturalModels<>(server, "lava_larva", LavaLarvaVariant.EMBER);
         NATURAL_LAVA_LIZARD_MODELS = new NaturalModels<>(server, "lava_lizard", LavaLizardVariant.EMBER);
         NATURAL_BONESHARK_MODELS = new NaturalModels<>(server, "boneshark", BonesharkVariant.EMBER);
+        // Flow where it has one: the leviathans Ember drew are in Java and are not among the variants.
+        NATURAL_REAPER_LEVIATHAN_MODELS = new NaturalModels<>(server, "reaper_leviathan", ReaperLeviathanVariant.FLOW);
+        NATURAL_GHOST_LEVIATHAN_MODELS = new NaturalModels<>(server, "ghost_leviathan", GhostLeviathanVariant.FLOW);
+        NATURAL_SEA_DRAGON_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_dragon_leviathan", SeaDragonLeviathanVariant.FLOW);
+        NATURAL_REEFBACK_LEVIATHAN_MODELS = new NaturalModels<>(server, "reefback_leviathan", ReefbackLeviathanVariant.FLOW);
+        NATURAL_SEA_TREADER_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_treader_leviathan", SeaTreaderLeviathanVariant.PACK_4546B);
+        NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_emperor_leviathan", SeaEmperorLeviathanVariant.PACK_4546B);
+        NATURAL_SEA_EMPEROR_BABY_MODELS = new NaturalModels<>(server, "sea_emperor_baby", SeaEmperorBabyVariant.FLOW);
         NATURAL_CRABSQUID_MODELS = new NaturalModels<>(server, "crabsquid", CrabsquidVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
@@ -387,6 +409,41 @@ public final class SubnauticaConfig
     public static List<LavaLizardVariant> naturalLavaLizardModels()
     {
         return NATURAL_LAVA_LIZARD_MODELS.enabled;
+    }
+
+    public static List<ReaperLeviathanVariant> naturalReaperLeviathanModels()
+    {
+        return NATURAL_REAPER_LEVIATHAN_MODELS.enabled;
+    }
+
+    public static List<GhostLeviathanVariant> naturalGhostLeviathanModels()
+    {
+        return NATURAL_GHOST_LEVIATHAN_MODELS.enabled;
+    }
+
+    public static List<SeaDragonLeviathanVariant> naturalSeaDragonLeviathanModels()
+    {
+        return NATURAL_SEA_DRAGON_LEVIATHAN_MODELS.enabled;
+    }
+
+    public static List<ReefbackLeviathanVariant> naturalReefbackLeviathanModels()
+    {
+        return NATURAL_REEFBACK_LEVIATHAN_MODELS.enabled;
+    }
+
+    public static List<SeaTreaderLeviathanVariant> naturalSeaTreaderLeviathanModels()
+    {
+        return NATURAL_SEA_TREADER_LEVIATHAN_MODELS.enabled;
+    }
+
+    public static List<SeaEmperorLeviathanVariant> naturalSeaEmperorLeviathanModels()
+    {
+        return NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS.enabled;
+    }
+
+    public static List<SeaEmperorBabyVariant> naturalSeaEmperorBabyModels()
+    {
+        return NATURAL_SEA_EMPEROR_BABY_MODELS.enabled;
     }
 
     public static List<BonesharkVariant> naturalBonesharkModels()
