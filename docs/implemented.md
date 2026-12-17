@@ -56,7 +56,9 @@ floats over it at 8 m, and how much grows, lies and lives in each biome
 (`scripts/crater/game-density.json`). The biome is right at 140 of the 141 coordinates the wiki
 lists, and the seabed is within 18 m of their depth at the median. `CraterDensity` draws those
 heights and adds no noise, so plains, plateaus, dunes and long slopes are the game's; only bumps of
-a few blocks are levelled out by the script. A biome source of our own reads the same map.
+a few blocks are levelled out by the script. Where one height cannot say what is there - about 500
+arches, ledges and grottoes, a twentieth of the ground - the columns carry the game's real shape
+(`overhangs.txt`, `Overhang`) and fade into the seabed round them. A biome source of our own reads the same map.
 The map is the same in every world and repeats every 4 096
 blocks; a block's x is the game's x and its z the game's negative z. The caves are laid out at the
 wiki's coordinates and depths (`CraterCaves`, from `caves.txt`, which

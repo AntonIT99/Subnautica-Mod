@@ -138,6 +138,20 @@ public final class SeafloorTests
     }
 
     /**
+     * An arch is rock with water under it and rock under that, which one height a column cannot
+     * say. This one stands on the eastern edge of the Dunes, its crown 221 m down and its foot 260.
+     */
+    @GameTest(template = "empty")
+    public static void theDunesHaveAnArchToSwimUnder(GameTestHelper helper)
+    {
+        NoiseColumn arch = Generator.of(helper).column(-1226, 186);
+        helper.assertFalse(arch.getBlock(CraterTerrain.SEA_LEVEL - 229).getFluidState().is(Fluids.WATER), "the arch has no crown");
+        helper.assertTrue(arch.getBlock(CraterTerrain.SEA_LEVEL - 249).getFluidState().is(Fluids.WATER), "the arch is filled in");
+        helper.assertFalse(arch.getBlock(CraterTerrain.SEA_LEVEL - 272).getFluidState().is(Fluids.WATER), "the arch has no seabed under it");
+        helper.succeed();
+    }
+
+    /**
      * The Lava Castle is solid where it stands in the Inactive Lava Zone and hollow inside: its
      * walls are a pillar of rock the cave is carved around, and its chamber is carved again after.
      */

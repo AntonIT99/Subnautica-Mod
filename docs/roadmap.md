@@ -1159,8 +1159,14 @@ Built before P2 it would be rebuilt after it.
   gives ten times the ore. One height a column sees through the holes over the Deep Grand Reef down
   to the cave floor, so the script closes them and `CraterCaves` opens the listed entrances. And a
   biome with no row in `make-crater-noise.py`'s `GROUND` generates as bare stone; the script now
-  refuses that. Arches and overhangs are lost, because the map is still one height a column: the
-  voxels are there to be read if the terrain ever becomes fully three-dimensional.
+  refuses that.
+
+  **Arches and overhangs** came after, as an exception to the one height a column rather than in its
+  place: full voxels would have brought every pebble back with them. The script looks for open
+  water under rock less than 25 m thick, keeps what the sea reaches from the side and is at least ten
+  columns of 4 m across, and writes those columns' rock from the top down. Thicker rock is a cave's
+  roof and stays with `CraterCaves`. The generator samples every eight blocks of height, so rock
+  thinner than that is thickened to it, or it would come and go with where it happens to lie.
 
   Five places the wiki describes and the 44 biomes had folded into others are biomes now: the Dense
   Kelp Forest, the Blood Kelp Trench, and the Crash Zone's Mesas, Trench and Spit. That covers every

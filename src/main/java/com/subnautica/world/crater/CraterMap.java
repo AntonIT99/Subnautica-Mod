@@ -40,6 +40,8 @@ public final class CraterMap
     private final float[][] floor;
     private final float[][] islandTop;
     private final float[][] islandThickness;
+    /** On the biomes' grid, null in the nineteen columns of twenty that one height describes. */
+    private final Overhang[][] overhangs;
 
     private CraterMap()
     {
@@ -47,6 +49,7 @@ public final class CraterMap
         floor = numbers("floor.txt");
         islandTop = numbers("island-top.txt");
         islandThickness = numbers("island-thickness.txt");
+        overhangs = overhangs(biomes.length);
     }
 
     public static CraterMap get()
@@ -88,6 +91,13 @@ public final class CraterMap
     public double islandThicknessAt(double x, double z)
     {
         return bilinear(islandThickness, x, z);
+    }
+
+    /** The arch, ledge or grotto a position is in or beside, or null. */
+    Overhang overhangAt(double x, double z)
+    {
+        double cell = (double) SPAN / overhangs.length;
+        return overhangs[Mth.floor((wrap(z) + HALF) / cell)][Mth.floor((wrap(x) + HALF) / cell)];
     }
 
     /**
@@ -158,6 +168,23 @@ public final class CraterMap
             {
                 grid[j][i] = letters[row.charAt(i)];
             }
+        }
+        return grid;
+    }
+
+    /** One column a line: its cell east and south, how far it counts, then the ends of its rock from the top. */
+    private static Overhang[][] overhangs(int cells)
+    {
+        Overhang[][] grid = new Overhang[cells][cells];
+        for (String line : lines("overhangs.txt"))
+        {
+            String[] f = line.split(" ");
+            int[] ends = new int[f.length - 3];
+            for (int n = 0; n < ends.length; n++)
+            {
+                ends[n] = Integer.parseInt(f[n + 3]);
+            }
+            grid[Integer.parseInt(f[1])][Integer.parseInt(f[0])] = new Overhang(Double.parseDouble(f[2]), ends);
         }
         return grid;
     }

@@ -38,7 +38,7 @@ public final class CraterTerrain
      * call it are fixed, and each entry is one small record, so there is nothing to leak.
      */
     @SuppressWarnings("java:S5164")
-    private final ThreadLocal<Column> last = ThreadLocal.withInitial(() -> new Column(Integer.MIN_VALUE, Integer.MIN_VALUE, 0, 0, 0));
+    private final ThreadLocal<Column> last = ThreadLocal.withInitial(() -> new Column(Integer.MIN_VALUE, Integer.MIN_VALUE, 0, 0, 0, null));
 
     private CraterTerrain()
     {}
@@ -49,8 +49,8 @@ public final class CraterTerrain
     }
 
     /**
-     * Solid where positive. The seabed, then anything floating over it, then the caves cut out of
-     * both; each in blocks over {@link #SCALE}, so the generator's interpolation between its corner
+     * Solid where positive. The seabed, then anything floating over it, then the arches and ledges,
+     * then the caves cut out of all of them; each in blocks over {@link #SCALE}, so the generator's interpolation between its corner
      * samples puts every surface where it belongs.
      */
     public double density(int x, int y, int z)
@@ -60,6 +60,12 @@ public final class CraterTerrain
         if (column.underside() < column.top())
         {
             ground = Math.max(ground, Math.min(column.top() - y, y - column.underside()) / SCALE);
+        }
+        Overhang overhang = column.overhang();
+        if (overhang != null)
+        {
+            double shape = Mth.clamp(overhang.inside(y - SEA_LEVEL) / SCALE, -1.0, 1.0);
+            ground = Mth.lerp(overhang.weight(), Mth.clamp(ground, -1.0, 1.0), shape);
         }
         if (ground > -1.0)
         {
@@ -124,11 +130,11 @@ public final class CraterTerrain
             top = SEA_LEVEL + map.islandTopAt(x, z);
             underside = top - thickness;
         }
-        Column column = new Column(x, z, floor, top, underside);
+        Column column = new Column(x, z, floor, top, underside, map.overhangAt(x, z));
         last.set(column);
         return column;
     }
 
-    private record Column(int x, int z, double floor, double top, double underside)
+    private record Column(int x, int z, double floor, double top, double underside, Overhang overhang)
     {}
 }

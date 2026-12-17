@@ -15,6 +15,7 @@ The game is only read. What it writes is derived data, so nobody needs the game 
         floor.txt             512 x 512 cells of 8 m, the seabed in metres from the sea
         island-top.txt        the same grid: the top of what floats over the seabed
         island-thickness.txt  and how thick it is there, 0 where nothing floats
+        overhangs.txt         columns of 4 m that one height cannot describe: arches, ledges, grottoes
     scripts/crater/game-density.json
         plants and ores per 16 x 16 m of ground in each biome, and each creature's share of the
         biome's life, which make-crater-biomes.py plants and spawns by
@@ -98,6 +99,24 @@ LOWEST_ISLAND_TOP = {"U": -430, "floating": -30}
 # column it would be a wall, so the ground under it is used.
 ARCH_THICKNESS = 10
 ARCH_GAP = (5, 25)
+
+# Arches, ledges and grottoes: open water under rock that is thinner than this and no deeper under
+# the top of it all than this. Thicker, and it is a cave, which make-crater-caves.py lays out.
+ROOF = 25
+OVERHANG_DEPTH = 85
+# Fewer columns than this is a nook a diver would not fit in.
+SMALLEST_FORMATION = 10
+# Rock and water thinner than these slip between the generator's samples, which are eight blocks apart:
+# rock is thickened to it, a slit is closed.
+THINNEST_ROCK = 8
+THINNEST_WATER = 6
+# How far round a formation its real shape is used outright, and over how many columns more it fades
+# into the smoothed seabed.
+FORMATION_MARGIN = 2
+FORMATION_FADE = 3
+# A column beside a formation that is this close to the smoothed seabed is left to it: the real one
+# differs by pebbles, which are what the smoothing is there to take out.
+NEAR_ENOUGH = 5
 
 # The mod's plant for each prefab, by the name the game gives the prefab's class in its own language
 # file. Prefabs the game leaves unnamed are scenery and are not counted.
@@ -407,6 +426,119 @@ def spread(grid, steps):
     return grid
 
 
+def find_overhangs(runs, usable) -> dict[tuple[int, int], list[tuple[int, int]]]:
+    """The stretches of water under arches and ledges, by column, for every formation big enough.
+
+    Stretches in neighbouring columns belong together where they overlap. A formation counts only if
+    the sea reaches it from the side: a bubble in the rock is not something to swim through.
+    """
+    gaps = {}
+    top = {cell: max(high for _, high in column) for cell, column in runs.items()}
+    for cell, column in runs.items():
+        if not usable(cell, top[cell]):
+            continue
+        column = sorted(column, key=lambda r: -r[1])
+        found = []
+        for (low, high), (_, below) in zip(column, column[1:]):
+            if high - low > ROOF or column[0][1] - low > OVERHANG_DEPTH:
+                break
+            if low - below >= THINNEST_WATER:
+                found.append((below, low))
+        if found:
+            gaps[cell] = found
+
+    parent = {(cell, n): (cell, n) for cell, found in gaps.items() for n in range(len(found))}
+
+    def root(node):
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    open_to_sea = set()
+    for node in parent:
+        (i, k), n = node
+        low, high = gaps[i, k][n]
+        for near in ((i + 1, k), (i, k + 1), (i - 1, k), (i, k - 1)):
+            if top.get(near, high) <= high - 4:
+                open_to_sea.add(node)
+            for m, (a, b) in enumerate(gaps.get(near, ())):
+                if min(high, b) - max(low, a) >= 4:
+                    parent[root(node)] = root((near, m))
+    formations = collections.defaultdict(list)
+    for node in parent:
+        formations[root(node)].append(node)
+    kept = collections.defaultdict(list)
+    for nodes in formations.values():
+        if len(nodes) >= SMALLEST_FORMATION and any(node in open_to_sea for node in nodes):
+            for cell, n in nodes:
+                kept[cell].append(gaps[cell][n])
+    return kept
+
+
+def shape_overhangs(runs, gaps, floor) -> dict[tuple[int, int], tuple[float, list[int]]]:
+    """Each column of a formation and round it: how far it counts, and its solid stretches from the top.
+
+    A stretch is its upper and lower end; the last has no lower end and goes on down. The voxels are
+    blurred over a column either way first, or an arch is a stack of four-metre posts.
+    """
+    import numpy as np
+    weight = {}
+    reach = FORMATION_MARGIN + FORMATION_FADE
+    for i, k in gaps:
+        for a in range(-reach, reach + 1):
+            for b in range(-reach, reach + 1):
+                fade = max(0.0, math.hypot(a, b) - FORMATION_MARGIN) / (FORMATION_FADE + 1)
+                if fade < 1 and (i + a, k + b) in runs:
+                    weight[i + a, k + b] = max(weight.get((i + a, k + b), 0), 1 - fade)
+
+    def solid(cell, low, size):
+        """A column as the formation leaves it: filled, but for its top and the water that was kept."""
+        column = np.zeros(size, np.float32)
+        if cell in runs:
+            column[:max(0, max(high for _, high in runs[cell]) - low)] = 1
+            for a, b in gaps.get(cell, ()):
+                column[max(0, a - low):max(0, b - low)] = 0
+        return column
+
+    shapes = {}
+    soft = np.array([1, 2, 3, 2, 1]) / 9
+    for (i, k), share in weight.items():
+        around = [(i + a, k + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+        near = [high for cell in around if cell in runs for _, high in runs[cell]]
+        bottom = min([a for cell in around for a, _ in gaps.get(cell, ())] + [max(near) - 40, max(h for _, h in runs[i, k]) - 8]) - 40
+        size = max(near) - bottom + 10
+        column = sum(w * solid(cell, bottom, size) for w, cell in zip((1, 2, 1, 2, 4, 2, 1, 2, 1), around)) / 16
+        filled = np.convolve(np.pad(column, 2, mode="edge"), soft, mode="valid") > 0.5
+        edges = np.flatnonzero(np.diff(filled.astype(np.int8)))
+        # From the top down: an upper end, a lower end, the next upper end.
+        ends = [int(e) + 1 + bottom for e in edges[::-1]]
+        if len(ends) % 2 == 0:
+            continue
+        ends = tidy(ends)
+        if len(ends) > 1 or abs(ends[0] - floor[(CELLS - 1 - k) // 2, i // 2]) > NEAR_ENOUGH:
+            shapes[i, k] = (share, ends)
+    return shapes
+
+
+def tidy(ends: list[int]) -> list[int]:
+    """Closes slits and thickens slivers, so that what is left survives samples eight blocks apart."""
+    while len(ends) > 1:
+        for n in range(1, len(ends), 2):
+            if ends[n] - ends[n + 1] < THINNEST_WATER:
+                del ends[n:n + 2]
+                break
+            if ends[n - 1] - ends[n] < 3:
+                del ends[n - 1:n + 1]
+                break
+            if ends[n - 1] - ends[n] < THINNEST_ROCK:
+                ends[n] = ends[n - 1] - THINNEST_ROCK
+                break
+        else:
+            return ends
+    return ends
+
+
 def build_map(runs, zones):
     """zones is the biome map with north up, as everything returned is."""
     import numpy as np
@@ -430,7 +562,18 @@ def build_map(runs, zones):
     # The island's top runs on past its edge and the thickness falls to nothing there, so an edge
     # tapers instead of ending in a wall down to the seabed.
     top = np.nan_to_num(spread(island, 8), nan=0.0)
-    return letters, floor, halve(smooth(top)), halve(smooth(thick))
+    thickness = halve(smooth(thick))
+
+    # Not where something floats, which has layers of its own, nor where the seabed was closed over a cave.
+    apart = neighbours(thickness, 2).max(axis=0) > 0
+    apart |= np.abs(roof_over(np.nan_to_num(halve(smooth(spread(ground, 6))), nan=ABYSS)) - np.nan_to_num(halve(smooth(spread(ground, 6))), nan=ABYSS)) > 1
+
+    def usable(cell, height) -> bool:
+        i, j = cell[0], CELLS - 1 - cell[1]
+        return not outside[j, i] and not apart[j // 2, i // 2] and height > -900
+
+    overhangs = shape_overhangs(runs, find_overhangs(runs, usable), floor)
+    return letters, floor, halve(smooth(top)), thickness, overhangs
 
 
 def draw_within(objects, places, prefabs, zones) -> None:
@@ -547,18 +690,20 @@ def build(game: pathlib.Path) -> None:
     prefabs = read_prefabs((data / "prefabs.db").read_bytes())
     draw_within(objects, places, prefabs, zones)
     runs = read_runs(world)
-    letters, floor, top, thickness = build_map(runs, zones)
+    letters, floor, top, thickness, overhangs = build_map(runs, zones)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "biomes.txt").write_text("\n".join("".join(row) for row in letters) + "\n", encoding="utf-8", newline="\n")
     for name, grid in (("floor", floor), ("island-top", top), ("island-thickness", thickness)):
         # Half-metres: a gentle slope in whole metres is a staircase eight blocks deep.
         rows = [" ".join(f"{v:g}" for v in np.round(row * 2) / 2 + 0.0) for row in grid]
         (OUT / f"{name}.txt").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+    lines = [f"{i} {CELLS - 1 - k} {share:.2g} " + " ".join(map(str, ends)) for (i, k), (share, ends) in sorted(overhangs.items())]
+    (OUT / "overhangs.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     surface = {cell: max(high for _, high in column) for cell, column in runs.items()}
     assets = (game / "Subnautica_Data/resources.assets").read_bytes()
     measured = densities(objects, places, prefabs, read_chances(assets, ORES), read_chances(assets, CREATURES), zones, surface)
     DENSITY.write_text(json.dumps(measured, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(runs)} columns read; {int((thickness > 1).sum())} cells float")
+    print(f"{len(runs)} columns read; {int((thickness > 1).sum())} cells float; {sum(len(ends) > 1 for _, ends in overhangs.values())} columns overhang, {len(overhangs)} in all are shaped")
 
 
 # --- The check -----------------------------------------------------------------------------------
