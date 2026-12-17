@@ -115,18 +115,18 @@
       "subnautica:creature/blighter/distant_d"
     ]
   },
-  "creature.bloodcrawler.near": {
-    "subtitle": "subtitles.subnautica.creature.bloodcrawler",
+  "creature.blood_crawler.near": {
+    "subtitle": "subtitles.subnautica.creature.blood_crawler",
     "sounds": [
-      "subnautica:creature/bloodcrawler/near_a",
-      "subnautica:creature/bloodcrawler/near_b"
+      "subnautica:creature/blood_crawler/near_a",
+      "subnautica:creature/blood_crawler/near_b"
     ]
   },
-  "creature.bloodcrawler.distant": {
-    "subtitle": "subtitles.subnautica.creature.bloodcrawler.distant",
+  "creature.blood_crawler.distant": {
+    "subtitle": "subtitles.subnautica.creature.blood_crawler.distant",
     "sounds": [
-      "subnautica:creature/bloodcrawler/distant_a",
-      "subnautica:creature/bloodcrawler/distant_b"
+      "subnautica:creature/blood_crawler/distant_a",
+      "subnautica:creature/blood_crawler/distant_b"
     ]
   },
   "creature.boneshark.near": {
@@ -147,16 +147,16 @@
       "subnautica:creature/boneshark/distant_d"
     ]
   },
-  "creature.cavecrawler.near": {
-    "subtitle": "subtitles.subnautica.creature.cavecrawler",
+  "creature.cave_crawler.near": {
+    "subtitle": "subtitles.subnautica.creature.cave_crawler",
     "sounds": [
-      "subnautica:creature/cavecrawler/near_a"
+      "subnautica:creature/cave_crawler/near_a"
     ]
   },
-  "creature.cavecrawler.distant": {
-    "subtitle": "subtitles.subnautica.creature.cavecrawler.distant",
+  "creature.cave_crawler.distant": {
+    "subtitle": "subtitles.subnautica.creature.cave_crawler.distant",
     "sounds": [
-      "subnautica:creature/cavecrawler/distant_a"
+      "subnautica:creature/cave_crawler/distant_a"
     ]
   },
   "creature.crabsquid.near": {
@@ -189,32 +189,32 @@
       "subnautica:creature/crashfish/distant_b"
     ]
   },
-  "creature.lavalarva.near": {
-    "subtitle": "subtitles.subnautica.creature.lavalarva",
+  "creature.lava_larva.near": {
+    "subtitle": "subtitles.subnautica.creature.lava_larva",
     "sounds": [
-      "subnautica:creature/lavalarva/near_a"
+      "subnautica:creature/lava_larva/near_a"
     ]
   },
-  "creature.lavalarva.distant": {
-    "subtitle": "subtitles.subnautica.creature.lavalarva.distant",
+  "creature.lava_larva.distant": {
+    "subtitle": "subtitles.subnautica.creature.lava_larva.distant",
     "sounds": [
-      "subnautica:creature/lavalarva/distant_a"
+      "subnautica:creature/lava_larva/distant_a"
     ]
   },
-  "creature.lavalizard.near": {
-    "subtitle": "subtitles.subnautica.creature.lavalizard",
+  "creature.lava_lizard.near": {
+    "subtitle": "subtitles.subnautica.creature.lava_lizard",
     "sounds": [
-      "subnautica:creature/lavalizard/near_a",
-      "subnautica:creature/lavalizard/near_b",
-      "subnautica:creature/lavalizard/near_c"
+      "subnautica:creature/lava_lizard/near_a",
+      "subnautica:creature/lava_lizard/near_b",
+      "subnautica:creature/lava_lizard/near_c"
     ]
   },
-  "creature.lavalizard.distant": {
-    "subtitle": "subtitles.subnautica.creature.lavalizard.distant",
+  "creature.lava_lizard.distant": {
+    "subtitle": "subtitles.subnautica.creature.lava_lizard.distant",
     "sounds": [
-      "subnautica:creature/lavalizard/distant_a",
-      "subnautica:creature/lavalizard/distant_b",
-      "subnautica:creature/lavalizard/distant_c"
+      "subnautica:creature/lava_lizard/distant_a",
+      "subnautica:creature/lava_lizard/distant_b",
+      "subnautica:creature/lava_lizard/distant_c"
     ]
   },
   "creature.sandshark.near": {

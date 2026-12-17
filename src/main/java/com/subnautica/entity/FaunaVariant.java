@@ -100,12 +100,23 @@ public interface FaunaVariant
     }
 
     /**
-     * What a variant is as a body: how far its model is scaled, and the box that follows from it.
+     * What a variant is as a body: how far its model is scaled, the box that follows from it, and
+     * how far the model has to be moved to sit in that box.
      *
      * <p>
-     * One parameter rather than three, so a constructor that already names a model, a texture, an
+     * One parameter rather than four, so a constructor that already names a model, a texture, an
      * animation, a donor, a licence and an egg stays inside what a constructor may ask for.
+     *
+     * <p>
+     * The lift is what a donor's own origin costs. Most models are drawn from the floor of the
+     * box up and need none; zoli2D's biter is drawn starting most of a block above its own feet,
+     * so it swims clear of anything a diver could hit until it is moved down.
      */
-    record Body(float scale, float width, float height)
-    {}
+    record Body(float scale, float width, float height, float lift)
+    {
+        Body(float scale, float width, float height)
+        {
+            this(scale, width, height, 0.0F);
+        }
+    }
 }

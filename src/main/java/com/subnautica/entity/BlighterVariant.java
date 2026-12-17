@@ -29,7 +29,7 @@ public enum BlighterVariant implements FaunaVariant
     BELOWZERO("biter_belowzero", "blighter_belowzero", "animation.biter_belowzero.swim", "Below Zero", "unrecorded", new Egg(0xB8A644, 0xFFFFFF), new Body(1.19F, 1.5F, 0.98F)),
 
     /** zoli2D's, whose blighter renderer holds the same one-bone model as its biter's. */
-    ZOLI("biter_zoli", "blighter_zoli", "animation.biter_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xB6C4A3, 0xFFFFFF), new Body(2.4F, 1.5F, 0.9F)),
+    ZOLI("biter_zoli", "blighter_zoli", "animation.biter_zoli.swim", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0xB6C4A3, 0xFFFFFF), new Body(2.4F, 1.5F, 0.9F, -0.9F)),
 
     /**
      * The 4546B resource pack's, worn on a zombie's head like its biter. Its own item model, so
@@ -47,14 +47,8 @@ public enum BlighterVariant implements FaunaVariant
     private final String licence;
     private final Egg egg;
     private final Body body;
-    private final float lift;
 
     BlighterVariant(String model, String texture, String animation, String donor, String licence, Egg egg, Body body)
-    {
-        this(model, texture, animation, donor, licence, egg, body, 0.0F);
-    }
-
-    BlighterVariant(String model, String texture, String animation, String donor, String licence, Egg egg, Body body, float lift)
     {
         this.model = model;
         this.texture = texture;
@@ -63,7 +57,6 @@ public enum BlighterVariant implements FaunaVariant
         this.licence = licence;
         this.egg = egg;
         this.body = body;
-        this.lift = lift;
     }
 
     @Override
@@ -123,7 +116,7 @@ public enum BlighterVariant implements FaunaVariant
     @Override
     public float renderOffsetY()
     {
-        return this.lift;
+        return this.body.lift();
     }
 
     @Override

@@ -57,10 +57,14 @@ UNSEEN = ["biter", "blighter", "boomerang", "holefish", "reginald", "eyeye"]
 
 # A constant per model. Chunked rather than matched line by line, because the enums do not share
 # one shape: some name a texture beside the model and some reuse the model's name for it, some
-# carry a trailing lift, and Spotless wraps a long one onto a second line. What every one of them
-# does have is a name, a donor and a licence either side of its egg, and usually a body.
+# and Spotless wraps a long one onto a second line. What every one of them does have is a name, a
+# donor and a licence either side of its egg, and usually a body.
 CONSTANT = re.compile(r"^ {4}([A-Z][A-Z_0-9]*)\(", re.M)
-BODY = re.compile(r"new Body\((-?[0-9.]+)F,\s*(-?[0-9.]+)F,\s*(-?[0-9.]+)F\)")
+# Three floats or four: the fourth is the lift, which a model needs when its donor drew it off
+# its own floor. Matching only three read a lifted body as no body at all and reported the
+# interface's defaults - zoli's blighter came back as 1.0 scale in a 1x1 box, minutes after it
+# had been given 2.4 in a 1.5 x 0.9 one.
+BODY = re.compile(r"new Body\((-?[0-9.]+)F,\s*(-?[0-9.]+)F,\s*(-?[0-9.]+)F(?:,\s*(-?[0-9.]+)F)?\)")
 STRING = re.compile(r'"([^"]*)"')
 # Donor and licence are sometimes a shared constant rather than a literal - Pack4546B.DONOR, or a
 # species' own Shared.FLOW_DONOR - so the literals of the whole entity package are read once and
@@ -135,6 +139,7 @@ def variants(species: str) -> list[dict]:
             "scale": float(body.group(1)) if body else 1.0,
             "width": float(body.group(2)) if body else 1.0,
             "height": float(body.group(3)) if body else 1.0,
+            "lift": float(body.group(4)) if body and body.group(4) else 0.0,
             "donor": before_egg[-2] if len(before_egg) >= 2 else "?",
             "licence": before_egg[-1] if len(before_egg) >= 2 else "?",
         })
@@ -150,7 +155,12 @@ def clear():
     labelled "biter" held seven biters and nine boomerangs, and the extra bodies were read as
     biters until two frames were compared. By type rather than by volume, because a volume
     selector run from the console matches nothing here while a type selector works."""
-    for name in species_names():
+    standing = call("POST", "action?name=fauna_census&radius=512").get("result") or {}
+    # The enums say what could be here; the census says what is. Anything the enums do not cover
+    # - a creature summoned by another check, a species whose enum was renamed - is still in the
+    # frame, and a frame with a stranger in it is how a wrong model got reported as a right one.
+    present = [key.split(".", 1)[1] for key in standing if key.startswith("fauna.")]
+    for name in sorted(set(species_names()) | set(present)):
         command(f"kill @e[type=subnautica:{name}]")
     # Waited for rather than assumed: a killed creature plays a twenty-tick death animation and
     # is still counted while it does, so a fixed ten-tick pause read the stage as occupied and
@@ -163,8 +173,14 @@ def clear():
 
 
 def species_names() -> list[str]:
-    """Every species with a variant enum; the enums are the record of what exists."""
-    return sorted(p.stem[:-7].lower() for p in ENTITIES.glob("*Variant.java") if p.stem != "FaunaVariant")
+    """Every species with a variant enum, under the id it is registered as.
+
+    CamelCase to snake_case rather than a plain lowercase: the registry calls them cave_crawler
+    and lava_larva, and a lowercased CaveCrawlerVariant is cavecrawler, which is not an entity
+    type. `kill @e[type=subnautica:cavecrawler]` fails quietly, so the stage kept eight crawlers
+    nobody had asked for and the run stopped on a stage it had just tried to clear."""
+    return sorted(re.sub(r"(?<!^)(?=[A-Z])", "_", p.stem[:-7]).lower()
+                  for p in ENTITIES.glob("*Variant.java") if p.stem != "FaunaVariant")
 
 
 def spacing_for(length: float) -> float:

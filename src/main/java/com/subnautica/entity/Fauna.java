@@ -263,15 +263,6 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     }
 
     /**
-     * The box this creature fills: its variant's, at this individual's size.
-     *
-     * <p>
-     * Taken from the drawn animal rather than from the entity type, because the donors' models
-     * differ in build as much as in length - mcnautica's mesmer is a flat disc where Ember's is
-     * a body with wings - and because a creature that is drawn a fifth larger should be a fifth
-     * harder to miss.
-     */
-    /**
      * Calls out, each diver in earshot hearing the recording that suits their distance.
      *
      * <p>
@@ -297,6 +288,15 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
         return 240;
     }
 
+    /**
+     * The box this creature fills: its variant's, at this individual's size.
+     *
+     * <p>
+     * Taken from the drawn animal rather than from the entity type, because the donors' models
+     * differ in build as much as in length - mcnautica's mesmer is a flat disc where Ember's is
+     * a body with wings - and because a creature that is drawn a fifth larger should be a fifth
+     * harder to miss.
+     */
     @Override
     public EntityDimensions getDefaultDimensions(Pose pose)
     {

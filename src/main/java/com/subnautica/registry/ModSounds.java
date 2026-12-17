@@ -68,7 +68,7 @@ public final class ModSounds
      * because the pack did not record them, which is the right answer anyway: a holefish is
      * silent in the game too.
      */
-    private static final List<String> SPECIES_WITH_A_VOICE = List.of("ampeel", "biter", "blighter", "bloodcrawler", "boneshark", "cavecrawler", "crabsquid", "crashfish", "lavalarva", "lavalizard",
+    private static final List<String> SPECIES_WITH_A_VOICE = List.of("ampeel", "biter", "blighter", "blood_crawler", "boneshark", "cave_crawler", "crabsquid", "crashfish", "lava_larva", "lava_lizard",
         "sandshark", "stalker");
 
     private static final Map<String, Voice> VOICES = new LinkedHashMap<>();
