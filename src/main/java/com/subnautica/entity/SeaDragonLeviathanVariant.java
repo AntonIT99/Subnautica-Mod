@@ -17,6 +17,9 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public enum SeaDragonLeviathanVariant implements FaunaVariant, Striking
 {
+    /** Subnautica Ember, recovered from Java: 182 bones, a glow map, and animations for swimming, roaring and spitting. It has none for a bite. */
+    EMBER("sea_dragon_leviathan_ember", "animation.sea_dragon_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x4D5839, 0x787858), new Body(7.175F, 4.0F, 4.0F)),
+
     /** {@code subnautica_flow}: 43 bones and a glow map. */
     FLOW("sea_dragon_leviathan_flow", "animation.SeaDragon.swim", "animation.SeaDragon.attack", "subnautica_flow", "Academic Free License v3.0", new Egg(0x465539, 0x686848),
         new Body(8.120F, 4.0F, 4.0F)),

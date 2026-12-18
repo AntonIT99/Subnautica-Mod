@@ -17,6 +17,10 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public enum SeaEmperorBabyVariant implements FaunaVariant, Striking
 {
+    /** Subnautica Ember's: the grown animal's own model, smaller, which is how that mod draws its baby and its juvenile. */
+    EMBER("sea_emperor_leviathan_ember", "animation.sea_emperor_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x675544, 0x78C8C8),
+        new Body(1.275F, 4.0F, 2.38F)),
+
     /** {@code subnautica_flow}: 38 bones, and animations for swimming and for giving its enzyme. */
     FLOW("sea_emperor_baby_flow", "animation.BabySeaEmperor.swim", null, "subnautica_flow", "Academic Free License v3.0", new Egg(0x3C352F, 0x6898A8), new Body(1.221F, 4.0F, 1.9F));
 

@@ -42,6 +42,18 @@ class Conversion:
 
 
 CONVERSIONS = [
+    # Ember's leviathans, the three it drew as one model each. Its Reaper and its Ghost are a head
+    # and separate segment entities and are not here; see ReaperLeviathanVariant. The Sea Emperor's
+    # model is also its baby's and its juvenile's, drawn smaller by their renderers.
+    Conversion("sea_dragon_leviathan_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelSeaDragon.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/SeaDragonAnimation.java"),
+    Conversion("reefback_leviathan_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/Modelreefbackleviathan.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/reefbackleviathanAnimation.java"),
+    Conversion("sea_emperor_leviathan_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/ModelSeaEmperor.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/SeaEmperorAnimation.java"),
     Conversion("peeper_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelPeeper.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/PeeperAnimation.java"),

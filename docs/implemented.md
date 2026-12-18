@@ -273,15 +273,30 @@ A hunter circles, charges and draws off (`LeviathanHuntGoal`).
 | --- | --- | --- | --- |
 | Reaper Leviathan | 3 | 833 | Ignores a diver within four blocks of the surface. Circles for eight seconds, roars, charges and bites for 16. Roars when hurt. The grab is not built. |
 | Ghost Leviathan | 2 | 1 024 | Circles briefly, charges and bites for 17, a juvenile for 11, then draws off and ignores everyone for half a minute. |
-| Sea Dragon Leviathan | 3 | 833 | Swallows what is at its mouth, which kills; swats what is beside it for 8 and throws it; spits a rock for 8 at a diver 16 to 56 blocks off. Immune to fire. |
-| Reefback Leviathan | 3 | 1 024 | Harmless. Drifts at the depth it was put at; hurries for five seconds when hurt. The flora on its back is not built. |
+| Sea Dragon Leviathan | 4 | 833 | Swallows what is at its mouth, which kills; swats what is beside it for 8 and throws it; spits a rock for 8 at a diver 16 to 56 blocks off. Immune to fire. |
+| Reefback Leviathan | 4 | 1 024 | Harmless. Drifts at the depth it was put at; hurries for five seconds when hurt. The flora on its back is not built. |
 | Sea Treader Leviathan | 1 | 500 | Harmless. Walks the seabed round its place. Its herd routes, its shale and its tread are not built. |
-| Sea Emperor Leviathan | 1 | 1 024 | Harmless. Spawn egg only, until its aquarium exists. |
-| Sea Emperor Leviathan Baby | 1 | 60 | Harmless. Spawn egg only, until the story exists. |
+| Sea Emperor Leviathan | 2 | 1 024 | Harmless. Spawn egg only, until its aquarium exists. |
+| Sea Emperor Leviathan Baby | 2 | 60 | Harmless. Spawn egg only, until the story exists. |
 
-Their models are the donors' own, declared in `scripts/import-donor-model.py`: `subnautica_flow`,
-zoli2D's and the 4546B pack. **None has been looked at in a client yet**, so every scale is as
+Their models are the donors' own: `subnautica_flow`, zoli2D's and the 4546B pack, declared in
+`scripts/import-donor-model.py`, and Subnautica Ember's Sea Dragon, Reefback and Sea Emperor,
+declared in `scripts/convert-java-model.py` and worn by natural spawns. Ember's Reaper and Ghost
+are a head and a row of separate segment entities, so those two have no Ember variant and fall to
+Flow. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
 computed and no lift is set. Their sounds are vanilla ones standing in.
+
+**What the leviathans do not do yet**, each of which the game has:
+
+| Missing | What the game does | What stands in |
+| --- | --- | --- |
+| The Reaper's grab | Where its next bite would kill a diver it seizes them instead, and it seizes a Seamoth and shakes it. | It bites, and a bite can kill. |
+| The Sea Dragon's fireball barrage | Besides the single molten rock it fires a spread of small fireballs over a wide area, 12 to 72 of a diver's hundred. | The single rock only. |
+| The Sea Treader's herd routes | Herds follow set paths through the Sea Treader's Path, its tunnel and along the Grand Reef's edge, pausing to graze. | Each strolls the seabed within 48 blocks of where the game places it. The routes are not in the data the map importer reads. |
+| The Sea Treader's shale | Each step may turn up none to three Shale Outcrops, which sink back after a while; a diver trodden on is hurt. | Neither. |
+| The flora on the Reefback | Plants and coral grow on its back, and fall to the seabed when it dies. | Its back is bare. |
+| The Ghost and the Cyclops | A grown one pushes, drags and overturns the submarine. | Nothing: there are no vehicles yet. |
+| Their own voices | The Reaper is heard long before it is seen. | Vanilla sounds; the donor pack has recordings for the Reaper, the Sea Dragon, the Reefback and the Sea Treader. |
 
 ## The quiet half of the reef
 

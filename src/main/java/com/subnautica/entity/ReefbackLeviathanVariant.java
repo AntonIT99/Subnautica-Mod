@@ -17,6 +17,9 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public enum ReefbackLeviathanVariant implements FaunaVariant, Striking
 {
+    /** Subnautica Ember, recovered from Java: 67 bones and a glow map. */
+    EMBER("reefback_leviathan_ember", "animation.reefback_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x334359, 0x588878), new Body(8.647F, 4.0F, 4.0F)),
+
     /** {@code subnautica_flow}: 15 bones on a 1024px skin. */
     FLOW("reefback_leviathan_flow", "animation.ReefBack.swim", null, "subnautica_flow", "Academic Free License v3.0", new Egg(0x3E5C6B, 0x48F8E8), new Body(5.677F, 4.0F, 4.0F)),
 

@@ -226,14 +226,15 @@ public final class SubnauticaConfig
         NATURAL_LAVA_LARVA_MODELS = new NaturalModels<>(server, "lava_larva", LavaLarvaVariant.EMBER);
         NATURAL_LAVA_LIZARD_MODELS = new NaturalModels<>(server, "lava_lizard", LavaLizardVariant.EMBER);
         NATURAL_BONESHARK_MODELS = new NaturalModels<>(server, "boneshark", BonesharkVariant.EMBER);
-        // Flow where it has one: the leviathans Ember drew are in Java and are not among the variants.
+        // Ember where it drew the whole animal. Its Reaper and its Ghost are a head and a row of
+        // separate segments, so those two fall to Flow, as the crabsnake does.
         NATURAL_REAPER_LEVIATHAN_MODELS = new NaturalModels<>(server, "reaper_leviathan", ReaperLeviathanVariant.FLOW);
         NATURAL_GHOST_LEVIATHAN_MODELS = new NaturalModels<>(server, "ghost_leviathan", GhostLeviathanVariant.FLOW);
-        NATURAL_SEA_DRAGON_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_dragon_leviathan", SeaDragonLeviathanVariant.FLOW);
-        NATURAL_REEFBACK_LEVIATHAN_MODELS = new NaturalModels<>(server, "reefback_leviathan", ReefbackLeviathanVariant.FLOW);
+        NATURAL_SEA_DRAGON_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_dragon_leviathan", SeaDragonLeviathanVariant.EMBER);
+        NATURAL_REEFBACK_LEVIATHAN_MODELS = new NaturalModels<>(server, "reefback_leviathan", ReefbackLeviathanVariant.EMBER);
         NATURAL_SEA_TREADER_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_treader_leviathan", SeaTreaderLeviathanVariant.PACK_4546B);
-        NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_emperor_leviathan", SeaEmperorLeviathanVariant.PACK_4546B);
-        NATURAL_SEA_EMPEROR_BABY_MODELS = new NaturalModels<>(server, "sea_emperor_baby", SeaEmperorBabyVariant.FLOW);
+        NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_emperor_leviathan", SeaEmperorLeviathanVariant.EMBER);
+        NATURAL_SEA_EMPEROR_BABY_MODELS = new NaturalModels<>(server, "sea_emperor_baby", SeaEmperorBabyVariant.EMBER);
         NATURAL_CRABSQUID_MODELS = new NaturalModels<>(server, "crabsquid", CrabsquidVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",

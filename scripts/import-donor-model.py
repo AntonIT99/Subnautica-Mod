@@ -560,9 +560,10 @@ IMPORTS = [
            texture="4546B Resource Pack/assets/minecraft/textures/creatures/peeper_e.png"),
 
     # The leviathans. Only donors that ship a model as a file are here, taken as they come:
-    # `subnautica_flow` has five of the six species and zoli2D four. Ember drew a Reaper, a Ghost, a
-    # Sea Dragon, a Reefback and a Sea Emperor as well, but in Java and some as several entities, and
-    # `minenautica-1.0.0.jar` holds the game's own meshes; neither is taken. zoli2D's first Sea
+    # `subnautica_flow` has five of the six species and zoli2D four. Ember's Sea Dragon, Reefback
+    # and Sea Emperor are in Java and are declared in convert-java-model.py, with their skins below;
+    # its Reaper and Ghost are split into several entities and are not taken, and neither are the
+    # game's own meshes in `minenautica-1.0.0.jar`. zoli2D's first Sea
     # Dragon and its grown Reefback are older drafts of the two models that are.
     Import(target="reaper_leviathan_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="reaper",
            licence="Academic Free License v3.0",
@@ -612,6 +613,19 @@ IMPORTS = [
            texture="assets/subnautica_flow/textures/entities/babyseaemperor.png",
            glow="assets/subnautica_flow/textures/entities/glowbabyseaemperor.png",
            animation="assets/subnautica_flow/animations/babyseaemperor.animation.json"),
+    # The skins of the three leviathans Ember drew whole, whose models convert-java-model.py recovers.
+    Import(target="sea_dragon_leviathan_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="sea_dragon",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/sea_dragon.png",
+           glow="assets/se/textures/entities/sea_dragon_glow.png"),
+    Import(target="reefback_leviathan_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reefback",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/reefback.png",
+           glow="assets/se/textures/entities/reefbackglow.png"),
+    Import(target="sea_emperor_leviathan_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="seaemperor",
+           licence="All Rights Reserved", texture_only=True,
+           texture="assets/se/textures/entities/seaemperor.png",
+           glow="assets/se/textures/entities/seaemperorglow.png"),
 ] + [
     # A Bedrock add-on by "dinomaster", built with Addons Maker, which states no licence. Bedrock
     # entity geometry is the format GeckoLib's comes from, so its files load as they are; only

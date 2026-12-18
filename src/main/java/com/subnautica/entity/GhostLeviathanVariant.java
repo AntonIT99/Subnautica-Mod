@@ -14,6 +14,12 @@ import software.bernie.geckolib.animation.RawAnimation;
  * {@code scripts/import-donor-model.py}. The scale is worked out from the donor's geometry with
  * every bone turned, as {@code docs/porting-creatures.md} sets out, and has not been looked at in
  * a client yet: stand each variant beside a marker of the species' length before believing it.
+ *
+ * <p>
+ * There is no Ember variant here, for the reason {@link CrabsnakeVariant} has none. {@code se}
+ * splits the animal into a head entity and a row of separate segment entities that follow it, each
+ * with its own model and skin. A head is not the animal, and joining the pieces into one model
+ * would mean deciding where they meet, which the donor never did in one place.
  */
 public enum GhostLeviathanVariant implements FaunaVariant, Striking
 {

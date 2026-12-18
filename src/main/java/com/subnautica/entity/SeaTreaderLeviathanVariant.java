@@ -17,7 +17,10 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public enum SeaTreaderLeviathanVariant implements FaunaVariant, Striking
 {
-    /** The 4546B resource pack's: one item model on an invisible host, twenty metres tall. */
+    /**
+     * The 4546B resource pack's, as that map drew it: one item model held in a zombie's hand. It moves as the map's did, with the arm that holds it - swaying at rest, swinging as it walks - through
+     * the same host pose every dressed variant uses.
+     */
     PACK_4546B("sea_treader_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x5A6E7A, 0xE0E8D0), new Body(1.0F, 4.0F, 4.0F));
 
     private final String model;

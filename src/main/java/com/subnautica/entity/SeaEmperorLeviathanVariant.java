@@ -7,7 +7,7 @@ import java.util.Locale;
 import software.bernie.geckolib.animation.RawAnimation;
 
 /**
- * The one donor that drew the grown Sea Emperor Leviathan in a form that can be taken as it is.
+ * The donors' grown Sea Emperor Leviathans, each brought to 180 metres.
  *
  * <p>
  * Every row is a donor's own model with its own skin and its own animations, named in
@@ -17,6 +17,10 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public enum SeaEmperorLeviathanVariant implements FaunaVariant, Striking
 {
+    /** Subnautica Ember, recovered from Java: 131 bones and a glow map, drawn four blocks long and scaled further than anything else in the mod. */
+    EMBER("sea_emperor_leviathan_ember", "animation.sea_emperor_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x675544, 0x78C8C8),
+        new Body(45.889F, 4.0F, 4.0F)),
+
     /** The 4546B resource pack's: a body and a head as item models on an invisible host. */
     PACK_4546B("sea_emperor_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4E5A46, 0xE8F0C8), new Body(1.0F, 4.0F, 4.0F));
 
