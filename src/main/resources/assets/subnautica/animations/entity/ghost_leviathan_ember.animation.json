@@ -1,0 +1,106 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ghost_leviathan_ember.standart": {
+      "animation_length": 2.0,
+      "loop": true,
+      "bones": {
+        "left_tent1": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, -5.0]
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [5.0, 0.0, 0.0]
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "right_tent1": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 5.0]
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        }
+      }
+    },
+    "animation.ghost_leviathan_ember.aggrod": {
+      "animation_length": 2.0,
+      "loop": true,
+      "bones": {
+        "left_tent1": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, -5.0]
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "0.0": {
+              "vector": [20.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [25.0, 0.0, 0.0]
+            },
+            "2.0": {
+              "vector": [20.0, 0.0, 0.0]
+            }
+          },
+          "position": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [0.0, -1.1, 0.6]
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        },
+        "right_tent1": {
+          "rotation": {
+            "0.0": {
+              "vector": [0.0, 0.0, 0.0]
+            },
+            "1.0": {
+              "vector": [0.0, 0.0, 5.0]
+            },
+            "2.0": {
+              "vector": [0.0, 0.0, 0.0]
+            }
+          }
+        }
+      }
+    }
+  }
+}
