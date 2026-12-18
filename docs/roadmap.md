@@ -1637,7 +1637,12 @@ scavengers → ambush predators → leviathans.
   Two things the run is not. The census counts everything within 96 blocks, so it says there is
   life at a place, not that the place's own list produced it - the Crash Zone Trench came back
   with eight species on an empty list of its own, which is the Crash Zone leaning in over the
-  rim. And the thirty cave and sub-biomes are not in the surface grid, so they were not visited.
+  rim. That is not a rare edge: measured on the grids, the 96 blocks round the Blood Kelp Trench
+  stop are about 1010 trench cells against 700 Dunes and 80 Sea Treader's Path, so two fifths of
+  that census is somebody else's biome, and it is what put nine cave crawlers in a trench whose
+  list has none. Across the whole trench, 60 % of its cells have the Dunes inside 96 blocks. A
+  census at this radius is always partly a census of the neighbours. And the thirty cave and
+  sub-biomes are not in the surface grid, so they were not visited.
 
   Also checked on the way, and worth keeping: at all nineteen stops the biome the client reported
   matched the letter in the grid, which is the generator and the world agreeing at depths from
