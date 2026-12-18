@@ -181,8 +181,11 @@ def main() -> int:
              if not counts and name not in EMPTY_BY_DESIGN]
     check(not empty, "every biome that should hold life does", empty or "none")
     depths = sorted(depth for _, depth, _, _ in found)
-    check(depths[0] < 60 and depths[-1] > 300, "the stops span the shallows to the deep",
-          f"{depths[0]}m to {depths[-1]}m")
+    if arguments.only:
+        print(f"  [--] the stops span the shallows to the deep: not asked of one biome ({depths[0]}m)")
+    else:
+        check(depths[0] < 60 and depths[-1] > 300, "the stops span the shallows to the deep",
+              f"{depths[0]}m to {depths[-1]}m")
 
     failed = [what for ok, what, _ in checks if not ok]
     print(f"\n{len(checks) - len(failed)} of {len(checks)} checks passed.")

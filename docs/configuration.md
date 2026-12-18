@@ -104,6 +104,9 @@ under `natural_spawns`: with it off for a dimension, no species setting can spaw
     natural_lava_lizard_model = ["EMBER"]
     natural_boneshark_model = ["EMBER"]
     natural_crabsquid_model = ["EMBER"]
+    natural_river_prowler_model = ["EMBER"]
+    natural_warper_model = ["EMBER"]
+    natural_gasopod_model = ["EMBER"]
     natural_size_variation = 0.15
 ```
 
@@ -117,6 +120,10 @@ name.
 
 Ember's eyeye holds still - `se` drew it no animation - so `natural_eyeye_model = ["FLOW"]` is the
 line to change for one that swims.
+
+`mcnautica`'s river prowler holds a still pose, since that donor shipped it no animation, so
+`natural_river_prowler_model = ["MCNAUTICA"]` gives a seven-metre eel that does not move. The same
+is true of two bladderfish donors. Ember drew all three of the newest species, animation included.
 
 Until the small fish went in, five of these settings were saved and never read: the sand shark,
 bladderfish, hoverfish, rockgrub and cuddlefish always spawned their default model whatever the
@@ -233,7 +240,9 @@ where diving gear stops mattering.
 
 `[other_dimensions]` is what the roadmap calls the Overworld opt-ins. It is named for every
 dimension that is not ours, because the Nether and another mod's dimensions deserve the same
-promise as the Overworld, and one set of switches is easier to reason about than two.
+promise as the Overworld, and one set of switches is easier to reason about than two. Its
+`natural_spawns` applies to every species at once and its `spawns` list to one species at a time;
+the difference between them is worth a section of its own, below.
 
 Each dimension is named for its place: `subnautica:crater` is P7's, and `subnautica:sector_zero`
 (P13) and `subnautica:proteus` (P14) are reserved for the two still to come. A disabled entry for
@@ -257,20 +266,67 @@ gates, and vanilla air:
     ]
 ```
 
-**3. Creatures only, in the Overworld.** Our fauna in the world you already have, with vanilla
-generation, vanilla air and no story. Mod dimensions can stay available or be switched off
-entirely — spawning in the Overworld does not depend on them:
+**3. Named creatures, in the Overworld.** Some of our fauna in the world you already have, with
+vanilla generation, vanilla air and no story. Mod dimensions can stay available or be switched off
+entirely — this does not depend on them:
 
 ```toml
 [dimensions]
     disabled = ["subnautica:crater", "subnautica:sector_zero"]
 
 [other_dimensions]
-    natural_spawns = true
+    spawns = [
+        "minecraft:overworld/peeper",
+        "minecraft:overworld/bladderfish",
+        "minecraft:overworld/boomerang",
+    ]
 ```
+
+Each line is one species in one dimension, written `"<dimension id>/<species>"` — the same grammar
+`disabled_features` uses for a dimension and a feature. The species is a creature's registry name
+without the namespace, so `peeper`, `blood_crawler`, `lava_lizard`. Any dimension can be named,
+including the Nether and another mod's, and a line naming a species or a dimension that does not
+exist is kept and does nothing, so a config can be written before the thing it names arrives.
+
+Invite deliberately. A peeper is a fish; a **warper** stops swimming past six blocks and simply
+arrives within three blocks of you, and a claw that lands sends you ten to sixteen blocks away
+through a gate — it refuses anything more than twice its own height, so a leviathan is safe, which
+is no comfort to a player. A **mesmer** takes over the screen, and a **crabsquid** disables what you
+are carrying. At the other end, a **gasopod** attacks nothing and can only hurt someone who swims at
+its head. Inviting one of these invites what it does, not a new shape in the water, and in the
+Overworld it arrives among players who have no reason to expect it.
+
+One thing a guest brings with it: a creature that reads the time of day lives under its host's
+clock. The gasopod slows down and draws in its guard radius at night, which it will do in the
+Overworld and never in a dimension whose time is fixed. If a species behaves differently at home
+than as a guest, the clock is the first place to look.
 
 Leave `plants`, `structures`, `resource_deposits` and `terrain_features` off and the Overworld
 keeps its own generation; turn one on and only that category is added.
+
+### Why there are two switches, and what each one does
+
+`natural_spawns` and `spawns` both say "creatures may spawn here", and they are not the same tool.
+
+`natural_spawns` is a gate: it decides whether a creature proposed by the world may appear. In our
+dimensions the proposing is done by our biomes, whose spawn lists say which species belongs where,
+so the gate is all that is needed and the switch is the whole answer. Outside our dimensions
+nothing proposes our creatures at all — the Overworld's biomes are Minecraft's and contain no entry
+of ours — so the gate on its own opens onto an empty corridor.
+
+`spawns` is the invitation that does the proposing. A species named for a dimension is offered
+positions near the players in it, a few every two seconds, and whether it may stand in one is
+decided by that creature's ordinary spawn rule: in water, on the floor if it walks, and not where
+its own kind is already crowded. So the population of an invited species settles at the same crowd
+limit it has at home, and an invitation is per species because that is the question an operator
+actually has — "I want peepers in my ocean" should not also bring the warpers.
+
+We deliberately do not add our species to the vanilla ocean's spawn lists, which would have been
+the shorter road. Minecraft picks one entry from a biome's weighted list per attempt and then asks
+whether it may spawn; an entry that is refused spends that attempt. Entries of ours sitting in the
+vanilla ocean would therefore thin out Minecraft's own fish a little for everyone who installs the
+mod and invites nothing, and the promise in this document is that an unmodified world stays
+unmodified.
 
 ## Client settings
 

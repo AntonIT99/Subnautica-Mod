@@ -1617,6 +1617,68 @@ scavengers → ambush predators → leviathans.
   is 240 ticks rather than vanilla's 80: the same animal calling every four seconds stops being a
   creature and becomes a metronome.
 
+- **A species is invited to a dimension by name, and the gate alone was an empty corridor.**
+  The Overworld opt-in was one switch for every species at once, and reading the code for it turned
+  up something the switch could not have fixed: there was nothing behind it. `natural_spawns`
+  decides whether a creature *proposed by the world* may appear, and outside our dimensions nothing
+  proposes ours — the Overworld's biomes are Minecraft's and hold no entry of ours — so the switch
+  opened onto an empty corridor. Setup 3 in `docs/configuration.md` had been describing something
+  that could not happen.
+
+  So `[other_dimensions]` gained `spawns`, a list of `"<dimension id>/<species>"` lines in the same
+  grammar `disabled_features` already uses, and `SpeciesSpawns` holds the reading of it. Per species
+  rather than per dimension because that is the question an operator has: "I want peepers in my
+  ocean" should not also bring the warpers. Any dimension can be named, another mod's included, and
+  a line naming something that does not exist yet is kept and does nothing, as a disabled entry for
+  a dimension still to come already was.
+
+  `GuestSpawner` does the proposing that the Overworld will not: a few positions near each player
+  every two seconds, in water, and the creature's own `SpawnPlacements` rule decides whether it may
+  stand there — the water check, the floor check for a walker, the gate and the crowd limit are not
+  written a second time. The crowd limit is also what keeps a sea from filling, since nothing here
+  counts a population.
+
+  The shorter road was a biome modifier adding our species to the vanilla ocean, and it is the wrong
+  one. Minecraft picks one entry from a biome's weighted list per attempt and then asks whether it
+  may spawn; a refused entry spends that attempt. Entries of ours in the vanilla ocean would thin
+  out Minecraft's own fish for everyone who installs the mod and invites nothing, and P0's promise
+  is that an unmodified world stays unmodified — "unless you count the cod" is not that promise.
+
+  Measured in a client, with a control, because the first four runs of `scripts/invited-check.py`
+  all "passed" while proving nothing. A world keeps its config between runs and rewrites it from
+  memory when it unloads, so editing a config while that world was open had the world put the
+  previous run's invitation straight back; a creature is saved with its chunk, so a census in a
+  reused world counts the last run as well as this one. The control therefore agreed with the
+  experiment - twenty-four peepers in a sea that nobody had invited anything into - and a control
+  that agrees with its experiment is not a control. It is clean now: the run leaves any open world
+  before writing a config, recreates the world, clears what it is about to count, and only then
+  asks. An uninvited sea stays empty for forty seconds; an invited peeper reaches its crowd limit
+  of twenty-four in about forty-five, holds there for the two minutes after, and nothing else turns
+  up beside it.
+
+  The pace is a setting and the first value was wrong. Six attempts a player every two seconds put
+  two dozen peepers in an empty sea in ten seconds, which reads as an infestation arriving rather
+  than a place being lived in. Two attempts puts a guest in the same forty-to-ninety-second range a
+  reef at home fills in, and the crowd limit decides where it stops either way.
+
+  A mutation test earned its keep on the way. `SpeciesSpawnsTest` claimed the grammar had a trap in
+  it, that splitting an entry on the first slash rather than the last would misread a dimension
+  whose own id holds one. Splitting the other way and running the tests: all six still passed. The
+  claim was wrong — a lookup never splits an entry at all, it puts the halves back together and
+  compares whole strings, so both splits accept exactly the same lines. The real trap was one line
+  further down, where `in()` collects a dimension's invitations by prefix: drop the slash from that
+  prefix and `minecraft:overworld` quietly collects everything written for `minecraft:overworld_deep`.
+  That mutation the tests do catch. A test that passes against a planted fault was testing a story
+  about the code rather than the code.
+
+  One harness note worth keeping, since it cost twenty minutes and an accusation I had to withdraw:
+  the biome in the bridge's `/state` comes from the client, which only knows a biome once its chunks
+  have arrived. Read it twenty ticks after a three-thousand-block teleport and it reports the biome
+  the player left, which looks exactly like a teleport that did not happen - and, when a second
+  session had just run Gradle over the same checkout, looks even more exactly like a client running
+  on half-written classes. It was neither. Forty ticks of settling fixed it; `@s` and `@p` both work
+  from the bridge, and nothing was lying.
+
 - **Every biome a diver can reach fills up, and the band was the wrong unit.**
   `scripts/band-check.py` visits one place in each of the nineteen surface biomes and waits until
   the count stops climbing. All eighteen that should hold life do, between three and ten species
@@ -1876,8 +1938,10 @@ scavengers → ambush predators → leviathans.
 - [x] By default, custom mobs spawn naturally only in enabled mod dimensions, within their
       configured biomes and depth bands. Every one of the nineteen surface biomes was visited and
       censused; all but the Crater Edge fill, and that one is empty in the game too.
-- [ ] With Overworld mob spawning enabled, configured species spawn there with mod dimensions,
+- [x] With Overworld mob spawning enabled, configured species spawn there with mod dimensions,
       story, other Overworld content, progression gates, custom oxygen and ambient pressure off.
+      An invited peeper fills an Overworld ocean to its crowd limit in about forty-five seconds; an
+      uninvited one leaves it empty.
 - [ ] Leviathan AI is server-side and does not stutter under DH.
 - [x] Near/distant sound switching works.
 - [x] Entity count at a reef stays inside the `spark` budget.

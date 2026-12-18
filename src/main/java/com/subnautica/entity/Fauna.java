@@ -1,6 +1,5 @@
 package com.subnautica.entity;
 
-import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.registry.ModSounds;
@@ -50,9 +49,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * its goals and its attributes; it does not repeat the swimming setup.
  *
  * <p>
- * Natural spawning passes {@link Feature#NATURAL_SPAWNS} so a dimension can switch this mod's
- * fauna off without switching off spawn eggs, which are a player's deliberate act rather than an
- * automatic rule.
+ * Natural spawning asks {@link FeatureSettings#spawnsNaturally} so a dimension can switch this
+ * mod's fauna off, or invite one species of it, without touching spawn eggs: an egg is a player's
+ * deliberate act rather than an automatic rule, and answers to no switch at all.
  */
 public abstract class Fauna extends WaterAnimal implements GeoEntity
 {
@@ -107,7 +106,7 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     @SuppressWarnings("java:S1172") // type and random are unused; the shape is NeoForge's SpawnPredicate.
     public static boolean canSpawn(EntityType<? extends Fauna> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random)
     {
-        if (reason == MobSpawnType.NATURAL && !FeatureSettings.isEnabled(Feature.NATURAL_SPAWNS, level.getLevel()))
+        if (reason == MobSpawnType.NATURAL && !FeatureSettings.spawnsNaturally(type, level.getLevel().dimension()))
         {
             return false;
         }

@@ -1,6 +1,5 @@
 package com.subnautica.entity;
 
-import com.subnautica.config.Feature;
 import com.subnautica.config.FeatureSettings;
 
 import net.minecraft.core.BlockPos;
@@ -114,7 +113,7 @@ public abstract class Crawler extends Fauna
     @SuppressWarnings("java:S1172") // type and random are unused; the shape is NeoForge's SpawnPredicate.
     public static boolean canSpawnOnFloor(EntityType<? extends Crawler> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random)
     {
-        if (reason == MobSpawnType.NATURAL && !FeatureSettings.isEnabled(Feature.NATURAL_SPAWNS, level.getLevel()))
+        if (reason == MobSpawnType.NATURAL && !FeatureSettings.spawnsNaturally(type, level.getLevel().dimension()))
         {
             return false;
         }

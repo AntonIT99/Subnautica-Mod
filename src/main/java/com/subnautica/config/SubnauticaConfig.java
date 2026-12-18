@@ -14,6 +14,7 @@ import com.subnautica.entity.CrabsquidVariant;
 import com.subnautica.entity.CrashfishVariant;
 import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.EyeyeVariant;
+import com.subnautica.entity.GasopodVariant;
 import com.subnautica.entity.GhostLeviathanVariant;
 import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
@@ -24,6 +25,7 @@ import com.subnautica.entity.PeeperVariant;
 import com.subnautica.entity.ReaperLeviathanVariant;
 import com.subnautica.entity.ReefbackLeviathanVariant;
 import com.subnautica.entity.ReginaldVariant;
+import com.subnautica.entity.RiverProwlerVariant;
 import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.SeaDragonLeviathanVariant;
@@ -31,6 +33,7 @@ import com.subnautica.entity.SeaEmperorBabyVariant;
 import com.subnautica.entity.SeaEmperorLeviathanVariant;
 import com.subnautica.entity.SeaTreaderLeviathanVariant;
 import com.subnautica.entity.StalkerVariant;
+import com.subnautica.entity.WarperVariant;
 import com.subnautica.survival.SurvivalTuning;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -82,6 +85,7 @@ public final class SubnauticaConfig
 
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_DIMENSIONS;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_FEATURES;
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> SPECIES_SPAWNS;
     private static final Map<Feature, ModConfigSpec.BooleanValue> OTHER_DIMENSION_OPT_INS = new EnumMap<>(Feature.class);
 
     /**
@@ -126,6 +130,9 @@ public final class SubnauticaConfig
     private static final NaturalModels<SeaEmperorLeviathanVariant> NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS;
     private static final NaturalModels<SeaEmperorBabyVariant> NATURAL_SEA_EMPEROR_BABY_MODELS;
     private static final NaturalModels<CrabsquidVariant> NATURAL_CRABSQUID_MODELS;
+    private static final NaturalModels<RiverProwlerVariant> NATURAL_RIVER_PROWLER_MODELS;
+    private static final NaturalModels<WarperVariant> NATURAL_WARPER_MODELS;
+    private static final NaturalModels<GasopodVariant> NATURAL_GASOPOD_MODELS;
     private static final ModConfigSpec.DoubleValue NATURAL_SIZE_VARIATION;
 
     private static final ModConfigSpec.IntValue BREATH_TICKS;
@@ -166,6 +173,8 @@ public final class SubnauticaConfig
      */
     private static volatile Set<String> disabledDimensions = Set.of();
     private static volatile Set<String> disabledFeatures = Set.of();
+    /** Cached like the two above, and read on the same spawn attempts. */
+    private static volatile SpeciesSpawns speciesSpawns = SpeciesSpawns.NONE;
 
     /**
      * The survival numbers as one immutable snapshot, rebuilt on config load. The loop reads them
@@ -196,6 +205,13 @@ public final class SubnauticaConfig
         {
             OTHER_DIMENSION_OPT_INS.put(feature, server.comment(feature.description()).define(feature.key(), false));
         }
+        SPECIES_SPAWNS = server.comment("Single species allowed to spawn in one dimension, written \"<dimension id>/<species>\".",
+            "The fine-grained form of natural_spawns above. That switch turns on every species in every", "dimension that is not ours; a line here turns on one species in one dimension and leaves",
+            "everything else alone. Either is enough on its own, and a species listed here spawns even", "with natural_spawns off.",
+            "The species is a creature's registry name without the namespace, for example \"peeper\".", "An entry naming a species or a dimension that does not exist is kept and does nothing, so",
+            "a config can be written before the thing it names arrives.", "Invite deliberately: a peeper is a fish, but a warper teleports a player out of their vehicle,",
+            "a mesmer takes over the screen and a crabsquid disables what they are carrying. Inviting one", "of those invites what it does, among players with no reason to expect it.")
+            .defineListAllowEmpty("spawns", List.of(), () -> "minecraft:overworld/peeper", SpeciesSpawns::isEntry);
         server.pop();
 
         server.comment("List one or more variants per species. Each naturally spawned creature independently",
@@ -235,6 +251,9 @@ public final class SubnauticaConfig
         NATURAL_SEA_EMPEROR_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_emperor_leviathan", SeaEmperorLeviathanVariant.EMBER);
         NATURAL_SEA_EMPEROR_BABY_MODELS = new NaturalModels<>(server, "sea_emperor_baby", SeaEmperorBabyVariant.EMBER);
         NATURAL_CRABSQUID_MODELS = new NaturalModels<>(server, "crabsquid", CrabsquidVariant.EMBER);
+        NATURAL_RIVER_PROWLER_MODELS = new NaturalModels<>(server, "river_prowler", RiverProwlerVariant.EMBER);
+        NATURAL_WARPER_MODELS = new NaturalModels<>(server, "warper", WarperVariant.EMBER);
+        NATURAL_GASOPOD_MODELS = new NaturalModels<>(server, "gasopod", GasopodVariant.EMBER);
         NATURAL_SIZE_VARIATION = server
             .comment("How much individuals of one species differ in size, as a fraction either way.", "0.15 means a creature is drawn anywhere from 15 percent under to 15 percent over its ordinary",
                 "size, with most near the middle and the extremes rare. Its hitbox follows what is drawn.", "Set to 0 for a fixed size, which is what every creature did before this setting existed.")
@@ -456,6 +475,21 @@ public final class SubnauticaConfig
         return NATURAL_CRABSQUID_MODELS.enabled;
     }
 
+    public static List<RiverProwlerVariant> naturalRiverProwlerModels()
+    {
+        return NATURAL_RIVER_PROWLER_MODELS.enabled;
+    }
+
+    public static List<WarperVariant> naturalWarperModels()
+    {
+        return NATURAL_WARPER_MODELS.enabled;
+    }
+
+    public static List<GasopodVariant> naturalGasopodModels()
+    {
+        return NATURAL_GASOPOD_MODELS.enabled;
+    }
+
     /**
      * How much individuals of one species differ in size, as a fraction either way.
      *
@@ -493,12 +527,25 @@ public final class SubnauticaConfig
         return SERVER_SPEC.isLoaded() && OTHER_DIMENSION_OPT_INS.get(feature).getAsBoolean();
     }
 
+    /** Whether one species is opted in for one dimension by name. */
+    static boolean isSpeciesOptedIn(ResourceLocation dimension, String species)
+    {
+        return speciesSpawns.has(dimension, species);
+    }
+
+    /** The species opted in for a dimension, for the spawner that has to propose them. */
+    static Set<String> speciesOptedIn(ResourceLocation dimension)
+    {
+        return speciesSpawns.in(dimension);
+    }
+
     private static void reread(ModConfig config)
     {
         if (config.getSpec() == SERVER_SPEC)
         {
             disabledDimensions = Set.copyOf(DISABLED_DIMENSIONS.get());
             disabledFeatures = Set.copyOf(DISABLED_FEATURES.get());
+            speciesSpawns = SpeciesSpawns.of(SPECIES_SPAWNS.get());
             NATURAL_MODELS.forEach(NaturalModels::reload);
             naturalSizeVariation = NATURAL_SIZE_VARIATION.get().floatValue();
             survivalTuning = new SurvivalTuning(BREATH_TICKS.getAsInt(), RESPIRATION_BONUS_TICKS.getAsInt(), BREATH_REFILL_PER_TICK.get().floatValue(), SAFE_DEPTH.getAsInt(),
@@ -513,6 +560,7 @@ public final class SubnauticaConfig
         {
             disabledDimensions = Set.of();
             disabledFeatures = Set.of();
+            speciesSpawns = SpeciesSpawns.NONE;
             NATURAL_MODELS.forEach(NaturalModels::reset);
             survivalTuning = SurvivalTuning.DEFAULTS;
         }
