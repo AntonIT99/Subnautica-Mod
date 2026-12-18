@@ -1,6 +1,7 @@
 package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
+import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.GhostLeviathan;
 import com.subnautica.entity.GhostLeviathanVariant;
 import com.subnautica.entity.Leviathan;
@@ -20,6 +21,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.phys.Vec3;
@@ -218,6 +220,84 @@ public final class LeviathanTests
         helper.assertValueEqual(ghost.skin(13), "ghost_leviathan_ember_segment_7", "the skin of a Ghost's last segment");
         helper.assertTrue(ReaperLeviathanVariant.FLOW.trail() == null, "a variant drawn whole has segments");
         helper.succeed();
+    }
+
+    /**
+     * A body drawn as a head with segments follows the head round a turn: every part keeps its
+     * distance from the one ahead, and after a quarter turn the tail is no longer straight behind
+     * the nose. One drawn as a single model stays a straight line, so its boxes match its drawing.
+     */
+    @GameTest(template = "empty")
+    public static void aTrailedBodyBendsAndAWholeOneDoesNot(GameTestHelper helper)
+    {
+        ReaperLeviathan trailed = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 3.0, 4.5));
+        wear(trailed, ReaperLeviathanVariant.EMBER.ordinal());
+        ReaperLeviathan whole = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 5.0, 4.5));
+        wear(whole, ReaperLeviathanVariant.FLOW.ordinal());
+        helper.assertTrue(trailed.isTrailed() && !whole.isTrailed(), "the wrong Reaper is the one in pieces");
+        for (ReaperLeviathan reaper : new ReaperLeviathan[]{trailed, whole})
+        {
+            reaper.tick();
+            reaper.setYRot(90.0F);
+            reaper.tick();
+        }
+
+        PartEntity<?>[] parts = trailed.getParts();
+        double link = trailed.length() / parts.length;
+        for (int index = 1; index < parts.length; index++)
+        {
+            double apart = parts[index].position().distanceTo(parts[index - 1].position());
+            helper.assertTrue(Math.abs(apart - link) < CLOSE_ENOUGH, "part " + index + " of a trailed body is " + apart + " from the one ahead, not " + link);
+        }
+        helper.assertTrue(offLine(trailed) > 1.0, "a trailed body swung round behind its head like a plank");
+        helper.assertTrue(offLine(whole) < CLOSE_ENOUGH, "a body drawn as one model bent, " + offLine(whole) + " blocks off its own line");
+
+        Vec3 nose = trailed.bodyPoint(0.0, 1.0F);
+        helper.assertTrue(nose.distanceTo(parts[0].position()) < link, "the body's line does not start at its nose");
+        helper.succeed();
+    }
+
+    /** Ember's Ghost is roused for as long as it has something to hunt, and its Reaper shows a roar. */
+    @GameTest(template = "empty")
+    public static void aLeviathanShowsWhatItIsDoing(GameTestHelper helper)
+    {
+        ReaperLeviathan reaper = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 3.0, 1.5));
+        helper.assertFalse(reaper.isRoused() || reaper.isRoaring(), "a Reaper at rest is shown hunting or roaring");
+        reaper.showRoar();
+        helper.assertTrue(reaper.isRoaring(), "a Reaper told to roar does not show it");
+
+        IronGolem prey = golemAt(helper, reaper.head());
+        reaper.setTarget(prey);
+        reaper.tick();
+        helper.assertTrue(reaper.isRoused(), "a Reaper with something to hunt is not roused");
+        reaper.setTarget(null);
+        reaper.tick();
+        helper.assertFalse(reaper.isRoused(), "a Reaper with nothing to hunt stays roused");
+
+        helper.assertTrue(GhostLeviathanVariant.EMBER.roused() != null && GhostLeviathanVariant.EMBER.strike() == null, "Ember's Ghost has a bite and no hunting loop; its head has the loop");
+        helper.assertTrue(ReaperLeviathanVariant.EMBER.roar() != null, "Ember's Reaper has lost its roar");
+        helper.assertValueEqual(GhostLeviathanVariant.EMBER.finish(), FaunaVariant.Finish.GHOSTLY, "how Ember's Ghost is finished");
+        helper.assertValueEqual(GhostLeviathanVariant.FLOW.finish(), FaunaVariant.Finish.SOLID, "how Flow's Ghost is finished");
+        helper.succeed();
+    }
+
+    /** How far a body's last part lies from the straight line behind its nose on its heading. */
+    private static double offLine(Leviathan leviathan)
+    {
+        PartEntity<?>[] parts = leviathan.getParts();
+        Vec3 nose = parts[0].position();
+        Vec3 tail = parts[parts.length - 1].position();
+        Vec3 straight = nose.subtract(leviathan.heading().scale(nose.distanceTo(tail)));
+        return straight.distanceTo(tail);
+    }
+
+    /** Gives a creature a variant, the way a spawn egg does: through what it saves. */
+    private static void wear(Leviathan leviathan, int variant)
+    {
+        CompoundTag tag = new CompoundTag();
+        leviathan.addAdditionalSaveData(tag);
+        tag.putInt("Variant", variant);
+        leviathan.readAdditionalSaveData(tag);
     }
 
     /** A leviathan at a quarter of its size, heading south, standing where it is put. */

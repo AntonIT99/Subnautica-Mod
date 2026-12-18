@@ -1,6 +1,8 @@
 package com.subnautica.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Burrower;
 import com.subnautica.entity.Fauna;
@@ -9,16 +11,19 @@ import com.subnautica.entity.Leviathan;
 import com.subnautica.entity.Segmented;
 import com.subnautica.entity.Trail;
 
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 /**
  * One renderer for every species, because every species is drawn the same way: a GeckoLib model
@@ -38,12 +43,16 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     /** How much of a buried creature's height goes under the seabed. */
     private static final float BURIED_DEPTH = 0.8F;
 
+    /** Every channel full: a pass drawn in its skin's own colours. */
+    private static final int WHITE = 0xFFFFFFFF;
+
     private final DressedRenderer dressed;
 
     public FaunaRenderer(EntityRendererProvider.Context context)
     {
         super(context, new FaunaModel<>());
         this.dressed = new DressedRenderer(context);
+        addRenderLayer(new GhostGlow());
     }
 
     /**
@@ -86,12 +95,11 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
      *
      * <p>
      * The body is centred on the entity, so the head is moved forward until its nose is at the
-     * front of the body, and each segment is drawn one link further back along the heading. A
-     * segment is the same pass GeckoLib makes for a layer, a second model through this renderer:
-     * it gets the variant's scale and the animal's turn like the head, and it is not animated,
-     * because the donor's segments are not. The row is straight. Ember's bends as the animal
-     * turns, each segment following the one before; that would be a body simulated on the
-     * server, and this is only its drawing.
+     * front of the body. Each segment is then set down one link further back along the body as
+     * {@link Leviathan} has laid it out, which bends where the animal has turned, and turned to
+     * point the way the body runs there. A segment is the same pass GeckoLib makes for a layer, a
+     * second model through this renderer: it gets the variant's scale like the head, and it is not
+     * animated, because the donor's segments are not.
      *
      * <p>
      * A segment whose model was never imported is left out, as a whole animal's would be.
@@ -99,7 +107,8 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     private void renderTrailed(T entity, Trail trail, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight)
     {
         float size = entity.size();
-        Vec3 heading = Vec3.directionFromRotation(0.0F, Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot));
+        float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
+        Vec3 heading = Vec3.directionFromRotation(0.0F, bodyYaw);
         double bodyLength = entity instanceof Leviathan leviathan ? leviathan.length() : trail.reach() * size;
         double head = bodyLength / 2.0D - trail.headFront() * size;
 
@@ -113,14 +122,66 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         {
             return;
         }
+        boolean ghostly = entity.variant().finish() == FaunaVariant.Finish.GHOSTLY;
+        Vec3 origin = entity.getPosition(partialTick);
         for (int index = 0; index < trail.segments(); index++)
         {
-            double behind = head - (index + 1) * trail.spacing() * size;
-            RenderType skin = RenderType.entityCutoutNoCull(Subnautica.id("textures/entity/" + trail.skin(index) + ".png"));
+            double behindNose = (trail.headFront() + (index + 1) * trail.spacing()) * size;
+            Vec3 at = heading.scale(bodyLength / 2.0D - behindNose);
+            float turn = 0.0F;
+            if (entity instanceof Leviathan leviathan)
+            {
+                at = leviathan.bodyPoint(behindNose, partialTick).subtract(origin);
+                // GeckoLib turns the pass by the entity's own yaw; this is what is left to turn.
+                turn = bodyYaw - leviathan.bodyYaw(behindNose, partialTick);
+            }
+            ResourceLocation skin = Subnautica.id("textures/entity/" + trail.skin(index) + ".png");
             poseStack.pushPose();
-            poseStack.translate(heading.x * behind, 0.0D, heading.z * behind);
-            reRender(segment, poseStack, bufferSource, entity, skin, bufferSource.getBuffer(skin), partialTick, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            poseStack.translate(at.x, at.y, at.z);
+            poseStack.mulPose(Axis.YP.rotationDegrees(turn));
+            RenderType body = ghostly ? RenderType.entityTranslucent(skin) : RenderType.entityCutoutNoCull(skin);
+            reRender(segment, poseStack, bufferSource, entity, body, bufferSource.getBuffer(body), partialTick, packedLight, OverlayTexture.NO_OVERLAY, WHITE);
+            if (ghostly)
+            {
+                RenderType glow = RenderType.eyes(skin);
+                reRender(segment, poseStack, bufferSource, entity, glow, bufferSource.getBuffer(glow), partialTick, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, WHITE);
+            }
             poseStack.popPose();
+        }
+    }
+
+    /** A variant finished as a ghost is drawn translucent; everything else as GeckoLib draws it. */
+    @Override
+    public RenderType getRenderType(T animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick)
+    {
+        FaunaVariant variant = animatable.variant();
+        return variant != null && variant.finish() == FaunaVariant.Finish.GHOSTLY ? RenderType.entityTranslucent(texture) : super.getRenderType(animatable, texture, bufferSource, partialTick);
+    }
+
+    /**
+     * The glow of a variant finished as a ghost: its model once more, with its own skin added on top
+     * at full brightness, which is the pass Ember's renderer makes. It does nothing for any other
+     * variant, so this is not the glowing layer the class comment warns against, which swapped in a
+     * mask and blackened every creature it was attached to.
+     */
+    private final class GhostGlow extends GeoRenderLayer<T>
+    {
+        private GhostGlow()
+        {
+            super(FaunaRenderer.this);
+        }
+
+        @Override
+        public void render(PoseStack poseStack, T animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick,
+            int packedLight, int packedOverlay)
+        {
+            FaunaVariant variant = animatable.variant();
+            if (variant == null || variant.finish() != FaunaVariant.Finish.GHOSTLY)
+            {
+                return;
+            }
+            RenderType glow = RenderType.eyes(getTextureResource(animatable));
+            getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, glow, bufferSource.getBuffer(glow), partialTick, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, WHITE);
         }
     }
 

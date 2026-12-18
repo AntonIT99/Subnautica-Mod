@@ -100,6 +100,28 @@ public interface FaunaVariant
     }
 
     /**
+     * How the donor's renderer finishes the model: solid, as nearly all are, or as something else.
+     */
+    default Finish finish()
+    {
+        return Finish.SOLID;
+    }
+
+    /** The ways a donor's renderer draws a model. */
+    enum Finish
+    {
+        /** Lit by the world and opaque, with cut-out holes where the skin is clear. */
+        SOLID,
+
+        /**
+         * Seen through, and lit from within: the skin drawn translucent, and then again at full
+         * brightness added on top. It is how Ember draws its Ghost, head and tail alike, with the
+         * one skin serving as its own glow.
+         */
+        GHOSTLY
+    }
+
+    /**
      * What a variant is as a body: how far its model is scaled, the box that follows from it, and
      * how far the model has to be moved to sit in that box.
      *

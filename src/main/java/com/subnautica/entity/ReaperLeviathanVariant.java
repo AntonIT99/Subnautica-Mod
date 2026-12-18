@@ -28,7 +28,7 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
      * Subnautica Ember, recovered from Java, as that mod draws it: a head of 25 bones and six segments
      * of 26 behind it, 5.1 blocks apart at its own scale, each with its own skin.
      */
-    EMBER("reaper_leviathan_ember", "animation.reaper_leviathan_ember.idle", "animation.reaper_leviathan_ember.grapattack",
+    EMBER("reaper_leviathan_ember", new Moves("animation.reaper_leviathan_ember.idle", "animation.reaper_leviathan_ember.grapattack", null, "animation.reaper_leviathan_ember.roar"),
         new Origin("se (Subnautica Ember)", "All Rights Reserved", new Egg(0x715048, 0x88B8A8)), new Body(4.061F, 4.0F, 4.0F),
         new Trail("reaper_leviathan_ember_segment", 6.90F, 5.58F, List.of(1, 2, 3, 4, 5, 6))),
 
@@ -44,6 +44,8 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
     private final String model;
     private final RawAnimation swim;
     private final RawAnimation strike;
+    private final RawAnimation roused;
+    private final RawAnimation roar;
     private final String donor;
     private final String licence;
     private final Egg egg;
@@ -52,14 +54,16 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
 
     ReaperLeviathanVariant(String model, String swim, @Nullable String strike, String donor, String licence, Egg egg, Body body)
     {
-        this(model, swim, strike, new Origin(donor, licence, egg), body, null);
+        this(model, new Moves(swim, strike, null, null), new Origin(donor, licence, egg), body, null);
     }
 
-    ReaperLeviathanVariant(String model, String swim, @Nullable String strike, Origin origin, Body body, @Nullable Trail trail)
+    ReaperLeviathanVariant(String model, Moves moves, Origin origin, Body body, @Nullable Trail trail)
     {
         this.model = model;
-        this.swim = RawAnimation.begin().thenLoop(swim);
-        this.strike = strike == null ? null : RawAnimation.begin().thenPlay(strike);
+        this.swim = RawAnimation.begin().thenLoop(moves.swim());
+        this.strike = moves.strike() == null ? null : RawAnimation.begin().thenPlay(moves.strike());
+        this.roused = moves.roused() == null ? null : RawAnimation.begin().thenLoop(moves.roused());
+        this.roar = moves.roar() == null ? null : RawAnimation.begin().thenPlay(moves.roar());
         this.donor = origin.donor();
         this.licence = origin.licence();
         this.egg = origin.egg();
@@ -137,10 +141,31 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
 
     @Override
     @Nullable
+    public RawAnimation roused()
+    {
+        return this.roused;
+    }
+
+    @Override
+    @Nullable
+    public RawAnimation roar()
+    {
+        return this.roar;
+    }
+
+    @Override
+    @Nullable
     public Trail trail()
     {
         return this.trail;
     }
+
+    /**
+     * The donor's animations by the occasion each is for, any of which but the swim it may lack:
+     * the strike played once at a bite, the loop that replaces the swim while it hunts, the roar.
+     */
+    private record Moves(String swim, @Nullable String strike, @Nullable String roused, @Nullable String roar)
+    {}
 
     /** Where a variant came from: one value, so that a row with a trail still names no more than a constructor may. */
     private record Origin(String donor, String licence, Egg egg)

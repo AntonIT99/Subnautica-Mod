@@ -52,11 +52,17 @@ public abstract class Leviathan extends Fauna
     private static final int STRIKE_TICKS = 16;
     private static final String HOME_TAG = "Home";
 
+    /** How long a roar is shown for, in ticks: Ember's Reaper holds its for 85. */
+    private static final int ROAR_TICKS = 85;
+
     private static final EntityDataAccessor<Integer> STRIKING = SynchedEntityData.defineId(Leviathan.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ROARING = SynchedEntityData.defineId(Leviathan.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> ROUSED = SynchedEntityData.defineId(Leviathan.class, EntityDataSerializers.BOOLEAN);
 
     private final double metres;
     private final LeviathanPart[] parts;
     private BlockPos home;
+    private boolean laidOut;
 
     /**
      * @param metres
@@ -151,6 +157,32 @@ public abstract class Leviathan extends Fauna
         return target.hurt(damageSources().mobAttack(this), biteDamage(target));
     }
 
+    private void countDown(EntityDataAccessor<Integer> ticks)
+    {
+        if (this.entityData.get(ticks) > 0)
+        {
+            this.entityData.set(ticks, this.entityData.get(ticks) - 1);
+        }
+    }
+
+    /** Whether it has something to hunt, which a variant may show in place of its swim. */
+    public boolean isRoused()
+    {
+        return this.entityData.get(ROUSED);
+    }
+
+    /** Shows a roar, for a variant whose donor drew one. The sound is the species' own business. */
+    public void showRoar()
+    {
+        this.entityData.set(ROARING, ROAR_TICKS);
+    }
+
+    /** Whether a roar is being shown. */
+    public boolean isRoaring()
+    {
+        return this.entityData.get(ROARING) > 0;
+    }
+
     /** Called as a hunt turns from circling to the charge: the moment to be heard. */
     protected void onCharge(LivingEntity target)
     {
@@ -168,6 +200,8 @@ public abstract class Leviathan extends Fauna
     {
         super.defineSynchedData(builder);
         builder.define(STRIKING, 0);
+        builder.define(ROARING, 0);
+        builder.define(ROUSED, false);
     }
 
     @Override
@@ -191,30 +225,114 @@ public abstract class Leviathan extends Fauna
     public void tick()
     {
         super.tick();
-        if (!level().isClientSide() && this.entityData.get(STRIKING) > 0)
+        if (!level().isClientSide())
         {
-            this.entityData.set(STRIKING, this.entityData.get(STRIKING) - 1);
+            countDown(STRIKING);
+            countDown(ROARING);
+            // Roused for exactly as long as it has something to hunt, which is when Ember's Ghost is.
+            boolean hunting = getTarget() != null && getTarget().isAlive();
+            if (hunting != this.entityData.get(ROUSED))
+            {
+                this.entityData.set(ROUSED, hunting);
+            }
         }
         layOutBody();
     }
 
-    /** Puts the parts along the body: evenly from tail to nose, on the heading. */
+    /**
+     * Puts the parts along the body, nose first.
+     *
+     * <p>
+     * A variant drawn as one model is rigid, so its parts lie in a straight line on its heading
+     * and the boxes match the drawing. A variant drawn as a head with a {@link Trail} bends: the
+     * foremost part is fixed to the head and each of the others keeps its distance from the one
+     * ahead of it, moving straight towards it, so the body follows the path the head has swum
+     * rather than swinging round behind it like a plank. Both sides do this every tick from the
+     * same positions, so the boxes a diver hits and the segments a client draws stay together.
+     *
+     * <p>
+     * It is laid out straight when it is first put down, and again if it moves further in a tick
+     * than its own length, which is a teleport and not a swim.
+     */
     private void layOutBody()
     {
         Vec3 heading = heading();
-        for (int index = 0; index < this.parts.length; index++)
+        double link = length() / this.parts.length;
+        Vec3 front = position().add(heading.scale(length() / 2.0D - link / 2.0D));
+        boolean straight = !isTrailed() || !this.laidOut || this.parts[0].position().distanceToSqr(front) > length() * length();
+        this.laidOut = true;
+        place(this.parts[0], front);
+        for (int index = 1; index < this.parts.length; index++)
         {
-            double along = ((index + 0.5D) / this.parts.length - 0.5D) * length();
-            LeviathanPart part = this.parts[index];
-            Vec3 before = part.position();
-            part.setPos(getX() + heading.x * along, getY(), getZ() + heading.z * along);
-            part.xo = before.x;
-            part.yo = before.y;
-            part.zo = before.z;
-            part.xOld = before.x;
-            part.yOld = before.y;
-            part.zOld = before.z;
+            Vec3 ahead = this.parts[index - 1].position();
+            Vec3 back = this.parts[index].position().subtract(ahead);
+            // On top of the one ahead it has no direction to keep, and falls in behind on the heading.
+            Vec3 direction = straight || back.lengthSqr() < 1.0E-6D ? heading.scale(-1.0D) : back.normalize();
+            place(this.parts[index], ahead.add(direction.scale(link)));
         }
+    }
+
+    private static void place(LeviathanPart part, Vec3 to)
+    {
+        Vec3 before = part.position();
+        part.setPos(to.x, to.y, to.z);
+        part.xo = before.x;
+        part.yo = before.y;
+        part.zo = before.z;
+        part.xOld = before.x;
+        part.yOld = before.y;
+        part.zOld = before.z;
+    }
+
+    /** Whether this individual's variant is drawn as a head with segments behind, and so bends. */
+    public boolean isTrailed()
+    {
+        return variant() instanceof Segmented segmented && segmented.trail() != null;
+    }
+
+    /**
+     * Where the body is at a distance behind its nose, measured along it, between ticks.
+     *
+     * <p>
+     * The body is the line from the nose through each part to the tail, and past the tail it runs
+     * on as the last stretch points. This is what a renderer needs to set a segment down on a body
+     * that has bent.
+     */
+    public Vec3 bodyPoint(double behindNose, float partialTick)
+    {
+        return along(behindNose, partialTick, false);
+    }
+
+    /** Which way the body points at a distance behind its nose, towards the nose, as a yaw in degrees. */
+    public float bodyYaw(double behindNose, float partialTick)
+    {
+        Vec3 forward = along(behindNose, partialTick, true);
+        return (float) Math.toDegrees(Math.atan2(-forward.x, forward.z));
+    }
+
+    private Vec3 along(double behindNose, float partialTick, boolean direction)
+    {
+        double link = length() / this.parts.length;
+        Vec3 from = this.parts[0].getPosition(partialTick).add(Vec3.directionFromRotation(0.0F, getViewYRot(partialTick)).scale(link / 2.0D));
+        double left = Math.max(0.0D, behindNose);
+        Vec3 back = Vec3.directionFromRotation(0.0F, getViewYRot(partialTick)).scale(-1.0D);
+        for (LeviathanPart part : this.parts)
+        {
+            Vec3 to = part.getPosition(partialTick);
+            Vec3 stretch = to.subtract(from);
+            double reach = stretch.length();
+            if (reach > 1.0E-6D)
+            {
+                back = stretch.scale(1.0D / reach);
+            }
+            if (left <= reach)
+            {
+                return direction ? back.scale(-1.0D) : from.add(back.scale(left));
+            }
+            left -= reach;
+            from = to;
+        }
+        return direction ? back.scale(-1.0D) : from.add(back.scale(left));
     }
 
     @Override
@@ -283,5 +401,18 @@ public abstract class Leviathan extends Fauna
             RawAnimation strike = this.entityData.get(STRIKING) > 0 && variant() instanceof Striking striking ? striking.strike() : null;
             return strike != null ? state.setAndContinue(strike) : PlayState.STOP;
         }));
+        controllers.add(new AnimationController<>(this, "roar", 4, state ->
+        {
+            RawAnimation roar = isRoaring() && variant() instanceof Striking striking ? striking.roar() : null;
+            return roar != null ? state.setAndContinue(roar) : PlayState.STOP;
+        }));
+    }
+
+    /** A variant with a loop for hunting plays it in place of its swim while it hunts. */
+    @Override
+    protected RawAnimation swimAnimation()
+    {
+        RawAnimation roused = isRoused() && variant() instanceof Striking striking ? striking.roused() : null;
+        return roused != null ? roused : super.swimAnimation();
     }
 }

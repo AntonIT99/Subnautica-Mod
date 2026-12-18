@@ -286,7 +286,13 @@ Their models are the donors' own: `subnautica_flow`, zoli2D's and the 4546B pack
 and Sea Emperor as one model each, and its Reaper and Ghost as a head with a row of segments
 behind: six for the Reaper, fourteen for the Ghost. Those two are drawn the same way here, the
 head's model at the front of the body and the segment's model repeated behind it at Ember's own
-distances (`Trail`, `FaunaRenderer`). The body is drawn straight; Ember bends its row as it turns. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
+distances (`Trail`, `FaunaRenderer`). A body drawn in pieces bends: each part keeps its distance
+from the one ahead and follows it, so the row trails the head round a turn, and the boxes a diver
+hits bend with it. A body drawn as one model stays straight, so its boxes match its drawing.
+Ember's Ghost is drawn as Ember draws it, translucent with its own skin added at full brightness.
+Animations play on the occasions Ember plays them: its Ghost runs a second loop for as long as it
+hunts, and its Reaper shows a roar when it roars. The Reaper's strike is the animation Ember plays while
+it holds its prey, played here once at a bite, because the grab is not built. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
 computed and no lift is set. Their sounds are vanilla ones standing in.
 
 **What the leviathans do not do yet**, each of which the game has:

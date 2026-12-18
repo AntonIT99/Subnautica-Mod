@@ -110,6 +110,7 @@ public class ReaperLeviathan extends Leviathan
         if (this.roarPause == 0 && !level().isClientSide())
         {
             this.roarPause = ROAR_PAUSE;
+            showRoar();
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 6.0F, 0.5F);
         }
     }
