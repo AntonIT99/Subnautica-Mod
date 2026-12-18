@@ -87,8 +87,15 @@ public abstract class Leviathan extends Fauna
      */
     public static boolean isImported(FaunaVariant variant)
     {
+        if (variant == null)
+        {
+            return false;
+        }
         String assets = "/assets/" + Subnautica.MOD_ID + "/";
-        return variant != null
+        Trail trail = variant instanceof Segmented segmented ? segmented.trail() : null;
+        // A head without its segments is not the animal, so a trailed variant needs both.
+        boolean trailed = trail == null || Subnautica.class.getResource(assets + "geo/entity/" + trail.model() + ".geo.json") != null;
+        return trailed
             && (Subnautica.class.getResource(assets + "geo/entity/" + variant.model() + ".geo.json") != null || Subnautica.class.getResource(assets + "dress/" + variant.model() + ".json") != null);
     }
 

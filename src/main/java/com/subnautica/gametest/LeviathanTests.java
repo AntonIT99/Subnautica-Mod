@@ -2,10 +2,13 @@ package com.subnautica.gametest;
 
 import com.subnautica.Subnautica;
 import com.subnautica.entity.GhostLeviathan;
+import com.subnautica.entity.GhostLeviathanVariant;
 import com.subnautica.entity.Leviathan;
 import com.subnautica.entity.ReaperLeviathan;
+import com.subnautica.entity.ReaperLeviathanVariant;
 import com.subnautica.entity.ReefbackLeviathan;
 import com.subnautica.entity.SeaDragonLeviathan;
+import com.subnautica.entity.Trail;
 import com.subnautica.registry.ModEntities;
 import com.subnautica.world.crater.LeviathanPlacements;
 import com.subnautica.world.crater.LeviathanPlacements.Placement;
@@ -193,6 +196,27 @@ public final class LeviathanTests
     {
         helper.assertTrue(Leviathan.isImported(com.subnautica.entity.BonesharkVariant.FLOW), "the boneshark's model, which is in the mod, reads as missing");
         helper.assertFalse(Leviathan.isImported(null), "no variant at all reads as imported");
+        helper.succeed();
+    }
+
+    /**
+     * Ember draws its Reaper and its Ghost as a head with segments behind, and the numbers that lay
+     * them out have to add up to the animal: six segments and fourteen, the head and its row inside
+     * the species' length, and a skin named for every segment.
+     */
+    @GameTest(template = "empty")
+    public static void emberDrawsTheReaperAndTheGhostInPieces(GameTestHelper helper)
+    {
+        Trail reaper = ReaperLeviathanVariant.EMBER.trail();
+        Trail ghost = GhostLeviathanVariant.EMBER.trail();
+        helper.assertTrue(reaper != null && ghost != null, "Ember's Reaper or Ghost has lost its segments");
+        helper.assertValueEqual(reaper.segments(), 6, "the segments behind Ember's Reaper");
+        helper.assertValueEqual(ghost.segments(), 14, "the segments behind Ember's Ghost");
+        helper.assertTrue(reaper.reach() > 40.0F && reaper.reach() < 55.0F, "Ember's Reaper reaches " + reaper.reach() + " blocks from nose to last segment, of 55");
+        helper.assertTrue(ghost.reach() > 80.0F && ghost.reach() < 107.0F, "Ember's Ghost reaches " + ghost.reach() + " blocks from nose to last segment, of 107");
+        helper.assertValueEqual(reaper.skin(0), "reaper_leviathan_ember_segment_1", "the skin of the segment behind a Reaper's head");
+        helper.assertValueEqual(ghost.skin(13), "ghost_leviathan_ember_segment_7", "the skin of a Ghost's last segment");
+        helper.assertTrue(ReaperLeviathanVariant.FLOW.trail() == null, "a variant drawn whole has segments");
         helper.succeed();
     }
 

@@ -258,6 +258,7 @@ own render scale and vertical offset, both read off the donor's renderer; `Fauna
 `FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
 keep their donor cube sizes for texture mapping and scale when drawn.
 
+
 **The leviathans** are placed, not spawned. The game puts each one down by hand and does not
 replace it, and `scripts/make-crater-map.py` reads those 121 placements out of the game into
 `leviathans.txt`: 25 Reaper Leviathans, 3 grown Ghost Leviathans and 3 juveniles, 3 Sea Dragon
@@ -271,8 +272,8 @@ A hunter circles, charges and draws off (`LeviathanHuntGoal`).
 
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
-| Reaper Leviathan | 3 | 833 | Ignores a diver within four blocks of the surface. Circles for eight seconds, roars, charges and bites for 16. Roars when hurt. The grab is not built. |
-| Ghost Leviathan | 2 | 1 024 | Circles briefly, charges and bites for 17, a juvenile for 11, then draws off and ignores everyone for half a minute. |
+| Reaper Leviathan | 4 | 833 | Ignores a diver within four blocks of the surface. Circles for eight seconds, roars, charges and bites for 16. Roars when hurt. The grab is not built. |
+| Ghost Leviathan | 3 | 1 024 | Circles briefly, charges and bites for 17, a juvenile for 11, then draws off and ignores everyone for half a minute. |
 | Sea Dragon Leviathan | 4 | 833 | Swallows what is at its mouth, which kills; swats what is beside it for 8 and throws it; spits a rock for 8 at a diver 16 to 56 blocks off. Immune to fire. |
 | Reefback Leviathan | 4 | 1 024 | Harmless. Drifts at the depth it was put at; hurries for five seconds when hurt. The flora on its back is not built. |
 | Sea Treader Leviathan | 1 | 500 | Harmless. Walks the seabed round its place. Its herd routes, its shale and its tread are not built. |
@@ -280,10 +281,12 @@ A hunter circles, charges and draws off (`LeviathanHuntGoal`).
 | Sea Emperor Leviathan Baby | 2 | 60 | Harmless. Spawn egg only, until the story exists. |
 
 Their models are the donors' own: `subnautica_flow`, zoli2D's and the 4546B pack, declared in
-`scripts/import-donor-model.py`, and Subnautica Ember's Sea Dragon, Reefback and Sea Emperor,
-declared in `scripts/convert-java-model.py` and worn by natural spawns. Ember's Reaper and Ghost
-are a head and a row of separate segment entities, so those two have no Ember variant and fall to
-Flow. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
+`scripts/import-donor-model.py`, and Subnautica Ember's, declared in
+`scripts/convert-java-model.py` and worn by natural spawns. Ember draws its Sea Dragon, Reefback
+and Sea Emperor as one model each, and its Reaper and Ghost as a head with a row of segments
+behind: six for the Reaper, fourteen for the Ghost. Those two are drawn the same way here, the
+head's model at the front of the body and the segment's model repeated behind it at Ember's own
+distances (`Trail`, `FaunaRenderer`). The body is drawn straight; Ember bends its row as it turns. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
 computed and no lift is set. Their sounds are vanilla ones standing in.
 
 **What the leviathans do not do yet**, each of which the game has:

@@ -2,6 +2,7 @@ package com.subnautica.entity;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
 
 import software.bernie.geckolib.animation.RawAnimation;
@@ -16,13 +17,22 @@ import software.bernie.geckolib.animation.RawAnimation;
  * a client yet: stand each variant beside a marker of the species' length before believing it.
  *
  * <p>
- * There is no Ember variant here, for the reason {@link CrabsnakeVariant} has none. {@code se}
- * splits the animal into a head entity and a row of separate segment entities that follow it, each
- * with its own model and skin. A head is not the animal, and joining the pieces into one model
- * would mean deciding where they meet, which the donor never did in one place.
+ * Ember's is the one drawn in pieces. {@code se} builds the animal as a head entity with a row of
+ * segment entities following it, and its variant here keeps that: the head's model at the front of
+ * the body and the segment's model behind it at the donor's own distances, set out by a
+ * {@link Trail}. The pieces are not joined into one model, which is what kept Ember's crabsnake out.
  */
-public enum GhostLeviathanVariant implements FaunaVariant, Striking
+public enum GhostLeviathanVariant implements FaunaVariant, Striking, Segmented
 {
+    /**
+     * Subnautica Ember, recovered from Java, as that mod draws it: a head of 60 bones and fourteen tail
+     * segments of 13 behind it, in seven skins from the neck to the tip. Ember draws it translucent
+     * and glowing; here it is drawn solid, like every other creature.
+     */
+    EMBER("ghost_leviathan_ember", "animation.ghost_leviathan_ember.standart", "animation.ghost_leviathan_ember.aggrod",
+        new Origin("se (Subnautica Ember)", "All Rights Reserved", new Egg(0x6E84A2, 0xA8E8E8)), new Body(4.244F, 4.0F, 4.0F),
+        new Trail("ghost_leviathan_ember_segment", 5.73F, 10.34F, List.of(1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7))),
+
     /** {@code subnautica_flow}: 18 bones and a glow map, drawn small and scaled furthest of any variant here. */
     FLOW("ghost_leviathan_flow", "animation.GhostLeviathan.swim", "animation.GhostLeviathan.attack", "subnautica_flow", "Academic Free License v3.0", new Egg(0x43B7B2, 0x48F8F8),
         new Body(7.862F, 4.0F, 4.0F)),
@@ -37,16 +47,23 @@ public enum GhostLeviathanVariant implements FaunaVariant, Striking
     private final String licence;
     private final Egg egg;
     private final Body body;
+    private final Trail trail;
 
     GhostLeviathanVariant(String model, String swim, @Nullable String strike, String donor, String licence, Egg egg, Body body)
+    {
+        this(model, swim, strike, new Origin(donor, licence, egg), body, null);
+    }
+
+    GhostLeviathanVariant(String model, String swim, @Nullable String strike, Origin origin, Body body, @Nullable Trail trail)
     {
         this.model = model;
         this.swim = RawAnimation.begin().thenLoop(swim);
         this.strike = strike == null ? null : RawAnimation.begin().thenPlay(strike);
-        this.donor = donor;
-        this.licence = licence;
-        this.egg = egg;
+        this.donor = origin.donor();
+        this.licence = origin.licence();
+        this.egg = origin.egg();
         this.body = body;
+        this.trail = trail;
     }
 
     @Override
@@ -116,6 +133,17 @@ public enum GhostLeviathanVariant implements FaunaVariant, Striking
     {
         return this.body.height();
     }
+
+    @Override
+    @Nullable
+    public Trail trail()
+    {
+        return this.trail;
+    }
+
+    /** Where a variant came from: one value, so that a row with a trail still names no more than a constructor may. */
+    private record Origin(String donor, String licence, Egg egg)
+    {}
 
     @Override
     public String key()

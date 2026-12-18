@@ -226,10 +226,9 @@ public final class SubnauticaConfig
         NATURAL_LAVA_LARVA_MODELS = new NaturalModels<>(server, "lava_larva", LavaLarvaVariant.EMBER);
         NATURAL_LAVA_LIZARD_MODELS = new NaturalModels<>(server, "lava_lizard", LavaLizardVariant.EMBER);
         NATURAL_BONESHARK_MODELS = new NaturalModels<>(server, "boneshark", BonesharkVariant.EMBER);
-        // Ember where it drew the whole animal. Its Reaper and its Ghost are a head and a row of
-        // separate segments, so those two fall to Flow, as the crabsnake does.
-        NATURAL_REAPER_LEVIATHAN_MODELS = new NaturalModels<>(server, "reaper_leviathan", ReaperLeviathanVariant.FLOW);
-        NATURAL_GHOST_LEVIATHAN_MODELS = new NaturalModels<>(server, "ghost_leviathan", GhostLeviathanVariant.FLOW);
+        // Ember throughout. Its Reaper and its Ghost are a head and a row of segments, drawn that way.
+        NATURAL_REAPER_LEVIATHAN_MODELS = new NaturalModels<>(server, "reaper_leviathan", ReaperLeviathanVariant.EMBER);
+        NATURAL_GHOST_LEVIATHAN_MODELS = new NaturalModels<>(server, "ghost_leviathan", GhostLeviathanVariant.EMBER);
         NATURAL_SEA_DRAGON_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_dragon_leviathan", SeaDragonLeviathanVariant.EMBER);
         NATURAL_REEFBACK_LEVIATHAN_MODELS = new NaturalModels<>(server, "reefback_leviathan", ReefbackLeviathanVariant.EMBER);
         NATURAL_SEA_TREADER_LEVIATHAN_MODELS = new NaturalModels<>(server, "sea_treader_leviathan", SeaTreaderLeviathanVariant.PACK_4546B);

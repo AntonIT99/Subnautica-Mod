@@ -42,9 +42,19 @@ class Conversion:
 
 
 CONVERSIONS = [
-    # Ember's leviathans, the three it drew as one model each. Its Reaper and its Ghost are a head
-    # and separate segment entities and are not here; see ReaperLeviathanVariant. The Sea Emperor's
-    # model is also its baby's and its juvenile's, drawn smaller by their renderers.
+    # Ember's leviathans. Three are one model each; the Sea Emperor's is also its baby's and its
+    # juvenile's, drawn smaller by their renderers. The Reaper and the Ghost are a head and one
+    # segment model that Ember repeats behind it, so each is two rows, and Trail lays them out.
+    Conversion("reaper_leviathan_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/Modelreaper.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/reaperAnimation.java"),
+    Conversion("reaper_leviathan_ember_segment", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/Modelreapersegments.java"),
+    Conversion("ghost_leviathan_ember", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/Modelghostleviathanhead.java",
+               animations="se-1.21.8/src/net/mcreator/se/client/model/animations/ghostleviathanheadAnimation.java"),
+    Conversion("ghost_leviathan_ember_segment", "se (Subnautica Ember)", "All Rights Reserved",
+               "se-1.21.8/src/net/mcreator/se/client/model/Modelghostleviathantail.java"),
     Conversion("sea_dragon_leviathan_ember", "se (Subnautica Ember)", "All Rights Reserved",
                "se-1.21.8/src/net/mcreator/se/client/model/ModelSeaDragon.java",
                animations="se-1.21.8/src/net/mcreator/se/client/model/animations/SeaDragonAnimation.java"),

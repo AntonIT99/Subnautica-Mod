@@ -561,9 +561,8 @@ IMPORTS = [
 
     # The leviathans. Only donors that ship a model as a file are here, taken as they come:
     # `subnautica_flow` has five of the six species and zoli2D four. Ember's Sea Dragon, Reefback
-    # and Sea Emperor are in Java and are declared in convert-java-model.py, with their skins below;
-    # its Reaper and Ghost are split into several entities and are not taken, and neither are the
-    # game's own meshes in `minenautica-1.0.0.jar`. zoli2D's first Sea
+    # Reaper, Ghost and Sea Emperor are in Java and are declared in convert-java-model.py, with
+    # their skins below. The game's own meshes in `minenautica-1.0.0.jar` are not taken. zoli2D's first Sea
     # Dragon and its grown Reefback are older drafts of the two models that are.
     Import(target="reaper_leviathan_flow", archive="subnautica_flow-1.3.0-forge-1.20.1.jar", creature="reaper",
            licence="Academic Free License v3.0",
@@ -613,6 +612,53 @@ IMPORTS = [
            texture="assets/subnautica_flow/textures/entities/babyseaemperor.png",
            glow="assets/subnautica_flow/textures/entities/glowbabyseaemperor.png",
            animation="assets/subnautica_flow/animations/babyseaemperor.animation.json"),
+    # The skins of Ember's Reaper and Ghost: one for the head, and one for each place a segment
+    # can take in the row behind it. Ember's renderers choose among them by the segment's index.
+    Import(target="reaper_leviathan_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reaperhead",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reaperhead.png"),
+    Import(target="reaper_leviathan_ember_segment_1", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reapersegment1",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reapersegment1.png"),
+    Import(target="reaper_leviathan_ember_segment_2", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reapersegment2",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reapersegment2.png"),
+    Import(target="reaper_leviathan_ember_segment_3", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reapersegment3",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reapersegment3.png"),
+    Import(target="reaper_leviathan_ember_segment_4", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reapersegment4",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reapersegment4.png"),
+    Import(target="reaper_leviathan_ember_segment_5", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reapersegment5",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reapersegment5.png"),
+    Import(target="reaper_leviathan_ember_segment_6", archive="se-1.3.2-neoforge-1.21.8.jar", creature="reapersegment6",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/reapersegment6.png"),
+    Import(target="ghost_leviathan_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostleviheadnew",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostleviheadnew.png"),
+    Import(target="ghost_leviathan_ember_segment_1", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail1",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail1.png"),
+    Import(target="ghost_leviathan_ember_segment_2", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail2",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail2.png"),
+    Import(target="ghost_leviathan_ember_segment_3", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail3",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail3.png"),
+    Import(target="ghost_leviathan_ember_segment_4", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail4",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail4.png"),
+    Import(target="ghost_leviathan_ember_segment_5", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail5",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail5.png"),
+    Import(target="ghost_leviathan_ember_segment_6", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail6",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail6.png"),
+    Import(target="ghost_leviathan_ember_segment_7", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ghostlevitail7",
+           licence="All Rights Reserved", texture_only=True, no_glow=True,
+           texture="assets/se/textures/entities/ghostlevitail7.png"),
     # The skins of the three leviathans Ember drew whole, whose models convert-java-model.py recovers.
     Import(target="sea_dragon_leviathan_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="sea_dragon",
            licence="All Rights Reserved", texture_only=True,

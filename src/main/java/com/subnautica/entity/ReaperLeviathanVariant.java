@@ -2,6 +2,7 @@ package com.subnautica.entity;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
 
 import software.bernie.geckolib.animation.RawAnimation;
@@ -16,13 +17,21 @@ import software.bernie.geckolib.animation.RawAnimation;
  * a client yet: stand each variant beside a marker of the species' length before believing it.
  *
  * <p>
- * There is no Ember variant here, for the reason {@link CrabsnakeVariant} has none. {@code se}
- * splits the animal into a head entity and a row of separate segment entities that follow it, each
- * with its own model and skin. A head is not the animal, and joining the pieces into one model
- * would mean deciding where they meet, which the donor never did in one place.
+ * Ember's is the one drawn in pieces. {@code se} builds the animal as a head entity with a row of
+ * segment entities following it, and its variant here keeps that: the head's model at the front of
+ * the body and the segment's model behind it at the donor's own distances, set out by a
+ * {@link Trail}. The pieces are not joined into one model, which is what kept Ember's crabsnake out.
  */
-public enum ReaperLeviathanVariant implements FaunaVariant, Striking
+public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
 {
+    /**
+     * Subnautica Ember, recovered from Java, as that mod draws it: a head of 25 bones and six segments
+     * of 26 behind it, 5.1 blocks apart at its own scale, each with its own skin.
+     */
+    EMBER("reaper_leviathan_ember", "animation.reaper_leviathan_ember.idle", "animation.reaper_leviathan_ember.grapattack",
+        new Origin("se (Subnautica Ember)", "All Rights Reserved", new Egg(0x715048, 0x88B8A8)), new Body(4.061F, 4.0F, 4.0F),
+        new Trail("reaper_leviathan_ember_segment", 6.90F, 5.58F, List.of(1, 2, 3, 4, 5, 6))),
+
     /** {@code subnautica_flow}: 31 bones on a 1024px skin, with an attack and a grab. Its length is read along the body, because the file also holds parts far out to either side. */
     FLOW("reaper_leviathan_flow", "animation.Reaper.swim", "animation.Reaper.attack", "subnautica_flow", "Academic Free License v3.0", new Egg(0x787676, 0xB8D8D8), new Body(1.279F, 4.0F, 4.0F)),
 
@@ -39,16 +48,23 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking
     private final String licence;
     private final Egg egg;
     private final Body body;
+    private final Trail trail;
 
     ReaperLeviathanVariant(String model, String swim, @Nullable String strike, String donor, String licence, Egg egg, Body body)
+    {
+        this(model, swim, strike, new Origin(donor, licence, egg), body, null);
+    }
+
+    ReaperLeviathanVariant(String model, String swim, @Nullable String strike, Origin origin, Body body, @Nullable Trail trail)
     {
         this.model = model;
         this.swim = RawAnimation.begin().thenLoop(swim);
         this.strike = strike == null ? null : RawAnimation.begin().thenPlay(strike);
-        this.donor = donor;
-        this.licence = licence;
-        this.egg = egg;
+        this.donor = origin.donor();
+        this.licence = origin.licence();
+        this.egg = origin.egg();
         this.body = body;
+        this.trail = trail;
     }
 
     @Override
@@ -118,6 +134,17 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking
     {
         return this.body.height();
     }
+
+    @Override
+    @Nullable
+    public Trail trail()
+    {
+        return this.trail;
+    }
+
+    /** Where a variant came from: one value, so that a row with a trail still names no more than a constructor may. */
+    private record Origin(String donor, String licence, Egg egg)
+    {}
 
     @Override
     public String key()

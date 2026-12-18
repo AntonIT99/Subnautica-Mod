@@ -1,12 +1,20 @@
 package com.subnautica.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.subnautica.Subnautica;
 import com.subnautica.entity.Burrower;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
+import com.subnautica.entity.Leviathan;
+import com.subnautica.entity.Segmented;
+import com.subnautica.entity.Trail;
 
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -55,13 +63,64 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
             {
                 return;
             }
-            super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            Trail trail = variant instanceof Segmented segmented ? segmented.trail() : null;
+            if (trail == null)
+            {
+                super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            }
+            else
+            {
+                renderTrailed(entity, trail, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+            }
             return;
         }
         this.dressed.render(entity, dress, partialTick, poseStack, bufferSource, packedLight);
         if (shouldShowName(entity))
         {
             renderNameTag(entity, entity.getDisplayName(), poseStack, bufferSource, packedLight, partialTick);
+        }
+    }
+
+    /**
+     * Draws an animal its donor built in pieces: the head, then its segments behind it.
+     *
+     * <p>
+     * The body is centred on the entity, so the head is moved forward until its nose is at the
+     * front of the body, and each segment is drawn one link further back along the heading. A
+     * segment is the same pass GeckoLib makes for a layer, a second model through this renderer:
+     * it gets the variant's scale and the animal's turn like the head, and it is not animated,
+     * because the donor's segments are not. The row is straight. Ember's bends as the animal
+     * turns, each segment following the one before; that would be a body simulated on the
+     * server, and this is only its drawing.
+     *
+     * <p>
+     * A segment whose model was never imported is left out, as a whole animal's would be.
+     */
+    private void renderTrailed(T entity, Trail trail, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight)
+    {
+        float size = entity.size();
+        Vec3 heading = Vec3.directionFromRotation(0.0F, Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot));
+        double bodyLength = entity instanceof Leviathan leviathan ? leviathan.length() : trail.reach() * size;
+        double head = bodyLength / 2.0D - trail.headFront() * size;
+
+        poseStack.pushPose();
+        poseStack.translate(heading.x * head, 0.0D, heading.z * head);
+        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        poseStack.popPose();
+
+        BakedGeoModel segment = GeckoLibCache.getBakedModels().get(Subnautica.id("geo/entity/" + trail.model() + ".geo.json"));
+        if (segment == null)
+        {
+            return;
+        }
+        for (int index = 0; index < trail.segments(); index++)
+        {
+            double behind = head - (index + 1) * trail.spacing() * size;
+            RenderType skin = RenderType.entityCutoutNoCull(Subnautica.id("textures/entity/" + trail.skin(index) + ".png"));
+            poseStack.pushPose();
+            poseStack.translate(heading.x * behind, 0.0D, heading.z * behind);
+            reRender(segment, poseStack, bufferSource, entity, skin, bufferSource.getBuffer(skin), partialTick, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            poseStack.popPose();
         }
     }
 
