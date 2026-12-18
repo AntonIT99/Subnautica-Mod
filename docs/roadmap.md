@@ -1617,6 +1617,43 @@ scavengers → ambush predators → leviathans.
   is 240 ticks rather than vanilla's 80: the same animal calling every four seconds stops being a
   creature and becomes a metronome.
 
+- **A full reef costs about a fifth of the frame rate, and the floor is never close.**
+  `scripts/reef-budget.py` sits a diver at three places, lets spawning fill the water round them,
+  and measures the same place twice: as the reef settles, then with every creature of ours killed
+  and spawning off. One frame rate on its own says what the place costs, which is not the
+  question; the difference is what the creatures cost, and that is the only part a cap can act on.
+
+  Measured in the configuration PX asks for - Sodium, Iris with Complementary Unbound r5.10.1 and
+  Distant Horizons, render and simulation distance 12, on the RTX 5070 Ti - with spark running
+  across all three stops and stopped into a local file.
+
+  | Place | Creatures | Worst | Full | Empty | The creatures cost |
+  |---|---|---|---|---|---|
+  | Safe Shallows, 12 down | 63 | 66 fps | 81 fps | 105 fps | 24 fps |
+  | Kelp Forest, 20 down | 63 | 61 fps | 89 fps | 86 fps | nothing measurable |
+  | Grand Reef, 220 down | 34 | 73 fps | 109 fps | 124 fps | 15 fps |
+
+  The budget is the descent's, 30 fps at worst and 60 on average, and the worst reading anywhere
+  was 61. The kelp forest came out 3 fps faster full than empty, which is not a reef that speeds
+  a client up: it is the run-to-run spread, and it sets the resolution of the other two figures.
+  The honest reading is that a settled reef costs somewhere between nothing and a quarter of the
+  frame rate, and that the floor has twice the room it needs.
+
+  Three things worth keeping. A reef fills in 40 to 150 seconds and then holds: the shallows and
+  the kelp forest both settle near 63, with biter, bleeder, crashfish, sandshark and mesmer each
+  standing at exactly the cap their registry gives them. The grand reef settles at half that, 34,
+  because the deep biomes list fewer species, so depth buys frame rate - the same thing the
+  descent found, where the slow steps were all in the kelp and the lava zone was among the
+  fastest. And a cap is not a population limit: the grand reef holds four bonesharks against a
+  cap of three and has held nine mesmers against five, because `Fauna#spawnRule` refuses a spawn
+  where the species is already at its cap within 128 blocks and says nothing about an animal that
+  spawned further out and swam in. The check called that a failure at first and the check was
+  wrong; it now asserts what a broken rule would actually look like, a species many times over,
+  and prints the drift.
+
+  Not covered: the leviathans, which are placed but not yet drawn, and 53 persistent Reefbacks
+  outside the caps are exactly the case this measurement does not reach.
+
   Four tests, on the rule rather than on the sound: a game test has no players in it, so
   `carryAt` answers in distances and volumes and is asked directly, as the mesmer's lure is. The
   rest is seen rather than heard, by `scripts/voice-check.py`: a sound cannot be listened to
@@ -1783,7 +1820,7 @@ scavengers → ambush predators → leviathans.
       story, other Overworld content, progression gates, custom oxygen and ambient pressure off.
 - [ ] Leviathan AI is server-side and does not stutter under DH.
 - [x] Near/distant sound switching works.
-- [ ] Entity count at a reef stays inside the `spark` budget.
+- [x] Entity count at a reef stays inside the `spark` budget.
 
 ---
 

@@ -146,6 +146,18 @@ touching the script, and it counts what is standing through the bridge rather th
 summons. `docs/porting-creatures.md` says looking at a model beside one known to be right is not
 optional; this is how that is done.
 
+### What a full reef costs
+
+```powershell
+python scripts/reef-budget.py --stop kelp_forest
+```
+
+Needs a bridged client. Sits a diver at the shallows, the kelp forest and the grand reef, lets
+spawning fill the water, then measures each place twice - once as it settles and once with every
+creature killed and spawning off - so the number is what the creatures cost rather than what the
+place costs. Reads the spawn caps out of `ModEntities` rather than keeping a copy. `--no-spark`
+skips the profiler; `--stop` measures one place.
+
 ### Seeing a creature's call
 
 ```powershell
