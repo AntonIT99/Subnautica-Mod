@@ -146,6 +146,17 @@ touching the script, and it counts what is standing through the bridge rather th
 summons. `docs/porting-creatures.md` says looking at a model beside one known to be right is not
 optional; this is how that is done.
 
+### Whether every biome fills up
+
+```powershell
+python scripts/band-check.py --only grand_reef
+```
+
+Needs a bridged client, and takes about two minutes a biome. Visits one place in each of the
+nineteen surface biomes - read out of the Crater's own grids, so the stops follow the map - waits
+for spawning to settle and censuses what is there. Counts everything within 96 blocks, so it
+answers "is there life here", not "did this biome's list produce it".
+
 ### What a full reef costs
 
 ```powershell

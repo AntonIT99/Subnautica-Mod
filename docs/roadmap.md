@@ -1617,6 +1617,38 @@ scavengers → ambush predators → leviathans.
   is 240 ticks rather than vanilla's 80: the same animal calling every four seconds stops being a
   creature and becomes a metronome.
 
+- **Every biome a diver can reach fills up, and the band was the wrong unit.**
+  `scripts/band-check.py` visits one place in each of the nineteen surface biomes and waits until
+  the count stops climbing. All eighteen that should hold life do, between three and ten species
+  each and ten to sixty-three animals, from the Safe Shallows at 30 m to the Crater Edge at 1200.
+  The Crater Edge is the exception and is right to be: in the game it holds three adult Ghost
+  Leviathans and nothing else.
+
+  The first version sampled by depth down one column and said something useful by failing: every
+  stop from 10 m to 1250 m reported `kelp_forest`. The Crater's biome grid is one letter per
+  column, so a diver going straight down never leaves the biome they started in, and below the
+  seabed they are inside rock, where the census reads zero for a reason that has nothing to do
+  with spawning. A depth band is not a layer in this world, it is a place - the same thing the
+  Crater rewrite said in 2026-12-16, arriving a second time from the other direction. So the
+  stops are places, read out of `biomes.txt` and `floor.txt` as `CraterMap` reads them, one per
+  biome at the cell whose floor is nearest that biome's median. Reading the grids beats keeping a
+  table of coordinates: the stops follow the map when the map moves.
+
+  Two things the run is not. The census counts everything within 96 blocks, so it says there is
+  life at a place, not that the place's own list produced it - the Crash Zone Trench came back
+  with eight species on an empty list of its own, which is the Crash Zone leaning in over the
+  rim. And the thirty cave and sub-biomes are not in the surface grid, so they were not visited.
+
+  Also checked on the way, and worth keeping: at all nineteen stops the biome the client reported
+  matched the letter in the grid, which is the generator and the world agreeing at depths from
+  30 m to 1200 m.
+
+  The four biomes with no fauna in their files are all correct as they stand, each waiting on a
+  species nobody has built: the Crater Edge and the Crash Zone Trench on the leviathans, the
+  Crash Zone Spit - which is land - on the skyray, and Bone Fields Caves on the shoal of fish and
+  the spinefish. The cuddlefish spawns nowhere on purpose: the wiki is explicit that it is
+  hatched from an egg and that there are no wild specimens.
+
 - **A full reef costs about a fifth of the frame rate, and the floor is never close.**
   `scripts/reef-budget.py` sits a diver at three places, lets spawning fill the water round them,
   and measures the same place twice: as the reef settles, then with every creature of ours killed
@@ -1836,9 +1868,9 @@ scavengers → ambush predators → leviathans.
 
 **Done when**
 
-- [ ] By default, custom mobs spawn naturally only in enabled mod dimensions, within their
-      configured biomes and depth bands. The rule and its tests are in place with the peeper as
-      the first case; the box stays open until there are species in every band.
+- [x] By default, custom mobs spawn naturally only in enabled mod dimensions, within their
+      configured biomes and depth bands. Every one of the nineteen surface biomes was visited and
+      censused; all but the Crater Edge fill, and that one is empty in the game too.
 - [ ] With Overworld mob spawning enabled, configured species spawn there with mod dimensions,
       story, other Overworld content, progression gates, custom oxygen and ambient pressure off.
 - [ ] Leviathan AI is server-side and does not stutter under DH.
