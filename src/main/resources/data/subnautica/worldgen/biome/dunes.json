@@ -27,13 +27,26 @@
         "weight": 20,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "subnautica:warper",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],
     "ambient": [],
     "axolotls": [],
     "underground_water_creature": [],
-    "water_creature": [],
+    "water_creature": [
+      {
+        "type": "subnautica:gasopod",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "water_ambient": [
       {
         "type": "subnautica:peeper",

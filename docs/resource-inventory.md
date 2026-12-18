@@ -427,6 +427,17 @@ wiki states. `AGENTS.md` says how to use it.
   the recovered ones; zoli2D's adds a hoverfish and a cuddlefish. Two bladderfish donors, After
   Zero's and Minenautica's, ship a model with no animation at all, so theirs hold a still pose.
 
+  **The last three large species** - river prowler, warper, gasopod - take thirteen models.
+  `subnautica_flow` ships geometry for all three, including a 512-pixel warper, the largest skin
+  taken from any donor; `se` has Java models and animations for all three; `mcnautica` has a
+  Java warper and gasopod and a five-bone river prowler in its own geometry; zoli2D's adds a
+  thirty-eight-bone prowler and a gasopod. Two were waiting already: a previous pass took the
+  Bedrock add-on's gasopod and river prowler ahead of the creatures, which is the first time that
+  foresight has paid off. Worth recording for the next comparison: `se`'s river prowler and
+  `subnautica_flow`'s measure the same to a tenth of a unit, 8.4 by 12.3 by 66.7, on rigs of
+  seventy-three and twenty-one bones, so one was almost certainly drawn from the other. Both keep
+  their own skin and both ship.
+
   **The small fish** - boomerang, holefish, reginald, eyeye - take twenty-four models from eight
   donors, the widest spread of any batch: `subnautica_flow` ships geometry for all four and
   `lostriver` for the boomerang; `se`, `mcnautica`, Minenautica's 1.13.2 build, Below Zero, After

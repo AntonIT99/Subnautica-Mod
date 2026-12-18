@@ -1338,6 +1338,25 @@ scavengers → ambush predators → leviathans.
 
 **What is built**
 
+- **The last three large species**: river prowler, warper and gasopod, which closes the list of
+  named creatures this phase was waiting on. Thirteen donor models, and two of them were taken
+  ahead of time by an earlier pass - the add-on's gasopod and river prowler - which is the first
+  time that foresight has paid for itself.
+
+  The gasopod is the first thing in the water that is neither prey nor a hunter: no bite at all,
+  fifty health, and pods it sheds only at what crowds its *front*, a ninety-degree cone, which
+  burst three seconds later into clouds of acid. It sleeps, too - at night its guard shrinks from
+  six blocks to two. The river prowler is the boneshark's Lost River twin and separates from it on
+  the two lines its data bank gives: it keeps a target it cannot see, and it wears no armour at
+  all. The warper is the first creature here that need not swim to reach a diver - past six blocks
+  it arrives instead, and a claw that lands sends the diver ten to sixteen blocks off through the
+  same gate.
+
+  Four of the seven things learnt here were faults in the checking rather than in the code, which
+  is becoming the pattern: a cod killed by the claw it was measuring, a world clock that does not
+  answer a write until it ticks, and a box assertion that called 4.39 absurd when the four-block
+  cap is the variant's and an individual is scaled off it. All four are written down.
+
 - **The biter and the blighter**: two small hunters that bite and leave. `Skirmisher` holds what
   they share: after each bite the hunter swims clear for 40 ticks, and anything that hurts it
   sends it off for 160. Both are the game's own figures - a bite at most every two seconds, eight
@@ -1914,7 +1933,7 @@ scavengers → ambush predators → leviathans.
   does not stay lit.
 - The nine small fish have no recordings, because the pack made none. That is probably right -
   a holefish is silent in the game too - but it is an absence by default rather than a decision.
-- Still to come: the rest of the large predators - river prowler, warper - and the leviathans.
+- Still to come: the leviathans.
   The crabsquid's pulse should shut down vehicles and bases once P9 has them, and it should be
   drawn to the seaglide's and vehicles' lights as well as the flashlight's. The lava lizard should turn on warpers, which the game has it do, once
   there are warpers.

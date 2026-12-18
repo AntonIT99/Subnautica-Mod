@@ -223,9 +223,9 @@ list that covers the whole roster in one place and in one unit. Those the mod ha
 | Cave Crawler | 1 m, across | | |
 | Blood Crawler | 2 m, across | Lava Larva | 1 m * |
 | Lava Lizard | 5 m | Boneshark | 7 m |
-| Crabsquid | 15 m, longest side | | |
-| | | Holefish | 0.8 m * |
-| | | Blighter | 1.5 m * |
+| Crabsquid | 15 m, longest side | Warper | 5 m, upright |
+| Gasopod | 6 m, along its length | Holefish | 0.8 m * |
+| River Prowler | 7 m * | Blighter | 1.5 m * |
 
 The leviathans are far past every figure above, and the box rule does not stretch to them: each has
 the capped box amidships and a row of parts along the rest of its body (`Leviathan`).
@@ -253,6 +253,20 @@ an estimated metre while the wiki could not be read, though the table says a met
 and the 4546B sand shark had been fitted to 7.7 m, the length one donor happened to draw, rather
 than the species' 4.5. Measure every variant against this table after adding one.
 
+**The longer horizontal side is not always the length.** Two species have now caught this rule
+out, and in opposite directions. The cuddlefish is drawn hanging, so its lore figure is its
+height; and the gasopod is drawn broader than it is long, because its side flippers span a hundred
+and seven units against a body of seventy-one, so the longer horizontal side is its *width*.
+Taking the flippers for the length drew every gasopod at two thirds of its size.
+
+The reliable way to settle it costs one short script: print each bone's own extent and find where
+the head and the tail sit. The gasopod's head is at one end of the z axis in every donor's rig and
+its tail at the other, which answered it in a line. Do not reach for a ratio instead - fish here
+run from 0.90 to 1.13 times as tall as long and the cuddlefish from 1.34 to 2.46, so a threshold
+would separate those two cases and then decide the next creature silently, and be silently wrong
+for the first one that is neither. The axis is stated per species in the measuring script, by
+hand, because that is a judgement and not a measurement.
+
 **Measure a model converted from Java in the client, not only on paper.** `geo.rotated_extent`
 applies each bone's rotation, which is right for the mesmer's fanned wings and for every `.geo`
 file tried, but wrong for `se`'s boneshark and crabsquid: it put the crabsquid's legs sixty-six
@@ -267,7 +281,12 @@ lowest point to the box's floor; `FaunaRenderer` scales it with the individual's
 
 The species pages' own infobox `size` field is the item's inventory footprint, not the animal.
 
-For the ones still to come it also gives Warper 5 m, Gasopod 6 m, Boneshark 7 m and Crabsquid 15 m. The page is community-written and some figures look generous beside the game, but it is
+The table does not list the river prowler, and its own page gives no length either, so its seven
+metres are the boneshark's figure. That is not a guess dressed up: the species was called the Lost
+River Bone Shark while it was being made, and shipped running the boneshark's AI. Where a species
+has no number of its own, the creature it was built from is a better source than a screenshot.
+
+The page is community-written and not always consistent with itself, but it is
 consistent with itself, which matters more than any one number: creatures are compared against
 each other far more often than against a ruler.
 
@@ -495,7 +514,54 @@ result backwards.
 - Resource packs built for Optifine may draw a creature entirely in the emissive layer: the 4546B
   pack's `creatures/peeper.png` is a 1x1 transparent stub and `peeper_e.png` carries the art.
 
+## Porting a creature in a shared checkout
+
+More than one session works in this tree at once, and a creature is a wide change: fourteen model
+files, three entities, three registries, the language file and sixteen biome files in one pass.
+Two things follow, and both were learnt the hard way in the same hour.
+
+**A source file that does not compile is everybody's broken build.** Gradle compiles the whole
+source set, so a half-written entity of yours fails the build of a session that has not touched a
+line of it. "I have not built yet" is no defence: the sources on disk are the shared thing, not
+your build. The neighbour cannot even work out whose fault it is, because the first error hides
+the next - when my `DamageSource` import was fixed, three missing imports surfaced under it, and
+then a `registerVariantEggs` call that took the enum class twice. The neighbour's compile never
+reached any of them.
+
+So: write new files to a scratchpad and move them into `src/` only when you can compile, or
+compile early and often enough that the tree is never broken for long. A game test is the easy one
+to get wrong, since writing it feels like documentation rather than code.
+
+**`compileJava` is a build.** It writes the same classes a full build does, and a client already
+running picks them up half-written. The symptom is a `NoClassDefFoundError` out of nowhere, or a
+failure to load `com.subnautica.Subnautica`; the cure is to rebuild, and the cost is the run. Three
+clients have been killed this way so far.
+
+**Never write code against a line you have not added yet.** `RiverProwler.java` called
+`SubnauticaConfig.naturalRiverProwlerModels()` while the getter was still somebody else's edit
+away, which broke the build for both of us. If your creature needs a line in a file another
+session holds, either wait for the line or write nothing that refers to it. The neighbour here
+added the three config entries rather than hand the file back, which was generous and is not
+something to rely on.
+
+Tell the other sessions which files you hold, say before every Gradle run and every bridged
+client, and commit by explicit path. A build in a shared tree overwrites the classes under a
+running client: the symptom is a `NoClassDefFoundError` out of nowhere, and the cost is the run.
+
 ## Looking at a creature through the bridge
+
+- **A client's reported biome lags a long teleport.** The biome in `/state` is the client's, and
+  the client only knows a biome once the chunks for it have arrived. Read it twenty ticks after a
+  three-thousand-block jump and it answers with the biome the player has just left. A census of
+  sixty probes came back with one biome for all sixty, and the single probe that looked right was
+  only the read that had waited long enough for the *previous* jump to register. Forty ticks of
+  settling fixed the whole thing.
+
+  Worth knowing not only for biomes: when a bridge reports success and the world appears not to
+  have changed, suspect the read before the write. This was first blamed here on a neighbouring
+  session's build overwriting the client's classes, which was wrong, and the wrong version of this
+  note stood in this file for an hour. A probe fault looks exactly like a mod fault, and twice now
+  it has looked exactly like somebody else's fault.
 
 - **Commands run in the Overworld** unless prefixed with `execute in subnautica:crater run`. A bare
   `kill @e[type=subnautica:peeper]` silently does nothing.

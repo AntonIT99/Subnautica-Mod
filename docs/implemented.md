@@ -472,6 +472,61 @@ donors' origins run from the feet to the mantle. That check found the lift was n
 an individual's size, now fixed in `FaunaRenderer`, and that a dress taller than its capped box was
 centred on it with its legs in the ground; `DressedRenderer` now stands such a dress on the floor.
 
+## The last three large species
+
+The roadmap named what was missing by species - "the rest of the large predators - river prowler,
+warper - and the leviathans" - so these are the two it named, and a third that filled a hole it had
+not: with seven hunters and ten kinds of prey, nothing in the water was simply *minding its own
+business*.
+
+The **gasopod** is that. The game calls its attitude defensive, it has no bite at all, and three
+hundred health - fifty here, on the scale that made the boneshark's two hundred thirty-five -
+makes it the toughest thing in the Safe Shallows. What it has instead is its tail. Crowd it and it
+sheds three of the pods growing round its tail; each sits where it was dropped for three seconds
+and then bursts into a cloud of acid three blocks across that poisons whatever is in it, diver and
+fish alike. Two details out of the game make it a creature rather than a damage radius. It answers
+only to what comes at its **front** - a cone of ninety degrees either side of the way it is facing,
+so a diver who keeps behind it can swim alongside it all day - and it sleeps: at night its reach
+drops from six blocks to two and it slows to a drift, which is the game's "most commonly stop in
+the water, giving the indication that they are sleeping". The pods are vanilla `AreaEffectCloud`s
+with a fuse, which is what that entity's wait time is for. A gas pod in the game is also an item a
+diver can snatch before it goes off; that is P10's, and these can only be swum away from.
+
+The **river prowler** and the boneshark are close kin, and the interesting question was what makes
+it a second species rather than a second skin. The game made it as the Lost River's boneshark - it
+was called the Lost River Bone Shark, then the Spine Eel, and shipped running the boneshark's AI
+and playing its sounds - and its data bank entry is what separates them, twice. "It will
+aggressively keep its jaws facing its opponent": where the boneshark here is lost by a diver who
+circles out of its sight, the prowler keeps its target whether or not it can see it and turns its
+head to it every tick, so it never shows a flank. And "its eel-like torso is highly vulnerable,
+consisting predominantly of spinal column and cartilage": the boneshark's plates are worth six
+armour here and the prowler has none at all. Harder to shake, easier to kill, and quicker than the
+boneshark besides, which is the rest of what the entry says - "a fast, agile predator discovered at
+great depths". It lives only in the Lost River, in the five of its biomes the wiki lists.
+
+The **warper** is the first creature here that does not have to swim to reach a diver, or to be rid
+of one. It opens a gate. Past six blocks it stops swimming and simply appears within three blocks
+of what it is hunting, on a six-second count, so distance is no defence - every other hunter here
+can be outswum and this one cannot. And a claw that lands sends the diver ten to sixteen blocks
+away through the same gate, which is the game's warper pulling one out of a vehicle, with no
+vehicle to pull from yet. It is not damage and against a diver with air it is barely a setback;
+what it does is take the fight away from whatever the diver was doing. Both gates search up to
+twenty-four spots for water the traveller fits in and give up quietly if none is clear, because a
+gate that drops a diver inside the rock of the Lost River is a drowning rather than a warp, and
+both refuse anything more than twice its own height, as the game refuses anything larger than
+itself. Its claws are deliberately weak - a stage-two claw is 23 of a diver's 100, five here - since
+a warper that could only claw would be a slow stalker with a strange shape. The game turns its
+hostility on a diver's infection stage, passive at one and at five and aggressive between; there is
+no infection until P12, so it is simply aggressive, and that gate is one more thing P12 owes.
+
+Thirteen donor models between the three, and two of them were already waiting: an earlier pass took
+the Bedrock add-on's gasopod and river prowler ahead of the creatures themselves, which is the
+first time that foresight has paid for itself. All three default to Ember's model, which drew every
+one of them.
+
+The warper is the species most likely to be invited into an Overworld without being read about
+first, so the configuration says plainly what inviting one means.
+
 ## Size
 
 Every creature is scaled to its species' length from the Subnautica wiki's size table, one block

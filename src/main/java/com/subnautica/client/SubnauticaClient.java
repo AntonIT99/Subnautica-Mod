@@ -123,6 +123,9 @@ public class SubnauticaClient
         event.registerEntityRenderer(ModEntities.LAVA_LIZARD.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.BONESHARK.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.CRABSQUID.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.RIVER_PROWLER.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.WARPER.get(), FaunaRenderer::new);
+        event.registerEntityRenderer(ModEntities.GASOPOD.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.REAPER_LEVIATHAN.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.GHOST_LEVIATHAN.get(), FaunaRenderer::new);
         event.registerEntityRenderer(ModEntities.SEA_DRAGON_LEVIATHAN.get(), FaunaRenderer::new);

@@ -17,6 +17,7 @@ import com.subnautica.entity.Crawler;
 import com.subnautica.entity.Cuddlefish;
 import com.subnautica.entity.Eyeye;
 import com.subnautica.entity.Fauna;
+import com.subnautica.entity.Gasopod;
 import com.subnautica.entity.GhostLeviathan;
 import com.subnautica.entity.Holefish;
 import com.subnautica.entity.Hoverfish;
@@ -27,6 +28,7 @@ import com.subnautica.entity.Peeper;
 import com.subnautica.entity.ReaperLeviathan;
 import com.subnautica.entity.ReefbackLeviathan;
 import com.subnautica.entity.Reginald;
+import com.subnautica.entity.RiverProwler;
 import com.subnautica.entity.Rockgrub;
 import com.subnautica.entity.Sandshark;
 import com.subnautica.entity.SeaDragonLeviathan;
@@ -34,6 +36,7 @@ import com.subnautica.entity.SeaEmperorBaby;
 import com.subnautica.entity.SeaEmperorLeviathan;
 import com.subnautica.entity.SeaTreaderLeviathan;
 import com.subnautica.entity.Stalker;
+import com.subnautica.entity.Warper;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -175,6 +178,25 @@ public final class ModEntities
     public static final Supplier<EntityType<Boneshark>> BONESHARK = REGISTER.register("boneshark",
         () -> EntityType.Builder.of(Boneshark::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(10).build("boneshark"));
 
+    /**
+     * Seven metres of eel, so at the four-block cap across and no taller than Ember draws it. The
+     * length is the boneshark's figure, for want of one of its own; see {@link RiverProwlerVariant}.
+     */
+    public static final Supplier<EntityType<RiverProwler>> RIVER_PROWLER = REGISTER.register("river_prowler",
+        () -> EntityType.Builder.of(RiverProwler::new, MobCategory.MONSTER).sized(4.0F, 1.3F).clientTrackingRange(10).build("river_prowler"));
+
+    /** Five metres upright, which is the cap both ways: a diver is hit by the middle of it, not the tentacles. */
+    public static final Supplier<EntityType<Warper>> WARPER = REGISTER.register("warper",
+        () -> EntityType.Builder.of(Warper::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(10).build("warper"));
+
+    /**
+     * Six metres from trunk to tail, so at the cap across, and as tall as Ember draws it. A herbivore
+     * rather than a monster: it never goes after anything, so it has no business in that category or
+     * in the caps that come with it.
+     */
+    public static final Supplier<EntityType<Gasopod>> GASOPOD = REGISTER.register("gasopod",
+        () -> EntityType.Builder.of(Gasopod::new, MobCategory.WATER_CREATURE).sized(4.0F, 2.75F).clientTrackingRange(10).build("gasopod"));
+
     /** Fifteen metres, so at the four-block cap both ways; seen from further off than most, at that size. */
     public static final Supplier<EntityType<Crabsquid>> CRABSQUID = REGISTER.register("crabsquid",
         () -> EntityType.Builder.of(Crabsquid::new, MobCategory.MONSTER).sized(4.0F, 4.0F).clientTrackingRange(12).build("crabsquid"));
@@ -236,6 +258,9 @@ public final class ModEntities
         event.put(LAVA_LIZARD.get(), LavaLizard.attributes().build());
         event.put(BONESHARK.get(), Boneshark.attributes().build());
         event.put(CRABSQUID.get(), Crabsquid.attributes().build());
+        event.put(RIVER_PROWLER.get(), RiverProwler.attributes().build());
+        event.put(WARPER.get(), Warper.attributes().build());
+        event.put(GASOPOD.get(), Gasopod.attributes().build());
         event.put(REAPER_LEVIATHAN.get(), ReaperLeviathan.attributes().build());
         event.put(GHOST_LEVIATHAN.get(), GhostLeviathan.attributes().build());
         event.put(SEA_DRAGON_LEVIATHAN.get(), SeaDragonLeviathan.attributes().build());
@@ -273,6 +298,9 @@ public final class ModEntities
         swimmer(event, LAVA_LIZARD.get(), 6);
         swimmer(event, BONESHARK.get(), 3);
         swimmer(event, CRABSQUID.get(), 3);
+        swimmer(event, RIVER_PROWLER.get(), 3);
+        swimmer(event, WARPER.get(), 2);
+        swimmer(event, GASOPOD.get(), 4);
         walker(event, CAVE_CRAWLER.get(), 10);
         walker(event, BLOOD_CRAWLER.get(), 10);
     }

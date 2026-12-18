@@ -17,6 +17,7 @@ import com.subnautica.entity.CuddlefishVariant;
 import com.subnautica.entity.EyeyeVariant;
 import com.subnautica.entity.Fauna;
 import com.subnautica.entity.FaunaVariant;
+import com.subnautica.entity.GasopodVariant;
 import com.subnautica.entity.GhostLeviathanVariant;
 import com.subnautica.entity.HolefishVariant;
 import com.subnautica.entity.HoverfishVariant;
@@ -27,6 +28,7 @@ import com.subnautica.entity.PeeperVariant;
 import com.subnautica.entity.ReaperLeviathanVariant;
 import com.subnautica.entity.ReefbackLeviathanVariant;
 import com.subnautica.entity.ReginaldVariant;
+import com.subnautica.entity.RiverProwlerVariant;
 import com.subnautica.entity.RockgrubVariant;
 import com.subnautica.entity.SandsharkVariant;
 import com.subnautica.entity.SeaDragonLeviathanVariant;
@@ -34,6 +36,7 @@ import com.subnautica.entity.SeaEmperorBabyVariant;
 import com.subnautica.entity.SeaEmperorLeviathanVariant;
 import com.subnautica.entity.SeaTreaderLeviathanVariant;
 import com.subnautica.entity.StalkerVariant;
+import com.subnautica.entity.WarperVariant;
 import com.subnautica.item.AirBladderItem;
 import com.subnautica.item.BatteryItem;
 import com.subnautica.item.ChipItem;
@@ -302,6 +305,13 @@ public final class ModItems
         LavaLizardVariant.class);
 
     public static final Map<BonesharkVariant, DeferredItem<Item>> BONESHARK_SPAWN_EGGS = registerVariantEggs("boneshark", ModEntities.BONESHARK, BonesharkVariant.values(), BonesharkVariant.class);
+
+    public static final Map<RiverProwlerVariant, DeferredItem<Item>> RIVER_PROWLER_SPAWN_EGGS = registerVariantEggs("river_prowler", ModEntities.RIVER_PROWLER, RiverProwlerVariant.values(),
+        RiverProwlerVariant.class);
+
+    public static final Map<WarperVariant, DeferredItem<Item>> WARPER_SPAWN_EGGS = registerVariantEggs("warper", ModEntities.WARPER, WarperVariant.values(), WarperVariant.class);
+
+    public static final Map<GasopodVariant, DeferredItem<Item>> GASOPOD_SPAWN_EGGS = registerVariantEggs("gasopod", ModEntities.GASOPOD, GasopodVariant.values(), GasopodVariant.class);
 
     public static final Map<CrabsquidVariant, DeferredItem<Item>> CRABSQUID_SPAWN_EGGS = registerVariantEggs("crabsquid", ModEntities.CRABSQUID, CrabsquidVariant.values(), CrabsquidVariant.class);
 
