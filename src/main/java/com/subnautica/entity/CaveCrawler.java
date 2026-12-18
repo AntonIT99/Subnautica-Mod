@@ -1,8 +1,11 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
 
 import net.minecraft.Util;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
@@ -40,6 +43,12 @@ public class CaveCrawler extends Crawler
     protected double sightRange()
     {
         return 12.0D;
+    }
+
+    @Override
+    protected Holder<SoundEvent> stepSound()
+    {
+        return ModSounds.CAVE_CRAWLER_STEP;
     }
 
     @Override

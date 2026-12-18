@@ -1,6 +1,8 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.world.entity.EntityType;
@@ -118,6 +120,7 @@ public class Ampeel extends Fauna
             }
             victim.hurt(damageSources().lightningBolt(), SHOCK_DAMAGE);
         }
+        CreatureVoices.callOut(this, ModSounds.AMPEEL_DISCHARGE);
     }
 
     /** How far the discharge carries, so a test can ask without knowing the number. */

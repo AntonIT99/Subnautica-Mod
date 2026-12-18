@@ -1,8 +1,11 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -39,9 +42,23 @@ public class Bleeder extends Fauna
     /** How close it swims before striking, as a multiple of its speed. The donors agree on 1.2. */
     private static final double ATTACK_SPEED = 1.2D;
 
+    /** A bite is heard about as far as a bitten diver can see. */
+    private static final double BITE_HEARD_FOR = 16.0D;
+
     public Bleeder(EntityType<? extends Bleeder> type, Level level)
     {
         super(type, level);
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target)
+    {
+        boolean bit = super.doHurtTarget(target);
+        if (bit)
+        {
+            CreatureVoices.oneOff(this, ModSounds.BLEEDER_BITE, BITE_HEARD_FOR);
+        }
+        return bit;
     }
 
     public static AttributeSupplier.Builder attributes()

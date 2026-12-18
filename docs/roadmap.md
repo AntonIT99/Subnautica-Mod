@@ -1785,11 +1785,34 @@ scavengers → ambush predators → leviathans.
 
 - The peeper drops nothing when killed. Edible fish belong with P10's food and items, so the loot
   table waits for that rather than inventing an item here.
-- The event sounds are still unwired. The pack has a bite for the bleeder, a growl for the
-  crabsnake, an EMP for the crabsquid, a blast for the crashfish, fire for the lava lizard, an
-  attack for the mesmer and a discharge for the ampeel, several of them with a distant take as
-  well. Each hangs off a piece of behaviour rather than off a timer, so they go in with the
-  behaviour that fires them.
+- **The event sounds are wired, each to the moment that makes it.** Nine of them: the bleeder's
+  bite and the blood crawler's strike on a landed hit, both crawlers' scuttle in place of the
+  floor's own step sound, the crabsnake's growl when it settles on a diver, the mesmer's lure as
+  it takes hold, the ampeel's discharge, the lava lizard's fire as it spits, the crashfish's
+  blast before it is gone, and the crabsquid's EMP when a lamp is shone at it. No timer behind
+  any of them.
+
+  Five carry a far take and go out per listener through `CreatureVoices`, the same way the
+  voices do. Three were recorded once - the bite, the EMP and the blast - and are played the
+  ordinary way, with the reach written as a distance and turned into a volume rather than a
+  volume picked by ear: sixteen blocks for a bite, forty-eight for the pulse, sixty-four for the
+  blast, which is what a vanilla explosion carries. The footsteps are the odd ones: the pack has
+  distant takes and they are not used, because a step plays at vanilla's step volume and reaches
+  about two blocks, so a far take has nothing to be far for.
+
+  These are constants in `ModSounds` rather than names looked up at the call site. A voice is
+  chosen by whatever species a creature is registered as; an event is written into one piece of
+  behaviour, and a misspelt key there should not compile.
+
+  Seen firing in a client, since a test cannot reach the half that matters - whether the moment
+  in the code is a moment that arrives in a game. `scripts/event-sound-check.py` puts a diver in
+  survival in a flooded box with one species at a time and photographs the subtitles, then keeps
+  only the frames that caught one and stacks them into a sheet. Three faults in the harness
+  before it read anything: eight species round one diver, where a frame that does catch a
+  subtitle cannot say which animal made it; a dry floor, on which every swimmer drowned in air;
+  and a frame every fifteen seconds against a subtitle that is up for three. The crabsquid is
+  the one done by hand - it answers light and nothing else, and a flashlight placed by command
+  does not stay lit.
 - The nine small fish have no recordings, because the pack made none. That is probably right -
   a holefish is silent in the game too - but it is an absence by default rather than a decision.
 - Still to come: the rest of the large predators - river prowler, warper - and the leviathans.

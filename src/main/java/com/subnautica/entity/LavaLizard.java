@@ -3,6 +3,8 @@ package com.subnautica.entity;
 import com.subnautica.Subnautica;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.registry.ModBlocks;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -162,7 +164,7 @@ public class LavaLizard extends Fauna
         LavaSpit spit = new LavaSpit(server, this, direction, SPIT);
         spit.setPos(from.x, from.y, from.z);
         server.addFreshEntity(spit);
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.0F, 0.6F);
+        CreatureVoices.callOut(this, ModSounds.LAVA_LIZARD_FIRE);
     }
 
     /** Lava, magma or a vent's molten rock against or under it: what it rebuilds its crust from. */

@@ -5,6 +5,8 @@ import com.subnautica.config.FeatureSettings;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -29,6 +31,7 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
@@ -136,6 +139,29 @@ public abstract class Crawler extends Fauna
      * an implementation returns a constant.
      */
     protected abstract boolean leaps();
+
+    /**
+     * The scuttle this one makes on the floor.
+     *
+     * <p>
+     * Both crawlers use the same four takes, so this exists to name the event rather than to let
+     * them differ: a species has its own event so that every event in {@code sounds.json} is
+     * named after a creature that exists, which is what the names test checks.
+     */
+    protected abstract Holder<SoundEvent> stepSound();
+
+    /**
+     * Its own step rather than the floor's.
+     *
+     * <p>
+     * At vanilla's step volume, which reaches about two blocks - these are quiet, and a reef with
+     * ten crawlers on it would be unbearable otherwise.
+     */
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state)
+    {
+        playSound(stepSound().value(), 0.15F, 1.0F);
+    }
 
     @Override
     protected void registerGoals()

@@ -2,6 +2,8 @@ package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.registry.ModEffects;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
@@ -153,7 +155,7 @@ public class Mesmer extends Fauna
         this.victim = nearby;
         this.lookedAway = 0;
         nearby.displayClientMessage(Component.translatable("message.subnautica.mesmer"), true);
-        playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5F, 0.7F);
+        CreatureVoices.callOut(this, ModSounds.MESMER_ATTACK);
     }
 
     private boolean canBeLured(Player player)

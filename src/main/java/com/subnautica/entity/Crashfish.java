@@ -1,6 +1,8 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.world.DifficultyInstance;
@@ -44,6 +46,9 @@ public class Crashfish extends Fauna
 {
     /** Blast radius, from the two donors that agree; the third uses four and levels the reef. */
     private static final float BLAST = 2.0F;
+
+    /** As far as a vanilla explosion is heard, since that is what it is. */
+    private static final double BLAST_HEARD_FOR = 64.0D;
 
     /** How far it wanders from where it spawned, so an ambush stays where it was laid. */
     private static final int TERRITORY = 12;
@@ -97,6 +102,7 @@ public class Crashfish extends Fauna
             return;
         }
         // NONE, not DESTROY: the blast hurts what is in it and leaves the seafloor as it was.
+        CreatureVoices.oneOff(this, ModSounds.CRASHFISH_BOOM, BLAST_HEARD_FOR);
         level().explode(this, getX(), getY(), getZ(), BLAST, Level.ExplosionInteraction.NONE);
         discard();
     }

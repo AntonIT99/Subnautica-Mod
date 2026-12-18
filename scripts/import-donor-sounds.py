@@ -50,6 +50,44 @@ VOICES = [
 ]
 
 
+# What an animal does, as against what it says: the pack recorded these against a moment rather
+# than against a timer, so each one is wired to the piece of behaviour that fires it.
+#
+# Spelled out one file at a time rather than expanded from a table like the voices, because the
+# shapes do not repeat: the bleeder's bite and the crashfish's blast were recorded once with no
+# far take at all, the crabsnake has one close growl against four distant ones, and the lava
+# lizard's far take puts the word "distant" in a different place from everybody else's.
+EVENTS = [
+    ("ampeel/discharge", "ampeel_electricity"),
+    ("ampeel/discharge_distant", "ampeel_electricity_distant"),
+    ("bleeder/bite", "bleeder_bite"),
+    ("blood_crawler/hit", "blood_crawler_hit"),
+    ("blood_crawler/hit_distant", "blood_crawler_hit_distant"),
+    ("crabsnake/growl", "crabsnake_growl_close"),
+    ("crabsnake/growl_distant", "crabsnake_growl_distant"),
+    ("crabsnake/growl_distant_a", "crabsnake_growl_distant_a"),
+    ("crabsnake/growl_distant_b", "crabsnake_growl_distant_b"),
+    ("crabsnake/growl_distant_c", "crabsnake_growl_distant_c"),
+    ("crabsquid/emp", "crabsquid_emp"),
+    ("crashfish/boom", "crashfish_boom"),
+    # No distant step: a footstep is played at vanilla's step volume, which carries about two
+    # blocks, so the pack's far takes have nothing to be far for and are left in the archive.
+    ("crawler/step", "crawler_step"),
+    ("crawler/step_a", "crawler_step_a"),
+    ("crawler/step_b", "crawler_step_b"),
+    ("crawler/step_c", "crawler_step_c"),
+    ("lava_lizard/fire", "lava_lizard_fire"),
+    ("lava_lizard/fire_distant", "lava_lizard_distant_fire"),
+    ("mesmer/attack", "mesmer_attack"),
+    ("mesmer/attack_distant", "mesmer_attack_distant"),
+]
+
+
+def event_rows() -> list[tuple[str, str, str, str]]:
+    """One row per recording, since no two of these events have the same shape."""
+    return [(f"creature/{ours}", PACK_4546B, f"{CREATURES}{theirs}.ogg", "unrecorded") for ours, theirs in EVENTS]
+
+
 def voice_rows() -> list[tuple[str, str, str, str]]:
     """A near and a far row per take, spelled out so the printed run lists every file."""
     rows = []
@@ -76,7 +114,7 @@ SOUND_ROWS = [
     ("survival/mask_breath_2", AFTERZERO, "assets/subanuticaafterzero/sounds/mask_breath_2.ogg", "unrecorded"),
     ("survival/mask_breath_3", AFTERZERO, "assets/subanuticaafterzero/sounds/mask_breath_3.ogg", "unrecorded"),
     ("survival/mask_breath_4", AFTERZERO, "assets/subanuticaafterzero/sounds/mask_breath_4.ogg", "unrecorded"),
-] + voice_rows()
+] + voice_rows() + event_rows()
 
 
 def vorbis_header(data: bytes) -> tuple[int, int]:

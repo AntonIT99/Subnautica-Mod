@@ -158,6 +158,17 @@ creature killed and spawning off - so the number is what the creatures cost rath
 place costs. Reads the spawn caps out of `ModEntities` rather than keeping a copy. `--no-spark`
 skips the profiler; `--stop` measures one place.
 
+### Seeing what a creature does
+
+```powershell
+python scripts/event-sound-check.py --only crabsnake
+```
+
+Needs a bridged client. The event sounds fire from behaviour rather than from a timer, so this
+stands a diver in front of one species at a time and photographs the subtitles, keeping only the
+frames that caught one. The crabsquid is not in it: it answers a lit flashlight, and a lamp
+placed by command does not stay lit, so its pulse is checked by hand.
+
 ### Seeing a creature's call
 
 ```powershell

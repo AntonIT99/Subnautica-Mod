@@ -71,14 +71,51 @@ public final class ModSounds
     private static final List<String> SPECIES_WITH_A_VOICE = List.of("ampeel", "biter", "blighter", "blood_crawler", "boneshark", "cave_crawler", "crabsquid", "crashfish", "lava_larva", "lava_lizard",
         "sandshark", "stalker");
 
+    /** Every creature sound is registered under this, so the prefix is written once. */
+    private static final String CREATURE = "creature.";
+
     private static final Map<String, Voice> VOICES = new LinkedHashMap<>();
 
     static
     {
         for (String species : SPECIES_WITH_A_VOICE)
         {
-            VOICES.put(species, new Voice(register("creature." + species + ".near"), register("creature." + species + ".distant")));
+            VOICES.put(species, new Voice(register(CREATURE + species + ".near"), register(CREATURE + species + ".distant")));
         }
+    }
+
+    /**
+     * What an animal does, as against what it says.
+     *
+     * <p>
+     * These are constants rather than a lookup by name, unlike the voices: a voice is chosen by
+     * the species a creature happens to be registered as, while an event is written into one
+     * piece of behaviour, and a misspelt key there should not compile. Each hangs off the moment
+     * that fires it - the discharge, the bite, the blast - so there is no timer behind any of
+     * them.
+     */
+    public static final Voice AMPEEL_DISCHARGE = pair("ampeel.discharge");
+    public static final Voice BLOOD_CRAWLER_HIT = pair("blood_crawler.hit");
+    public static final Voice CRABSNAKE_GROWL = pair("crabsnake.growl");
+    public static final Voice LAVA_LIZARD_FIRE = pair("lava_lizard.fire");
+    public static final Voice MESMER_ATTACK = pair("mesmer.attack");
+
+    /**
+     * The three the pack recorded once, with no far take to switch to, and the two footsteps.
+     *
+     * <p>
+     * A step is the odd one out on purpose: the pack has distant takes for it and they are not
+     * used, because a footstep is played at vanilla's step volume and carries about two blocks.
+     */
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLEEDER_BITE = register(CREATURE + "bleeder.bite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CRABSQUID_EMP = register(CREATURE + "crabsquid.emp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CRASHFISH_BOOM = register(CREATURE + "crashfish.boom");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAVE_CRAWLER_STEP = register(CREATURE + "cave_crawler.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLOOD_CRAWLER_STEP = register(CREATURE + "blood_crawler.step");
+
+    private static Voice pair(String event)
+    {
+        return new Voice(register(CREATURE + event), register(CREATURE + event + ".distant"));
     }
 
     /** The pair of recordings a species is heard through, or nothing where it has none. */

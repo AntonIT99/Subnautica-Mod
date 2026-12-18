@@ -1,10 +1,11 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -142,7 +143,7 @@ public class Crabsnake extends Fauna
         if (target != null && target != this.lastTarget)
         {
             this.lungeLeft = LUNGE_TICKS;
-            playSound(SoundEvents.RAVAGER_ROAR, 1.5F, 1.6F);
+            CreatureVoices.callOut(this, ModSounds.CRABSNAKE_GROWL);
         }
         this.lastTarget = target;
 

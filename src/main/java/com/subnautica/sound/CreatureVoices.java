@@ -35,6 +35,8 @@ import java.util.Optional;
  */
 public final class CreatureVoices
 {
+    /** How Minecraft turns a volume into a reach. Every range here is divided by it. */
+    public static final double BLOCKS_PER_VOLUME = 16.0;
     /** Within this, the close recording. Its volume is this over sixteen. */
     public static final double NEAR_RANGE = 24.0;
     /** Past this, nothing is sent at all; between the two, the far recording. */
@@ -93,6 +95,29 @@ public final class CreatureVoices
     }
 
     /**
+     * A sound the pack recorded only once, played the ordinary way.
+     *
+     * <p>
+     * Three of the event sounds have no far take - the bleeder's bite, the crabsquid's pulse and
+     * the crashfish's blast - so there is nothing to choose between per listener and no reason to
+     * send a packet each. What is kept is the arithmetic: the reach is given as a distance and
+     * turned into a volume here, rather than a volume picked by ear and a reach nobody knows.
+     *
+     * @param range
+     *            how far it should be heard, in blocks
+     */
+    public static void oneOff(Entity creature, Holder<SoundEvent> event, double range)
+    {
+        creature.level().playSound(null, creature.getX(), creature.getY(), creature.getZ(), event.value(), creature.getSoundSource(), volumeFor(range), 0.9F + creature.getRandom().nextFloat() * 0.2F);
+    }
+
+    /** The volume that carries that far. */
+    public static float volumeFor(double range)
+    {
+        return (float) (range / BLOCKS_PER_VOLUME);
+    }
+
+    /**
      * Which recording, and how far it has to carry.
      *
      * <p>
@@ -109,7 +134,7 @@ public final class CreatureVoices
 
         Carry(double range)
         {
-            this.volume = (float) (range / 16.0);
+            this.volume = (float) (range / BLOCKS_PER_VOLUME);
         }
 
         public float volume()
@@ -119,7 +144,7 @@ public final class CreatureVoices
 
         public double range()
         {
-            return this.volume * 16.0;
+            return this.volume * BLOCKS_PER_VOLUME;
         }
     }
 

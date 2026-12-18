@@ -3,12 +3,12 @@ package com.subnautica.entity;
 import com.subnautica.config.SubnauticaConfig;
 import com.subnautica.item.FlashlightItem;
 import com.subnautica.item.PoweredItem;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,6 +51,15 @@ public class Crabsquid extends Fauna
     private static final double PREY_SIGHT = 12.0D;
     private static final double PULSE_TRIGGER = 16.0D;
     private static final double PULSE_RADIUS = 12.0D;
+
+    /**
+     * How far the pulse is heard, which is four times how far it reaches.
+     *
+     * <p>
+     * The two vanilla sounds this replaced carried about that far between them, and the distance
+     * is worth keeping: an EMP a diver cannot hear coming is a dead Seamoth with no warning.
+     */
+    private static final double EMP_RANGE = 48.0D;
     /** How long a pulse holds the charge it took, in ticks. */
     public static final int PULSE_HOLD = 200;
     private static final int PULSE_COOLDOWN = 240;
@@ -132,8 +141,7 @@ public class Crabsquid extends Fauna
         {
             disruptAll(near, until);
         }
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 3.0F, 0.6F);
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 0.6F, 1.8F);
+        CreatureVoices.oneOff(this, ModSounds.CRABSQUID_EMP, EMP_RANGE);
         double y = getY() + getBbHeight() * 0.6D;
         for (int i = 0; i < 32; i++)
         {
