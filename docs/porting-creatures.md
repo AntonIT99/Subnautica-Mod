@@ -239,6 +239,20 @@ the capped box amidships and a row of parts along the rest of its body (`Leviath
 
 The three marked are estimates too: the wiki's pages give them no length.
 
+A leviathan's scale is set by measuring it, not by computing it from its model. The first scales
+were computed from each geometry's extent and were out by up to a third: a model's longest extent is
+often its width - a Reaper's mandibles, a Sea Dragon's arms - and its animation moves the tail a long way
+from its rest pose. Stand the variant up with `NoAI` and `Size:1f`, photograph it from straight above with
+and without the animal from the same camera, and take the difference: what changed is the animal, and two
+marker blocks at its own height give the scale of the picture. The same frame shows where the model sits
+on the body, which for every model drawn whole was far behind the middle; `renderOffsetForward` sets it right.
+
+Two faults that pass every test and only show in a client, both met drawing Ember's Reaper in pieces:
+a model drawn through `reRender` outside the renderer's own pass is turned to the animal's heading by
+GeckoLib but **not scaled**, so a segment came out a third of the head's size; and turning it to its own
+yaw on top of GeckoLib's turn looks right on an animal facing north and is a quarter turn out on one
+facing west. Photograph a new arrangement at two headings, and after a turn as well as before one.
+
 \* The table and the species' own pages give no length for these, so they are estimates set
 against the fish that do have one: the eyeye smaller than a peeper, the boomerang a peeper's
 size, the reginald a hoverfish's, the holefish as long as the cuddlefish, the lava larva a metre - mid-sized, as the wiki has

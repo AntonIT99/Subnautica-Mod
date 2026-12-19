@@ -18,11 +18,10 @@ import software.bernie.geckolib.animation.RawAnimation;
 public enum SeaEmperorLeviathanVariant implements FaunaVariant, Striking
 {
     /** Subnautica Ember, recovered from Java: 131 bones and a glow map, drawn four blocks long and scaled further than anything else in the mod. */
-    EMBER("sea_emperor_leviathan_ember", "animation.sea_emperor_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x675544, 0x78C8C8),
-        new Body(45.889F, 4.0F, 4.0F)),
+    EMBER("sea_emperor_leviathan_ember", "animation.sea_emperor_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x675544, 0x78C8C8), new Body(35.8F, 4.0F, 4.0F)),
 
     /** The 4546B resource pack's: a body and a head as item models on an invisible host. */
-    PACK_4546B("sea_emperor_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4E5A46, 0xE8F0C8), new Body(1.0F, 4.0F, 4.0F));
+    PACK_4546B("sea_emperor_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4E5A46, 0xE8F0C8), new Body(0.70F, 4.0F, 4.0F));
 
     private final String model;
     private final RawAnimation swim;
@@ -115,5 +114,20 @@ public enum SeaEmperorLeviathanVariant implements FaunaVariant, Striking
     public String key()
     {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * How far forward each model is set, in blocks: its donor drew it from the shoulders back, and
+     * the body it is drawn on is centred. Measured from above in a client, nose and tail.
+     */
+    @Override
+    public float renderOffsetForward()
+    {
+        return switch (this)
+        {
+            case EMBER -> 21.3F;
+            case PACK_4546B -> -14.4F;
+            default -> 0.0F;
+        };
     }
 }

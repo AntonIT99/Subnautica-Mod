@@ -30,15 +30,15 @@ public enum GhostLeviathanVariant implements FaunaVariant, Striking, Segmented
      * and glowing; here it is drawn solid, like every other creature.
      */
     EMBER("ghost_leviathan_ember", new Moves("animation.ghost_leviathan_ember.standart", null, "animation.ghost_leviathan_ember.aggrod", null),
-        new Origin("se (Subnautica Ember)", "All Rights Reserved", new Egg(0x6E84A2, 0xA8E8E8)), new Body(4.244F, 4.0F, 4.0F),
-        new Trail("ghost_leviathan_ember_segment", 5.73F, 10.34F, List.of(1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7))),
+        new Origin("se (Subnautica Ember)", "All Rights Reserved", new Egg(0x6E84A2, 0xA8E8E8)), new Body(4.745F, 4.0F, 4.0F),
+        new Trail("ghost_leviathan_ember_segment", 6.41F, 12.52F, List.of(1, 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7))),
 
     /** {@code subnautica_flow}: 18 bones and a glow map, drawn small and scaled furthest of any variant here. */
     FLOW("ghost_leviathan_flow", "animation.GhostLeviathan.swim", "animation.GhostLeviathan.attack", "subnautica_flow", "Academic Free License v3.0", new Egg(0x43B7B2, 0x48F8F8),
         new Body(7.862F, 4.0F, 4.0F)),
 
     /** zoli2D's: 13 bones on a 1024px skin. It ships a juvenile's model too, which is this one smaller. */
-    ZOLI("ghost_leviathan_zoli", "swim", "attack", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x314318, 0xF8F828), new Body(2.943F, 4.0F, 4.0F));
+    ZOLI("ghost_leviathan_zoli", "swim", "attack", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x314318, 0xF8F828), new Body(3.297F, 4.0F, 4.0F));
 
     private final String model;
     private final RawAnimation swim;
@@ -181,5 +181,20 @@ public enum GhostLeviathanVariant implements FaunaVariant, Striking, Segmented
     public String key()
     {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * How far forward each model is set, in blocks: its donor drew it from the shoulders back, and
+     * the body it is drawn on is centred. Measured from above in a client, nose and tail.
+     */
+    @Override
+    public float renderOffsetForward()
+    {
+        return switch (this)
+        {
+            case FLOW -> 49.4F;
+            case ZOLI -> 40.7F;
+            default -> 0.0F;
+        };
     }
 }

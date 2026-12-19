@@ -2,6 +2,7 @@ package com.subnautica.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Burrower;
 import com.subnautica.entity.Fauna;
@@ -9,7 +10,6 @@ import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.Leviathan;
 import com.subnautica.entity.Segmented;
 import com.subnautica.entity.Trail;
-import org.joml.Quaternionf;
 
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -63,6 +63,20 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight)
     {
         FaunaVariant variant = entity.variant();
+        float forward = variant != null ? variant.renderOffsetForward() * entity.size() : 0.0F;
+        poseStack.pushPose();
+        if (forward != 0.0F)
+        {
+            // Set forward along the heading, so the model lies on the body the animal has.
+            Vec3 heading = Vec3.directionFromRotation(0.0F, Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot));
+            poseStack.translate(heading.x * forward, 0.0D, heading.z * forward);
+        }
+        draw(entity, variant, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        poseStack.popPose();
+    }
+
+    private void draw(T entity, FaunaVariant variant, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight)
+    {
         Dress dress = variant != null ? DressBook.forModel(variant.model()) : null;
         if (dress == null)
         {
@@ -123,32 +137,34 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
             return;
         }
         boolean ghostly = entity.variant().finish() == FaunaVariant.Finish.GHOSTLY;
+        float scale = entity.variant().renderScale() * size;
         Vec3 origin = entity.getPosition(partialTick);
         for (int index = 0; index < trail.segments(); index++)
         {
             double behindNose = (trail.headFront() + (index + 1) * trail.spacing()) * size;
             Vec3 at = heading.scale(bodyLength / 2.0D - behindNose);
-            Quaternionf turn = new Quaternionf();
+            Vec3 pointing = heading;
             if (entity instanceof Leviathan leviathan)
             {
                 at = leviathan.bodyPoint(behindNose, partialTick).subtract(origin);
-                // GeckoLib turns the pass to the entity's heading; this takes the heading to where the
-                // body points here, in all three dimensions, so no sign or axis has to be got right.
-                Vec3 pointing = leviathan.bodyDirection(behindNose, partialTick);
-                if (heading.dot(pointing) > -0.99D)
-                {
-                    turn.rotationTo((float) heading.x, (float) heading.y, (float) heading.z, (float) pointing.x, (float) pointing.y, (float) pointing.z);
-                }
-                else
-                {
-                    // Doubled straight back there is no shortest way round, and it turns about the upright.
-                    turn.rotationY(Mth.PI);
-                }
+                pointing = leviathan.bodyDirection(behindNose, partialTick);
             }
             ResourceLocation skin = Subnautica.id("textures/entity/" + trail.skin(index) + ".png");
             poseStack.pushPose();
             poseStack.translate(at.x, at.y, at.z);
-            poseStack.mulPose(turn);
+            // A second pass through GeckoLib is turned to the animal's own heading, like the first,
+            // but not scaled: a segment drawn here came out a quarter of the head's size. So the
+            // heading's turn is taken off again, innermost, and the segment is turned as a living
+            // thing is turned to its yaw, but to the yaw the body has at this point, and tipped to
+            // the body's climb there about its own side-to-side axis, nose up for a climb. Turning
+            // it to its yaw outright, on top of GeckoLib's, set every segment of an animal facing
+            // west a quarter turn out, and looked right only on one facing north.
+            float yaw = (float) (Mth.atan2(-pointing.x, pointing.z) * Mth.RAD_TO_DEG);
+            float climb = (float) (Math.asin(Mth.clamp(pointing.y, -1.0D, 1.0D)) * Mth.RAD_TO_DEG);
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
+            poseStack.mulPose(Axis.XP.rotationDegrees(climb));
+            poseStack.mulPose(Axis.YP.rotationDegrees(bodyYaw - 180.0F));
+            poseStack.scale(scale, scale, scale);
             RenderType body = ghostly ? RenderType.entityTranslucent(skin) : RenderType.entityCutoutNoCull(skin);
             reRender(segment, poseStack, bufferSource, entity, body, bufferSource.getBuffer(body), partialTick, packedLight, OverlayTexture.NO_OVERLAY, WHITE);
             if (ghostly)
@@ -210,7 +226,8 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         FaunaVariant variant = animatable.variant();
         // The variant says how big the species is drawn; the individual says how big it grew.
         float scale = (variant != null ? variant.renderScale() : 1.0F) * animatable.size();
-        float lift = variant != null ? variant.renderOffsetY() * animatable.size() : 0.0F;
+        // A second pass over a model already set down is not lifted again.
+        float lift = variant != null && !isReRender ? variant.renderOffsetY() * animatable.size() : 0.0F;
         if (lift != 0.0F)
         {
             // Before the scale, so the figure means blocks in the world rather than model units -

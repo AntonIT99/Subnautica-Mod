@@ -21,10 +21,10 @@ public enum ReefbackLeviathanVariant implements FaunaVariant, Striking
     EMBER("reefback_leviathan_ember", "animation.reefback_leviathan_ember.swim", null, "se (Subnautica Ember)", "All Rights Reserved", new Egg(0x334359, 0x588878), new Body(8.647F, 4.0F, 4.0F)),
 
     /** {@code subnautica_flow}: 15 bones on a 1024px skin. */
-    FLOW("reefback_leviathan_flow", "animation.ReefBack.swim", null, "subnautica_flow", "Academic Free License v3.0", new Egg(0x3E5C6B, 0x48F8E8), new Body(5.677F, 4.0F, 4.0F)),
+    FLOW("reefback_leviathan_flow", "animation.ReefBack.swim", null, "subnautica_flow", "Academic Free License v3.0", new Egg(0x3E5C6B, 0x48F8E8), new Body(5.141F, 4.0F, 4.0F)),
 
     /** zoli2D's newer model: 14 bones, with a ten-second swim. */
-    ZOLI("reefback_leviathan_zoli", "swim", null, "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x615D84, 0xF8F8F8), new Body(4.978F, 4.0F, 4.0F)),
+    ZOLI("reefback_leviathan_zoli", "swim", null, "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x615D84, 0xF8F8F8), new Body(5.272F, 4.0F, 4.0F)),
 
     /** The 4546B resource pack's: one item model on an invisible host. */
     PACK_4546B("reefback_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4C6A78, 0xD8E8E0), new Body(1.0F, 4.0F, 4.0F));
@@ -120,5 +120,21 @@ public enum ReefbackLeviathanVariant implements FaunaVariant, Striking
     public String key()
     {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * How far forward each model is set, in blocks: its donor drew it from the shoulders back, and
+     * the body it is drawn on is centred. Measured from above in a client, nose and tail.
+     */
+    @Override
+    public float renderOffsetForward()
+    {
+        return switch (this)
+        {
+            case EMBER -> 17.4F;
+            case FLOW -> 19.8F;
+            case ZOLI -> 4.0F;
+            default -> 0.0F;
+        };
     }
 }

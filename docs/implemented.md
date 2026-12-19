@@ -293,8 +293,14 @@ Ember's Ghost is drawn as Ember draws it, translucent with its own skin added at
 Animations play on the occasions Ember plays them: its Ghost runs a second loop for as long as it
 hunts, and its Reaper shows a roar when it roars. The Reaper's strike is the animation Ember plays while
 it holds its prey: played once at a bite, and over and over through a grab. A segment points where
-the body points, down a dive as well as round a turn. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
-computed and no lift is set. Their sounds are vanilla ones standing in.
+the body points, down a dive as well as round a turn. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **All twenty variants have been stood up in a client and measured from above**, nose and tail against
+markers at the animal's own height. Ember's Reaper and Ghost came out 76 and 96 blocks long and are now 55
+and 107; ten other scales were out by up to a third and are corrected; and every model drawn whole sat
+with its head near the animal's middle, half a body behind the boxes a diver hits, because its donor drew
+it from the shoulders back. Each is now set forward by a measured distance (`FaunaVariant.renderOffsetForward`),
+so that all lie within a few blocks of centred. Lengths are right to about a twentieth: a tail in mid-stroke
+moves the figure that much, and the 4546B Sea Emperor's more, whose last correction was not measured again.
+Not checked there: any of them swimming, in water, hunting or seizing, and the Sea Treader walking. Their sounds are vanilla ones standing in.
 
 **What the leviathans do not do yet**, each of which the game has:
 

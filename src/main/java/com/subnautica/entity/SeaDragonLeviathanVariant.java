@@ -25,10 +25,10 @@ public enum SeaDragonLeviathanVariant implements FaunaVariant, Striking
         new Body(8.120F, 4.0F, 4.0F)),
 
     /** zoli2D's newer model: 20 bones on a 1024px skin, drawn sixty-six blocks long as it comes. */
-    ZOLI("sea_dragon_leviathan_zoli", "swim", "attack", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x3F5434, 0xF8F8F8), new Body(1.692F, 4.0F, 4.0F)),
+    ZOLI("sea_dragon_leviathan_zoli", "swim", "attack", "zoli2D's Subnautica", "All Rights Reserved", new Egg(0x3F5434, 0xF8F8F8), new Body(1.487F, 4.0F, 4.0F)),
 
     /** The 4546B resource pack's: a body and a head as item models on an invisible host. */
-    PACK_4546B("sea_dragon_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4A5A3C, 0xE8D8A0), new Body(1.0F, 4.0F, 4.0F));
+    PACK_4546B("sea_dragon_leviathan_4546b", Pack4546B.NO_ANIMATION, null, Pack4546B.DONOR, Pack4546B.LICENCE, new Egg(0x4A5A3C, 0xE8D8A0), new Body(0.753F, 4.0F, 4.0F));
 
     private final String model;
     private final RawAnimation swim;
@@ -121,5 +121,21 @@ public enum SeaDragonLeviathanVariant implements FaunaVariant, Striking
     public String key()
     {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * How far forward each model is set, in blocks: its donor drew it from the shoulders back, and
+     * the body it is drawn on is centred. Measured from above in a client, nose and tail.
+     */
+    @Override
+    public float renderOffsetForward()
+    {
+        return switch (this)
+        {
+            case EMBER -> 28.4F;
+            case FLOW -> 25.4F;
+            case ZOLI -> 32.3F;
+            default -> 0.0F;
+        };
     }
 }

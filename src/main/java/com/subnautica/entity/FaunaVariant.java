@@ -100,6 +100,17 @@ public interface FaunaVariant
     }
 
     /**
+     * How far forward of the animal's middle the model is set, in blocks at its ordinary size. A
+     * small creature's model is as good as centred and wants none; a leviathan's donor drew it
+     * from the head or the shoulders back, which on a body a hundred blocks long leaves the model
+     * half a body behind the boxes a diver hits.
+     */
+    default float renderOffsetForward()
+    {
+        return 0.0F;
+    }
+
+    /**
      * How the donor's renderer finishes the model: solid, as nearly all are, or as something else.
      */
     default Finish finish()
