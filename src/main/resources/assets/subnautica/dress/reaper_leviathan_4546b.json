@@ -1,0 +1,16 @@
+{
+  "host": "zombie",
+  "length": 55.0,
+  "parts": [
+    {
+      "slot": "offhand",
+      "model": "subnautica:creature_4546b/reaper_body",
+      "glow": "subnautica:creature_4546b/reaper_body_glow"
+    },
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/reaper_head",
+      "glow": "subnautica:creature_4546b/reaper_head_glow"
+    }
+  ]
+}

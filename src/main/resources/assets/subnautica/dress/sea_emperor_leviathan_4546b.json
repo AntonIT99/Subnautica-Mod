@@ -1,0 +1,16 @@
+{
+  "host": "zombie",
+  "length": 180.0,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/sea_emperor_body",
+      "glow": "subnautica:creature_4546b/sea_emperor_body_glow"
+    },
+    {
+      "slot": "offhand",
+      "model": "subnautica:creature_4546b/sea_emperor_head",
+      "glow": "subnautica:creature_4546b/sea_emperor_head_glow"
+    }
+  ]
+}

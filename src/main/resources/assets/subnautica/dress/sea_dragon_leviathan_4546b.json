@@ -1,0 +1,15 @@
+{
+  "host": "zombie",
+  "length": 112.0,
+  "parts": [
+    {
+      "slot": "offhand",
+      "model": "subnautica:creature_4546b/sea_dragon_body"
+    },
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/sea_dragon_head",
+      "glow": "subnautica:creature_4546b/sea_dragon_head_glow"
+    }
+  ]
+}

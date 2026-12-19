@@ -1,0 +1,11 @@
+{
+  "host": "zombie",
+  "length": 20.0,
+  "parts": [
+    {
+      "slot": "mainhand",
+      "model": "subnautica:creature_4546b/sea_treader",
+      "glow": "subnautica:creature_4546b/sea_treader_glow"
+    }
+  ]
+}

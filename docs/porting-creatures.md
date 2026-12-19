@@ -514,6 +514,30 @@ result backwards.
 - Resource packs built for Optifine may draw a creature entirely in the emissive layer: the 4546B
   pack's `creatures/peeper.png` is a 1x1 transparent stub and `peeper_e.png` carries the art.
 
+## Re-running the import script
+
+`scripts/import-donor-model.py` is the record, so re-running it is how you find out whether what
+is shipped is still what was declared. Two things to know before you read its output.
+
+**Run it as `python scripts/import-donor-model.py`, not `python -I`.** Pillow lives in the user
+site-packages, which isolated mode excludes, and the script needs it only when it reaches the
+4546B dresses - so under `-I` it imports everything else happily and then dies at `take_worn`
+with `ModuleNotFoundError: No module named 'PIL'`. A run that dies there has already written most
+of its files, which makes it look like it worked.
+
+**Expect formatting churn that is not a change.** The script writes its JSON expanded, one array
+element per line, while much of what is shipped was written compact. A re-run therefore reports
+about a hundred modified files whose content is identical once parsed. Check before reverting or
+committing them, with something that compares the parsed documents rather than the bytes:
+
+```powershell
+git status --short | Select-String '^ M' | ForEach-Object { $_.Line.Substring(3) }
+```
+
+and for each, `json.loads(git show HEAD:<path>)` against `json.loads(<path>)`. When the two agree,
+revert the file; shipping the reformat would bury the real change in it. This is how the five
+missing leviathan dresses were found: ninety-seven files were churn and sixty-five were new.
+
 ## Porting a creature in a shared checkout
 
 More than one session works in this tree at once, and a creature is a wide change: fourteen model
