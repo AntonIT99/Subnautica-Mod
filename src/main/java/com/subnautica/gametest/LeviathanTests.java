@@ -10,7 +10,9 @@ import com.subnautica.entity.ReaperLeviathan;
 import com.subnautica.entity.ReaperLeviathanVariant;
 import com.subnautica.entity.ReefbackLeviathan;
 import com.subnautica.entity.SeaDragonLeviathan;
+import com.subnautica.entity.SeaTreaderLeviathan;
 import com.subnautica.entity.Trail;
+import com.subnautica.registry.ModBlocks;
 import com.subnautica.registry.ModEntities;
 import com.subnautica.world.crater.LeviathanPlacements;
 import com.subnautica.world.crater.LeviathanPlacements.Placement;
@@ -21,13 +23,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -229,6 +234,72 @@ public final class LeviathanTests
         helper.assertTrue(fireballs.size() >= 5, "a Sea Dragon's breath threw " + fireballs.size() + " fireballs, which is not a barrage");
         helper.assertFalse(dragon.isBreathing(), "a Sea Dragon is still breathing fire after the breath should have ended");
         fireballs.forEach(Entity::discard);
+        helper.succeed();
+    }
+
+    /** What a Sea Treader puts its foot on is hurt, and not again on the very next step. */
+    @GameTest(template = "empty")
+    public static void aSeaTreaderTreadsOnWhatIsUnderIt(GameTestHelper helper)
+    {
+        SeaTreaderLeviathan treader = still(helper, ModEntities.SEA_TREADER_LEVIATHAN, new Vec3(2.5, 3.0, 1.5));
+        IronGolem underfoot = golemAt(helper, treader.position().add(0.0, 0.5, 0.0));
+
+        float before = underfoot.getHealth();
+        treader.tread();
+        helper.assertTrue(underfoot.getHealth() < before, "a Sea Treader trod on something and it was unharmed");
+
+        float trodden = underfoot.getHealth();
+        treader.tread();
+        helper.assertValueEqual(underfoot.getHealth(), trodden, "what a second tread in the same moment takes");
+        helper.succeed();
+    }
+
+    /**
+     * A Sea Treader's shale comes up, stands, and sinks back leaving water.
+     *
+     * <p>
+     * The floor is laid by hand beside the arena, because a lump needs ground under it and these
+     * leviathans stand outside their own three-block arena; it is taken up again at the end. The
+     * steps are called directly rather than walked, for the reason the Sea Dragon's breath is.
+     */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void aSeaTreadersShaleSinksBackAgain(GameTestHelper helper)
+    {
+        SeaTreaderLeviathan treader = still(helper, ModEntities.SEA_TREADER_LEVIATHAN, new Vec3(2.5, 4.0, 1.5));
+        BlockPos stood = treader.blockPosition();
+        List<BlockPos> floor = new ArrayList<>();
+        for (int x = -3; x <= 3; x++)
+        {
+            for (int z = -3; z <= 3; z++)
+            {
+                BlockPos under = stood.offset(x, -1, z);
+                floor.add(under);
+                helper.getLevel().setBlockAndUpdate(under, Blocks.STONE.defaultBlockState());
+                helper.getLevel().setBlockAndUpdate(under.above(), Blocks.WATER.defaultBlockState());
+            }
+        }
+
+        for (int step = 0; step < 60 && treader.shaleStanding() == 0; step++)
+        {
+            treader.turnUpShale();
+        }
+        int standing = treader.shaleStanding();
+        helper.assertTrue(standing > 0, "sixty steps of a Sea Treader turned up no shale at all");
+        helper.assertTrue(standing <= 6, "a Sea Treader is holding " + standing + " lumps of shale, which is over its own limit");
+
+        BlockPos lump = floor.stream().map(BlockPos::above).filter(at -> helper.getLevel().getBlockState(at).is(ModBlocks.SHALE_OUTCROP.get())).findFirst()
+            .orElseThrow(() -> new GameTestAssertException("a Sea Treader counts shale it has not placed"));
+
+        for (int tick = 0; tick < 620; tick++)
+        {
+            treader.tick();
+        }
+        helper.assertValueEqual(treader.shaleStanding(), 0, "the lumps a Sea Treader still holds after they should have sunk");
+        helper.assertTrue(helper.getLevel().getBlockState(lump).is(Blocks.WATER),
+            "a Sea Treader's shale sank and left " + helper.getLevel().getBlockState(lump) + " rather than the water it displaced");
+
+        floor.forEach(at -> helper.getLevel().setBlockAndUpdate(at, Blocks.AIR.defaultBlockState()));
+        floor.forEach(at -> helper.getLevel().setBlockAndUpdate(at.above(), Blocks.AIR.defaultBlockState()));
         helper.succeed();
     }
 

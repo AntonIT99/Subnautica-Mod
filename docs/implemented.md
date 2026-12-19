@@ -276,7 +276,7 @@ A hunter circles, charges and draws off (`LeviathanHuntGoal`).
 | Ghost Leviathan | 3 | 1 024 | Circles briefly, charges and bites for 17, a juvenile for 11, then draws off and ignores everyone for half a minute. |
 | Sea Dragon Leviathan | 4 | 833 | Swallows what is at its mouth, which kills; swats what is beside it for 8 and throws it; spits a rock for 8 at a diver 16 to 56 blocks off. Immune to fire. |
 | Reefback Leviathan | 4 | 1 024 | Harmless. Drifts at the depth it was put at; hurries for five seconds when hurt. The flora on its back is not built. |
-| Sea Treader Leviathan | 1 | 500 | Harmless. Walks the seabed round its place. Its herd routes, its shale and its tread are not built. |
+| Sea Treader Leviathan | 1 | 500 | Harmless to leave alone. Walks the seabed round its place, turning up shale as it goes, and hurts what it treads on for 6. Its herd routes are not built. |
 | Sea Emperor Leviathan | 2 | 1 024 | Harmless. Spawn egg only, until its aquarium exists. |
 | Sea Emperor Leviathan Baby | 2 | 60 | Harmless. Spawn egg only, until the story exists. |
 
@@ -308,10 +308,31 @@ Not checked there: any of them swimming, in water, hunting or seizing, and the S
 | --- | --- | --- |
 | The Reaper's grab | Where its next bite would kill a diver it seizes them instead, and it seizes a Seamoth and shakes it. | The diver's is built. The Seamoth's and the Prawn Suit's wait for there to be one. |
 | The Sea Treader's herd routes | Herds follow set paths through the Sea Treader's Path, its tunnel and along the Grand Reef's edge, pausing to graze. | Each strolls the seabed within 48 blocks of where the game places it. The routes are not in the data the map importer reads. |
-| The Sea Treader's shale | Each step may turn up none to three Shale Outcrops, which sink back after a while; a diver trodden on is hurt. | Neither. |
 | The flora on the Reefback | Plants and coral grow on its back, and fall to the seabed when it dies. | Its back is bare. |
 | The Ghost and the Cyclops | A grown one pushes, drags and overturns the submarine. | Nothing: there are no vehicles yet. |
 | The Sea Emperor's voice | It speaks to the diver telepathically. | Silence. The pack recorded it nine times and gave none of them a far take, and a voice here is a near and a far. |
+
+**The Sea Treader turns up shale, and treads on things.** The game has it spawn "0-3 Shale
+Outcrops" with each step, which "slowly sink back into the ground after a short amount of time",
+and its perk in the wiki's own infobox is exactly that: *Unearths Shale Outcrops*. Here a step in
+three brings up none to two lumps within a couple of blocks of its feet, and each sinks back after
+half a minute. The sinking is not decoration - it is the balance. A herd that left permanent shale
+would turn the Sea Treader's Path into a quarry, and the game's treaders are a renewable source
+precisely because what they leave does not last.
+
+It takes back only its own lumps, which it remembers and saves with itself, so a diver who mines
+one and builds there keeps what they built, and a natural outcrop that happens to share the spot
+is never in that list. What is left behind is the water the lump displaced, not an air pocket. It
+holds at most six at a time.
+
+Treading hurts 6 of a diver's 20, with a second between treads, and it spares other treaders: a
+herd walks close together and the game's do not trample each other. Both of these hang off the
+step, which is the same hook its footstep sound uses.
+
+**Its herd routes are still not built.** The game's herds follow predetermined paths through the
+Sea Treader's Path, the biome's cave system and along the edge of the Grand Reef, and those routes
+are not in the data this mod reads. What can be built without them is the herd itself - treaders
+keeping company rather than each strolling alone - and that is the next thing here.
 
 **The Sea Dragon breathes fire.** The game calls it the Fire Breath and describes "a sustained
 barrage of small fireballs covering a wide area" that "can deal lots of damage in a short time",
