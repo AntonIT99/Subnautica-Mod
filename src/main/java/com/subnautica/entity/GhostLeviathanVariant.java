@@ -27,7 +27,7 @@ public enum GhostLeviathanVariant implements FaunaVariant, Striking, Segmented
     /**
      * Subnautica Ember, recovered from Java, as that mod draws it: a head of 60 bones and fourteen tail
      * segments of 13 behind it, in seven skins from the neck to the tip. Ember draws it translucent
-     * and glowing; here it is drawn solid, like every other creature.
+     * and glowing, and so is it drawn here: see {@link #finish()}.
      */
     EMBER("ghost_leviathan_ember", new Moves("animation.ghost_leviathan_ember.standart", null, "animation.ghost_leviathan_ember.aggrod", null),
         new Origin("se (Subnautica Ember)", "All Rights Reserved", new Egg(0x6E84A2, 0xA8E8E8)), new Body(4.745F, 4.0F, 4.0F),
