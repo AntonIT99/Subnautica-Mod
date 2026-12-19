@@ -28,6 +28,13 @@ public interface Striking
         return null;
     }
 
+    /** What it plays, over and over, for as long as it holds prey in its jaws, or null. */
+    @Nullable
+    default RawAnimation hold()
+    {
+        return null;
+    }
+
     /** What it plays, once, when it roars, or null. Ember's Reaper has one, four seconds long. */
     @Nullable
     default RawAnimation roar()

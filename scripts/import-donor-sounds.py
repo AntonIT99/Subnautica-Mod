@@ -47,6 +47,16 @@ VOICES = [
     ("lava_lizard", "lava_lizard", ["a", "b", "c"]),
     ("sandshark", "sandshark", ["a", "b", "c"]),
     ("stalker", "stalker", ["a", "b", "c"]),
+    # The five leviathans the pack recorded near and far. Its ghost leviathan is filed under the
+    # species' older name, ghostray, and its reefback has an unsuffixed take beside its "a".
+    ("ghost_leviathan", "ghostray", ["a", "b", "c"]),
+    ("reaper_leviathan", "reaper", ["a", "b", "c"]),
+    ("reefback_leviathan", "reefback", ["", "a"]),
+    ("sea_dragon_leviathan", "sea_dragon", ["a", "b", "c", "d"]),
+    # Two takes and not three: the pack's sea_treader_c.ogg is an MP3 with an .ogg name - it
+    # begins ff fb and not OggS - which Minecraft cannot play. Its distant partner is a real Ogg
+    # and is left behind with it, since a far take with no near one has nothing to be far for.
+    ("sea_treader_leviathan", "sea_treader", ["a", "b"]),
 ]
 
 
@@ -80,6 +90,13 @@ EVENTS = [
     ("lava_lizard/fire_distant", "lava_lizard_distant_fire"),
     ("mesmer/attack", "mesmer_attack"),
     ("mesmer/attack_distant", "mesmer_attack_distant"),
+    # The pack recorded the Reaper's grab as its own event, which is the moment it is for.
+    ("reaper_leviathan/grab", "reaper_grab"),
+    ("reaper_leviathan/grab_distant", "reaper_grab_distant"),
+    # A sea treader's step, unlike a crawler's, has a far take and wants one: the animal is
+    # twenty metres tall and the game's herds are heard coming.
+    ("sea_treader_leviathan/step", "sea_treader_step"),
+    ("sea_treader_leviathan/step_distant", "sea_treader_step_distant"),
 ]
 
 

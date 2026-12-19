@@ -46,6 +46,7 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
     private final RawAnimation strike;
     private final RawAnimation roused;
     private final RawAnimation roar;
+    private final RawAnimation hold;
     private final String donor;
     private final String licence;
     private final Egg egg;
@@ -64,6 +65,8 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
         this.strike = moves.strike() == null ? null : RawAnimation.begin().thenPlay(moves.strike());
         this.roused = moves.roused() == null ? null : RawAnimation.begin().thenLoop(moves.roused());
         this.roar = moves.roar() == null ? null : RawAnimation.begin().thenPlay(moves.roar());
+        // Ember loops its attack for as long as its Reaper holds prey; the others' attacks serve the same way.
+        this.hold = moves.strike() == null ? null : RawAnimation.begin().thenLoop(moves.strike());
         this.donor = origin.donor();
         this.licence = origin.licence();
         this.egg = origin.egg();
@@ -144,6 +147,13 @@ public enum ReaperLeviathanVariant implements FaunaVariant, Striking, Segmented
     public RawAnimation roused()
     {
         return this.roused;
+    }
+
+    @Override
+    @Nullable
+    public RawAnimation hold()
+    {
+        return this.hold;
     }
 
     @Override

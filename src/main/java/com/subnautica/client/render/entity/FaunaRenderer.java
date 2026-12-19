@@ -2,7 +2,6 @@ package com.subnautica.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.subnautica.Subnautica;
 import com.subnautica.entity.Burrower;
 import com.subnautica.entity.Fauna;
@@ -10,6 +9,7 @@ import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.Leviathan;
 import com.subnautica.entity.Segmented;
 import com.subnautica.entity.Trail;
+import org.joml.Quaternionf;
 
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -96,8 +96,8 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
      * <p>
      * The body is centred on the entity, so the head is moved forward until its nose is at the
      * front of the body. Each segment is then set down one link further back along the body as
-     * {@link Leviathan} has laid it out, which bends where the animal has turned, and turned to
-     * point the way the body runs there. A segment is the same pass GeckoLib makes for a layer, a
+     * {@link Leviathan} has laid it out, which bends where the animal has turned or dived, and
+     * turned to point the way the body runs there. A segment is the same pass GeckoLib makes for a layer, a
      * second model through this renderer: it gets the variant's scale like the head, and it is not
      * animated, because the donor's segments are not.
      *
@@ -128,17 +128,27 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
         {
             double behindNose = (trail.headFront() + (index + 1) * trail.spacing()) * size;
             Vec3 at = heading.scale(bodyLength / 2.0D - behindNose);
-            float turn = 0.0F;
+            Quaternionf turn = new Quaternionf();
             if (entity instanceof Leviathan leviathan)
             {
                 at = leviathan.bodyPoint(behindNose, partialTick).subtract(origin);
-                // GeckoLib turns the pass by the entity's own yaw; this is what is left to turn.
-                turn = bodyYaw - leviathan.bodyYaw(behindNose, partialTick);
+                // GeckoLib turns the pass to the entity's heading; this takes the heading to where the
+                // body points here, in all three dimensions, so no sign or axis has to be got right.
+                Vec3 pointing = leviathan.bodyDirection(behindNose, partialTick);
+                if (heading.dot(pointing) > -0.99D)
+                {
+                    turn.rotationTo((float) heading.x, (float) heading.y, (float) heading.z, (float) pointing.x, (float) pointing.y, (float) pointing.z);
+                }
+                else
+                {
+                    // Doubled straight back there is no shortest way round, and it turns about the upright.
+                    turn.rotationY(Mth.PI);
+                }
             }
             ResourceLocation skin = Subnautica.id("textures/entity/" + trail.skin(index) + ".png");
             poseStack.pushPose();
             poseStack.translate(at.x, at.y, at.z);
-            poseStack.mulPose(Axis.YP.rotationDegrees(turn));
+            poseStack.mulPose(turn);
             RenderType body = ghostly ? RenderType.entityTranslucent(skin) : RenderType.entityCutoutNoCull(skin);
             reRender(segment, poseStack, bufferSource, entity, body, bufferSource.getBuffer(body), partialTick, packedLight, OverlayTexture.NO_OVERLAY, WHITE);
             if (ghostly)

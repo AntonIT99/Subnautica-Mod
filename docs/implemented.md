@@ -272,7 +272,7 @@ A hunter circles, charges and draws off (`LeviathanHuntGoal`).
 
 | Species | Models | Health | What it does |
 | --- | --- | --- | --- |
-| Reaper Leviathan | 4 | 833 | Ignores a diver within four blocks of the surface. Circles for eight seconds, roars, charges and bites for 16. Roars when hurt. The grab is not built. |
+| Reaper Leviathan | 4 | 833 | Ignores a diver within four blocks of the surface. Circles for eight seconds, roars, charges and bites for 16. Where a bite would kill it seizes instead: holds its prey at the mandibles for a second, roaring, pulls it in and kills it; nothing gets off. Roars when hurt. |
 | Ghost Leviathan | 3 | 1 024 | Circles briefly, charges and bites for 17, a juvenile for 11, then draws off and ignores everyone for half a minute. |
 | Sea Dragon Leviathan | 4 | 833 | Swallows what is at its mouth, which kills; swats what is beside it for 8 and throws it; spits a rock for 8 at a diver 16 to 56 blocks off. Immune to fire. |
 | Reefback Leviathan | 4 | 1 024 | Harmless. Drifts at the depth it was put at; hurries for five seconds when hurt. The flora on its back is not built. |
@@ -292,14 +292,15 @@ hits bend with it. A body drawn as one model stays straight, so its boxes match 
 Ember's Ghost is drawn as Ember draws it, translucent with its own skin added at full brightness.
 Animations play on the occasions Ember plays them: its Ghost runs a second loop for as long as it
 hunts, and its Reaper shows a roar when it roars. The Reaper's strike is the animation Ember plays while
-it holds its prey, played here once at a bite, because the grab is not built. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
+it holds its prey: played once at a bite, and over and over through a grab. A segment points where
+the body points, down a dive as well as round a turn. The 4546B variants move as that map's did, on a posed host; the Sea Treader is one of them. **None has been looked at in a client yet**, so every scale is as
 computed and no lift is set. Their sounds are vanilla ones standing in.
 
 **What the leviathans do not do yet**, each of which the game has:
 
 | Missing | What the game does | What stands in |
 | --- | --- | --- |
-| The Reaper's grab | Where its next bite would kill a diver it seizes them instead, and it seizes a Seamoth and shakes it. | It bites, and a bite can kill. |
+| The Reaper's grab | Where its next bite would kill a diver it seizes them instead, and it seizes a Seamoth and shakes it. | The diver's is built. The Seamoth's and the Prawn Suit's wait for there to be one. |
 | The Sea Dragon's fireball barrage | Besides the single molten rock it fires a spread of small fireballs over a wide area, 12 to 72 of a diver's hundred. | The single rock only. |
 | The Sea Treader's herd routes | Herds follow set paths through the Sea Treader's Path, its tunnel and along the Grand Reef's edge, pausing to graze. | Each strolls the seabed within 48 blocks of where the game places it. The routes are not in the data the map importer reads. |
 | The Sea Treader's shale | Each step may turn up none to three Shale Outcrops, which sink back after a while; a diver trodden on is hurt. | Neither. |

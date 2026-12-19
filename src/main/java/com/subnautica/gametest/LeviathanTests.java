@@ -281,6 +281,56 @@ public final class LeviathanTests
         helper.succeed();
     }
 
+    /**
+     * A Reaper seizes what its bite would kill: the prey rides at its jaws and cannot get off, is
+     * held for the game's second and the pull, and dies. What a bite would not kill is only bitten.
+     */
+    @GameTest(template = "empty")
+    public static void aReaperSeizesWhatItsBiteWouldKill(GameTestHelper helper)
+    {
+        ReaperLeviathan reaper = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 3.0, 1.5));
+        IronGolem hale = golemAt(helper, reaper.head());
+        reaper.strike(hale);
+        helper.assertFalse(reaper.isHolding() || hale.isPassenger(), "a Reaper seized something its bite would not kill");
+
+        IronGolem spent = golemAt(helper, reaper.head());
+        spent.setHealth(10.0F);
+        helper.assertTrue(reaper.wouldKill(spent), "ten health outlasts a bite of sixteen");
+        reaper.strike(spent);
+        helper.assertTrue(reaper.isHolding() && spent.getVehicle() == reaper, "a Reaper bit what it should have seized");
+        helper.assertValueEqual(spent.getHealth(), 10.0F, "the health of something only just seized");
+
+        spent.stopRiding();
+        helper.assertTrue(spent.getVehicle() == reaper, "something got out of a Reaper's jaws by asking");
+
+        for (int tick = 0; tick < 45 && spent.isAlive(); tick++)
+        {
+            reaper.tick();
+            helper.assertTrue(tick >= 38 || spent.isAlive(), "a Reaper killed what it held after " + tick + " ticks, without the pause");
+        }
+        helper.assertFalse(spent.isAlive(), "something lived through a Reaper's jaws");
+        helper.assertFalse(reaper.isHolding(), "a Reaper still holds what it has killed");
+        helper.succeed();
+    }
+
+    /** A segment of a body that dives points down: the body's direction is one in three dimensions. */
+    @GameTest(template = "empty")
+    public static void aTrailedBodyPointsDownADive(GameTestHelper helper)
+    {
+        ReaperLeviathan reaper = still(helper, ModEntities.REAPER_LEVIATHAN, new Vec3(4.5, 30.0, 4.5));
+        wear(reaper, ReaperLeviathanVariant.EMBER.ordinal());
+        reaper.tick();
+        helper.assertTrue(Math.abs(reaper.bodyDirection(20.0, 1.0F).y) < CLOSE_ENOUGH, "a level body points up or down");
+        for (int tick = 0; tick < 12; tick++)
+        {
+            reaper.setPos(reaper.getX(), reaper.getY() - 2.0, reaper.getZ());
+            reaper.tick();
+        }
+        double down = reaper.bodyDirection(20.0, 1.0F).y;
+        helper.assertTrue(down < -0.3, "twenty blocks behind the nose of a diving body it points " + down + ", not down");
+        helper.succeed();
+    }
+
     /** How far a body's last part lies from the straight line behind its nose on its heading. */
     private static double offLine(Leviathan leviathan)
     {

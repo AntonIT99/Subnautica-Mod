@@ -1,11 +1,17 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
 import net.minecraft.Util;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -15,6 +21,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * The Reaper Leviathan: fifty-five metres of the thing a diver hears before seeing.
@@ -28,8 +35,10 @@ import net.minecraft.world.level.Level;
  * roars again when it is hurt, as the game's does.
  *
  * <p>
- * Its 5 000 health is 833 at the sixth this mod keeps the stalker's 300 at. The grab, which the
- * game uses in place of a bite that would kill, is not built. The roar is a vanilla sound standing
+ * Its 5 000 health is 833 at the sixth this mod keeps the stalker's 300 at. Where a bite would
+ * kill it seizes instead, as the game's does: see {@link #strike}. It seizes living things only;
+ * the game's also takes a Seamoth and a Prawn Suit and shakes them, and there are none here yet.
+ * The roar is a vanilla sound standing
  * in: the donor pack has the Reaper's own at three distances, and {@code CreatureVoices} carries two.
  */
 public class ReaperLeviathan extends Leviathan
@@ -44,7 +53,18 @@ public class ReaperLeviathan extends Leviathan
     private static final int WITHDRAW_TICKS = 100;
     private static final int ROAR_PAUSE = 60;
 
+    /** How long it holds what it has seized, roaring, before it pulls it in: the game's "pause for a second". */
+    private static final int HOLD_TICKS = 20;
+    /** How long the pull into the mouth takes. */
+    private static final int PULL_TICKS = 20;
+    /** How far ahead of the mouth the mandibles hold their prey, in blocks. */
+    private static final double HOLD_OUT = 3.0D;
+
+    private static final EntityDataAccessor<Boolean> HOLDING = SynchedEntityData.defineId(ReaperLeviathan.class, EntityDataSerializers.BOOLEAN);
+
     private int roarPause;
+    /** How long the present hold has lasted. Each side counts its own, from the one synced flag. */
+    private int held;
 
     public ReaperLeviathan(EntityType<? extends ReaperLeviathan> type, Level level)
     {
@@ -70,6 +90,95 @@ public class ReaperLeviathan extends Leviathan
     public boolean notices(LivingEntity target)
     {
         return distanceTo(target) <= SIGHT && level().getSeaLevel() - target.getY() > UNSEEN_DEPTH;
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder)
+    {
+        super.defineSynchedData(builder);
+        builder.define(HOLDING, false);
+    }
+
+    /**
+     * Bites, or seizes: "if the next attack were to kill the player, this will be performed
+     * instead". What is seized rides at the mandibles, cannot get off, is held for a second while
+     * the Reaper roars, is drawn into the mouth and dies there.
+     */
+    @Override
+    public boolean strike(LivingEntity target)
+    {
+        if (wouldKill(target) && getPassengers().isEmpty() && target.startRiding(this, true))
+        {
+            this.entityData.set(HOLDING, true);
+            this.held = 0;
+            this.roarPause = 0;
+            roar();
+            return true;
+        }
+        return super.strike(target);
+    }
+
+    /** Whether a bite would be the end of something: what it has left is no more than a bite takes. */
+    public boolean wouldKill(LivingEntity target)
+    {
+        return target.getHealth() + target.getAbsorptionAmount() <= BITE;
+    }
+
+    @Override
+    public boolean isHolding()
+    {
+        return this.entityData.get(HOLDING);
+    }
+
+    private void holdPrey()
+    {
+        if (!isHolding())
+        {
+            // A hold does not outlast a saved world; whatever is still aboard is let go.
+            if (!getPassengers().isEmpty())
+            {
+                ejectPassengers();
+            }
+            return;
+        }
+        if (!(getFirstPassenger() instanceof LivingEntity prey) || !prey.isAlive())
+        {
+            release();
+        }
+        else if (this.held >= HOLD_TICKS + PULL_TICKS)
+        {
+            prey.hurt(damageSources().mobAttack(this), Float.MAX_VALUE);
+            release();
+        }
+    }
+
+    private void release()
+    {
+        // The flag first: while it is set nothing gets off.
+        this.entityData.set(HOLDING, false);
+        ejectPassengers();
+    }
+
+    /** Held at the mandibles, ahead of the mouth, and drawn in to it over the last second. */
+    @Override
+    protected void positionRider(Entity passenger, Entity.MoveFunction callback)
+    {
+        double pulled = Mth.clamp((this.held - HOLD_TICKS) / (double) PULL_TICKS, 0.0D, 1.0D);
+        Vec3 at = head().add(heading().scale(HOLD_OUT * (1.0D - pulled)));
+        callback.accept(passenger, at.x, at.y - passenger.getBbHeight() / 2.0D, at.z);
+    }
+
+    /**
+     * Nothing gets off a Reaper that is holding it: not by the dismount key, and not by anything
+     * else that asks politely. It lets go itself, or dies, or is gone.
+     */
+    public static void holdFast(EntityMountEvent event)
+    {
+        if (event.isDismounting() && event.getEntityBeingMounted() instanceof ReaperLeviathan reaper && reaper.isHolding() && reaper.isAlive() && !reaper.isRemoved()
+            && event.getEntityMounting().isAlive())
+        {
+            event.setCanceled(true);
+        }
     }
 
     @Override
@@ -102,6 +211,11 @@ public class ReaperLeviathan extends Leviathan
         if (this.roarPause > 0)
         {
             this.roarPause--;
+        }
+        this.held = isHolding() ? this.held + 1 : 0;
+        if (!level().isClientSide())
+        {
+            holdPrey();
         }
     }
 

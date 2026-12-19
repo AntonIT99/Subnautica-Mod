@@ -165,6 +165,12 @@ public abstract class Leviathan extends Fauna
         }
     }
 
+    /** Whether it has prey held in its jaws. Only a species that seizes ever does. */
+    public boolean isHolding()
+    {
+        return false;
+    }
+
     /** Whether it has something to hunt, which a variant may show in place of its swim. */
     public boolean isRoused()
     {
@@ -303,6 +309,15 @@ public abstract class Leviathan extends Fauna
         return along(behindNose, partialTick, false);
     }
 
+    /**
+     * Which way the body points at a distance behind its nose, towards the nose: a direction in all
+     * three dimensions, so a body that follows its head down a dive points down where it dives.
+     */
+    public Vec3 bodyDirection(double behindNose, float partialTick)
+    {
+        return along(behindNose, partialTick, true);
+    }
+
     /** Which way the body points at a distance behind its nose, towards the nose, as a yaw in degrees. */
     public float bodyYaw(double behindNose, float partialTick)
     {
@@ -398,7 +413,15 @@ public abstract class Leviathan extends Fauna
         super.registerControllers(controllers);
         controllers.add(new AnimationController<>(this, "strike", 2, state ->
         {
-            RawAnimation strike = this.entityData.get(STRIKING) > 0 && variant() instanceof Striking striking ? striking.strike() : null;
+            if (!(variant() instanceof Striking striking))
+            {
+                return PlayState.STOP;
+            }
+            RawAnimation strike = this.entityData.get(STRIKING) > 0 ? striking.strike() : null;
+            if (isHolding() && striking.hold() != null)
+            {
+                strike = striking.hold();
+            }
             return strike != null ? state.setAndContinue(strike) : PlayState.STOP;
         }));
         controllers.add(new AnimationController<>(this, "roar", 4, state ->

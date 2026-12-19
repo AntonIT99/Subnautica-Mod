@@ -2,6 +2,7 @@ package com.subnautica;
 
 import com.subnautica.block.GatewayIgnition;
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.entity.ReaperLeviathan;
 import com.subnautica.equipment.EquipmentTicker;
 import com.subnautica.equipment.GearDrops;
 import com.subnautica.equipment.ThermalCooking;
@@ -79,6 +80,7 @@ public class Subnautica
         modEventBus.addListener(this::commonSetup);
         // The survival loop listens on the game bus, not the mod bus, and acts only on the server.
         SurvivalTicker.register(NeoForge.EVENT_BUS);
+        NeoForge.EVENT_BUS.addListener(ReaperLeviathan::holdFast);
         // Publishes each dimension's sea level, which a client cannot work out for itself.
         SeaLevelTracker.register(NeoForge.EVENT_BUS);
         GatewayIgnition.register(NeoForge.EVENT_BUS);
