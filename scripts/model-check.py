@@ -189,7 +189,15 @@ def species_length(species: str) -> float:
     for key, metres in table.items():
         if key.replace("_leviathan", "") == species.replace("_leviathan", ""):
             return metres
-    sys.exit(f"{species} has no length in docs/porting-creatures.md; add its row before photographing it")
+    # Names what was read, not only what was wanted: the two differ exactly when somebody has
+    # reformatted a cell, and a row that no longer matches "| Name | 55 m |" drops out of the
+    # table without a word. Saying "34 rows read, nearest sea_emperor_leviathan" points at the
+    # row; saying "no length for sea_emperor_baby" points at the species, which is innocent.
+    near = sorted(key for key in table if any(word in key for word in species.split("_")))
+    sys.exit(f"{species} has no length in docs/porting-creatures.md. {len(table)} rows read"
+             + (f"; nearest {', '.join(near[:4])}" if near else "; no row resembles it")
+             + '. A cell no longer shaped "| Name | 55 m |" leaves the table silently, so look at '
+               "the row before adding another.")
 
 
 def shoot(name: str, settle: int):

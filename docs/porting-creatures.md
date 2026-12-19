@@ -628,6 +628,28 @@ running client: the symptom is a `NoClassDefFoundError` out of nowhere, and the 
   note stood in this file for an hour. A probe fault looks exactly like a mod fault, and twice now
   it has looked exactly like somebody else's fault.
 
+- **A `/fill` of more than 32768 blocks places nothing, and the bridge still answers `ok`.** That
+  is Minecraft's limit on the command, not the bridge's; the command fails in the game and
+  `/command` reports `{"ok":true}` for it exactly as for one that worked. Nothing anywhere says a
+  stage was not built. It had never been met because a stage sized from a creature's hitbox is a
+  few thousand blocks, and every leviathan clears it at once: the Sea Dragon's clearing pass in
+  `scripts/model-check.py` is 196,080 blocks, the Ghost's 141,360, and the smallest of the seven,
+  the Reaper's, is still 97,680. The script now cuts every fill into slabs under the limit.
+
+  Two companions to it, found at the same time and silent in the same way. `setblock` above the
+  world's build height also fails without a word, which a ruler one block per metre tall hits at
+  the Sea Emperor: a post for a 180-metre animal from the stage at y 200 wants y 380 in a world
+  that stops at 320. And a frame taken from further back than the client's render distance comes
+  back empty, which is indistinguishable from a model that never spawned - and the census that
+  guards against the second case passes cheerfully through the first.
+
+  The general shape, which is the part worth carrying: **anything that depends on a number nobody
+  has yet made big is untested at the size where it breaks.** All three of these had been exercised
+  dozens of times on creatures between 0.2 and 7 metres and all three failed on the first animal
+  past 20. Before photographing, measuring or staging anything an order of magnitude larger than
+  what a harness has seen, work out what it asks the game for and whether the game will say no
+  quietly.
+
 - **Commands run in the Overworld** unless prefixed with `execute in subnautica:crater run`. A bare
   `kill @e[type=subnautica:peeper]` silently does nothing.
 - **Sky light dies with depth.** At 14 blocks under the ocean's surface it is down to 1 and every
