@@ -24,8 +24,9 @@ import net.minecraft.world.phys.Vec3;
  * diver is swallowed, "killing them instantly"; beside its body, swatted by an arm for forty of a
  * hundred; further off, it "will open its mouth wide and fire a molten rock". So the bite here
  * kills outright, a diver within reach of its flank who is not at its mouth is swatted for eight
- * and thrown, and one between sixteen and fifty-six blocks off in plain sight has a rock spat at
- * them every eight seconds. The rock is the lava lizard's, which is already a cooled lump that
+ * and thrown, and one between sixteen and fifty-six blocks of its mouth in plain sight has a rock
+ * spat at them every eight seconds. Both throws are measured from the mouth they come out of and
+ * not from the middle of the body, which on an animal this long is fifty-four blocks behind it. The rock is the lava lizard's, which is already a cooled lump that
  * lights nothing; the game's does 12 to 72, and eight of twenty sits in the middle of that.
  *
  * <p>
@@ -136,13 +137,17 @@ public class SeaDragonLeviathan extends Leviathan
         {
             swat(target);
         }
-        double distance = distanceTo(target);
-        if (this.breathPause == 0 && fromMouth(target) <= FIRE_REACH && !reaches(target) && getSensing().hasLineOfSight(target))
+        double fromMouth = fromMouth(target);
+        if (this.breathPause == 0 && fromMouth <= FIRE_REACH && !reaches(target) && getSensing().hasLineOfSight(target))
         {
             openWide();
             return;
         }
-        if (this.rockPause == 0 && distance >= ROCK_NEAREST && distance <= ROCK_FURTHEST && getSensing().hasLineOfSight(target))
+        // The two throws overlap between sixteen and twenty-four blocks, deliberately: the breath
+        // is checked first and wins while it is off its pause, and the rock is what the dragon has
+        // the rest of the time. A dragon that could do nothing at all between breaths would be a
+        // strange thing to swim past.
+        if (this.rockPause == 0 && fromMouth >= ROCK_NEAREST && fromMouth <= ROCK_FURTHEST && getSensing().hasLineOfSight(target))
         {
             spit(target);
         }

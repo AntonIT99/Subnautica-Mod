@@ -327,10 +327,16 @@ The fireballs are the lava lizard's spit, which has already cooled and lights no
 `distanceTo` measures from the middle of the body, and on a 112-block animal the Sea Dragon's teeth
 sit some fifty-four blocks ahead of its position - so a diver "twenty blocks away" can be beside its
 ribs and nowhere near being in front of it. `reaches` was already doing this arithmetic inline and
-now shares it. The breath uses it. **The molten rock still does not**: it picks its target by
-`distanceTo` between sixteen and fifty-six blocks of the body, so it can spit at something behind
-its own head. That is older behaviour someone may have judged by eye, left alone rather than
-changed while a different attack was being built, and it is the next thing to settle here.
+now shares it. **Both of the Sea Dragon's throws use it**: the breath within twenty-four blocks of
+the mouth, the molten rock between sixteen and fifty-six of it. The rock used to measure from the
+body, which meant it could spit at something behind its own head; it was left that way for one
+commit rather than have an attack's range change as a side effect of building a different one, and
+then changed on purpose. The two bands overlap between sixteen and twenty-four blocks, which is
+deliberate: the breath is checked first and wins while it is off its pause, and the rock is what
+the dragon has the rest of the time.
+
+What still measures from the body is right to: how far it notices a diver at all, and the swat,
+which is an arm against its flank.
 
 **Five of the seven leviathans have their own voices**, which is the one thing about a Reaper that
 everybody who has played Subnautica remembers: it is heard long before it is seen. Until now that
