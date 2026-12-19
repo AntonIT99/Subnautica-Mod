@@ -10,6 +10,7 @@ import com.subnautica.entity.ReaperLeviathan;
 import com.subnautica.entity.ReaperLeviathanVariant;
 import com.subnautica.entity.ReefbackLeviathan;
 import com.subnautica.entity.SeaDragonLeviathan;
+import com.subnautica.entity.SeaTreaderHerdGoal;
 import com.subnautica.entity.SeaTreaderLeviathan;
 import com.subnautica.entity.Trail;
 import com.subnautica.registry.ModBlocks;
@@ -300,6 +301,31 @@ public final class LeviathanTests
 
         floor.forEach(at -> helper.getLevel().setBlockAndUpdate(at, Blocks.AIR.defaultBlockState()));
         floor.forEach(at -> helper.getLevel().setBlockAndUpdate(at.above(), Blocks.AIR.defaultBlockState()));
+        helper.succeed();
+    }
+
+    /**
+     * A herd has exactly one animal at its head, and closes up only when it is spread out.
+     *
+     * <p>
+     * The rule tested rather than the walking, since a creature with its AI off never runs a
+     * goal: each treader follows the nearest one with a lower id, so the first of them follows
+     * nobody and cannot be caught in two animals walking at each other for ever.
+     */
+    @GameTest(template = "empty")
+    public static void aSeaTreaderHerdHasOneAtItsHead(GameTestHelper helper)
+    {
+        SeaTreaderLeviathan first = still(helper, ModEntities.SEA_TREADER_LEVIATHAN, new Vec3(1.5, 3.0, 1.5));
+        SeaTreaderLeviathan second = still(helper, ModEntities.SEA_TREADER_LEVIATHAN, new Vec3(1.5, 3.0, 1.5));
+        Vec3 away = first.position().add(30.0, 0.0, 0.0);
+        second.moveTo(away.x, away.y, away.z, 0.0F, 0.0F);
+
+        helper.assertTrue(new SeaTreaderHerdGoal(second, 0.9D).canUse(), "a Sea Treader thirty blocks from the herd is not closing up");
+        helper.assertFalse(new SeaTreaderHerdGoal(first, 0.9D).canUse(), "the treader at the head of the herd is following one behind it, which is how a herd walks on the spot");
+
+        Vec3 beside = first.position().add(10.0, 0.0, 0.0);
+        second.moveTo(beside.x, beside.y, beside.z, 0.0F, 0.0F);
+        helper.assertFalse(new SeaTreaderHerdGoal(second, 0.9D).canUse(), "a Sea Treader already with the herd is still walking towards it");
         helper.succeed();
     }
 

@@ -276,7 +276,7 @@ A hunter circles, charges and draws off (`LeviathanHuntGoal`).
 | Ghost Leviathan | 3 | 1 024 | Circles briefly, charges and bites for 17, a juvenile for 11, then draws off and ignores everyone for half a minute. |
 | Sea Dragon Leviathan | 4 | 833 | Swallows what is at its mouth, which kills; swats what is beside it for 8 and throws it; spits a rock for 8 at a diver 16 to 56 blocks off. Immune to fire. |
 | Reefback Leviathan | 4 | 1 024 | Harmless. Drifts at the depth it was put at; hurries for five seconds when hurt. The flora on its back is not built. |
-| Sea Treader Leviathan | 1 | 500 | Harmless to leave alone. Walks the seabed round its place, turning up shale as it goes, and hurts what it treads on for 6. Its herd routes are not built. |
+| Sea Treader Leviathan | 1 | 500 | Harmless to leave alone. Walks the seabed in herds, turning up shale as it goes, and hurts what it treads on for 6. The game's set routes are not built. |
 | Sea Emperor Leviathan | 2 | 1 024 | Harmless. Spawn egg only, until its aquarium exists. |
 | Sea Emperor Leviathan Baby | 2 | 60 | Harmless. Spawn egg only, until the story exists. |
 
@@ -307,7 +307,7 @@ Not checked there: any of them swimming, in water, hunting or seizing, and the S
 | Missing | What the game does | What stands in |
 | --- | --- | --- |
 | The Reaper's grab | Where its next bite would kill a diver it seizes them instead, and it seizes a Seamoth and shakes it. | The diver's is built. The Seamoth's and the Prawn Suit's wait for there to be one. |
-| The Sea Treader's herd routes | Herds follow set paths through the Sea Treader's Path, its tunnel and along the Grand Reef's edge, pausing to graze. | Each strolls the seabed within 48 blocks of where the game places it. The routes are not in the data the map importer reads. |
+| The Sea Treader's herd routes | Herds follow set paths through the Sea Treader's Path, its tunnel and along the Grand Reef's edge, pausing to graze. | The herd, without the routes: they keep company and graze, but each herd wanders round where the game places it. The paths are not in the data this mod reads. |
 | The flora on the Reefback | Plants and coral grow on its back, and fall to the seabed when it dies. | Its back is bare. |
 | The Ghost and the Cyclops | A grown one pushes, drags and overturns the submarine. | Nothing: there are no vehicles yet. |
 | The Sea Emperor's voice | It speaks to the diver telepathically. | Silence. The pack recorded it nine times and gave none of them a far take, and a voice here is a near and a far. |
@@ -329,10 +329,18 @@ Treading hurts 6 of a diver's 20, with a second between treads, and it spares ot
 herd walks close together and the game's do not trample each other. Both of these hang off the
 step, which is the same hook its footstep sound uses.
 
-**Its herd routes are still not built.** The game's herds follow predetermined paths through the
-Sea Treader's Path, the biome's cave system and along the edge of the Grand Reef, and those routes
-are not in the data this mod reads. What can be built without them is the herd itself - treaders
-keeping company rather than each strolling alone - and that is the next thing here.
+**It walks in a herd, though not on the game's routes.** "The Sea Treader travels in herds", and
+those herds "follow predetermined paths" through the Sea Treader's Path, the biome's cave system
+and the edge of the Grand Reef. The paths are not in the data this mod reads and are still not
+built. The herd is, and it is the half a diver actually sees: a treader that has wandered away
+from company closes the gap and then goes back to grazing.
+
+Which one leads is settled by a rule that sounds arbitrary and is not. Each follows the nearest
+treader with a lower id than its own, which is a total order, so there is always exactly one
+animal that follows nobody and the rest close on it directly or through each other. Two animals
+each walking towards the other is how a herd ends up oscillating on the spot; an order is the
+cheapest way never to have that. Which of them leads does not matter. That one of them does is
+what makes it a herd rather than a crowd.
 
 **The Sea Dragon breathes fire.** The game calls it the Fire Breath and describes "a sustained
 barrage of small fireballs covering a wide area" that "can deal lots of damage in a short time",

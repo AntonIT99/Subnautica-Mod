@@ -51,7 +51,10 @@ import java.util.Map;
  * short amount of time" - and because a herd that paved the Path with permanent shale would be a
  * quarry rather than an animal. It takes back only its own lumps, so a diver who builds where one
  * stood keeps what they built, and it holds at most six at a time. Its
- * steps are heard, though, and from much further off than a crawler's: the pack recorded a near
+ * It walks in herds, as the game's do, though not on the game's routes: see {@link SeaTreaderHerdGoal}.
+ *
+ * <p>
+ * Its steps are heard from much further off than a crawler's: the pack recorded a near
  * and a far take for them, which is the only footstep here that has one.
  */
 public class SeaTreaderLeviathan extends Leviathan
@@ -97,6 +100,9 @@ public class SeaTreaderLeviathan extends Leviathan
     protected void registerGoals()
     {
         super.registerGoals();
+        // Company first, grazing second: a treader that has lost the herd closes the gap before
+        // it goes back to wandering, which is what keeps a herd a herd.
+        this.goalSelector.addGoal(2, new SeaTreaderHerdGoal(this, 0.9D));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.8D));
     }
 
