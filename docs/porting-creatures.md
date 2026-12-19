@@ -451,6 +451,33 @@ the size of the other three donors' mesmers, and the screenshot was what caught 
 `javamodel.rotated_extent(document)` computes it from the written geometry, walking each bone's
 parent chain and turning the corners about every pivot on the way.
 
+### A creature with its AI off is blind, so a sight-gated attack never fires
+
+`getSensing().hasLineOfSight` is refreshed from the AI step, and every leviathan in a game test is
+stood still with `setNoAi(true)`. So the cache is never filled, the mob sees nothing, and anything
+written as "if it can see the target" simply does not happen however long the test ticks it. The
+Sea Dragon's Fire Breath cost three builds to work this out: the dragon held its target, was seven
+blocks from its mouth the whole time, and never breathed. A test that says only "zero fireballs"
+cannot tell you which of those three it was; make it report its own state and one run answers.
+
+The consequence is bigger than one test. **No game test here has ever exercised an attack gated on
+sight**, the Sea Dragon's molten rock included, whatever the test names suggest.
+
+The way out is the one `LeviathanTests` already uses without saying so: `swat` and `strike` are
+public so that a test can call the attack directly, rather than building a world in which `tick`
+decides to. `openWide` is public for the same reason. Test what the attack does; leave when it
+fires to the client.
+
+Two more things about that file, since both cost time:
+
+- `empty.nbt` is **three blocks cubed**. Every leviathan test puts its entities well outside its
+  own arena - a quarter-scale Sea Dragon is twenty-eight blocks long and its mouth is fourteen
+  blocks ahead of its position - and into whatever the shared test world holds there, which may be
+  a neighbour's arena. Fine for arithmetic; not fine for a ray, and not fine for anything that
+  expects to be alone. Clear up what you spawn.
+- A leviathan's middle and its mouth are nowhere near each other. `distanceTo` is the body;
+  `fromMouth` is the teeth. For an animal 112 blocks long they differ by fifty-four.
+
 ### A game test cannot give a creature a player to react to
 
 `GameTestHelper#makeMockPlayer` builds a `Player` and never adds it to the level. It is in no
