@@ -273,6 +273,21 @@ public abstract class Fauna extends WaterAnimal implements GeoEntity
     @Override
     public void playAmbientSound()
     {
+        callOut();
+    }
+
+    /**
+     * Makes this creature heard now, in its own voice, each listener getting the take that suits
+     * their distance.
+     *
+     * <p>
+     * The same thing the ambient timer does, available to a species that has a moment worth being
+     * heard at rather than an interval: the Reaper's roar is one. Keyed by the registry path, so
+     * no entity class names a sound, and a species the pack never recorded falls back to vanilla
+     * and stays silent.
+     */
+    protected void callOut()
+    {
         ModSounds.voiceOf(BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()).ifPresentOrElse(voice -> CreatureVoices.callOut(this, voice), super::playAmbientSound);
     }
 

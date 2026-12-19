@@ -306,7 +306,31 @@ computed and no lift is set. Their sounds are vanilla ones standing in.
 | The Sea Treader's shale | Each step may turn up none to three Shale Outcrops, which sink back after a while; a diver trodden on is hurt. | Neither. |
 | The flora on the Reefback | Plants and coral grow on its back, and fall to the seabed when it dies. | Its back is bare. |
 | The Ghost and the Cyclops | A grown one pushes, drags and overturns the submarine. | Nothing: there are no vehicles yet. |
-| Their own voices | The Reaper is heard long before it is seen. | Vanilla sounds; the donor pack has recordings for the Reaper, the Sea Dragon, the Reefback and the Sea Treader. |
+| The Sea Emperor's voice | It speaks to the diver telepathically. | Silence. The pack recorded it nine times and gave none of them a far take, and a voice here is a near and a far. |
+
+**Five of the seven leviathans have their own voices**, which is the one thing about a Reaper that
+everybody who has played Subnautica remembers: it is heard long before it is seen. Until now that
+was a ravager's roar. The 4546B pack recorded the Reaper, the Ghost, the Sea Dragon, the Reefback
+and the Sea Treader near and far - the Ghost under the species' older name, ghostray - so all five
+go out per listener through `CreatureVoices` like the twelve smaller species, and the Reaper's own
+roar on a charge and on being hurt is now its own three takes rather than vanilla's.
+
+Two of their moments were recorded as events and are wired to the moment rather than to a timer.
+The Reaper's **grab** has a recording of its own, which plays as it seizes a diver, with the roar
+through it. And the Sea Treader's **step** is the only footstep here with a far take, which it
+earns: a crawler's step plays at vanilla's step volume and carries about two blocks, while this
+animal is twenty metres tall and the game's herds are heard coming. So its step goes out per
+listener too, where a crawler's does not.
+
+The Sea Emperor is the one the pack recorded that stays silent. It has nine takes and no far one
+among them, and a voice here is a near take and a far take; a one-sided voice would want a path
+through `CreatureVoices` that does not exist yet. The same gap keeps Subnautica Ember's own
+recordings out - a `gasopod_fart`, a `riverprowler_ambient` and more sit in that donor unused.
+
+One file in the pack is not what its name says: `sea_treader_c.ogg` is an MP3 behind an `.ogg`
+extension, which Minecraft cannot play. The import script reads the Vorbis header to record each
+file's channels and rate, so it refused the file outright rather than shipping something silent.
+That take and its distant partner are dropped and the Sea Treader has two voices instead of three.
 
 ## The quiet half of the reef
 

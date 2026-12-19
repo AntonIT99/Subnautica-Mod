@@ -1,14 +1,14 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
 import net.minecraft.Util;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -35,11 +35,11 @@ import net.minecraft.world.phys.Vec3;
  * roars again when it is hurt, as the game's does.
  *
  * <p>
- * Its 5 000 health is 833 at the sixth this mod keeps the stalker's 300 at. Where a bite would
+ * Its 5 000 health is 833 at the sixth this mod keeps the stalker's 300 at. It roars in its own
+ * voice now, three takes near and three far out of the 4546B pack, and the grab has the
+ * recording the pack made for it. Where a bite would
  * kill it seizes instead, as the game's does: see {@link #strike}. It seizes living things only;
  * the game's also takes a Seamoth and a Prawn Suit and shakes them, and there are none here yet.
- * The roar is a vanilla sound standing
- * in: the donor pack has the Reaper's own at three distances, and {@code CreatureVoices} carries two.
  */
 public class ReaperLeviathan extends Leviathan
 {
@@ -112,6 +112,10 @@ public class ReaperLeviathan extends Leviathan
             this.entityData.set(HOLDING, true);
             this.held = 0;
             this.roarPause = 0;
+            // Both, as the game does: the grab has a recording of its own and the animal roars
+            // through it. The grab goes first, so a diver hears what has happened and then the
+            // thing that did it.
+            CreatureVoices.callOut(this, ModSounds.REAPER_GRAB);
             roar();
             return true;
         }
@@ -225,7 +229,7 @@ public class ReaperLeviathan extends Leviathan
         {
             this.roarPause = ROAR_PAUSE;
             showRoar();
-            level().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 6.0F, 0.5F);
+            callOut();
         }
     }
 

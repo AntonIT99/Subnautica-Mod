@@ -1,70 +1,4 @@
 {
-  "equipment.seaglide_loop": {
-    "subtitle": "subtitles.subnautica.seaglide",
-    "sounds": [
-      {
-        "name": "subnautica:equipment/seaglide_loop",
-        "stream": false
-      }
-    ]
-  },
-  "equipment.scanner_scan": {
-    "subtitle": "subtitles.subnautica.scanner",
-    "sounds": [
-      "subnautica:equipment/scanner_scan"
-    ]
-  },
-  "equipment.scanner_complete": {
-    "subtitle": "subtitles.subnautica.scanner_complete",
-    "sounds": [
-      "subnautica:equipment/scanner_complete"
-    ]
-  },
-  "equipment.gear_equip": {
-    "subtitle": "subtitles.subnautica.gear_equip",
-    "sounds": [
-      "subnautica:equipment/gear_equip"
-    ]
-  },
-  "equipment.charge_insert": {
-    "subtitle": "subtitles.subnautica.charge_insert",
-    "sounds": [
-      "subnautica:equipment/charge_insert"
-    ]
-  },
-  "equipment.switch": {
-    "subtitle": "subtitles.subnautica.switch",
-    "sounds": [
-      "subnautica:equipment/switch"
-    ]
-  },
-  "survival.oxygen_50": {
-    "subtitle": "subtitles.subnautica.oxygen_warning",
-    "sounds": [
-      "subnautica:survival/oxygen_50"
-    ]
-  },
-  "survival.oxygen_25": {
-    "subtitle": "subtitles.subnautica.oxygen_warning",
-    "sounds": [
-      "subnautica:survival/oxygen_25"
-    ]
-  },
-  "survival.oxygen_10": {
-    "subtitle": "subtitles.subnautica.oxygen_warning",
-    "sounds": [
-      "subnautica:survival/oxygen_10"
-    ]
-  },
-  "survival.mask_breath": {
-    "subtitle": "subtitles.subnautica.breathing",
-    "sounds": [
-      "subnautica:survival/mask_breath_1",
-      "subnautica:survival/mask_breath_2",
-      "subnautica:survival/mask_breath_3",
-      "subnautica:survival/mask_breath_4"
-    ]
-  },
   "creature.ampeel.discharge": {
     "subtitle": "subtitles.subnautica.creature.ampeel.discharge",
     "sounds": [
@@ -264,6 +198,22 @@
       "subnautica:creature/crashfish/near_b"
     ]
   },
+  "creature.ghost_leviathan.distant": {
+    "subtitle": "subtitles.subnautica.creature.ghost_leviathan.distant",
+    "sounds": [
+      "subnautica:creature/ghost_leviathan/distant_a",
+      "subnautica:creature/ghost_leviathan/distant_b",
+      "subnautica:creature/ghost_leviathan/distant_c"
+    ]
+  },
+  "creature.ghost_leviathan.near": {
+    "subtitle": "subtitles.subnautica.creature.ghost_leviathan",
+    "sounds": [
+      "subnautica:creature/ghost_leviathan/near_a",
+      "subnautica:creature/ghost_leviathan/near_b",
+      "subnautica:creature/ghost_leviathan/near_c"
+    ]
+  },
   "creature.lava_larva.distant": {
     "subtitle": "subtitles.subnautica.creature.lava_larva.distant",
     "sounds": [
@@ -316,6 +266,48 @@
       "subnautica:creature/mesmer/attack_distant"
     ]
   },
+  "creature.reaper_leviathan.distant": {
+    "subtitle": "subtitles.subnautica.creature.reaper_leviathan.distant",
+    "sounds": [
+      "subnautica:creature/reaper_leviathan/distant_a",
+      "subnautica:creature/reaper_leviathan/distant_b",
+      "subnautica:creature/reaper_leviathan/distant_c"
+    ]
+  },
+  "creature.reaper_leviathan.grab": {
+    "subtitle": "subtitles.subnautica.creature.reaper_leviathan.grab",
+    "sounds": [
+      "subnautica:creature/reaper_leviathan/grab"
+    ]
+  },
+  "creature.reaper_leviathan.grab.distant": {
+    "subtitle": "subtitles.subnautica.creature.reaper_leviathan.grab.distant",
+    "sounds": [
+      "subnautica:creature/reaper_leviathan/grab_distant"
+    ]
+  },
+  "creature.reaper_leviathan.near": {
+    "subtitle": "subtitles.subnautica.creature.reaper_leviathan",
+    "sounds": [
+      "subnautica:creature/reaper_leviathan/near_a",
+      "subnautica:creature/reaper_leviathan/near_b",
+      "subnautica:creature/reaper_leviathan/near_c"
+    ]
+  },
+  "creature.reefback_leviathan.distant": {
+    "subtitle": "subtitles.subnautica.creature.reefback_leviathan.distant",
+    "sounds": [
+      "subnautica:creature/reefback_leviathan/distant",
+      "subnautica:creature/reefback_leviathan/distant_a"
+    ]
+  },
+  "creature.reefback_leviathan.near": {
+    "subtitle": "subtitles.subnautica.creature.reefback_leviathan",
+    "sounds": [
+      "subnautica:creature/reefback_leviathan/near",
+      "subnautica:creature/reefback_leviathan/near_a"
+    ]
+  },
   "creature.sandshark.distant": {
     "subtitle": "subtitles.subnautica.creature.sandshark.distant",
     "sounds": [
@@ -332,6 +324,50 @@
       "subnautica:creature/sandshark/near_c"
     ]
   },
+  "creature.sea_dragon_leviathan.distant": {
+    "subtitle": "subtitles.subnautica.creature.sea_dragon_leviathan.distant",
+    "sounds": [
+      "subnautica:creature/sea_dragon_leviathan/distant_a",
+      "subnautica:creature/sea_dragon_leviathan/distant_b",
+      "subnautica:creature/sea_dragon_leviathan/distant_c",
+      "subnautica:creature/sea_dragon_leviathan/distant_d"
+    ]
+  },
+  "creature.sea_dragon_leviathan.near": {
+    "subtitle": "subtitles.subnautica.creature.sea_dragon_leviathan",
+    "sounds": [
+      "subnautica:creature/sea_dragon_leviathan/near_a",
+      "subnautica:creature/sea_dragon_leviathan/near_b",
+      "subnautica:creature/sea_dragon_leviathan/near_c",
+      "subnautica:creature/sea_dragon_leviathan/near_d"
+    ]
+  },
+  "creature.sea_treader_leviathan.distant": {
+    "subtitle": "subtitles.subnautica.creature.sea_treader_leviathan.distant",
+    "sounds": [
+      "subnautica:creature/sea_treader_leviathan/distant_a",
+      "subnautica:creature/sea_treader_leviathan/distant_b"
+    ]
+  },
+  "creature.sea_treader_leviathan.near": {
+    "subtitle": "subtitles.subnautica.creature.sea_treader_leviathan",
+    "sounds": [
+      "subnautica:creature/sea_treader_leviathan/near_a",
+      "subnautica:creature/sea_treader_leviathan/near_b"
+    ]
+  },
+  "creature.sea_treader_leviathan.step": {
+    "subtitle": "subtitles.subnautica.creature.sea_treader_leviathan.step",
+    "sounds": [
+      "subnautica:creature/sea_treader_leviathan/step"
+    ]
+  },
+  "creature.sea_treader_leviathan.step.distant": {
+    "subtitle": "subtitles.subnautica.creature.sea_treader_leviathan.step.distant",
+    "sounds": [
+      "subnautica:creature/sea_treader_leviathan/step_distant"
+    ]
+  },
   "creature.stalker.distant": {
     "subtitle": "subtitles.subnautica.creature.stalker.distant",
     "sounds": [
@@ -346,6 +382,72 @@
       "subnautica:creature/stalker/near_a",
       "subnautica:creature/stalker/near_b",
       "subnautica:creature/stalker/near_c"
+    ]
+  },
+  "equipment.charge_insert": {
+    "subtitle": "subtitles.subnautica.charge_insert",
+    "sounds": [
+      "subnautica:equipment/charge_insert"
+    ]
+  },
+  "equipment.gear_equip": {
+    "subtitle": "subtitles.subnautica.gear_equip",
+    "sounds": [
+      "subnautica:equipment/gear_equip"
+    ]
+  },
+  "equipment.scanner_complete": {
+    "subtitle": "subtitles.subnautica.scanner_complete",
+    "sounds": [
+      "subnautica:equipment/scanner_complete"
+    ]
+  },
+  "equipment.scanner_scan": {
+    "subtitle": "subtitles.subnautica.scanner",
+    "sounds": [
+      "subnautica:equipment/scanner_scan"
+    ]
+  },
+  "equipment.seaglide_loop": {
+    "subtitle": "subtitles.subnautica.seaglide",
+    "sounds": [
+      {
+        "name": "subnautica:equipment/seaglide_loop",
+        "stream": false
+      }
+    ]
+  },
+  "equipment.switch": {
+    "subtitle": "subtitles.subnautica.switch",
+    "sounds": [
+      "subnautica:equipment/switch"
+    ]
+  },
+  "survival.mask_breath": {
+    "subtitle": "subtitles.subnautica.breathing",
+    "sounds": [
+      "subnautica:survival/mask_breath_1",
+      "subnautica:survival/mask_breath_2",
+      "subnautica:survival/mask_breath_3",
+      "subnautica:survival/mask_breath_4"
+    ]
+  },
+  "survival.oxygen_10": {
+    "subtitle": "subtitles.subnautica.oxygen_warning",
+    "sounds": [
+      "subnautica:survival/oxygen_10"
+    ]
+  },
+  "survival.oxygen_25": {
+    "subtitle": "subtitles.subnautica.oxygen_warning",
+    "sounds": [
+      "subnautica:survival/oxygen_25"
+    ]
+  },
+  "survival.oxygen_50": {
+    "subtitle": "subtitles.subnautica.oxygen_warning",
+    "sounds": [
+      "subnautica:survival/oxygen_50"
     ]
   }
 }

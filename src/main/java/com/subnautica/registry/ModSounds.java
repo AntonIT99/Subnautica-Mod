@@ -60,16 +60,23 @@ public final class ModSounds
     public static final DeferredHolder<SoundEvent, SoundEvent> MASK_BREATH = register("survival.mask_breath");
 
     /**
-     * The twelve species the 4546B pack recorded, each heard close to and from far off.
+     * The seventeen species the 4546B pack recorded, each heard close to and from far off.
      *
      * <p>
      * Keyed by the species' registry path, so a creature has a voice by being registered under
      * that name and no entity class says anything about sound. The nine small fish are not here
      * because the pack did not record them, which is the right answer anyway: a holefish is
      * silent in the game too.
+     *
+     * <p>
+     * Five of these are the leviathans, and they are the species the pairing was built for: a
+     * Reaper is heard long before it is seen, which is the single most Subnautica thing in the
+     * game and was standing in as a ravager's roar until now. The pack files the Ghost Leviathan
+     * under the species' older name, ghostray. The Sea Emperor is the one it recorded that is not
+     * here: it has nine takes and no far one among them, and a voice here is a near and a far.
      */
     private static final List<String> SPECIES_WITH_A_VOICE = List.of("ampeel", "biter", "blighter", "blood_crawler", "boneshark", "cave_crawler", "crabsquid", "crashfish", "lava_larva", "lava_lizard",
-        "sandshark", "stalker");
+        "sandshark", "stalker", "ghost_leviathan", "reaper_leviathan", "reefback_leviathan", "sea_dragon_leviathan", "sea_treader_leviathan");
 
     /** Every creature sound is registered under this, so the prefix is written once. */
     private static final String CREATURE = "creature.";
@@ -99,6 +106,18 @@ public final class ModSounds
     public static final Voice CRABSNAKE_GROWL = pair("crabsnake.growl");
     public static final Voice LAVA_LIZARD_FIRE = pair("lava_lizard.fire");
     public static final Voice MESMER_ATTACK = pair("mesmer.attack");
+
+    /**
+     * The Reaper's grab and the Sea Treader's step.
+     *
+     * <p>
+     * Both are the pack's own, recorded against the moment rather than against a timer. The step
+     * is the one footstep here with a far take, and it earns it: a crawler's step is played at
+     * vanilla's step volume and carries about two blocks, while the thing taking this one is
+     * twenty metres tall and the game's herds are heard coming.
+     */
+    public static final Voice REAPER_GRAB = pair("reaper_leviathan.grab");
+    public static final Voice SEA_TREADER_STEP = pair("sea_treader_leviathan.step");
 
     /**
      * The three the pack recorded once, with no far take to switch to, and the two footsteps.

@@ -1,6 +1,8 @@
 package com.subnautica.entity;
 
 import com.subnautica.config.SubnauticaConfig;
+import com.subnautica.registry.ModSounds;
+import com.subnautica.sound.CreatureVoices;
 
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -15,6 +17,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
@@ -30,7 +33,9 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>
  * Twenty metres is an estimate of how tall it stands; the wiki gives no figure. The game's treader
- * turns up shale outcrops with its steps and harms a diver it treads on; neither is built.
+ * turns up shale outcrops with its steps and harms a diver it treads on; neither is built. Its
+ * steps are heard, though, and from much further off than a crawler's: the pack recorded a near
+ * and a far take for them, which is the only footstep here that has one.
  */
 public class SeaTreaderLeviathan extends Leviathan
 {
@@ -91,6 +96,21 @@ public class SeaTreaderLeviathan extends Leviathan
     protected void handleAirSupply(int airSupply)
     {
         setAirSupply(getMaxAirSupply());
+    }
+
+    /**
+     * Its own step, heard across a reef.
+     *
+     * <p>
+     * Not at vanilla's step volume, which the crawlers use and which carries about two blocks.
+     * This one goes out per listener through {@link CreatureVoices}, so a diver near it hears the
+     * near take and a diver across the Sea Treader's Path hears the far one - which is how the
+     * game's herds announce themselves before they come over the ridge.
+     */
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state)
+    {
+        CreatureVoices.callOut(this, ModSounds.SEA_TREADER_STEP);
     }
 
     @Override
