@@ -10,8 +10,17 @@ were all built while the test bridge was down, so 43 models went in unseen. The 
 catches do not fail a test - a texture on the wrong body, rotations negated twice, a donor's
 render scale left behind - they just draw the wrong animal.
 
-What it builds: a white platform in the Overworld at noon, a marker post as tall as the species is
-long, and the whole species in a row beside it. White concrete because it is neutral - that is the
+What it builds: a white platform in the Overworld at noon, a banded floor, and the whole species in
+a row on it, with a marker post beside them for anything short enough that a post helps. How it
+photographs them depends on how big they are. A species that fits against a back wall is shot from
+the side, as everything up to the crabsnake is. A leviathan is shot from straight above over the
+banded floor, which is how the leviathans' lengths were measured in the first place and needs no
+wall 130 blocks tall. The row frame is taken only when the whole row fits inside a camera distance
+a client will actually draw; past that the models are shot one at a time and the run says so.
+
+The sizes come from the table in `docs/porting-creatures.md`, never from the hitbox. A leviathan
+carries a capped box amidships - a Ghost's is 4 x 4 - and the animal drawn around it is 107 blocks
+long. White concrete because it is neutral - that is the
 floor that settled the peepers-are-black question, where a vanilla cod in the same frame was lit
 correctly. The models hold still (`NoAI`) and cannot drown (`Invulnerable`), since a `WaterAnimal`
 suffocates in air and would die mid-shoot.
@@ -43,6 +52,32 @@ ENTITIES = ROOT / "src/main/java/com/subnautica/entity"
 # above a flat world, so no terrain, no shadow of a hill and full sky light on every model alike.
 STAGE = (3000, 200, 3000)
 WORLD = "subnautica-models"
+ENTITIES_DOC = ROOT / "docs/porting-creatures.md"
+# Minecraft refuses a /fill of more than 32768 blocks, and the bridge answers ok to a refused
+# command exactly as it does to one that worked. Sized from the hitbox the stage was a few
+# thousand blocks and nobody ever met the limit; sized from a leviathan's real length every one
+# of them clears it - the Sea Dragon's clearing pass alone is 196,080 blocks - so the stage would
+# have been built out of nothing and the frames blamed on the model.
+FILL_LIMIT = 32768
+# As tall as the species is long is the right ruler for a fish and an absurdity for a leviathan:
+# the Sea Emperor's post would stand to y 380 in a world that stops at 320, where setblock fails
+# as quietly as fill does. Past this the striped floor is the ruler instead, which is the one the
+# animal is lying on anyway.
+POST_MAX = 12
+# How tall a back wall is worth building. Past it the subject is photographed from above over the
+# striped floor instead, which is how the leviathans were measured in the first place.
+WALL_MAX = 48
+# Minecraft's field of view is 70 degrees, so a span of s blocks needs about s / 1.4 of distance;
+# a quarter again leaves the subject off the edges of the frame.
+FIT = 1.4
+MARGIN = 1.25
+# How far back the camera may go: twelve chunks, the render distance a development client is
+# usually left at. Beyond its own render distance the client draws no chunk and the frame comes
+# back empty, which looks exactly like a model that failed to spawn. A row of four Sea Dragons
+# would need 640 blocks; they are photographed one at a time instead.
+MAX_CAMERA = 192.0
+# Past eight chunks the frame depends on a setting this script cannot read, so it says so.
+SAFE_CAMERA = 128.0
 # Minecraft fades a chat line after ten seconds, but only while the chat screen is shut, and the
 # bridge leaves it open after running a command. So every frame closes it first and then waits the
 # fade out; without the close the first run's errors sat in the picture through the whole session.
@@ -65,6 +100,10 @@ CONSTANT = re.compile(r"^ {4}([A-Z][A-Z_0-9]*)\(", re.M)
 # interface's defaults - zoli's blighter came back as 1.0 scale in a 1x1 box, minutes after it
 # had been given 2.4 in a 1.5 x 0.9 one.
 BODY = re.compile(r"new Body\((-?[0-9.]+)F,\s*(-?[0-9.]+)F,\s*(-?[0-9.]+)F(?:,\s*(-?[0-9.]+)F)?\)")
+# A row of the size table: "| Reaper Leviathan | 55 m | Ghost Leviathan | 107 m, juvenile 67 m |".
+# Two species to a line, and the first figure of a cell is the species' own - the qualifiers after
+# it are a juvenile, a young one, or the wiki's range.
+LENGTH_CELL = re.compile(r"\|\s*([A-Z][A-Za-z' ]+?)\s*\|\s*([0-9.]+)\s*m[^|]*")
 STRING = re.compile(r'"([^"]*)"')
 # Donor and licence are sometimes a shared constant rather than a literal - Pack4546B.DONOR, or a
 # species' own Shared.FLOW_DONOR - so the literals of the whole entity package are read once and
@@ -83,10 +122,74 @@ def command(line: str):
 
 
 def aim(at_x: float, at_y: float, at_z: float, distance: float):
-    """Put the camera `distance` south of a point and tilt it onto that point."""
-    eye = STAGE[1] + 1.0
+    """Put the camera `distance` south of a point and tilt it onto that point.
+
+    The eye rises to meet a subject taller than the camera stands. Pinned to the floor it worked
+    for everything a metre long and tilts almost vertically at a leviathan: aiming at the middle
+    of a 107-block Ghost from a block above the floor is a 60-degree look upward, which puts the
+    near flank across the whole frame and the rest of the animal behind it. Level with the middle
+    the pitch falls to nothing and the animal lies across the picture at its own proportions."""
+    eye = max(STAGE[1] + 1.0, at_y)
     pitch = math.degrees(math.atan2(eye - at_y, distance))
     command(f"tp @s {at_x} {eye - EYE_HEIGHT} {at_z + distance} 180 {pitch:.1f}")
+
+
+def overhead(at_x: float, at_y: float, at_z: float, height: float):
+    """Put the camera `height` above a point and look straight down on it.
+
+    The frame for anything too big to stand against a wall. The backdrop is the striped floor,
+    which is neutral, lit the same everywhere and carries a metre ruler under the whole animal -
+    and looking down is how the leviathans' lengths were measured, so a frame here can be held
+    against the figures in docs/porting-creatures.md without converting anything."""
+    command(f"tp @s {at_x} {at_y + height - EYE_HEIGHT} {at_z} 180 90")
+
+
+def fill(x1: int, y1: int, z1: int, x2: int, y2: int, z2: int, block: str):
+    """A /fill of any size, cut into slabs Minecraft will accept.
+
+    One command per slab, split along x because that is the long axis of every stage here. The
+    whole point is that the refusal it replaces is invisible: /command answers {"ok":true} to a
+    fill of 196,080 blocks and places none of them."""
+    lo_x, hi_x = min(x1, x2), max(x1, x2)
+    depth = (abs(y2 - y1) + 1) * (abs(z2 - z1) + 1)
+    step = max(1, FILL_LIMIT // max(1, depth))
+    at = lo_x
+    while at <= hi_x:
+        command(f"fill {at} {y1} {z1} {min(at + step - 1, hi_x)} {y2} {z2} {block}")
+        at += step
+
+
+def needs_render(distance: float, label: str):
+    """Say when a frame depends on the client's render distance, which no command here can set.
+
+    An empty frame and a frame of a model that never spawned look identical, and the census that
+    guards the second one passes cheerfully while the first happens."""
+    if distance > SAFE_CAMERA:
+        print(f"  {label}: camera {distance:.0f} blocks back; the client needs a render distance "
+              f"of at least {math.ceil(distance / 16) + 1} chunks or the frame is empty.")
+
+
+def species_length(species: str) -> float:
+    """How long the species is, read from the size table in docs/porting-creatures.md.
+
+    The hitbox is not this number and must not be used for it. A leviathan carries a capped box
+    amidships - a Ghost's is 4 x 4 - while the animal drawn around it is 107 blocks long, so a
+    frame built from the box put the camera eight blocks from a creature longer than the stage.
+    The table is the mod's one record of the figure every model is scaled to, the same way the
+    enums are its record of which models exist."""
+    text = ENTITIES_DOC.read_text(encoding="utf-8")
+    table = dict((name.strip().lower().replace(" ", "_"), float(metres))
+                 for name, metres in LENGTH_CELL.findall(text))
+    # The registry drops the word the wiki keeps: sea_emperor_baby against the table's
+    # sea_emperor_leviathan_baby. Tried both ways round rather than kept as a list of exceptions,
+    # which would be one more thing to forget when a species is renamed.
+    for key in (species, species.replace("_leviathan", ""), species.replace("_", "_leviathan_", 1)):
+        if key in table:
+            return table[key]
+    for key, metres in table.items():
+        if key.replace("_leviathan", "") == species.replace("_leviathan", ""):
+            return metres
+    sys.exit(f"{species} has no length in docs/porting-creatures.md; add its row before photographing it")
 
 
 def shoot(name: str, settle: int):
@@ -188,25 +291,44 @@ def spacing_for(length: float) -> float:
     return max(1.5, length * 1.8)
 
 
-def stage(length: float, count: int, spacing: float):
-    """A white floor and back wall, and a post as tall as the animal is long, banded every metre.
+def stage(length: float, count: int, spacing: float, from_above: bool):
+    """A white floor, a back wall where one is worth building, and a banded post for scale.
 
     White concrete because it is neutral and bright: this is the floor that settled the
     peepers-are-black question, where every model read as a silhouette until the glowing layer
     came off. A back wall as well as a floor, or a small fish is photographed against the sky and
-    its outline is the only thing the frame shows."""
+    its outline is the only thing the frame shows.
+
+    A leviathan gets no wall. The frame that holds a 107-block animal is 134 blocks tall, and a
+    wall that size is 80,000 blocks of concrete to stand behind one photograph; it is shot from
+    above over the floor instead, which needs no wall and carries the ruler under the animal."""
     x, y, z = STAGE
-    run = spacing * count + 6
-    command(f"fill {x - 4} {y - 1} {z - 6} {round(x + run)} {y - 1} {z + 10} white_concrete")
-    # Every other floor block shaded, so each frame carries a one-metre ruler at the models' own
-    # depth. Without it a frame says which model is longer and never how long any of them is, and
-    # a species scaled to half a metre looked about a metre with nothing to check it against.
-    for stripe in range(-4, round(run) + 1, 2):
-        command(f"fill {x + stripe} {y - 1} {z - 6} {x + stripe} {y - 1} {z + 10} light_gray_concrete")
-    command(f"fill {x - 4} {y} {z - 6} {round(x + run)} {y + 14} {z - 6} white_concrete")
-    command(f"fill {x - 4} {y} {z - 5} {round(x + run)} {y + 14} {z + 10} air")
-    # A ruler the eye can count: one block per metre of the species' length, banded light and dark.
-    post = max(1, round(length))
+    run = round(spacing * count + 6)
+    # Deep enough to hold the animal across as well as along. Seventeen blocks is the whole stage
+    # for a fish and a sliver under a Sea Dragon, which measures 40 to 57 blocks across its arms.
+    reach = max(10, round(length * 0.75)) if from_above else 10
+    near, far = z - reach + 4, z + reach
+    fill(x - 4, y - 1, near, x + run, y - 1, far, "white_concrete")
+    # The floor banded, so each frame carries a ruler at the models' own depth. Without it a frame
+    # says which model is longer and never how long any of them is, and a species scaled to half a
+    # metre looked about a metre with nothing to check it against.
+    # One stripe every metre is a ruler under a fish and invisible under a leviathan: from the
+    # 161 blocks a Sea Emperor needs, a one-block band is under a pixel and the floor reads as
+    # flat grey. Ten metres at that range is a band the eye can count, and it cuts the Sea
+    # Dragon's stage from 473 commands to 150.
+    step = 10 if from_above else 2
+    for stripe in range(-4, run + 1, step):
+        fill(x + stripe, y - 1, near, x + stripe, y - 1, far, "light_gray_concrete")
+    wall = 0 if from_above else min(WALL_MAX, max(14, round(length * MARGIN)))
+    if wall:
+        fill(x - 4, y, near, x + run, y + wall, near, "white_concrete")
+    # Cleared to whatever the tallest thing here could be, so a stage built for a leviathan does
+    # not leave its wall standing behind the next species photographed on the same spot.
+    fill(x - 4, y, near + 1, x + run, y + max(wall, POST_MAX) + 1, far, "air")
+    # A ruler the eye can count: one block per metre, up to a post that still fits the frame and
+    # the world's build height. Seen from directly above a post is a single block, so a species
+    # photographed that way gets none and reads its scale off the floor.
+    post = 0 if from_above else max(1, min(round(length), POST_MAX))
     for metre in range(post):
         block = "black_concrete" if metre % 2 == 0 else "light_gray_concrete"
         command(f"setblock {x - 3} {y + metre} {z} {block}")
@@ -231,15 +353,20 @@ def census(species: str) -> int:
 
 def look(species: str) -> dict:
     found = variants(species)
-    length = found[0]["width"]
-    print(f"\n{species}  -  {len(found)} models, scaled to {length:g} m")
+    # The species' length, not its hitbox. found[0]["width"] is the box, which for every
+    # leviathan is capped at 4 and says nothing about the animal drawn around it.
+    length = species_length(species)
+    box = found[0]["width"]
+    print(f"\n{species}  -  {len(found)} models, {length:g} m long, box {box:g}")
     print(f"  {'model':<12} {'donor':<34} {'scale':>6} {'box w x h':>12}  licence")
     for v in found:
         print(f"  {v['name']:<12} {v['donor']:<34} {v['scale']:>6.3f} {v['width']:>5.2f} x {v['height']:<4.2f}  {v['licence']}")
 
     clear()
     gap = spacing_for(length)
-    post = stage(length, len(found), gap)
+    # Side-on against a wall while the wall is a sane size; from above once it is not.
+    from_above = length * MARGIN > WALL_MAX
+    post = stage(length, len(found), gap, from_above)
     x, y, z = STAGE
     for v in found:
         at = x + gap * v["ordinal"]
@@ -247,8 +374,11 @@ def look(species: str) -> dict:
         # facing it liked, half a row stands edge-on and reads as a sliver a third the length of
         # its neighbour - the first boomerang row looked like nine wildly different sizes and was
         # nine fish pointing different ways.
+        # Size:1f, or every frame is of an individual rather than of the model: Fauna rolls a
+        # size within 15% on each spawn, so the same variant photographed twice differs by up to
+        # a third and a row of three reads as three scales that were never set.
         command(f"summon subnautica:{species} {at} {y + 1} {z} "
-                f"{{Variant:{v['ordinal']},Rotation:[90f,0f],NoAI:1b,Invulnerable:1b,"
+                f"{{Variant:{v['ordinal']},Size:1f,Rotation:[90f,0f],NoAI:1b,Invulnerable:1b,"
                 f"Silent:1b,PersistenceRequired:1b}}")
     call("POST", "wait?ticks=40")
 
@@ -258,14 +388,29 @@ def look(species: str) -> dict:
           f"[{standing} of {len(found)}]")
 
     # The row, from far enough back that the whole species is in one frame and scales compare.
-    # The field of view is 70 degrees, so a run of w blocks needs about w / 1.4 to fit.
+    # Half a length past the outermost model at each end, which the old framing left out: it fitted
+    # the distance between the first and last model and cut both of them in half.
     run = gap * (len(found) - 1)
-    aim(x + run / 2, y + post / 2.0, z, max(5.0, run / 1.4 + 2))
-    shoot(f"models-{species}-row", CHAT_FADE)
+    span = run + length
+    distance = max(5.0, span / FIT * MARGIN)
+    if distance <= MAX_CAMERA:
+        needs_render(distance, "row")
+        aim(x + run / 2, y + 1 + max(post, length) / 2.0, z, distance)
+        shoot(f"models-{species}-row", CHAT_FADE)
+    else:
+        # Said rather than skipped quietly: an absent row frame is otherwise read as a failed run.
+        print(f"  no row frame: the whole row needs a camera {distance:.0f} blocks back, "
+              f"past the {MAX_CAMERA:.0f} a client will draw. The models are shot one by one.")
 
     for v in found:
         at = x + gap * v["ordinal"]
-        aim(at, y + v["height"] / 2.0, z, max(2.0, max(v["width"], v["height"]) * 2.0))
+        # From the species' length and the model's own height, whichever needs more room.
+        alone = max(2.0, max(length, v["height"]) / FIT * MARGIN)
+        if from_above:
+            overhead(at, y + 1, z, alone)
+        else:
+            aim(at, y + 1 + min(length, v["height"]) / 2.0, z, alone)
+        needs_render(alone, v["name"])
         shoot(f"models-{species}-{v['ordinal']}-{v['name'].lower()}", 20)
 
     return {"species": species, "models": found, "standing": standing, "passed": ok}

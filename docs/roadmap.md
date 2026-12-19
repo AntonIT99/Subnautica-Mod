@@ -1735,6 +1735,40 @@ scavengers → ambush predators → leviathans.
   the spinefish. The cuddlefish spawns nowhere on purpose: the wiki is explicit that it is
   hatched from an egg and that there are no wild specimens.
 
+- **The model harness framed every creature from its hitbox, which for a leviathan is a lie.**
+  `scripts/model-check.py` sized the stage, the ruler and the camera from `Body`'s width. For a
+  fish that is the animal. For a leviathan it is the capped box amidships - a Ghost's is 4 x 4
+  while the animal drawn around it is 107 blocks long - so the camera stood eight blocks from a
+  creature twenty-six times that, and the deferred worry about trailed variants being cropped was
+  the smaller half of the problem. It now reads the length out of the size table in
+  `docs/porting-creatures.md`, the way the biome walk reads its stops out of the Crater's own
+  grids: 34 species parse, and the one name that did not match - the registry's
+  `sea_emperor_baby` against the table's `Sea Emperor Leviathan Baby` - is resolved by trying the
+  word both ways rather than by a list of exceptions.
+
+  Putting real lengths in uncovered three failures that are all silent, and that is the part worth
+  keeping. Every leviathan's stage clears more than Minecraft's 32768-block `/fill` limit - the
+  Sea Dragon's pass is 196,080 blocks - and the bridge answers `{"ok":true}` to a refused fill
+  exactly as to one that worked, so the stage would have been built out of nothing and the empty
+  frames blamed on the models. The Sea Emperor's ruler post, one block per metre, would have
+  stood to y 380 in a world that stops at 320, where `setblock` fails just as quietly. And a row
+  of four Sea Dragons needs a camera 640 blocks back, well past any render distance, which returns
+  an empty frame that looks exactly like a model that never spawned - the same shape as the
+  census that passes while measuring nothing. Fills are now cut into slabs under the limit, the
+  post is capped at 12 and the floor carries the long measure, and a frame that needs more than
+  eight chunks of render distance says so before it is taken.
+
+  Two smaller things fixed with them. The row frame fitted the distance between the first and last
+  model and so cut both of them in half, length-wise; it now fits the row plus a length. And the
+  summon had no `Size`, so every frame was of an individual rather than of the model - `Fauna`
+  rolls a size within 15 % on each spawn, which makes the same variant differ by up to a third
+  between two runs.
+
+  **Checked without a client**, by running the harness against a recorder in place of the bridge:
+  across eight species from the peeper to the Sea Emperor, no fill exceeds the limit, nothing is
+  placed above the build height, and the giants switch to the overhead frame. **Not checked in a
+  client**: whether the frames are any good. That wants the next bridged run.
+
 - **A full reef costs about a fifth of the frame rate, and the floor is never close.**
   `scripts/reef-budget.py` sits a diver at three places, lets spawning fill the water round them,
   and measures the same place twice: as the reef settles, then with every creature of ours killed
