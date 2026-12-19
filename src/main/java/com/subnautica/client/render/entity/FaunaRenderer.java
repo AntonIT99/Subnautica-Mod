@@ -11,14 +11,19 @@ import com.subnautica.entity.Leviathan;
 import com.subnautica.entity.Segmented;
 import com.subnautica.entity.Trail;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -30,13 +35,12 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
  * whose files {@link FaunaModel} names.
  *
  * <p>
- * <b>No glowing layer, deliberately.</b> Several donors brought emissive maps and GeckoLib
- * 4.9.6's {@code AutoGlowingGeoLayer} is the obvious way to use them, but adding it renders every
- * creature's base texture pure black and leaves only the glow pixels. That was measured, not
- * guessed: with the layer a peeper is black on white concrete in Overworld noon while a vanilla
- * cod and an armour stand in the same frame are lit correctly; without it, all of them render in
- * colour. Not the textures, not the dimension, no shader pack loaded, and not the masks, which
- * are sparse where they should be. The emissive maps stay imported and unused.
+ * <b>Glow is drawn by a layer of our own.</b> GeckoLib 4.9.6's {@code AutoGlowingGeoLayer} is the
+ * obvious way to use the donors' glow maps, but adding it renders every creature's base texture
+ * pure black and leaves only the glow pixels. That was measured, not guessed: with the layer a
+ * peeper is black on white concrete in Overworld noon while a vanilla cod and an armour stand in
+ * the same frame are lit correctly; without it, all of them render in colour. {@link Glow} draws
+ * the model a second time over the first instead, which leaves the skin alone.
  */
 public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
 {
@@ -52,7 +56,7 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     {
         super(context, new FaunaModel<>());
         this.dressed = new DressedRenderer(context);
-        addRenderLayer(new GhostGlow());
+        addRenderLayer(new Glow());
     }
 
     /**
@@ -185,14 +189,19 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
     }
 
     /**
-     * The glow of a variant finished as a ghost: its model once more, with its own skin added on top
-     * at full brightness, which is the pass Ember's renderer makes. It does nothing for any other
-     * variant, so this is not the glowing layer the class comment warns against, which swapped in a
-     * mask and blackened every creature it was attached to.
+     * What lights itself: the model once more at full brightness, wearing only what glows. It is the
+     * pass every donor's renderer makes, and it touches neither the skin nor the first pass.
      */
-    private final class GhostGlow extends GeoRenderLayer<T>
+    private final class Glow extends GeoRenderLayer<T>
     {
-        private GhostGlow()
+        /**
+         * Whether each glow map asked for exists. Most skins have none, and asking the resource
+         * manager for every creature every frame is a search through every pack. Renderers are
+         * built anew when resources reload, so this never outlives the packs it was read from.
+         */
+        private final Map<ResourceLocation, Boolean> shipped = new HashMap<>();
+
+        private Glow()
         {
             super(FaunaRenderer.this);
         }
@@ -202,12 +211,35 @@ public class FaunaRenderer<T extends Fauna> extends GeoEntityRenderer<T>
             int packedLight, int packedOverlay)
         {
             FaunaVariant variant = animatable.variant();
-            if (variant == null || variant.finish() != FaunaVariant.Finish.GHOSTLY)
+            if (variant == null || animatable.isInvisible())
             {
                 return;
             }
-            RenderType glow = RenderType.eyes(getTextureResource(animatable));
-            getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, glow, bufferSource.getBuffer(glow), partialTick, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, WHITE);
+            if (variant.finish() == FaunaVariant.Finish.GHOSTLY)
+            {
+                // Its own skin is its glow, head and segments alike; see renderTrailed.
+                glow(RenderType.eyes(getTextureResource(animatable)), poseStack, animatable, bakedModel, bufferSource, partialTick);
+                return;
+            }
+            for (String name : variant.glow(animatable.tickCount))
+            {
+                ResourceLocation mask = Subnautica.id("textures/entity/" + name + ".png");
+                if (this.shipped.computeIfAbsent(mask, Glow::exists))
+                {
+                    RenderType light = RenderType.EYES.apply(mask, variant.glowAdds() ? RenderStateShard.ADDITIVE_TRANSPARENCY : RenderStateShard.TRANSLUCENT_TRANSPARENCY);
+                    glow(light, poseStack, animatable, bakedModel, bufferSource, partialTick);
+                }
+            }
+        }
+
+        private void glow(RenderType light, PoseStack poseStack, T animatable, BakedGeoModel bakedModel, MultiBufferSource bufferSource, float partialTick)
+        {
+            getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, light, bufferSource.getBuffer(light), partialTick, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, WHITE);
+        }
+
+        private static boolean exists(ResourceLocation texture)
+        {
+            return Minecraft.getInstance().getResourceManager().getResource(texture).isPresent();
         }
     }
 

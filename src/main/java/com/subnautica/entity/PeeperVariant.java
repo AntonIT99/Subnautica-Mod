@@ -116,7 +116,7 @@ public enum PeeperVariant implements FaunaVariant
 
     /**
      * The texture, which is not always the model's own: a donor that shipped no geometry lends its
-     * texture to one that did. GeckoLib finds the matching glow map from this name too.
+     * texture to one that did. The matching glow map is found from this name too.
      */
     @Override
     public String texture()

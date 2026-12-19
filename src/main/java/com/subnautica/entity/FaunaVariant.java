@@ -1,5 +1,7 @@
 package com.subnautica.entity;
 
+import java.util.List;
+
 import software.bernie.geckolib.animation.RawAnimation;
 
 /**
@@ -19,10 +21,13 @@ import software.bernie.geckolib.animation.RawAnimation;
  */
 public interface FaunaVariant
 {
+    /** What {@link #donor()} answers for Subnautica Ember, whose glow maps are blended rather than added. */
+    String EMBER_DONOR = "se (Subnautica Ember)";
+
     /** The geometry and animation files, under {@code geo/entity} and {@code animations/entity}. */
     String model();
 
-    /** The texture, under {@code textures/entity}. GeckoLib finds a glow map from this name too. */
+    /** The texture, under {@code textures/entity}. The glow map is found from this name too. */
     String texture();
 
     /** What this variant plays while it swims; donors name their animations as they please. */
@@ -116,6 +121,36 @@ public interface FaunaVariant
     default Finish finish()
     {
         return Finish.SOLID;
+    }
+
+    /**
+     * The textures drawn over the skin at full brightness, under {@code textures/entity}, in order.
+     *
+     * <p>
+     * By default the one glow map the importer names after the skin. Most skins have none, and a
+     * name without a file is passed over, so a variant only says something here when its donor lit
+     * it in some other way.
+     *
+     * @param age
+     *            the creature's age in ticks, for a glow that changes
+     */
+    default List<String> glow(int age)
+    {
+        return List.of(texture() + "_glowmask");
+    }
+
+    /**
+     * Whether the glow is added to what is beneath it, its alpha ignored, rather than laid over it
+     * by its alpha.
+     *
+     * <p>
+     * A glow map is painted against the game its donor ran on. Vanilla's pass for glowing eyes
+     * added colour whole until 1.21.2 and has blended by alpha since (MC-235953), so flow's maps,
+     * at a tenth alpha, are meant at full strength, and Ember's, for 1.21.8, are not.
+     */
+    default boolean glowAdds()
+    {
+        return !EMBER_DONOR.equals(donor());
     }
 
     /** The ways a donor's renderer draws a model. */

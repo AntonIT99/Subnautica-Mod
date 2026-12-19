@@ -545,6 +545,15 @@ result backwards.
   stand in the same frame are lit correctly; without it, all of them render in colour. No shader
   pack was loaded. The masks are innocent, at 1 % to 9 % opaque. This is also why the peepers
   looked "dark" for a while and why this file previously blamed the textures.
+- **Glow is drawn by `FaunaRenderer`'s own layer**: the model again through `RenderType.EYES` at full
+  brightness, wearing `<texture>_glowmask.png` if there is one. A donor that lit a creature some
+  other way says so in `FaunaVariant.glow`, as Ember's rockgrub and ampeel do.
+- **Which blend depends on the game the donor ran on.** Vanilla's eyes pass added colour whole and
+  ignored alpha until 1.21.2, and has blended by alpha since (MC-235953). Flow's maps sit at a tenth
+  alpha and mean full strength; Ember's, for 1.21.8, mean what their alpha says. `glowAdds` decides.
+- **Check which file the donor's renderer binds, not which is named for it.** Ember ships an
+  `ampeelglow.png` it never draws, a strip of four pictures; it draws `ampeelglow2.png` and
+  `ampeel1.png` to `ampeel4.png`.
 
 ## Textures
 

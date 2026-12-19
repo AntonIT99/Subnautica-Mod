@@ -1,5 +1,6 @@
 package com.subnautica.entity;
 
+import java.util.List;
 import java.util.Locale;
 
 import software.bernie.geckolib.animation.RawAnimation;
@@ -41,6 +42,12 @@ public enum AmpeelVariant implements FaunaVariant
     /** The Bedrock add-on {@code subnautica addon v4}: 48 bones down a segmented body, with an attack. */
     ADDON("ampeel_addon", "ampeel_addon", "animation.sa_ampeel.swim", "subnautica addon v4 (Bedrock)", "unrecorded", new Egg(0x738B71, 0x58FFF6), new Body(2.581F, 4.0F, 4.0F));
 
+    /** How many ticks each picture of Ember's sparks is shown for, as its renderer has it. */
+    private static final int SPARK_TICKS = 2;
+
+    /** Ember's glow, one entry per picture: the light that stays, and the sparks running over it. */
+    private static final List<List<String>> EMBER_GLOW = List.of(emberGlow(1), emberGlow(2), emberGlow(3), emberGlow(4));
+
     private final String model;
     private final String texture;
     private final RawAnimation swim;
@@ -70,6 +77,18 @@ public enum AmpeelVariant implements FaunaVariant
     public String texture()
     {
         return this.texture;
+    }
+
+    private static List<String> emberGlow(int picture)
+    {
+        return List.of("ampeel_ember_spark_" + picture, "ampeel_ember_glowmask");
+    }
+
+    /** Ember's prongs crackle: four pictures of sparks in turn, over a glow that does not move. */
+    @Override
+    public List<String> glow(int age)
+    {
+        return this == EMBER ? EMBER_GLOW.get(age / SPARK_TICKS % EMBER_GLOW.size()) : FaunaVariant.super.glow(age);
     }
 
     @Override

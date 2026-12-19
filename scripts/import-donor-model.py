@@ -316,7 +316,12 @@ IMPORTS = [
     Import(target="ampeel_ember", archive="se-1.3.2-neoforge-1.21.8.jar", creature="ampeel",
            licence="All Rights Reserved", texture_only=True,
            texture="assets/se/textures/entities/ampeel.png",
-           glow="assets/se/textures/entities/ampeelglow.png"),
+           # Not ampeelglow.png, a strip of four pictures Ember's renderer never binds: it draws this
+           # one, which stays lit, and one of the four sparks below over it, each for two ticks.
+           glow="assets/se/textures/entities/ampeelglow2.png"),
+    *(Import(target=f"ampeel_ember_spark_{picture}", archive="se-1.3.2-neoforge-1.21.8.jar", creature=f"ampeel{picture}",
+             licence="All Rights Reserved", texture_only=True, no_glow=True,
+             texture=f"assets/se/textures/entities/ampeel{picture}.png") for picture in range(1, 5)),
     Import(target="ampeel_mcnautica", archive="mcnautica-1.0.0-neoforge-26.3.jar", creature="ampeel",
            licence="MIT", texture_only=True,
            texture="assets/mcnautica/textures/entity/ampeel.png"),
@@ -882,8 +887,8 @@ def take(entry: Import) -> None:
                 shutil.copyfileobj(source, out)
             wrote.append("texture")
         if glow:
-            # GeckoLib's AutoGlowingGeoLayer looks for exactly this suffix; any other name and the
-            # emissive map is simply never found, with nothing in the log to say so.
+            # FaunaVariant.glow looks for exactly this suffix; any other name and the emissive map
+            # is simply never found, with nothing in the log to say so.
             with bundle.open(glow) as source, open(ASSETS / f"textures/entity/{entry.target}_glowmask.png", "wb") as out:
                 shutil.copyfileobj(source, out)
             wrote.append("glow map")

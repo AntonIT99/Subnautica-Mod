@@ -1,5 +1,6 @@
 package com.subnautica.entity;
 
+import java.util.List;
 import java.util.Locale;
 
 import software.bernie.geckolib.animation.RawAnimation;
@@ -58,6 +59,13 @@ public enum RockgrubVariant implements FaunaVariant
     public String texture()
     {
         return this.texture;
+    }
+
+    /** Ember's grub has no glow map: the whole animal is lit, its skin drawn again as its own glow. */
+    @Override
+    public List<String> glow(int age)
+    {
+        return this == EMBER ? List.of(this.texture) : FaunaVariant.super.glow(age);
     }
 
     @Override

@@ -258,6 +258,16 @@ own render scale and vertical offset, both read off the donor's renderer; `Fauna
 `FaunaModel` resolve assets from the variant. Minenautica's Peeper and Ember's Arctic Peeper
 keep their donor cube sizes for texture mapping and scale when drawn.
 
+**What glows.** A variant whose donor drew a glow map is drawn a second time at full brightness
+wearing only that map, by a layer in `FaunaRenderer`. Fifteen species met in the wild are lit this
+way - ampeel, boomerang, crabsquid, gasopod, hoverfish, lava larva, lava lizard, mesmer, reefback,
+reginald, river prowler, sea dragon, sea emperor and its young, and warper - and the rockgrub is lit
+all over. The ampeel's sparks run through Ember's four pictures. The light is the animal's own and
+falls on nothing around it. The wiki has every creature of the first game glowing but the stalker
+and the lava lizard, whose light is its magma shell; still dark for want of a glow map on the model
+that spawns are the peeper, biter, blighter, bladderfish, bleeder, blood crawler, boneshark, cave
+crawler, crabsnake, crashfish, cuddlefish, eyeye, holefish, reaper and sand shark.
+
 
 **The leviathans** are placed, not spawned. The game puts each one down by hand and does not
 replace it, and `scripts/make-crater-map.py` reads those 121 placements out of the game into

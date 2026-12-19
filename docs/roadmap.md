@@ -1919,9 +1919,9 @@ scavengers → ambush predators → leviathans.
 
   So GeckoLib 4.9.6's automatic glowing layer blanks the base texture of every model it is added
   to, with or without a mask — `lostriver` has none and was black too. The masks are not at fault
-  either: they are 1 % to 9 % opaque, which is what a glow mask should be. The layer is gone, the
-  four emissive maps stay imported and unused, and the cause belongs upstream rather than in a
-  workaround written blind.
+  either: they are 1 % to 9 % opaque, which is what a glow mask should be. The layer is gone and
+  the cause belongs upstream. The emissive maps lay unused until `FaunaRenderer` got a layer of its
+  own, which draws the model again over the first pass and leaves the skin alone.
 
   What the brightness measurement is still good for: the donors do differ, `flow` at median 37 of
   255 against `zoli` at 65, which matters when choosing between them for deep water. It was never
