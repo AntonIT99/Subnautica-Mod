@@ -29,7 +29,16 @@ import net.minecraft.world.phys.Vec3;
  * lights nothing; the game's does 12 to 72, and eight of twenty sits in the middle of that.
  *
  * <p>
- * Fire does nothing to it, which is set on its type. The barrage of small fireballs is not built.
+ * The fourth is the Fire Breath, which the game describes as "a barrage of small fireballs
+ * covering a wide area" and "a sustained barrage" that "can deal lots of damage in a short time",
+ * after which "it will often swat the vehicle soon after". So it is the close answer where the
+ * rock is the far one: inside twenty-four blocks of its mouth and not already at it, it breathes for
+ * three seconds, a fireball every fifth tick, each thrown wide of the last. Any one of them is
+ * two of twenty and most of them miss; standing in all of it is what hurts. It ends with its arm
+ * free to swing, because the game's follows the breath with a swat.
+ *
+ * <p>
+ * Fire does nothing to it, which is set on its type.
  */
 public class SeaDragonLeviathan extends Leviathan
 {
@@ -43,9 +52,20 @@ public class SeaDragonLeviathan extends Leviathan
     private static final double ROCK_NEAREST = 16.0D;
     private static final double ROCK_FURTHEST = 56.0D;
     private static final int ROCK_PAUSE = 160;
+    /** One fireball of the breath, against the single rock's eight. */
+    private static final float FIREBALL = 2.0F;
+    /** Named for fire, not for air: BREATH_TICKS elsewhere is how long a diver can hold theirs. */
+    private static final double FIRE_REACH = 24.0D;
+    private static final int FIRE_TICKS = 60;
+    private static final int FIRE_EVERY = 5;
+    /** How wide of the aim a fireball may go, as a share of its speed. */
+    private static final double FIRE_SPREAD = 0.22D;
+    private static final int FIRE_PAUSE = 400;
 
     private int swatPause;
     private int rockPause = ROCK_PAUSE / 2;
+    private int breathPause = FIRE_PAUSE / 2;
+    private int breathing;
 
     public SeaDragonLeviathan(EntityType<? extends SeaDragonLeviathan> type, Level level)
     {
@@ -95,9 +115,21 @@ public class SeaDragonLeviathan extends Leviathan
         {
             this.rockPause--;
         }
+        if (this.breathPause > 0)
+        {
+            this.breathPause--;
+        }
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive())
         {
+            // A breath with nothing to breathe at stops, rather than waiting frozen for the next
+            // diver and finishing into them.
+            this.breathing = 0;
+            return;
+        }
+        if (this.breathing > 0)
+        {
+            breathe(target);
             return;
         }
         if (this.swatPause == 0 && isBesideBody(target))
@@ -105,6 +137,11 @@ public class SeaDragonLeviathan extends Leviathan
             swat(target);
         }
         double distance = distanceTo(target);
+        if (this.breathPause == 0 && fromMouth(target) <= FIRE_REACH && !reaches(target) && getSensing().hasLineOfSight(target))
+        {
+            openWide();
+            return;
+        }
         if (this.rockPause == 0 && distance >= ROCK_NEAREST && distance <= ROCK_FURTHEST && getSensing().hasLineOfSight(target))
         {
             spit(target);
@@ -131,6 +168,62 @@ public class SeaDragonLeviathan extends Leviathan
         rock.setPos(mouth.x, mouth.y, mouth.z);
         level().addFreshEntity(rock);
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4.0F, 0.5F);
+    }
+
+    /**
+     * Opens its mouth wide and starts the breath.
+     *
+     * <p>
+     * Public for the same reason {@link #swat} and {@code strike} are: an attack is the thing a
+     * test wants to call, and the deciding in {@code tick} needs a world that a game test does
+     * not have. In particular a mob with its AI off never has line of sight to anything, because
+     * {@code Sensing} is refreshed from the AI step the test skips.
+     */
+    public void openWide()
+    {
+        this.breathPause = FIRE_PAUSE;
+        this.breathing = FIRE_TICKS;
+        showRoar();
+        callOut();
+    }
+
+    /**
+     * One tick of the Fire Breath.
+     *
+     * <p>
+     * A fireball every fifth tick rather than every tick: eleven of them over three seconds is a
+     * barrage, and sixty would be a wall nobody could stand beside and a hundred entities in the
+     * water. Each is thrown wide of the aim by up to a fifth of its speed in each direction,
+     * which is the "wide area" the game describes - at eight blocks most of them pass a diver who
+     * keeps moving, and none of them does if they stand still.
+     */
+    private void breathe(LivingEntity target)
+    {
+        this.breathing--;
+        if (this.breathing <= 0)
+        {
+            // The game's dragon "will often swat the vehicle soon after", so the arm comes free
+            // the moment the mouth closes rather than on its own timer.
+            this.swatPause = 0;
+            return;
+        }
+        if (this.breathing % FIRE_EVERY != 0)
+        {
+            return;
+        }
+        Vec3 mouth = head();
+        Vec3 aim = target.getEyePosition().subtract(mouth).normalize();
+        Vec3 wide = aim.add((this.random.nextDouble() - 0.5D) * FIRE_SPREAD, (this.random.nextDouble() - 0.5D) * FIRE_SPREAD, (this.random.nextDouble() - 0.5D) * FIRE_SPREAD);
+        LavaSpit fireball = new LavaSpit(level(), this, wide, FIREBALL);
+        fireball.setPos(mouth.x, mouth.y, mouth.z);
+        level().addFreshEntity(fireball);
+        level().playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 1.5F, 0.8F + this.random.nextFloat() * 0.2F);
+    }
+
+    /** Whether it is breathing fire just now. */
+    public boolean isBreathing()
+    {
+        return this.breathing > 0;
     }
 
     @Override

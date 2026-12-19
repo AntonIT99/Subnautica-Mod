@@ -4,6 +4,7 @@ import com.subnautica.Subnautica;
 import com.subnautica.entity.FaunaVariant;
 import com.subnautica.entity.GhostLeviathan;
 import com.subnautica.entity.GhostLeviathanVariant;
+import com.subnautica.entity.LavaSpit;
 import com.subnautica.entity.Leviathan;
 import com.subnautica.entity.ReaperLeviathan;
 import com.subnautica.entity.ReaperLeviathanVariant;
@@ -22,11 +23,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -169,6 +172,63 @@ public final class LeviathanTests
         helper.assertFalse(dragon.isBesideBody(atMouth), "what is in a Sea Dragon's mouth is also swatted");
         dragon.strike(atMouth);
         helper.assertFalse(atMouth.isAlive(), "something lived through being swallowed by a Sea Dragon");
+        helper.succeed();
+    }
+
+    /**
+     * A mouth attack is measured from the mouth.
+     *
+     * <p>
+     * The point of {@code fromMouth}: on an animal this long the middle of the body and the teeth
+     * are nowhere near each other, so something beside its ribs is far from being in front of it.
+     * Measuring a thrown fireball by {@code distanceTo} would have it spat backwards over its own
+     * shoulder at a diver it cannot see.
+     */
+    @GameTest(template = "empty")
+    public static void aSeaDragonAimsFromItsMouthAndNotItsMiddle(GameTestHelper helper)
+    {
+        SeaDragonLeviathan dragon = still(helper, ModEntities.SEA_DRAGON_LEVIATHAN, new Vec3(4.5, 3.0, 1.5));
+        IronGolem beside = golemAt(helper, dragon.position().add(2.0, 1.0, 0.0));
+
+        double fromMiddle = dragon.distanceTo(beside);
+        double fromMouth = dragon.fromMouth(beside);
+        helper.assertTrue(fromMouth > fromMiddle + dragon.length() / 4.0, "a Sea Dragon's mouth is no further from its flank than its middle is: " + fromMouth + " against " + fromMiddle);
+
+        IronGolem ahead = golemAt(helper, dragon.head());
+        helper.assertTrue(dragon.fromMouth(ahead) < 1.0, "something at the mouth is not at the mouth");
+        helper.succeed();
+    }
+
+    /**
+     * The Fire Breath is many small ones and then it stops.
+     *
+     * <p>
+     * The breath is started by hand, as the swat and the swallow are in the test above, because
+     * the deciding in {@code tick} asks for line of sight and a mob with its AI off never has
+     * any: {@code Sensing} is refreshed from the AI step a game test skips. What is checked is
+     * what the attack does once it starts - that it is a barrage and not one rock, and that it
+     * ends on its own. The fireballs do not travel here, since only the level ticks them, so they
+     * are all still at the mouth at the end and are cleared away afterwards.
+     */
+    @GameTest(template = "empty")
+    public static void aSeaDragonsBreathIsABurstAndThenStops(GameTestHelper helper)
+    {
+        SeaDragonLeviathan dragon = still(helper, ModEntities.SEA_DRAGON_LEVIATHAN, new Vec3(2.5, 3.0, 1.5));
+        IronGolem diver = golemAt(helper, dragon.head().add(dragon.heading().scale(6.0)));
+        helper.assertFalse(dragon.reaches(diver), "the stand-in is close enough to be swallowed, so it would never be breathed at");
+
+        dragon.setTarget(diver);
+        dragon.openWide();
+        helper.assertTrue(dragon.isBreathing(), "a Sea Dragon that has opened its mouth wide is not breathing");
+        for (int tick = 0; tick < 70; tick++)
+        {
+            dragon.tick();
+        }
+
+        List<Entity> fireballs = helper.getLevel().getEntities(dragon, dragon.getBoundingBox().inflate(64.0), entity -> entity instanceof LavaSpit);
+        helper.assertTrue(fireballs.size() >= 5, "a Sea Dragon's breath threw " + fireballs.size() + " fireballs, which is not a barrage");
+        helper.assertFalse(dragon.isBreathing(), "a Sea Dragon is still breathing fire after the breath should have ended");
+        fireballs.forEach(Entity::discard);
         helper.succeed();
     }
 

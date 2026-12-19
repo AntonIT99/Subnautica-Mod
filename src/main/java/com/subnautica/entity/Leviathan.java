@@ -143,8 +143,21 @@ public abstract class Leviathan extends Fauna
     /** Whether its mouth is on something. */
     public boolean reaches(LivingEntity target)
     {
-        Vec3 middle = target.position().add(0.0D, target.getBbHeight() / 2.0D, 0.0D);
-        return head().distanceToSqr(middle) <= reach() * reach();
+        return fromMouth(target) <= reach();
+    }
+
+    /**
+     * How far something is from its mouth, in blocks.
+     *
+     * <p>
+     * Not {@code distanceTo}, which measures from the middle of the body. On an animal this long
+     * the two are far apart: the Sea Dragon's mouth sits some fifty-four blocks ahead of its
+     * position, so a diver "twenty blocks away" may be beside its ribs and well behind the teeth.
+     * Anything thrown or bitten from the mouth should be measured from the mouth.
+     */
+    public double fromMouth(LivingEntity target)
+    {
+        return head().distanceTo(target.position().add(0.0D, target.getBbHeight() / 2.0D, 0.0D));
     }
 
     /** What a bite does to this target, in half hearts. */

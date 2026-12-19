@@ -307,12 +307,30 @@ Not checked there: any of them swimming, in water, hunting or seizing, and the S
 | Missing | What the game does | What stands in |
 | --- | --- | --- |
 | The Reaper's grab | Where its next bite would kill a diver it seizes them instead, and it seizes a Seamoth and shakes it. | The diver's is built. The Seamoth's and the Prawn Suit's wait for there to be one. |
-| The Sea Dragon's fireball barrage | Besides the single molten rock it fires a spread of small fireballs over a wide area, 12 to 72 of a diver's hundred. | The single rock only. |
 | The Sea Treader's herd routes | Herds follow set paths through the Sea Treader's Path, its tunnel and along the Grand Reef's edge, pausing to graze. | Each strolls the seabed within 48 blocks of where the game places it. The routes are not in the data the map importer reads. |
 | The Sea Treader's shale | Each step may turn up none to three Shale Outcrops, which sink back after a while; a diver trodden on is hurt. | Neither. |
 | The flora on the Reefback | Plants and coral grow on its back, and fall to the seabed when it dies. | Its back is bare. |
 | The Ghost and the Cyclops | A grown one pushes, drags and overturns the submarine. | Nothing: there are no vehicles yet. |
 | The Sea Emperor's voice | It speaks to the diver telepathically. | Silence. The pack recorded it nine times and gave none of them a far take, and a voice here is a near and a far. |
+
+**The Sea Dragon breathes fire.** The game calls it the Fire Breath and describes "a sustained
+barrage of small fireballs covering a wide area" that "can deal lots of damage in a short time",
+after which "it will often swat the vehicle soon after". So it is the near answer where the molten
+rock is the far one: within twenty-four blocks of its mouth and not already in it, the dragon opens
+wide and breathes for three seconds - eleven fireballs, one every fifth tick, each thrown up to a
+fifth of its speed wide of the aim. Any one of them is two of a diver's twenty against the single
+rock's eight, and most of them miss somebody who keeps moving; standing in all of it is what hurts.
+Its arm comes free the moment the mouth closes, because the game's follows the breath with a swat.
+The fireballs are the lava lizard's spit, which has already cooled and lights nothing.
+
+**A mouth attack is now measured from the mouth.** `Leviathan.fromMouth` exists because
+`distanceTo` measures from the middle of the body, and on a 112-block animal the Sea Dragon's teeth
+sit some fifty-four blocks ahead of its position - so a diver "twenty blocks away" can be beside its
+ribs and nowhere near being in front of it. `reaches` was already doing this arithmetic inline and
+now shares it. The breath uses it. **The molten rock still does not**: it picks its target by
+`distanceTo` between sixteen and fifty-six blocks of the body, so it can spit at something behind
+its own head. That is older behaviour someone may have judged by eye, left alone rather than
+changed while a different attack was being built, and it is the next thing to settle here.
 
 **Five of the seven leviathans have their own voices**, which is the one thing about a Reaper that
 everybody who has played Subnautica remembers: it is heard long before it is seen. Until now that
